@@ -70,8 +70,8 @@ class UpdateValueList
         $this->valueList->save();
 
         foreach ($before as $field => $value) {
-            if ($value !== $this->valueList->$field) {
-                $this->changes[$field] = ['before' => $value, 'after' => $this->valueList->$field];
+            if ($value !== $this->valueList->{$field}) {
+                $this->changes[$field] = ['before' => $value, 'after' => $this->valueList->{$field}];
             }
         }
     }

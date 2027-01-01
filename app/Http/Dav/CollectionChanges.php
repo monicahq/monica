@@ -68,7 +68,7 @@ class CollectionChanges
     /** @return Collection<int, Contact> */
     public function members(): Collection
     {
-        return $this->visible()->with(['fieldValues.field', 'avatar'])->get();
+        return $this->visible()->with(['fieldValues.field.parent', 'avatar'])->get();
     }
 
     /**

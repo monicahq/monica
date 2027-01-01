@@ -12,6 +12,7 @@ use App\Jobs\DetectDuplicateContacts;
 use App\Jobs\ExtendRecurringDateOccurrences;
 use App\Jobs\GenerateDueReminderOccurrences;
 use App\Jobs\PurgeAbandonedAccountImports;
+use App\Jobs\PurgeDeletedVaults;
 use App\Jobs\PurgeExpiredAccountExports;
 use App\Jobs\PurgeOrphanedFiles;
 use App\Jobs\PurgeVaultTrash;
@@ -36,6 +37,8 @@ if (config('laravelcloudflare.enabled')) {
 }
 
 Schedule::job(new PurgeVaultTrash, 'low')->dailyAt('03:10')->sentryMonitor();
+
+Schedule::job(new PurgeDeletedVaults, 'low')->dailyAt('03:15')->sentryMonitor();
 
 Schedule::job(new PurgeOrphanedFiles, 'low')->dailyAt('03:20')->sentryMonitor();
 

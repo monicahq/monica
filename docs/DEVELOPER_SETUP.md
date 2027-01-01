@@ -20,7 +20,7 @@ It has three parts:
 | --- | --- | --- |
 | PHP | 8.4 or later. The continuous integration runs 8.5 | Runs the application |
 | Composer | 2 | Installs the PHP packages and runs the project scripts |
-| Bun | 1.4.5, the version `package.json` names | Installs the JavaScript packages and builds the assets |
+| Bun | 1.5.0, the version `package.json` names | Installs the JavaScript packages and builds the assets |
 | Git | Any recent version | Fetches the code |
 
 You do not need a database server. A fresh copy of Monica keeps its data in an SQLite file.
@@ -148,6 +148,7 @@ While you work, you will more often run one check at a time:
 | `php artisan test --compact tests/Unit/Helpers/DurationTest.php` | Runs one test file |
 | `composer lint` | Corrects the code style |
 | `composer types:check` | Runs the static analysis |
+| `composer rector` | Applies the Rector rules, e.g. makes test classes final |
 | `php artisan monica:localize --check` | Reports the translations that are out of date, and writes nothing |
 
 The rules a change has to follow are in `.claude/CLAUDE.md` and in `.claude/rules`: how to name a

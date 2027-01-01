@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordControllerTest extends TestCase
+final class PasswordControllerTest extends TestCase
 {
     use RefreshDatabase;
 

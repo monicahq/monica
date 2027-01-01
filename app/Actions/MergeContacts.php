@@ -30,6 +30,7 @@ use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -104,6 +105,11 @@ class MergeContacts
             $this->stopBeingPartial();
 
             $this->absorbed->delete();
+
+            Vault::query()
+                ->whereKey($this->absorbed->vault_id)
+                ->where('contact_count', '>', 0)
+                ->decrement('contact_count');
 
             $this->record();
         }, attempts: 3);
@@ -401,6 +407,7 @@ class MergeContacts
 
             $twin = Relationship::query()
                 ->where('relationship_type_id', $relationship->relationship_type_id)
+                ->where('status', $relationship->status)
                 ->where(function ($query) use ($relationship, $sideA, $sideB): void {
                     $query->where(fn ($query) => $query->where('contact_a_id', $sideA)->where('contact_b_id', $sideB));
 

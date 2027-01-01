@@ -48,7 +48,7 @@
   @mouseleave="leave()"
   @mousedown.outside="close()"
   @focusout="if ($event.relatedTarget && ! $root.contains($event.relatedTarget)) close()"
-  @keydown.escape.window="dismiss()"
+  @keydown.escape.window.capture="if (open) { $event.stopPropagation(); dismiss() }"
   @help-opened.window="if ($event.detail.id !== $id('help')) close()"
   {{ $attributes->class(['relative inline-flex align-middle leading-none']) }}
 >

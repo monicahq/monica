@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DetectDuplicateContactsTest extends TestCase
+final class DetectDuplicateContactsTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -397,17 +397,17 @@ class DetectDuplicateContactsTest extends TestCase
         $vault = Vault::factory()->create();
         $contact = Contact::factory()->create(['vault_id' => $vault->id]);
 
-        $this->assertEquals(
+        $this->assertSame(
             new DetectDuplicateContacts($vault)->uniqueId(),
             new DetectDuplicateContacts($vault)->uniqueId(),
         );
 
-        $this->assertNotEquals(
+        $this->assertNotSame(
             new DetectDuplicateContacts($vault)->uniqueId(),
             new DetectDuplicateContacts($contact)->uniqueId(),
         );
 
-        $this->assertNotEquals(
+        $this->assertNotSame(
             new DetectDuplicateContacts($vault)->uniqueId(),
             new DetectDuplicateContacts()->uniqueId(),
         );

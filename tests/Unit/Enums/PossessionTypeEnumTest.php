@@ -14,7 +14,7 @@ use App\Enums\PossessionTypeEnum;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-class PossessionTypeEnumTest extends TestCase
+final class PossessionTypeEnumTest extends TestCase
 {
     #[Test]
     public function it_never_hands_a_code_to_the_translators(): void

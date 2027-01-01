@@ -13,7 +13,7 @@ use App\Helpers\AccessTokenId;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccessTokenIdTest extends TestCase
+final class AccessTokenIdTest extends TestCase
 {
     #[Test]
     public function it_reads_the_id_of_an_access_token(): void

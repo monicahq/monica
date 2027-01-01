@@ -70,7 +70,7 @@ routes/web.php, routes/api.php, routes/console.php
 ## What each test proves
 
 - **Read actions**: each fixture yields the right items and summary; reverse relationships skipped; refusals for an unknown format, a newer version, invalid JSON; the two factor secret never reaches a row.
-- **WriteAccountImportItem**: one test per row of the mapping contract that carries a rule (unknown year, age based, past one time reminder, note fallback, Me filled not overwritten, pet with caregiver, created_at kept).
+- **WriteAccountImportItem**: one test per row of the mapping contract that carries a rule (unknown year, age based, past one time reminder as a note, note fallback, Me filled not overwritten, pet with caregiver, created_at kept).
 - **Start, roll back, cancel**: caps refused with the numbers; a vault of another account not found; rollback leaves the counts, storage total and Me as before; a retried batch writes nothing twice.
 - **Export**: a vault round trip through `WriteAccountExport` and `ReadMonicaFile` gives the same records and values (SC-002); credentials absent; expiry deletes the file.
 - **Controllers and API**: answers, inline validation, one action refusal each, wrong vault 404, download of another account 404.

@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class IntegrationOperationEnumTest extends TestCase
+final class IntegrationOperationEnumTest extends TestCase
 {
     #[Test]
     public function it_reads_the_operation_from_the_method_of_the_route(): void

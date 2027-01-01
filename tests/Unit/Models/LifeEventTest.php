@@ -21,7 +21,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventTest extends TestCase
+final class LifeEventTest extends TestCase
 {
     use RefreshDatabase;
 

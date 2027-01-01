@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DialogTest extends TestCase
+final class DialogTest extends TestCase
 {
     #[Test]
     #[DataProvider('provideTheCardsThatAskBeforeActing')]

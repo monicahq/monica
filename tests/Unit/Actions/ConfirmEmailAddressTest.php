@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConfirmEmailAddressTest extends TestCase
+final class ConfirmEmailAddressTest extends TestCase
 {
     use RefreshDatabase;
 

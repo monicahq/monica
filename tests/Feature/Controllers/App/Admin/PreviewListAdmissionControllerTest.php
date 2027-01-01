@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreviewListAdmissionControllerTest extends TestCase
+final class PreviewListAdmissionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

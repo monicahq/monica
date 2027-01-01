@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionLocationControllerTest extends TestCase
+final class PossessionLocationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateAccountStorageLimitTest extends TestCase
+final class UpdateAccountStorageLimitTest extends TestCase
 {
     use RefreshDatabase;
 

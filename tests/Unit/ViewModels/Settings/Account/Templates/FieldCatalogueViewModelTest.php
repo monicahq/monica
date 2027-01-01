@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Collection;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldCatalogueViewModelTest extends TestCase
+final class FieldCatalogueViewModelTest extends TestCase
 {
     #[Test]
     public function it_marks_as_available_exactly_what_the_enum_ships(): void

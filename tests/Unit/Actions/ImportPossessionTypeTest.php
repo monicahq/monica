@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImportPossessionTypeTest extends TestCase
+final class ImportPossessionTypeTest extends TestCase
 {
     use RefreshDatabase;
 

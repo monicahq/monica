@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ActionsMenuTest extends TestCase
+final class ActionsMenuTest extends TestCase
 {
     #[Test]
     public function it_says_what_it_opens_and_whether_it_is_open(): void

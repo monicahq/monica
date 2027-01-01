@@ -541,7 +541,7 @@ return [
                     'name' => 'fields',
                     'type' => 'object',
                     'required' => false,
-                    'description' => 'The values, keyed by the id of the field they fill in, each checked against what its field accepts. A field left out writes nothing. Files are sent as multipart under fields[id].',
+                    'description' => 'The values, keyed by the id of the field they fill in, each checked against what its field accepts. A field left out writes nothing. Files are sent as multipart under fields[id]. A field marked sensitive, or a repeating field holding one, is written only with a key holding the sensitive-fields scope: any other key gets 422 on that field.',
                     'example' => ['381' => 'Goat'],
                 ],
                 [
@@ -610,7 +610,7 @@ return [
                     'name' => 'fields',
                     'type' => 'object',
                     'required' => false,
-                    'description' => 'The values to write, keyed by the id of the field they fill in, as the fields of the record give it. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group.',
+                    'description' => 'The values to write, keyed by the id of the field they fill in, as the fields of the record give it. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group. A field marked sensitive, or a repeating field holding one, is written only with a key holding the sensitive-fields scope: any other key gets 422 on that field, and leaving it out keeps what it holds.',
                     'example' => ['381' => 'Sheep'],
                 ],
                 [

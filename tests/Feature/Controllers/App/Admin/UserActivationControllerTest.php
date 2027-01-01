@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UserActivationControllerTest extends TestCase
+final class UserActivationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

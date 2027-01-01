@@ -47,12 +47,14 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 class EntityController extends Controller
 {
+    use RefusesSensitiveFields;
+
     private const array RELATIONS = [
         'vault',
         'entityType',
         'structureVersion.structure.owner',
         'avatar',
-        'fieldValues.field',
+        'fieldValues.field.parent',
         'fieldValues.valueListItem',
         'fieldValues.file.vault',
         'fieldValues.relatedContact',
@@ -113,6 +115,8 @@ class EntityController extends Controller
 
         $fields = ($version ?? $entityType->versionsOnOfferIn($vault)->first())?->inputFields()->filter(fn (Field $field): bool => $field->canBeFilledIn()) ?? collect();
 
+        $this->refuseSensitiveFields($request, $fields);
+
         $validated = $request->validate(
             array_merge([
                 'name' => ['required', 'string', 'max:255'],
@@ -165,6 +169,8 @@ class EntityController extends Controller
         $entity = $this->entity($vault, $entity);
 
         $fields = $entity->structureVersion->inputFields()->filter(fn (Field $field): bool => $field->canBeFilledIn());
+
+        $this->refuseSensitiveFields($request, $fields);
 
         $fieldRules = FieldValueRules::for($fields, $vault);
 

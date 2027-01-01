@@ -239,14 +239,14 @@ return [
                 'Call it again for another code to the same destination. The new code replaces the previous one, which stops being accepted, and starts with its full lifetime and its full set of tries.',
                 'Two sends are at least the wait set by this instance apart (one minute unless it says otherwise), and only so many codes may be sent before the destination has to be removed and typed again. A request inside the wait, including one racing another, or past the limit, answers 422 on channel with the reason that proof_code_refusal gives.',
             ],
-            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'rateLimit' => 'Three requests per minute and ten per day, per user, whatever the destination, within the sixty requests per minute shared by every key and device. A request past either limit answers 429.',
             'pathParams' => $channelPathParam,
             'bodyParams' => [
                 [
                     'name' => 'destination',
                     'type' => 'string',
                     'required' => false,
-                    'description' => 'Where to send the code, up to 255 characters. Sent, it is saved as the destination of the channel before the code goes out. Left out or null, the code goes to the destination already saved.',
+                    'description' => 'Where to send the code, up to 255 characters. It is saved only when the code is sent: a refused request leaves the channel as it was. A destination other than the one saved throws away the proof and switches the channel off. Left out or null, the code goes to the destination already saved.',
                 ],
             ],
             'returns' => 'The channel, still unproven. The code itself is never returned: it goes to the destination and nowhere else.',

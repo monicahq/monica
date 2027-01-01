@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OpenShareLinkTest extends TestCase
+final class OpenShareLinkTest extends TestCase
 {
     use RefreshDatabase;
 

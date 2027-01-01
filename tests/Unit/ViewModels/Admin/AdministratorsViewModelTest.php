@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AdministratorsViewModelTest extends TestCase
+final class AdministratorsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -32,7 +32,7 @@ class AdministratorsViewModelTest extends TestCase
         $administrators = new AdministratorsViewModel()->administrators();
 
         $this->assertCount(2, $administrators);
-        $this->assertEquals(2, new AdministratorsViewModel()->count());
+        $this->assertSame(2, new AdministratorsViewModel()->count());
     }
 
     #[Test]

@@ -13,7 +13,7 @@ use App\Http\Middleware\InsertServerGenerationTime;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PortalDocsControllerTest extends TestCase
+final class PortalDocsControllerTest extends TestCase
 {
     #[Test]
     public function it_shows_the_start_of_the_guide_to_a_visitor_who_is_not_signed_in(): void

@@ -40,7 +40,7 @@ class ContactEntityController extends Controller
                 'entityType',
                 'structureVersion.structure.owner',
                 'avatar',
-                'fieldValues.field',
+                'fieldValues.field.parent',
                 'fieldValues.valueListItem',
                 'fieldValues.file.vault',
                 'fieldValues.relatedContact',

@@ -30,7 +30,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarketplacePayloadTest extends TestCase
+final class MarketplacePayloadTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -251,7 +251,7 @@ class MarketplacePayloadTest extends TestCase
         $before = ['type' => 'section', 'section' => ['slug' => 'medical']];
         $after = ['type' => 'section', 'section' => ['slug' => 'dental']];
 
-        $this->assertNotEquals(MarketplacePayload::checksum($before), MarketplacePayload::checksum($after));
+        $this->assertNotSame(MarketplacePayload::checksum($before), MarketplacePayload::checksum($after));
     }
 
     #[Test]

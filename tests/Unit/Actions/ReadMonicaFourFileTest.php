@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReadMonicaFourFileTest extends TestCase
+final class ReadMonicaFourFileTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -154,6 +154,46 @@ class ReadMonicaFourFileTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_day_a_stay_in_touch_would_have_reminded(): void
+    {
+        $import = $this->importHolding([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => ['data' => [['type' => 'contact', 'values' => [[
+                'uuid' => '10000000-0000-4000-8000-000000000009',
+                'properties' => [
+                    'first_name' => 'Creed',
+                    'stay_in_touch_frequency' => 45,
+                    'stay_in_touch_trigger_date' => '2027-02-15T00:00:00.000000Z',
+                ],
+            ]]]]],
+        ]);
+
+        new ReadMonicaFourFile(import: $import)->execute();
+
+        $item = $import->items()->where('kind', 'reminder')->sole();
+
+        $this->assertSame(45, $item->payload['stay_in_touch_days']);
+        $this->assertSame('2027-02-15T00:00:00.000000Z', $item->payload['stay_in_touch_trigger_date']);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_stay_in_touch_frequency_that_is_not_positive(): void
+    {
+        $import = $this->importHolding([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => ['data' => [['type' => 'contact', 'values' => [
+                ['uuid' => '10000000-0000-4000-8000-000000000010', 'properties' => ['first_name' => 'Oscar', 'stay_in_touch_frequency' => 0]],
+                ['uuid' => '10000000-0000-4000-8000-000000000011', 'properties' => ['first_name' => 'Kevin', 'stay_in_touch_frequency' => null]],
+                ['uuid' => '10000000-0000-4000-8000-000000000012', 'properties' => ['first_name' => 'Angela', 'stay_in_touch_frequency' => -5]],
+            ]]]],
+        ]);
+
+        new ReadMonicaFourFile(import: $import)->execute();
+
+        $this->assertSame(0, $import->items()->where('kind', 'reminder')->count());
+    }
+
+    #[Test]
     public function it_keeps_a_death_or_a_first_meeting_as_vague_as_the_file_has_it(): void
     {
         $import = $this->importHolding([
@@ -193,6 +233,7 @@ class ReadMonicaFourFileTest extends TestCase
                         'deceased_date' => ['is_age_based' => false, 'is_year_unknown' => true, 'date' => '1900-11-01T00:00:00Z'],
                         'deceased_reminder' => ['uuid' => '50000000-0000-4000-8000-000000000001', 'properties' => []],
                     ],
+                    'data' => [['type' => 'reminder', 'values' => [['uuid' => '50000000-0000-4000-8000-000000000001', 'properties' => ['frequency_type' => 'year']]]]],
                 ],
                 [
                     'uuid' => '10000000-0000-4000-8000-000000000010',
@@ -216,6 +257,7 @@ class ReadMonicaFourFileTest extends TestCase
         $this->assertCount(3, $deaths);
         $this->assertSame(['day' => 1, 'month' => 11, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000009']->payload, ['day', 'month', 'year'])));
         $this->assertSame('50000000-0000-4000-8000-000000000001', $deaths['10000000-0000-4000-8000-000000000009']->payload['remembrance_reminder']);
+        $this->assertSame(1, $import->items()->where('kind', 'reminder')->where('source_uuid', '50000000-0000-4000-8000-000000000001')->count());
         $this->assertSame(['day' => null, 'month' => null, 'year' => 2003], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000010']->payload, ['day', 'month', 'year'])));
         $this->assertSame(['day' => null, 'month' => null, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000011']->payload, ['day', 'month', 'year'])));
     }
@@ -249,6 +291,36 @@ class ReadMonicaFourFileTest extends TestCase
 
         $this->assertSame('M', $references['genders']['40000000-0000-4000-8000-000000000001']);
         $this->assertSame('first_kiss', $references['life_event_types']['80000000-0000-4000-8000-000000000002']['key']);
+    }
+
+    #[Test]
+    public function it_skips_non_array_messages_in_a_conversation(): void
+    {
+        $import = $this->importHolding([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => ['data' => [['type' => 'contact', 'values' => [[
+                'uuid' => '10000000-0000-4000-8000-000000000009',
+                'properties' => ['first_name' => 'Creed'],
+                'data' => [['type' => 'conversation', 'values' => [[
+                    'uuid' => '60000000-0000-4000-8000-000000000009',
+                    'properties' => [
+                        'happened_at' => '2019-06-01T00:00:00Z',
+                        'messages' => [
+                            null,
+                            'bad',
+                            ['properties' => ['content' => 'Hello', 'written_by_me' => false]],
+                        ],
+                    ],
+                ]]]],
+            ]]]]],
+        ]);
+
+        new ReadMonicaFourFile(import: $import)->execute();
+
+        $conversation = $import->items()->where('kind', 'conversation')->sole();
+
+        $this->assertCount(1, $conversation->payload['messages']);
+        $this->assertSame('Hello', $conversation->payload['messages'][0]['content']);
     }
 
     #[Test]

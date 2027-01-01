@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SearchRecordsTest extends TestCase
+final class SearchRecordsTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -163,6 +163,24 @@ class SearchRecordsTest extends TestCase
         $this->assertSame([$minji->id], $this->found($user, $vault, 'Min-ji'));
         $this->assertSame([$minji->id], $this->found($user, $vault, '金敏智'));
         $this->assertSame([], $this->found($user, $vault, 'Minji Gim'));
+    }
+
+    #[Test]
+    public function it_finds_a_contact_by_their_nickname_and_their_maiden_name(): void
+    {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('A full-text index sees only committed rows, and RefreshDatabase never commits.');
+        }
+
+        config(['scout.driver' => 'database']);
+        [$user, $vault] = $this->dunderMifflin();
+        $jim = $this->contact($vault, 'Jim', 'Halpert');
+        $jim->update(['nickname' => 'Big Tuna']);
+        $phyllis = $this->contact($vault, 'Phyllis', 'Vance');
+        $phyllis->update(['maiden_name' => 'Lapin']);
+
+        $this->assertSame([$jim->id], $this->found($user, $vault, 'tuna'));
+        $this->assertSame([$phyllis->id], $this->found($user, $vault, 'lapin'));
     }
 
     #[Test]

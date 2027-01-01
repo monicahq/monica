@@ -29,7 +29,7 @@ How each language punctuates and addresses its reader. The strings and the `moni
 | --- | --- | --- | --- |
 | `en` | `’` | `“…”` | Source language: its strings are the keys, written in code. Not checked, since failing the build over an apostrophe in a `__()` call is a code decision. |
 | `de_DE` | `’` (`geht’s`, `Hans’ Buch`) | `„…“` | Only language opening low and closing high; `“…”` there quotes the English way. |
-| `es_ES` | none | `«…»` (RAE) | Opens questions with `¿` and exclamations with `¡`; the check cannot require it, but all 34 shipped questions comply. |
+| `es_ES` | none | `«…»` (RAE) | Opens questions with `¿` and exclamations with `¡`; the check cannot require it. |
 | `pt_PT` | none | `«…»` | |
 | `pt_BR` | none | `“…”` | The one deliberate difference from `pt_PT`, and why they are two locales. |
 | `nl_NL` | `’` (`auto’s`, `Anna’s`, `’s ochtends`) | `“…”` | |

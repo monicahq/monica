@@ -14,7 +14,7 @@ use Illuminate\Support\Collection;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ListPanelTest extends TestCase
+final class ListPanelTest extends TestCase
 {
     private const string CALL = '<x-list-panel :items="$items">The rows<x-slot:empty>Nothing here yet</x-slot:empty></x-list-panel>';
 

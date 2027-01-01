@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ResizeImageTest extends TestCase
+final class ResizeImageTest extends TestCase
 {
     #[Test]
     public function it_writes_a_webp_at_the_size_it_was_asked_for(): void
@@ -34,7 +34,7 @@ class ResizeImageTest extends TestCase
             disk: 'local',
         )->execute();
 
-        $this->assertEquals('photos/1/beets.webp', $path);
+        $this->assertSame('photos/1/beets.webp', $path);
 
         Storage::disk('local')->assertExists($path);
 

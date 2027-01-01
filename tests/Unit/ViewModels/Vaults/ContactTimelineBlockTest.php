@@ -29,7 +29,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactTimelineBlockTest extends TestCase
+final class ContactTimelineBlockTest extends TestCase
 {
     use RefreshDatabase;
 

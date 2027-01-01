@@ -21,7 +21,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactGroupsBlockTest extends TestCase
+final class ContactGroupsBlockTest extends TestCase
 {
     use RefreshDatabase;
 

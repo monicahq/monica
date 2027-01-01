@@ -24,7 +24,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ShareLinkSummaryTest extends TestCase
+final class ShareLinkSummaryTest extends TestCase
 {
     use RefreshDatabase;
 

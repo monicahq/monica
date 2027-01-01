@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class McpSensitiveFieldsTest extends TestCase
+final class McpSensitiveFieldsTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

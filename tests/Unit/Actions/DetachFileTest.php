@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DetachFileTest extends TestCase
+final class DetachFileTest extends TestCase
 {
     use RefreshDatabase;
 

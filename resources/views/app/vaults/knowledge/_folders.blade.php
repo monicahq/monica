@@ -13,7 +13,7 @@
   $entryCurrent = 'bg-card font-medium text-ink shadow-nav-active';
 @endphp
 
-<nav aria-label="{{ __('Folders, notes and lists') }}" class="flex flex-col gap-2 rounded-lg border border-hairline bg-canvas p-2 shadow-panel">
+<nav aria-label="{{ __('Folders, notes and lists') }}" class="flex flex-col gap-2 rounded-lg border border-hairline bg-canvas p-2 shadow-panel print:hidden">
   <div class="flex items-center gap-2 ps-2 pt-1">
     <span class="flex text-ink" aria-hidden="true"><x-icon name="journal" :size="16" /></span>
     <h2 class="flex-1 text-base font-semibold text-ink">{{ __('Knowledge') }}</h2>

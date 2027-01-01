@@ -32,7 +32,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangeContactTemplateTest extends TestCase
+final class ChangeContactTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

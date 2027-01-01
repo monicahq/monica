@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactLifeEventRestorationControllerTest extends TestCase
+final class ContactLifeEventRestorationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

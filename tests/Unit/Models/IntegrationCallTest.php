@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class IntegrationCallTest extends TestCase
+final class IntegrationCallTest extends TestCase
 {
     use RefreshDatabase;
 

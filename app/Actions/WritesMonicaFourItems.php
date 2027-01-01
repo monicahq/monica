@@ -16,11 +16,13 @@ use App\Enums\FieldTypeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
+use App\Enums\RhythmFrequencyEnum;
 use App\Enums\ValueListEnum;
 use App\Exceptions\NotEnoughStorageLeft;
 use App\Exceptions\RelationshipIsAlreadyRecorded;
 use App\Exceptions\RelationshipWouldLoopParentage;
 use App\Exceptions\ValueListItemIsStopped;
+use App\Helpers\KeepInTouchSchedule;
 use App\Helpers\MonicaFourVocabulary;
 use App\Models\AccountImportItem;
 use App\Models\Contact;
@@ -35,6 +37,7 @@ use App\Models\LifeEventType;
 use App\Models\RelationshipCategory;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
+use App\Models\SectionVersion;
 use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
 use Carbon\Exceptions\InvalidFormatException;
@@ -49,6 +52,8 @@ use Throwable;
  */
 trait WritesMonicaFourItems
 {
+    private const int NARRATIVE_LIMIT = 65535;
+
     private function writeAMonicaFourItem(): void
     {
         match ($this->item->kind) {
@@ -329,6 +334,7 @@ trait WritesMonicaFourItems
                     'received' => __('Received'),
                     default => null,
                 },
+                $this->labelled(__('Date'), $this->dateOf($gift['date'] ?? null)?->format('Y-m-d')),
             ])]), $gift['created_at'] ?? null, $gift['updated_at'] ?? null);
 
             if ($isWritten) {
@@ -350,10 +356,13 @@ trait WritesMonicaFourItems
         }
 
         foreach ((array) $this->payload('tasks', []) as $task) {
+            $completed = (bool) ($task['completed'] ?? false);
+
             $isWritten = $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Task'), 'value' => $this->sentence([
                 $task['title'] ?? null,
                 $task['description'] ?? null,
-                ($task['completed'] ?? false) ? __('Done') : null,
+                $completed ? __('Done') : null,
+                $completed ? $this->labelled(__('Completed'), $this->dateOf($task['completed_at'] ?? null)?->setTimezone($this->user->timezone)->format('Y-m-d')) : null,
             ])]), $task['created_at'] ?? null, $task['updated_at'] ?? null);
 
             if ($isWritten) {
@@ -394,17 +403,7 @@ trait WritesMonicaFourItems
         $days = (int) $this->payload('stay_in_touch_days', 0);
 
         if ($days > 0) {
-            $weeks = max(1, min(Reminder::MAXIMUM_INTERVAL, (int) round($days / 7)));
-
-            $this->record = new CreateManualReminder(
-                user: $this->user,
-                record: $contact,
-                name: __('Stay in touch with :name', ['name' => $contact->name]),
-                startsOn: now()->addWeeks($weeks)->format('Y-m-d'),
-                cadence: ReminderCadenceEnum::Weekly,
-                timeOfDay: Reminder::DEFAULT_TIME,
-                frequencyInterval: $weeks,
-            )->execute();
+            $this->writeTheStayInTouchRhythm($contact, $days);
 
             return;
         }
@@ -420,8 +419,8 @@ trait WritesMonicaFourItems
             default => ReminderCadenceEnum::Once,
         };
 
-        if ($cadence === ReminderCadenceEnum::Once && $initial->isBefore(today())) {
-            $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
+        if ($cadence === ReminderCadenceEnum::Once && $this->theReminderIsPast($initial)) {
+            $this->keepThePastReminderAsANote($contact, $reminder, $initial);
 
             return;
         }
@@ -434,15 +433,16 @@ trait WritesMonicaFourItems
             return;
         }
 
-        $rule = $birthday instanceof FieldValue
-            ? new CreateReminder(
+        if ($birthday instanceof FieldValue) {
+            $rule = new CreateReminder(
                 user: $this->user,
                 fieldValue: $birthday,
                 cadence: ReminderCadenceEnum::Yearly,
                 timeOfDay: Reminder::DEFAULT_TIME,
                 name: $this->shortText($reminder['title'] ?? null),
-            )->execute()
-            : new CreateManualReminder(
+            )->execute();
+        } else {
+            $rule = new CreateManualReminder(
                 user: $this->user,
                 record: $contact,
                 name: $this->shortText($reminder['title'] ?? null) ?? __('Reminder'),
@@ -452,8 +452,10 @@ trait WritesMonicaFourItems
                 frequencyInterval: $interval,
                 allowPastStart: $cadence->recurs(),
             )->execute();
+        }
 
         $this->record = $rule;
+        $this->keepTheDescriptionAsANote($contact, $reminder, $initial);
 
         if (! (bool) ($reminder['inactive'] ?? false)) {
             return;
@@ -470,6 +472,69 @@ trait WritesMonicaFourItems
             reason: ReminderOccurrenceCancelledReasonEnum::RuleChanged,
             includePast: true,
         )->execute();
+    }
+
+    /**
+     * Stay in touch is Keep in touch now: the same number of days, due when Monica 4 would have
+     * reminded. Keep in touch counts from Last in touch, or from the day it started when there is
+     * none, so the rhythm starts one rhythm before the trigger date, and a date both would miss is
+     * snoozed to.
+     */
+    private function writeTheStayInTouchRhythm(Contact $contact, int $days): void
+    {
+        if ($this->user->inspect('keepInTouch', $contact)->denied()) {
+            $this->leaveOut(AccountImportReasonEnum::KeepInTouchNotPossible);
+
+            return;
+        }
+
+        // Monica keeps at most ten years between two suggestions; a longer stay in touch is that.
+        $days = min($days, RhythmFrequencyEnum::MAXIMUM_DAYS);
+
+        // The same interval as Every week and Every two weeks, so the contact lands in their column on the board.
+        $frequency = match ($days) {
+            7 => RhythmFrequencyEnum::Weekly,
+            14 => RhythmFrequencyEnum::Fortnightly,
+            default => RhythmFrequencyEnum::Days,
+        };
+
+        $triggerDate = $this->stayInTouchTriggerDate();
+        $rhythm = new CreateContactRhythm(user: $this->user, contact: $contact, frequency: $frequency, days: $days)->execute();
+
+        if ($triggerDate instanceof CarbonImmutable) {
+            $rhythm->started_on = $triggerDate->subDays($days);
+            $rhythm->save();
+        }
+
+        $this->record = $rhythm;
+
+        if (! $triggerDate instanceof CarbonImmutable) {
+            return;
+        }
+
+        // Last in touch, set by an imported call or activity, moves the next date on its own, and a
+        // snooze puts the date Monica 4 would have reminded back. Only it can be shown: a snooze is
+        // read once it is past today and past what Keep in touch would have said anyway, and one to
+        // a day already gone is refused. Without it the date reads as overdue unless Last in touch
+        // has already moved the next date past today.
+        $triggerDay = $triggerDate->toDateString();
+        $next = KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user)->nextOn();
+
+        if ($triggerDay > $next->toDateString() && $triggerDay > CarbonImmutable::now($this->user->timezone)->toDateString()) {
+            new SnoozeContactRhythm(user: $this->user, contact: $contact, until: $triggerDay)->execute();
+        }
+    }
+
+    /**
+     * The day Monica 4 would have reminded. It compared the trigger date with the user's today on
+     * the trigger's own calendar day, as Carbon's isSameDay reads both without converting, so that
+     * is its UTC date. Days here are UTC midnight, as KeepInTouchSchedule reads them.
+     */
+    private function stayInTouchTriggerDate(): ?CarbonImmutable
+    {
+        $triggerDate = $this->dateOf($this->payload('stay_in_touch_trigger_date'));
+
+        return $triggerDate === null ? null : CarbonImmutable::parse($triggerDate->utc()->toDateString(), 'UTC');
     }
 
     private function writeALifeEvent(): void
@@ -502,9 +567,12 @@ trait WritesMonicaFourItems
             lifeEventType: $nature,
             happenedOn: $happenedOn,
             title: $this->shortText($this->payload('name')),
-            narrative: $this->text($this->payload('note')),
-            participants: $participant instanceof Contact && $participant->isNot($contact) ? [$participant] : [],
+            narrative: $this->withinTheNarrativeLimit($this->text($this->payload('note'))),
+            participants: ! $contact->is_me && $participant instanceof Contact && $participant->isNot($contact) ? [$participant] : [],
             createdFrom: LifeEventSourceEnum::Import,
+            // A life event, a death or a first meeting is news or a milestone, not a moment you shared that day.
+            // On Me it stays unsaid: being you there is always true, and saying otherwise is refused.
+            userWasThere: $contact->is_me ? null : false,
         )->execute();
 
         $precision = DatePrecisionEnum::tryFrom((string) $this->payload('date_precision'));
@@ -518,21 +586,80 @@ trait WritesMonicaFourItems
 
     private function writeACall(): void
     {
-        $this->writeOneOf('call', $this->payload('called_at'), null, $this->text($this->payload('content')));
+        $called = $this->payload('contact_called');
+        $direction = is_bool($called) ? ($called ? 'Incoming' : 'Outgoing') : null;
+        $values = $direction === null ? [] : $this->choiceInANature('call', 'direction', $direction);
+        $emotions = implode(', ', array_filter(array_map($this->text(...), (array) $this->payload('emotions', []))));
+
+        $this->writeOneOf('call', $this->payload('called_at'), null, $this->lines([
+            $this->text($this->payload('content')),
+            $direction !== null && $values === [] ? $this->labelled(__('Direction'), __($direction)) : null,
+            $emotions === '' ? null : $this->labelled(__('Emotions'), $emotions),
+        ]), $values);
+    }
+
+    /** @return array<int, int> */
+    private function choiceInANature(string $nature, string $fieldKey, string $choice): array
+    {
+        $field = LifeEventType::query()
+            ->where('account_id', $this->user->account_id)
+            ->where('key', $nature)
+            ->first()
+            ?->structure?->publishedVersion
+            ?->sectionVersions()
+            ->with('fields.valueList.items')
+            ->get()
+            ->flatMap(fn (SectionVersion $section) => $section->fields)
+            ->first(fn (Field $field): bool => $field->key === $fieldKey && in_array($field->type, [FieldTypeEnum::Select, FieldTypeEnum::Radio], true));
+
+        // Editing the choices of a field renames them in place and leaves their keys, so only the label can be trusted.
+        $item = $field?->valueList?->items
+            ->first(fn (ValueListItem $item): bool => $item->is_active && in_array($item->label, [$choice, __($choice)], true));
+
+        return $item instanceof ValueListItem ? [$field->id => $item->id] : [];
     }
 
     private function writeAConversation(): void
     {
         $contact = $this->contactOf($this->payload('contact'));
+        $conversationDate = $this->dateOf($this->payload('happened_at'));
         $lines = array_map(
-            fn (array $message): string => __(':label: :value', [
-                'label' => ($message['written_by_me'] ?? false) ? $this->user->name : $contact?->name,
-                'value' => $message['content'] ?? '',
-            ]),
-            (array) $this->payload('messages', []),
+            function (array $message) use ($contact, $conversationDate): string {
+                $writtenAt = $this->dateOf($message['written_at'] ?? null);
+                $line = __(':label: :value', [
+                    'label' => ($message['written_by_me'] ?? false) ? $this->user->name : $contact?->name,
+                    'value' => $message['content'] ?? '',
+                ]);
+
+                if (! $writtenAt instanceof CarbonImmutable) {
+                    return $line;
+                }
+
+                $sameDay = $conversationDate instanceof CarbonImmutable && $writtenAt->isSameDay($conversationDate);
+
+                if ($sameDay && $writtenAt->isStartOfDay()) {
+                    return $line;
+                }
+
+                $stamp = match (true) {
+                    $sameDay => $writtenAt->format('H:i'),
+                    $writtenAt->isStartOfDay() => $writtenAt->format('Y-m-d'),
+                    default => $writtenAt->format('Y-m-d H:i'),
+                };
+
+                return "{$line} ({$stamp})";
+            },
+            array_filter((array) $this->payload('messages', []), is_array(...)),
         );
 
-        $this->writeOneOf('message', $this->payload('happened_at'), null, implode("\n", $lines));
+        $channelType = $this->payload('channel');
+        $kind = is_string($channelType) ? ($this->reference('contact_field_types')[$channelType] ?? null) : null;
+        $channel = $this->text(is_array($kind) ? ($kind['name'] ?? null) : null);
+
+        $this->writeOneOf('message', $this->payload('happened_at'), null, $this->lines([
+            $this->labelled(__('Channel'), $channel),
+            implode("\n", $lines),
+        ]));
     }
 
     private function writeAnActivity(): void
@@ -556,6 +683,11 @@ trait WritesMonicaFourItems
             return;
         }
 
+        $typeUuid = $this->payload('type');
+        $type = is_string($typeUuid) ? ($this->reference('activity_types')[$typeUuid] ?? null) : null;
+        $categoryUuid = is_array($type) ? ($type['category'] ?? null) : null;
+        $category = is_string($categoryUuid) ? ($this->reference('activity_type_categories')[$categoryUuid] ?? null) : null;
+
         $this->record = new CreateLifeEvent(
             user: $this->user,
             vault: $this->vault(),
@@ -563,13 +695,19 @@ trait WritesMonicaFourItems
             lifeEventType: $this->natureKeyed('time_together'),
             happenedOn: $happenedOn,
             title: $this->shortText($this->payload('summary')),
-            narrative: $this->text($this->payload('description')),
+            narrative: $this->withinTheNarrativeLimit($this->lines([
+                $this->text($this->payload('description')),
+                $this->labelled(__('Type'), $this->text(is_array($type) ? ($type['name'] ?? null) : null)),
+                $this->labelled(__('Category'), $this->text($category)),
+            ])),
             participants: $participants->slice(1)->values()->all(),
             createdFrom: LifeEventSourceEnum::Import,
+            userWasThere: true,
         )->execute();
     }
 
-    private function writeOneOf(string $nature, mixed $happenedAt, ?string $title, ?string $narrative): void
+    /** @param  array<int, int>  $values */
+    private function writeOneOf(string $nature, mixed $happenedAt, ?string $title, ?string $narrative, array $values = []): void
     {
         $contact = $this->contactOf($this->payload('contact'));
 
@@ -594,8 +732,10 @@ trait WritesMonicaFourItems
             lifeEventType: $this->natureKeyed($nature),
             happenedOn: $happenedOn,
             title: $title,
-            narrative: $narrative,
+            narrative: $this->withinTheNarrativeLimit($narrative),
+            values: $values,
             createdFrom: LifeEventSourceEnum::Import,
+            userWasThere: true,
         )->execute();
     }
 
@@ -634,10 +774,14 @@ trait WritesMonicaFourItems
         $this->setValue($animal, $fields, 'caregivers/caregiver_person', relatedContact: $contact);
     }
 
+    /**
+     * Monica 4 shows a row on the page of `contact_is`, and its type says what `of_contact` is to
+     * that person: a `parent` row means that `of_contact` is the parent.
+     */
     private function writeARelationship(): void
     {
-        $one = $this->contactOf($this->payload('contact_is'));
-        $other = $this->contactOf($this->payload('of_contact'));
+        $one = $this->contactOf($this->payload('of_contact'));
+        $other = $this->contactOf($this->payload('contact_is'));
 
         if (! $one instanceof Contact || ! $other instanceof Contact) {
             $this->leaveOut(AccountImportReasonEnum::ContactNotInTheFile);
@@ -674,6 +818,76 @@ trait WritesMonicaFourItems
         }
     }
 
+    /**
+     * A reminder for a single date already past is history: it is kept as a note on the contact,
+     * dated the day it was due, rather than left out.
+     *
+     * @param  array<string, mixed>  $reminder
+     */
+    private function keepThePastReminderAsANote(Contact $contact, array $reminder, CarbonImmutable $initial): void
+    {
+        $written = $this->addANote($contact, $this->fieldsOf($contact), __(':label: :value', ['label' => __('Reminder'), 'value' => $this->sentence([
+            $reminder['title'] ?? null,
+            __('Due :date', ['date' => $initial->format('Y-m-d')]),
+            $reminder['description'] ?? null,
+        ])]), $initial);
+
+        if (! $written) {
+            $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting);
+
+            return;
+        }
+
+        $this->record = $this->lastRow;
+    }
+
+    /**
+     * A reminder in Monica only holds a name, so the description of its Monica 4 counterpart is
+     * kept as a note beside it, kept in the payload for a rollback to remove.
+     *
+     * @param  array<string, mixed>  $reminder
+     */
+    private function keepTheDescriptionAsANote(Contact $contact, array $reminder, CarbonImmutable $initial): void
+    {
+        $description = $this->text($reminder['description'] ?? null);
+
+        if ($description === null) {
+            return;
+        }
+
+        $written = $this->addANote($contact, $this->fieldsOf($contact), __(':label: :value', ['label' => __('Reminder'), 'value' => $this->sentence([
+            $reminder['title'] ?? null,
+            $description,
+        ])]), $this->dateOf($this->payload('created_at')) ?? $initial);
+
+        if (! $written) {
+            $this->reason = AccountImportReasonEnum::PartlyWritten;
+
+            return;
+        }
+
+        // Only the row id: the rollback removes the row's values through field_value_row_id.
+        if ($this->lastRow instanceof FieldValueRow) {
+            $this->keptPayload = [
+                ...($this->keptPayload ?? []),
+                'rows' => [...($this->keptPayload['rows'] ?? []), $this->lastRow->id],
+            ];
+        }
+    }
+
+    /** A one-time reminder is past when its send time on its day has gone, as the reminder itself judges it. */
+    private function theReminderIsPast(CarbonImmutable $initial): bool
+    {
+        $day = $initial->format('Y-m-d');
+        $today = CarbonImmutable::now($this->user->timezone)->format('Y-m-d');
+
+        if ($day !== $today) {
+            return $day < $today;
+        }
+
+        return CarbonImmutable::parse($day.' '.Reminder::DEFAULT_TIME, $this->user->timezone)->utc()->lessThanOrEqualTo(now());
+    }
+
     private function writeAJournalEntry(): void
     {
         $me = Contact::query()
@@ -705,7 +919,7 @@ trait WritesMonicaFourItems
             lifeEventType: $this->natureKeyed('reflection'),
             happenedOn: $date,
             title: $this->shortText($this->payload('title')),
-            narrative: $this->text($this->payload('post')),
+            narrative: $this->withinTheNarrativeLimit($this->text($this->payload('post'))),
             createdFrom: LifeEventSourceEnum::Import,
         )->execute();
     }
@@ -971,6 +1185,30 @@ trait WritesMonicaFourItems
     private function sentence(array $parts): string
     {
         return implode('. ', array_filter(array_map($this->text(...), $parts)));
+    }
+
+    private function withinTheNarrativeLimit(?string $narrative): ?string
+    {
+        if ($narrative === null || strlen($narrative) <= self::NARRATIVE_LIMIT) {
+            return $narrative;
+        }
+
+        $this->reason = AccountImportReasonEnum::PartlyWritten;
+
+        return mb_strcut($narrative, 0, self::NARRATIVE_LIMIT, 'UTF-8');
+    }
+
+    /** @param list<?string> $lines */
+    private function lines(array $lines): ?string
+    {
+        $kept = array_filter($lines, fn (?string $line): bool => $line !== null && $line !== '');
+
+        return $kept === [] ? null : implode("\n", $kept);
+    }
+
+    private function labelled(string $label, ?string $value): ?string
+    {
+        return $value === null || $value === '' ? null : __(':label: :value', ['label' => $label, 'value' => $value]);
     }
 
     private function leaveOutTheFile(string $sourceUuid, AccountImportReasonEnum $reason): void

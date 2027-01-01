@@ -28,6 +28,7 @@ use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
@@ -56,6 +57,8 @@ class UndoContactMerge
 
         DB::transaction(function (): void {
             $this->absorbed->restore();
+
+            Vault::query()->whereKey($this->absorbed->vault_id)->increment('contact_count');
 
             foreach (array_reverse($this->merge->ledger) as $entry) {
                 $this->reverse($entry);

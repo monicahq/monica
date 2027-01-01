@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocationControllerTest extends TestCase
+final class LocationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

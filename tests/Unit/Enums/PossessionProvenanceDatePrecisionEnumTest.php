@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-class PossessionProvenanceDatePrecisionEnumTest extends TestCase
+final class PossessionProvenanceDatePrecisionEnumTest extends TestCase
 {
     /** @return array<string, array{PossessionProvenanceDatePrecisionEnum, string, string}> */
     public static function writtenDates(): array

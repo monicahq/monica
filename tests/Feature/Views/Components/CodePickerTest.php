@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CodePickerTest extends TestCase
+final class CodePickerTest extends TestCase
 {
     #[Test]
     public function it_is_a_searchable_list_of_the_favourites_then_every_country(): void

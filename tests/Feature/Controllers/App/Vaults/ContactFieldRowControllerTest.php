@@ -28,7 +28,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactFieldRowControllerTest extends TestCase
+final class ContactFieldRowControllerTest extends TestCase
 {
     use RefreshDatabase;
 

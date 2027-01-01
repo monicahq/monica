@@ -25,6 +25,8 @@
         autofocus
       />
 
+      <x-turnstile data-size="flexible" />
+
       <x-button class="w-full">{{ __('Email me a link') }}</x-button>
     </x-form>
   </x-box>

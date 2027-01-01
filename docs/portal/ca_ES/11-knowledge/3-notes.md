@@ -4,7 +4,7 @@ title: Escriu notes
 description: Escriu text lliure en una carpeta, amb encapçalaments, punts i tasques que pots marcar mentre llegeixes.
 slug: notes
 section: coneixement
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Escriu notes
@@ -58,6 +58,14 @@ El menú **Markdown** al costat d’**Edita** treballa amb el text de la nota ta
 - **Descarrega com a MD** el desa com a fitxer `.md` amb el nom de la nota.
 
 El menú apareix quan la nota ja té text.
+
+## Exportar una nota com a PDF
+
+Fes servir un PDF per donar una nota a algú que no fa servir Monica, o per imprimir-la. Fes clic a **Exporta com a PDF** al costat del menú **Markdown**. El navegador obre la finestra d’impressió: tria-hi desar com a PDF, o selecciona una impressora.
+
+El PDF conté el títol i el text amb format, sense les carpetes ni els botons que els envolten. La mida de la pàgina, i qualsevol data o adreça que el navegador afegeixi a les vores, es configuren en aquesta mateixa finestra.
+
+El botó apareix quan la nota ja té text.
 
 ## Editar o esborrar una nota
 

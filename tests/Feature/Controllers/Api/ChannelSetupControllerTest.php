@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChannelSetupControllerTest extends TestCase
+final class ChannelSetupControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -40,7 +40,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactSectionControllerTest extends TestCase
+final class ContactSectionControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -155,6 +155,38 @@ class ContactSectionControllerTest extends TestCase
             'field_id' => $knee->id,
             'value_string' => 'Twisted it skiing',
         ]);
+    }
+
+    #[Test]
+    public function it_refuses_a_block_changed_since_its_form_was_opened(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+
+        $version = $this->versionWithSections($user, 'Health', ['Ongoing' => 'Knee']);
+        $michael->update(['structure_version_id' => $version->id]);
+        $knee = Field::query()->where('label', 'Knee')->firstOrFail();
+        $parameters = ['vault' => $vault, 'contact' => $michael, 'structureVersionSection' => $this->sectionNamed($version, 'Ongoing')];
+
+        $this->actingAs($user);
+        $fingerprint = $this->fingerprintInTheForm($parameters);
+
+        $this->put(route('contacts.sections.update', $parameters), ['fingerprint' => $fingerprint, 'fields' => [$knee->id => 'Twisted it skiing']])
+            ->assertSessionHasNoErrors();
+
+        $this->put(route('contacts.sections.update', $parameters), ['fingerprint' => $fingerprint, 'fields' => [$knee->id => 'Fine']])
+            ->assertRedirect(route('contacts.sections.edit', $parameters))
+            ->assertSessionHasErrors('fields');
+
+        $this->assertSame('Twisted it skiing', FieldValue::query()->where('field_id', $knee->id)->sole()->value_string);
+
+        $this->put(route('contacts.sections.update', $parameters), ['fingerprint' => $this->fingerprintInTheForm($parameters), 'fields' => [$knee->id => 'Fine']])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('Fine', FieldValue::query()->where('field_id', $knee->id)->sole()->value_string);
     }
 
     #[Test]
@@ -733,6 +765,16 @@ class ContactSectionControllerTest extends TestCase
         $category->update(['type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id]);
 
         return [$this->sectionNamed($version, 'Belongs to'), $category->refresh()];
+    }
+
+    /** @param  array<string, mixed>  $parameters */
+    private function fingerprintInTheForm(array $parameters): string
+    {
+        $page = $this->get(route('contacts.sections.edit', $parameters))->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match('/name="fingerprint" value="([0-9a-f]{64})"/', (string) $page, $matches));
+
+        return $matches[1];
     }
 
     private function sectionNamed(StructureVersion $version, string $name): StructureVersionSection

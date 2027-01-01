@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateInstanceSettingRetroactivityTest extends TestCase
+final class UpdateInstanceSettingRetroactivityTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -144,6 +144,7 @@ return [
             'body' => [
                 'A reminder is told on its day, once on each channel you switched on, and never again. Nothing is sent ahead of the day.',
                 'Deleted reminders are left out. The answers given to their dates stay, and are read from the dates endpoint.',
+                'A reminder reading a date held in a sensitive field is left out, unless the key holds the sensitive-fields scope.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
@@ -196,7 +197,7 @@ return [
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $reminderIdentifier,
-            'returns' => 'A reminder object.',
+            'returns' => 'A reminder object. A reminder reading a date held in a sensitive field answers 404, unless the key holds the sensitive-fields scope.',
             'response' => ['data' => $reminder],
         ],
         [
@@ -275,6 +276,7 @@ return [
                 'Without a category, every date is listed, newest first, so any date can be looked up: remembered, forgotten, or never answered.',
                 'upcoming lists the next date of each active reminder. A date too far off to have been generated yet comes back with a null id, and cannot be answered, which nothing upcoming can be anyway.',
                 'history lists the answered dates, the latest answer first, including those of reminders deleted since.',
+                'The dates of a reminder reading a sensitive field are left out, unless the key holds the sensitive-fields scope.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
@@ -335,6 +337,7 @@ return [
             'body' => [
                 'Each reminder names who or what it is about: contact holds the contact, entity the record, group the group, and the other two are null. The reminders are listed in the order they were made.',
                 'Deleted reminders are left out. While groups are not available to your account, the reminders about a group are left out too.',
+                'A reminder reading a date held in a sensitive field is left out, unless the key holds the sensitive-fields scope.',
                 'This lists the reminders themselves. The dates they produce, and what was answered for each, are read from the vault\'s dates endpoint.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
@@ -364,7 +367,7 @@ return [
                     ['name' => 'subject.type', 'type' => 'string', 'description' => 'contact, group or entity, an entity being a record of a type you invented.'],
                     ['name' => 'subject.id', 'type' => 'uuid', 'description' => 'Its id.'],
                     ['name' => 'subject.name', 'type' => 'string', 'description' => 'Its name.'],
-                    ['name' => 'age', 'type' => 'integer', 'description' => 'For a birthday, the age reached on that day. Null when the year of birth is unknown, for any other date, and for a birthday held in a sensitive field your key may not read.'],
+                    ['name' => 'age', 'type' => 'integer', 'description' => 'For a birthday, the age reached on that day. Null when the year of birth is unknown, and for any other date.'],
                 ], withLinks: false),
                 ['name' => 'data[].links', 'type' => 'object', 'description' => 'Where to find what this date belongs to, and how to answer it.'],
                 ['name' => 'data[].links.reminder', 'type' => 'string', 'description' => 'The absolute address of the reminder, or null once the reminder was deleted.'],
@@ -381,6 +384,7 @@ return [
                 'upcoming lists the next date of each active reminder up to days ahead. A date too far off to have been generated yet comes back with a null id, and cannot be answered.',
                 'history lists the answered dates, the latest answer first, including those of reminders deleted since.',
                 'kind=birthdays keeps the birthdays only. It also lists the birthdays nobody asked to be reminded of, falling today or within days: those come back with the type birthday, a null id, the attributes date, category, subject and age, and a links.contact pointing at the contact. They are never overdue and never in the history, since there is nothing to answer. A birthday held in a sensitive field is left out unless your key may read sensitive fields.',
+                'The dates of a reminder reading a sensitive field are left out, unless the key holds the sensitive-fields scope.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => [

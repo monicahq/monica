@@ -29,6 +29,7 @@ use App\Models\Administrator;
 use App\Models\OAuthConnection;
 use App\Models\Passkey;
 use App\Models\User;
+use App\Notifications\Channels\ApplicationUrlMailChannel;
 use App\ViewModels\Auth\OAuthAuthorizationViewModel;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
@@ -43,6 +44,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Log\Context\Repository;
 use Illuminate\Mail\Markdown;
+use Illuminate\Notifications\Channels\MailChannel;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -240,6 +242,8 @@ class AppServiceProvider extends ServiceProvider
     private function configureMail(): void
     {
         Markdown::withSecuredEncoding();
+
+        $this->app->bind(MailChannel::class, ApplicationUrlMailChannel::class);
     }
 
     /**
@@ -385,6 +389,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('testimonials', fn (Request $request): array => [
             Limit::perMinute(3)->by("testimonials-minute:{$request->user()?->id}"),
             Limit::perHour(10)->by("testimonials-hour:{$request->user()?->id}"),
+        ]);
+        RateLimiter::for('channel-proof', fn (Request $request): array => [
+            Limit::perMinute(3)->by("channel-proof-minute:{$request->user()?->id}"),
+            Limit::perDay(10)->by("channel-proof-day:{$request->user()?->id}"),
         ]);
         RateLimiter::for('passkey', fn (Request $request): Limit => Limit::perMinute(self::MAX_LOGIN_ATTEMPTS)
             ->by($request->string('credential.id')->lower()->toString().'|'.$request->ip()));

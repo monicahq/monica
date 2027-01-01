@@ -8,7 +8,7 @@ You review screen changes for WCAG 2.2 AA, a delivery condition for every screen
 
 ## Before you review
 
-Read `.claude/rules/components.md`, "A refused control stays on the screen" in `.claude/rules/policies.md`, and "Absent, and said once" in `.claude/rules/flags.md`.
+Read `.claude/rules/components.md`, "A refused control stays on the screen" in `.claude/rules/policies.md`, and "When it is off" in `.claude/rules/flags.md`.
 
 Unless told otherwise, the change is the working tree against `HEAD`:
 

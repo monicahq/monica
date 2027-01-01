@@ -32,7 +32,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class RecordApiCallTest extends TestCase
+final class RecordApiCallTest extends TestCase
 {
     use RefreshDatabase;
 

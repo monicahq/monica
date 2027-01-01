@@ -21,7 +21,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PostChangelogCommentTest extends TestCase
+final class PostChangelogCommentTest extends TestCase
 {
     use RefreshDatabase;
 

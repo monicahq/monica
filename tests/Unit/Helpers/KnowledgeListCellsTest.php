@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeListCellsTest extends TestCase
+final class KnowledgeListCellsTest extends TestCase
 {
     use RefreshDatabase;
 
