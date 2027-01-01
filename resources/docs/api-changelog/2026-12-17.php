@@ -54,7 +54,7 @@ return [
             'kind' => 'Changed',
             'group' => 'Life events',
             'title' => 'Last in touch follows “I was there” alone',
-            'summary' => 'A life event now moves last_interaction_at for its participants exactly when its user_was_there is true and its day has come, whatever its nature. A nature\'s updates_last_in_touch keeps its name and its place in every request and answer, but only says whether the interface starts “I was there” on, and changing it no longer works Last in touch out again. Life events recorded before “I was there” existed, of a nature with updates_last_in_touch false and without the key owner\'s contact among their participants, now hold user_was_there false, so their contacts keep the date they had.',
+            'summary' => "A life event now moves last_interaction_at for its participants exactly when its user_was_there is true and its day has come, whatever its nature. A nature's updates_last_in_touch keeps its name and its place in every request and answer, but only says whether the interface starts “I was there” on, and changing it no longer works Last in touch out again. Life events recorded before “I was there” existed, of a nature with updates_last_in_touch false and without the key owner's contact among their participants, now hold user_was_there false, so their contacts keep the date they had.",
             'why' => 'A life event the key owner said they were at could leave Last in touch unchanged because of its nature, such as a wedding they attended.',
             'breaking' => false,
             'changes' => [

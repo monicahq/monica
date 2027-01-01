@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List a group\'s memberships, current first, with role and dates.')]
+#[Description("List a group's memberships, current first, with role and dates.")]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

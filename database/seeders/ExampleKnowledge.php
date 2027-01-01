@@ -302,7 +302,7 @@ class ExampleKnowledge
                         'description' => 'Where to eat when somebody else is cooking.',
                         'columns' => ['Restaurant', 'Cuisine', 'Neighbourhood', 'Note'],
                         'items' => [
-                            ['Alessandro\'s', 'Italian', 'Greenwich Village', 'I used to cook here'],
+                            ["Alessandro's", 'Italian', 'Greenwich Village', 'I used to cook here'],
                             ['Javu', 'French', 'Upper East Side', null],
                             ['The Moondance Diner', 'Diner', 'SoHo', 'Best pancakes in the city'],
                         ],
@@ -312,7 +312,7 @@ class ExampleKnowledge
                         'description' => 'Every recipe I make, and how long it takes.',
                         'columns' => ['Recipe', 'Course', 'Time'],
                         'items' => [
-                            ['Grandma\'s lasagna', 'Main', '2 hours'],
+                            ["Grandma's lasagna", 'Main', '2 hours'],
                             ['Candy', 'Dessert', '1 hour'],
                             ['Thanksgiving turkey', 'Main', '6 hours'],
                             ['Mockolate cookies', 'Dessert', '30 minutes'],

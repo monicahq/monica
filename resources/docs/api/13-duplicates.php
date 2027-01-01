@@ -93,7 +93,7 @@ $previewFields = [
     ['name' => 'data.attributes.moves[].count', 'type' => 'integer', 'description' => 'How many of them.'],
     ['name' => 'data.attributes.collisions', 'type' => 'array', 'description' => 'Repeater entries the merge would place identically twice. Each one has to be decided too. Empty when there are none.'],
     ['name' => 'data.attributes.set_aside', 'type' => 'array', 'description' => 'Answers with no matching question on the surviving structure. They are kept out of the way rather than thrown away. Empty when there are none.'],
-    ['name' => 'data.attributes.folds', 'type' => 'array', 'description' => 'Groups both contacts are current members of. The two memberships become one, from the earlier join date, with the surviving contact\'s role unless it has none. Empty when there are none.'],
+    ['name' => 'data.attributes.folds', 'type' => 'array', 'description' => "Groups both contacts are current members of. The two memberships become one, from the earlier join date, with the surviving contact's role unless it has none. Empty when there are none."],
     ['name' => 'data.attributes.folds[]', 'type' => 'object', 'description' => 'One group whose two memberships become one.'],
     ['name' => 'data.attributes.folds[].group', 'type' => 'string', 'description' => 'The id of the group.'],
     ['name' => 'data.attributes.folds[].name', 'type' => 'string', 'description' => 'What the group is called.'],

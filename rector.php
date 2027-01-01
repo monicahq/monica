@@ -7,6 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+use Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
@@ -16,11 +17,13 @@ return RectorConfig::configure()
     ->withPaths([
         __DIR__.'/app',
         __DIR__.'/database',
+        __DIR__.'/resources/docs',
         __DIR__.'/tests',
     ])
     ->withRules([
         FinalizeTestCaseClassRector::class,
         RecastingRemovalRector::class,
+        SimplifyQuoteEscapeRector::class,
         StringClassNameToClassConstantRector::class,
     ])
     ->withSkip([
