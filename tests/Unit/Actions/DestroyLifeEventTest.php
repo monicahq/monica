@@ -97,6 +97,27 @@ final class DestroyLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_life_event_another_request_deleted_first(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jimAndPam();
+        $prank = $this->lifeEventTypeAsking($user, 'Prank');
+        $this->record($user, $vault, $jim, $prank, '2026-02-14');
+        $lifeEvent = $this->record($user, $vault, $jim, $prank, '2026-06-01');
+
+        new DestroyLifeEvent(user: $user, vault: $vault, contact: $jim, lifeEvent: LifeEvent::query()->findOrFail($lifeEvent->id))->execute();
+
+        $this->assertThrows(
+            fn () => new DestroyLifeEvent(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent)->execute(),
+            ModelNotFoundException::class,
+        );
+
+        $this->assertEquals(1, $prank->structure->publishedVersion->refresh()->record_count);
+        $this->assertEquals(1, $jim->refresh()->life_event_count);
+    }
+
+    #[Test]
     public function it_refuses_a_contact_who_did_not_take_part(): void
     {
         Queue::fake();
