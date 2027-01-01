@@ -77,6 +77,21 @@ return [
             'numbers' => 'latn',
             'flag' => 'linear-gradient(to bottom, transparent 66%, #fff 66% 71%, transparent 71%) 50% 0 / 60% 100% no-repeat, #006c35',
         ],
+        'bg_BG' => [
+            'label' => 'Български',
+            'region' => 'България',
+            'currency' => 'eur',
+            'date_format' => 'j F Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #fff 0 33%, #00966e 33% 66%, #d62612 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '“',
+                ],
+            ],
+        ],
         'bn_BD' => [
             'label' => 'বাংলা',
             'region' => 'বাংলাদেশ',
