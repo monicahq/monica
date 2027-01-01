@@ -58,7 +58,8 @@ class WriteAccountImportItem implements SourceFormatVisitor
 
     private const array KINDS_KEEPING_THEIR_CREATION_DATE = [
         'file', 'contact', 'entity', 'reminder', 'life_event', 'call', 'conversation',
-        'pet', 'activity', 'relationship', 'group', 'journal_entry', 'task_link', 'task_relationship',
+        'pet', 'activity', 'relationship', 'group', 'journal_entry', 'task_link', 'task_reminder',
+        'task_relationship',
     ];
 
     private ?Model $record = null;

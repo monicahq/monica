@@ -45,7 +45,7 @@ class ListVaultReminders extends Tool
     {
         return [
             'vault' => $schema->string()->description('From list-vaults.')->required(),
-            'about' => $schema->string()->enum(['contact', 'entity', 'group'])->description('All three if left out.'),
+            'about' => $schema->string()->enum(['contact', 'entity', 'group', 'task'])->description('All if left out.'),
             'page' => $schema->integer(),
             'per_page' => $schema->integer(),
         ];

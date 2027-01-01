@@ -10,9 +10,15 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\CompleteTask;
+use App\Actions\CreateManualReminder;
+use App\Actions\ReopenTask;
+use App\Enums\ReminderCadenceEnum;
 use App\Enums\UserActionEnum;
+use App\Jobs\DeliverDueNotifications;
 use App\Jobs\LogUserAction;
 use App\Models\LifeEvent;
+use App\Models\Notification;
+use App\Models\NotificationPreference;
 use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
@@ -94,5 +100,35 @@ final class CompleteTaskTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new CompleteTask(user: User::factory()->create(), task: Task::factory()->create())->execute();
+    }
+
+    #[Test]
+    public function its_reminders_go_quiet_and_only_the_later_ones_come_back(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-02-01 08:00:00', 'UTC'));
+
+        $angela = User::factory()->create(['timezone' => 'UTC']);
+        NotificationPreference::factory()->create(['account_id' => $angela->account_id]);
+        $vault = Vault::factory()->create(['account_id' => $angela->account_id]);
+        $task = Task::factory()->create(['vault_id' => $vault->id]);
+
+        foreach (['2027-02-03', '2027-02-09', '2027-02-20'] as $day) {
+            new CreateManualReminder(user: $angela, record: $task, name: "On {$day}", startsOn: $day, cadence: ReminderCadenceEnum::Once, timeOfDay: '09:00')->execute();
+        }
+
+        $this->travelTo(CarbonImmutable::parse('2027-02-03 09:01:00', 'UTC'));
+        new DeliverDueNotifications()->handle();
+        new CompleteTask(user: $angela, task: $task)->execute();
+
+        $this->travelTo(CarbonImmutable::parse('2027-02-09 09:01:00', 'UTC'));
+        new DeliverDueNotifications()->handle();
+        new ReopenTask(user: $angela, task: $task)->execute();
+        new DeliverDueNotifications()->handle();
+
+        $this->travelTo(CarbonImmutable::parse('2027-02-20 09:01:00', 'UTC'));
+        new DeliverDueNotifications()->handle();
+
+        $sent = Notification::query()->whereNotNull('sent_at')->where('user_id', $angela->id)->orderBy('id')->pluck('title')->unique()->values()->all();
+        $this->assertSame(['On 2027-02-03', 'On 2027-02-20'], $sent);
     }
 }

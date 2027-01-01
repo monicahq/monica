@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,6 +21,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Group;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -187,7 +188,7 @@ class ReminderRow
             return null;
         }
 
-        if ($rule->source !== ReminderSourceEnum::Manual) {
+        if ($rule->source !== ReminderSourceEnum::Manual || $record instanceof Task) {
             return null;
         }
 
@@ -211,7 +212,7 @@ class ReminderRow
             return route('groups.reminders.destroy', ['vault' => $this->occurrence->vault, 'group' => $record, 'reminder' => $rule]);
         }
 
-        if ($record instanceof Entity) {
+        if ($record instanceof Entity || $record instanceof Task) {
             return route('reminders.destroy', ['vault' => $this->occurrence->vault, 'reminder' => $rule]);
         }
 
@@ -278,19 +279,25 @@ class ReminderRow
     }
 
     /**
-     * The name of whoever or whatever the reminder is about: a contact, a record or a group.
+     * The name of whoever or whatever the reminder is about: a contact, a record, a group or a task.
      */
     public function recordName(): ?string
     {
         return $this->record()?->name;
     }
 
-    private function record(): Contact|Entity|Group|null
+    /** Whether it is about a task, which has neither a picture nor a screen of its own. */
+    public function isAboutATask(): bool
     {
-        return once(function (): Contact|Entity|Group|null {
+        return $this->record() instanceof Task;
+    }
+
+    private function record(): Contact|Entity|Group|Task|null
+    {
+        return once(function (): Contact|Entity|Group|Task|null {
             $record = $this->occurrence->reminder?->remindable;
 
-            return $record instanceof Contact || $record instanceof Entity || $record instanceof Group ? $record : null;
+            return $record instanceof Contact || $record instanceof Entity || $record instanceof Group || $record instanceof Task ? $record : null;
         });
     }
 
@@ -313,7 +320,7 @@ class ReminderRow
             return route('entities.show', ['vault' => $this->occurrence->vault, 'entityType' => $record->entityType, 'entity' => $record]);
         }
 
-        if ($record === null) {
+        if ($record === null || $record instanceof Task) {
             return null;
         }
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,6 +14,7 @@ use App\Exceptions\ChannelCannotCarryIt;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use App\Models\User;
 use App\Notifications\NotificationDigest;
 use App\Notifications\ReminderDue;
@@ -99,6 +100,12 @@ class DeliverNotifications
             return false;
         }
 
+        if ($occurrence instanceof ReminderOccurrence && ! $this->isStillFor($occurrence, $notification)) {
+            $this->abandon($notification, __('The person it is for no longer receives this reminder.'));
+
+            return false;
+        }
+
         if ($channel?->isOffered() === false) {
             $this->abandon($notification, __('This channel is unavailable on this account for now.'));
 
@@ -112,6 +119,14 @@ class DeliverNotifications
         }
 
         return true;
+    }
+
+    /** A reminder about a task follows its recipients and assignees until the moment it is sent. */
+    private function isStillFor(ReminderOccurrence $occurrence, Notification $notification): bool
+    {
+        $reminder = $occurrence->reminder;
+
+        return ! $reminder?->remindable instanceof Task || $reminder->peopleToNotify()->contains('id', $notification->user_id);
     }
 
     private function claim(Notification $notification): bool

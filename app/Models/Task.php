@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Override;
 
 /**
@@ -64,6 +65,7 @@ use Override;
  * @property-read Collection<int, TaskLink> $links
  * @property-read Collection<int, TaskRelationship> $outgoingRelationships
  * @property-read Collection<int, TaskRelationship> $incomingRelationships
+ * @property-read Collection<int, Reminder> $reminders
  */
 #[RouteKey('uuid')]
 #[Fillable([
@@ -211,6 +213,16 @@ class Task extends Model
     public function incomingRelationships(): HasMany
     {
         return $this->hasMany(TaskRelationship::class, 'related_task_id');
+    }
+
+    /**
+     * Get the reminders about the task.
+     *
+     * @return MorphMany<Reminder, $this>
+     */
+    public function reminders(): MorphMany
+    {
+        return $this->morphMany(Reminder::class, 'remindable');
     }
 
     /**

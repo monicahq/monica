@@ -844,6 +844,43 @@ trait MirrorsAnApiCapability
         return $this->found($occurrence);
     }
 
+    protected function taskReminder(Task $task, string $uuid): Reminder
+    {
+        if (! Str::isUuid($uuid)) {
+            throw $this->doesNotExist(__('That reminder does not exist.'));
+        }
+
+        $reminder = $task->reminders()
+            ->where('uuid', $uuid)
+            ->with(['vault', 'field', 'fieldValue', 'remindable'])
+            ->first();
+
+        if ($reminder === null) {
+            throw $this->doesNotExist(__('That reminder does not exist.'));
+        }
+
+        return $this->found($reminder);
+    }
+
+    protected function taskReminderOccurrence(Task $task, string $uuid): ReminderOccurrence
+    {
+        if (! Str::isUuid($uuid)) {
+            throw $this->doesNotExist(__('That reminder date does not exist.'));
+        }
+
+        $occurrence = ReminderOccurrence::query()
+            ->where('account_id', $task->account_id)
+            ->where('uuid', $uuid)
+            ->whereIn('reminder_id', $task->reminders()->select('id'))
+            ->first();
+
+        if ($occurrence === null) {
+            throw $this->doesNotExist(__('That reminder date does not exist.'));
+        }
+
+        return $this->found($occurrence);
+    }
+
     protected function relationship(Contact $contact, string $uuid): Relationship
     {
         if (! Str::isUuid($uuid)) {

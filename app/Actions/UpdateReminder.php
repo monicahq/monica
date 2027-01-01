@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,6 +21,7 @@ use App\Helpers\TimezoneCatalogue;
 use App\Jobs\LogUserAction;
 use App\Models\FieldValue;
 use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -28,12 +29,16 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Change what a reminder says and when it fires, and, for a reminder somebody wrote about a contact,
- * the date it starts from. Answers already given are never touched.
+ * the date it starts from. About a task, it also changes who receives it. Answers already given are
+ * never touched.
  */
 class UpdateReminder
 {
+    use WritesReminderRecipients;
+
     private string $wording;
 
+    /** @param  list<int|string>|null  $recipients  ids of the people, only read on a reminder about a task */
     public function __construct(
         private readonly User $user,
         private readonly Reminder $reminder,
@@ -45,6 +50,8 @@ class UpdateReminder
         private readonly ?string $startsOn = null,
         private readonly bool $allowPastStart = false,
         private readonly bool $includeRestOfToday = false,
+        private readonly ?array $recipients = null,
+        private readonly ?bool $notifiesAssignees = null,
     ) {}
 
     public function execute(): Reminder
@@ -55,7 +62,7 @@ class UpdateReminder
         $moved = $this->scheduleIsMoving();
         $renamed = $this->wording !== $this->reminder->name;
 
-        DB::transaction(function () use ($moved): void {
+        $readdressed = DB::transaction(function () use ($moved): bool {
             if ($moved) {
                 $this->cancelWhatIsAhead();
             }
@@ -65,13 +72,36 @@ class UpdateReminder
             if ($moved) {
                 $this->rebuildTheDeadlines();
             }
+
+            return $this->readdress();
         });
 
-        if ($moved || $renamed) {
+        if ($moved || $renamed || $readdressed) {
             $this->log();
         }
 
         return $this->reminder;
+    }
+
+    private function readdress(): bool
+    {
+        $task = $this->reminder->remindable;
+
+        if (! $task instanceof Task || ($this->recipients === null && $this->notifiesAssignees === null)) {
+            return false;
+        }
+
+        $people = $this->checkedRecipients(
+            vault: $task->vault,
+            recipients: $this->recipients ?? $this->reminder->recipients()->pluck('users.id')->all(),
+            notifiesAssignees: $this->notifiesAssignees ?? $this->reminder->notifies_assignees,
+        );
+
+        $this->reminder->notifies_assignees = $this->notifiesAssignees ?? $this->reminder->notifies_assignees;
+        $hasSwitched = $this->reminder->isDirty('notifies_assignees');
+        $this->reminder->save();
+
+        return $this->nameRecipients($this->reminder, $people) || $hasSwitched;
     }
 
     private function scheduleIsMoving(): bool
@@ -189,12 +219,14 @@ class UpdateReminder
 
     private function log(): void
     {
+        $isAboutATask = $this->reminder->remindable instanceof Task;
+
         LogUserAction::dispatch(
             account: $this->user->account,
             user: $this->user,
-            action: UserActionEnum::ReminderUpdate,
+            action: $isAboutATask ? UserActionEnum::TaskReminderUpdate : UserActionEnum::ReminderUpdate,
             vault: $this->reminder->vault,
-            parameters: ['label' => $this->reminder->field->label ?? $this->reminder->name, 'name' => $this->reminder->remindable?->name],
+            parameters: $isAboutATask ? null : ['label' => $this->reminder->field->label ?? $this->reminder->name, 'name' => $this->reminder->remindable?->name],
             loggable: $this->reminder,
         );
     }

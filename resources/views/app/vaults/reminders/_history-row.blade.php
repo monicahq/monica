@@ -1,6 +1,6 @@
 {{-- One date this vault's owner answered, with the answer they gave. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\ReminderRow $row --}}
@@ -15,10 +15,12 @@
     <span class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
       <span>{{ $row->answeredLine() }}</span>
 
-      @if ($row->recordName() !== null)
-        <a href="{{ $row->recordUrl() }}" data-turbo="true" class="text-body no-underline hover:text-link">{{ $row->recordName() }}</a>
-      @else
+      @if ($row->recordName() === null)
         <span>{{ __('A deleted contact') }}</span>
+      @elseif ($row->recordUrl() === null)
+        <span class="text-body">{{ $row->recordName() }}</span>
+      @else
+        <a href="{{ $row->recordUrl() }}" data-turbo="true" class="text-body no-underline hover:text-link">{{ $row->recordName() }}</a>
       @endif
     </span>
   </div>

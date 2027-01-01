@@ -3,17 +3,20 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Http\Resources;
 
 use App\Helpers\ReminderSchedule;
+use App\Helpers\VaultPeople;
 use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Override;
@@ -51,6 +54,12 @@ class ReminderResource extends JsonResource
                     'id' => $record->uuid,
                     'name' => $record->name,
                 ] : null,
+                'task' => $record instanceof Task ? [
+                    'id' => $record->uuid,
+                    'name' => $record->name,
+                ] : null,
+                'recipients' => $record instanceof Task ? $this->peopleNamed() : [],
+                'notifies_assignees' => $this->notifies_assignees,
                 'cadence' => $this->cadence->value,
                 'interval' => $this->frequency_interval,
                 'time' => mb_substr($this->time_of_day, 0, 5),
@@ -64,9 +73,20 @@ class ReminderResource extends JsonResource
                 'self' => match (true) {
                     $record instanceof Contact => route('api.v1.contacts.reminders.show', [$this->vault, $record, $this->resource]),
                     $record instanceof Group => route('api.v1.groups.reminders.show', [$this->vault, $record->uuid, $this->resource]),
+                    $record instanceof Task => route('api.v1.tasks.reminders.show', [$this->vault, $record, $this->resource]),
                     default => null,
                 },
             ],
         ];
+    }
+
+    /** @return list<array{id: string, name: string}> */
+    private function peopleNamed(): array
+    {
+        return $this->recipients
+            ->filter(fn (User $person): bool => app(VaultPeople::class)->includes($this->vault, $person))
+            ->map(fn (User $person): array => ['id' => (string) $person->id, 'name' => $person->name])
+            ->values()
+            ->all();
     }
 }

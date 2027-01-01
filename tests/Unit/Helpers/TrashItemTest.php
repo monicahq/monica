@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -22,6 +22,8 @@ use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
+use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
@@ -137,5 +139,18 @@ final class TrashItemTest extends TestCase
         $item = new VaultTrash(vault: $vault)->find(TrashItemKindEnum::Relationship, $relationship->uuid);
 
         $this->assertSame('Its kind, Mentor, was deleted from the account settings.', $item->obstacle());
+    }
+
+    #[Test]
+    public function a_reminder_about_a_task_names_the_task_and_waits_for_nothing(): void
+    {
+        $vault = Vault::factory()->create();
+        $task = Task::factory()->completed()->create(['vault_id' => $vault->id, 'title' => 'Renew the passports']);
+        $reminder = Reminder::factory()->manual($task, '2027-12-01')->create(['deleted_at' => now()]);
+
+        $item = new VaultTrash(vault: $vault)->find(TrashItemKindEnum::Reminder, $reminder->uuid);
+
+        $this->assertSame('About Renew the passports', $item->context());
+        $this->assertTrue($item->canBeRestored());
     }
 }

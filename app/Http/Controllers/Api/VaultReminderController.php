@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,6 +16,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -30,14 +31,15 @@ class VaultReminderController extends Controller
             ->firstOrFail();
 
         $validated = $request->validate([
-            'about' => ['nullable', 'string', Rule::in(['contact', 'entity', 'group'])],
+            'about' => ['nullable', 'string', Rule::in(['contact', 'entity', 'group', 'task'])],
         ]);
 
         $about = match ($validated['about'] ?? null) {
             'contact' => [new Contact()->getMorphClass()],
             'entity' => [new Entity()->getMorphClass()],
             'group' => [new Group()->getMorphClass()],
-            default => [new Contact()->getMorphClass(), new Entity()->getMorphClass(), new Group()->getMorphClass()],
+            'task' => [new Task()->getMorphClass()],
+            default => [new Contact()->getMorphClass(), new Entity()->getMorphClass(), new Group()->getMorphClass(), new Task()->getMorphClass()],
         };
 
         if (! FlagState::isOn('groups', $request->user()->account)) {
@@ -53,7 +55,7 @@ class VaultReminderController extends Controller
             ->where('vault_id', $vault->id)
             ->whereIn('remindable_type', $about)
             ->unless($request->user()->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
-            ->with(['vault', 'field', 'fieldValue', 'remindable'])
+            ->with(['vault', 'field', 'fieldValue', 'remindable', 'recipients'])
             ->orderBy('id')
             ->paginate($perPage);
 

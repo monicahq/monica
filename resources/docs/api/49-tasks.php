@@ -21,6 +21,8 @@ $contactId = '5c2a9e17-3d4b-4f61-8a0c-7e9b2d146f53';
 $linkId = 'b1e6a840-5d27-4c93-9f3b-7a8c0e4d2f16';
 $relationshipId = 'd70f2c9b-8e14-4a3d-b652-1c9e7f5a0b38';
 $pamId = '12';
+$reminderId = '3a7e5c90-1f6b-4d28-a94e-8c2b7d0f6e15';
+$occurrenceId = 'e85b1d47-9c20-4f7a-83d6-5a0e3c9b7f12';
 $address = "/vaults/{$vaultSlug}/tasks/{$venueId}";
 
 $pam = ['id' => $pamId, 'name' => 'Pam Beesly'];
@@ -111,6 +113,90 @@ $relationshipAttributes = [
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the two tasks were related, as a count of seconds.'],
 ];
 
+$reminder = [
+    'type' => 'reminder',
+    'id' => $reminderId,
+    'attributes' => [
+        'name' => 'Call Chili’s about the back room',
+        'source' => 'manual',
+        'starts_on' => '2027-02-08',
+        'field' => null,
+        'contact' => null,
+        'entity' => null,
+        'group' => null,
+        'task' => ['id' => $venueId, 'name' => 'Book a room for the Dundies'],
+        'recipients' => [$pam],
+        'notifies_assignees' => true,
+        'cadence' => 'once',
+        'interval' => 1,
+        'time' => '09:00',
+        'timezone' => 'America/New_York',
+        'is_active' => true,
+        'inactive_reason' => null,
+        'next_date' => '2027-02-08',
+        'created_at' => 1798819200,
+    ],
+    'links' => ['self' => "{$base}{$address}/reminders/{$reminderId}"],
+];
+
+$reminderAttributes = [
+    ['name' => 'name', 'type' => 'string', 'description' => 'What the reminder says when it comes due.'],
+    ['name' => 'source', 'type' => 'string', 'description' => 'Where its date comes from. Always manual for a task.'],
+    ['name' => 'starts_on', 'type' => 'string', 'description' => 'The first date, written as a year, a month and a day. It does not follow the due day of the task.'],
+    ['name' => 'field', 'type' => 'object', 'description' => 'The date on a contact a reminder reads. Always null for a task.'],
+    ['name' => 'contact', 'type' => 'object', 'description' => 'The contact a reminder is about. Always null for a task.'],
+    ['name' => 'entity', 'type' => 'object', 'description' => 'The record a reminder is about. Always null for a task.'],
+    ['name' => 'group', 'type' => 'object', 'description' => 'The group a reminder is about. Always null for a task.'],
+    ['name' => 'task', 'type' => 'object', 'description' => 'The task the reminder is about.'],
+    ['name' => 'task.id', 'type' => 'uuid', 'description' => 'The id of the task.'],
+    ['name' => 'task.name', 'type' => 'string', 'description' => 'The title of the task.'],
+    ['name' => 'recipients', 'type' => 'array', 'description' => 'The people the reminder names, each with their id and their name. Somebody who no longer has access to the vault is left out.', 'opaque' => true],
+    ['name' => 'notifies_assignees', 'type' => 'boolean', 'description' => 'Whether it also goes to the people the task is assigned to when it is sent. Somebody named twice receives it once.'],
+    ['name' => 'cadence', 'type' => 'string', 'description' => 'How often it comes back: once, weekly, monthly or yearly.'],
+    ['name' => 'interval', 'type' => 'integer', 'description' => 'How many of those between two dates. Every 2 weeks is weekly with an interval of 2.'],
+    ['name' => 'time', 'type' => 'string', 'description' => 'The local hour it is told at, on the day itself.'],
+    ['name' => 'timezone', 'type' => 'string', 'description' => 'The time zone that hour is read in, fixed when the reminder was made.'],
+    ['name' => 'is_active', 'type' => 'boolean', 'description' => 'Whether it still produces dates. It stops while the task is completed or cancelled.'],
+    ['name' => 'inactive_reason', 'type' => 'string', 'description' => 'task_closed while the task is completed or cancelled. Null while it is active.'],
+    ['name' => 'next_date', 'type' => 'string', 'description' => 'The next date it comes due, or null when nothing is ahead of it.'],
+    ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the reminder was made, as a count of seconds.'],
+];
+
+$occurrence = [
+    'type' => 'reminder_occurrence',
+    'id' => $occurrenceId,
+    'attributes' => [
+        'reminder' => $reminderId,
+        'name' => 'Call Chili’s about the back room',
+        'group' => null,
+        'entity' => null,
+        'task' => ['id' => $venueId, 'name' => 'Book a room for the Dundies'],
+        'date' => '2027-02-08',
+        'scheduled_for' => 1802095200,
+        'category' => null,
+        'answer' => 'remembered',
+        'answered_at' => 1802098800,
+        'cancelled_reason' => null,
+    ],
+    'links' => ['reminder' => "{$base}{$address}/reminders/{$reminderId}"],
+];
+
+$occurrenceAttributes = [
+    ['name' => 'reminder', 'type' => 'uuid', 'description' => 'The reminder this date belongs to.'],
+    ['name' => 'name', 'type' => 'string', 'description' => 'What the reminder says.'],
+    ['name' => 'group', 'type' => 'object', 'description' => 'The group a reminder is about. Always null for a task.'],
+    ['name' => 'entity', 'type' => 'object', 'description' => 'The record a reminder is about. Always null for a task.'],
+    ['name' => 'task', 'type' => 'object', 'description' => 'The task the reminder is about.'],
+    ['name' => 'task.id', 'type' => 'uuid', 'description' => 'The id of the task.'],
+    ['name' => 'task.name', 'type' => 'string', 'description' => 'The title of the task.'],
+    ['name' => 'date', 'type' => 'string', 'description' => 'The day it falls on, written as a year, a month and a day, in the time zone of the reminder.'],
+    ['name' => 'scheduled_for', 'type' => 'timestamp', 'description' => 'The instant it is told at, as a count of seconds.'],
+    ['name' => 'category', 'type' => 'string', 'description' => 'Where it stands while it waits for an answer: upcoming, today or overdue, in your own time zone. Null once it is answered or cancelled.'],
+    ['name' => 'answer', 'type' => 'string', 'description' => 'remembered or forgotten, or null while nobody answered.'],
+    ['name' => 'answered_at', 'type' => 'timestamp', 'description' => 'When the answer was given, as a count of seconds, or null.'],
+    ['name' => 'cancelled_reason', 'type' => 'string', 'description' => 'Why the date will not be asked about any more, such as task_closed or rule_deleted. Null otherwise.'],
+];
+
 $withoutLinks = fn (array $rows): array => array_values(array_filter($rows, fn (array $row): bool => ! str_starts_with($row['name'], 'data[].links')));
 
 $vaultParam = ['name' => 'vault', 'type' => 'string', 'required' => true, 'description' => 'The vault, named either by the readable name it reports as slug or by its id. A vault of another account answers 404.'];
@@ -126,6 +212,11 @@ $titleParam = ['name' => 'title', 'type' => 'string', 'required' => true, 'descr
 $descriptionParam = ['name' => 'description', 'type' => 'string', 'required' => false, 'description' => 'More about it, as Markdown of up to 200,000 characters. Null clears it.', 'example' => 'Ask for the back room at Chili’s.'];
 $dueDateParam = ['name' => 'due_date', 'type' => 'date', 'required' => false, 'description' => 'The day it should be done by, as YYYY-MM-DD. It can be in the past. Null clears it.', 'example' => '2027-02-15'];
 $assigneesRefusal = 'Somebody without access to the vault is refused with “That person does not exist.”, and then nobody is changed.';
+
+$reminderParam = ['name' => 'reminder', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the reminder. One about something else answers 404, and so does a deleted one.'];
+$recipientsParam = ['name' => 'recipients', 'type' => 'array', 'required' => false, 'description' => 'The ids of the people it is sent to. Somebody without access to the vault is refused with “That person does not exist.”', 'example' => [$pamId]];
+$notifiesAssigneesParam = ['name' => 'notifies_assignees', 'type' => 'boolean', 'required' => false, 'description' => 'Whether it also goes to whoever the task is assigned to when it is sent.', 'example' => true];
+$forNobody = 'A reminder for nobody, with an empty recipients and notifies_assignees false, is refused with 422 and “Say who the reminder is for.”';
 
 return [
     'name' => 'Tasks',
@@ -492,6 +583,136 @@ return [
             'returns' => 'Nothing. A task of another vault or of another account answers 404.',
             'responseStatus' => 204,
             'response' => [],
+        ],
+        [
+            'id' => 'task-reminders-index',
+            'returnFields' => ApiDocsFields::page('reminder', 'reminder', 'reminders of the task', $reminderAttributes),
+            'title' => 'List the reminders of a task',
+            'label' => 'List reminders',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/tasks/{task}/reminders',
+            'examplePath' => "{$address}/reminders",
+            'description' => 'List every reminder about one task, in the order they were made.',
+            'body' => ['Deleted reminders are left out.'],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $taskParam],
+            'queryParams' => $pageParams,
+            'returns' => 'A page of reminders, and how many there are in all. A task of another vault or of another account answers 404.',
+            'response' => ['data' => [$reminder], 'meta' => ['page' => 1, 'per_page' => 25, 'total' => 1]],
+        ],
+        [
+            'id' => 'task-reminders-create',
+            'returnFields' => ApiDocsFields::one('reminder', 'reminder', $reminderAttributes),
+            'title' => 'Add a reminder to a task',
+            'label' => 'Add a reminder',
+            'method' => 'POST',
+            'path' => '/vaults/{vault}/tasks/{task}/reminders',
+            'examplePath' => "{$address}/reminders",
+            'description' => 'Ask to be reminded of a task, on a date of its own. A task takes as many reminders as you want.',
+            'body' => [
+                'It is sent while the task is pending. Completing or cancelling the task silences it, and reopening the task brings back the dates still ahead.',
+                'It goes to you unless recipients or notifies_assignees says otherwise. '.$forNobody,
+                'A task already completed or cancelled is refused with 422. So is a starts_on before today, and a date today whose hour has passed.',
+                $logged,
+            ],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $taskParam],
+            'bodyParams' => [
+                ['name' => 'name', 'type' => 'string', 'required' => true, 'description' => 'What the reminder says, up to 255 characters of plain text.', 'example' => 'Call Chili’s about the back room'],
+                ['name' => 'starts_on', 'type' => 'string', 'required' => true, 'description' => 'The first date, written as a year, a month and a day.', 'example' => '2027-02-08'],
+                ['name' => 'cadence', 'type' => 'string', 'required' => true, 'description' => 'One of once, weekly, monthly or yearly.', 'example' => 'once'],
+                ['name' => 'interval', 'type' => 'integer', 'required' => false, 'description' => 'How many of those between two dates, from 1 to 99. Ignored for once.', 'example' => 1],
+                ['name' => 'time', 'type' => 'string', 'required' => true, 'description' => 'The local hour to be told at, as hours and minutes.', 'example' => '09:00'],
+                ['name' => 'timezone', 'type' => 'string', 'required' => false, 'description' => 'The time zone that hour is read in. Your own when left out.', 'example' => 'America/New_York'],
+                $recipientsParam,
+                $notifiesAssigneesParam,
+            ],
+            'returns' => 'The reminder that was added. A task of another vault or of another account answers 404.',
+            'responseStatus' => 201,
+            'response' => ['data' => $reminder],
+        ],
+        [
+            'id' => 'task-reminders-show',
+            'returnFields' => ApiDocsFields::one('reminder', 'reminder', $reminderAttributes),
+            'title' => 'Get a reminder of a task',
+            'label' => 'Get a reminder',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/tasks/{task}/reminders/{reminder}',
+            'examplePath' => "{$address}/reminders/{$reminderId}",
+            'description' => 'Retrieve one reminder about a task.',
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $taskParam, $reminderParam],
+            'returns' => 'The reminder. A task of another vault or of another account answers 404.',
+            'response' => ['data' => $reminder],
+        ],
+        [
+            'id' => 'task-reminders-update',
+            'returnFields' => ApiDocsFields::one('reminder', 'reminder', $reminderAttributes),
+            'title' => 'Change a reminder of a task',
+            'label' => 'Change a reminder',
+            'method' => 'PUT',
+            'path' => '/vaults/{vault}/tasks/{task}/reminders/{reminder}',
+            'examplePath' => "{$address}/reminders/{$reminderId}",
+            'description' => 'Change what a reminder about a task says, when it comes back and who receives it. What you leave out stays as it is.',
+            'body' => [
+                'Changing the schedule replaces the dates after today that nobody answered. Answers already given never change.',
+                $forNobody,
+                $logged,
+            ],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $taskParam, $reminderParam],
+            'bodyParams' => [
+                ['name' => 'name', 'type' => 'string', 'required' => false, 'description' => 'What the reminder says, up to 255 characters. It cannot be null.', 'example' => 'Call Chili’s about the back room'],
+                ['name' => 'starts_on', 'type' => 'string', 'required' => false, 'description' => 'A new first date, today or later.', 'example' => '2027-02-08'],
+                ['name' => 'cadence', 'type' => 'string', 'required' => false, 'description' => 'One of once, weekly, monthly or yearly. It cannot be null.', 'example' => 'once'],
+                ['name' => 'interval', 'type' => 'integer', 'required' => false, 'description' => 'How many of those between two dates, from 1 to 99.', 'example' => 1],
+                ['name' => 'time', 'type' => 'string', 'required' => false, 'description' => 'The local hour to be told at. It cannot be null.', 'example' => '09:00'],
+                ['name' => 'timezone', 'type' => 'string', 'required' => false, 'description' => 'A new time zone.', 'example' => 'America/New_York'],
+                [...$recipientsParam, 'description' => $recipientsParam['description'].' They replace the current ones.'],
+                $notifiesAssigneesParam,
+            ],
+            'returns' => 'The reminder as it now reads. A task of another vault or of another account answers 404.',
+            'response' => ['data' => $reminder],
+        ],
+        [
+            'id' => 'task-reminders-destroy',
+            'title' => 'Delete a reminder of a task',
+            'label' => 'Delete a reminder',
+            'method' => 'DELETE',
+            'path' => '/vaults/{vault}/tasks/{task}/reminders/{reminder}',
+            'examplePath' => "{$address}/reminders/{$reminderId}",
+            'description' => 'Move a reminder about a task to the trash of the vault. The task stays.',
+            'body' => ['Dates still waiting for an answer are dropped, and the answers already given are kept.', $logged],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $taskParam, $reminderParam],
+            'returns' => 'Nothing. A task of another vault or of another account answers 404.',
+            'responseStatus' => 204,
+            'response' => [],
+        ],
+        [
+            'id' => 'task-reminder-occurrences-answer-update',
+            'returnFields' => [
+                ...ApiDocsFields::one('reminder_occurrence', 'date', $occurrenceAttributes, withLinks: false),
+                ['name' => 'data.links', 'type' => 'object', 'description' => 'Where to find what this date belongs to.'],
+                ['name' => 'data.links.reminder', 'type' => 'string', 'description' => 'The absolute address of the reminder.'],
+            ],
+            'title' => 'Answer a reminder date of a task',
+            'label' => 'Answer a reminder date',
+            'method' => 'PUT',
+            'path' => '/vaults/{vault}/tasks/{task}/reminder-occurrences/{occurrence}/answer',
+            'examplePath' => "{$address}/reminder-occurrences/{$occurrenceId}/answer",
+            'description' => 'Say whether you remembered a date or forgot it. The answer is final, and the task stays as it is.',
+            'body' => [
+                'remembered is accepted from the day itself, forgotten from the day after. Anything earlier answers 422, and so does a second answer or a cancelled date.',
+                'The ids of the dates are read from the reminder dates of the vault.',
+            ],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $taskParam, ['name' => 'occurrence', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the date. A date of another task answers 404.']],
+            'bodyParams' => [
+                ['name' => 'answer', 'type' => 'string', 'required' => true, 'description' => 'remembered or forgotten.', 'example' => 'remembered'],
+            ],
+            'returns' => 'The date, with its answer. A task of another vault or of another account answers 404.',
+            'response' => ['data' => $occurrence],
         ],
     ],
 ];

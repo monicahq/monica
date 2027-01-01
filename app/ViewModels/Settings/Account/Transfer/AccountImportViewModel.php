@@ -401,6 +401,7 @@ class AccountImportViewModel
             'debts' => __('Debts'),
             'task', 'tasks', 'vault_tasks' => __('Tasks'),
             'task_link', 'task_links' => __('Links between a task and a record'),
+            'task_reminder', 'task_reminders' => __('Reminders about a task'),
             'task_relationship', 'task_relationships' => __('Relationships between tasks'),
             'tags' => __('Tags'),
             'reminder', 'reminders' => __('Reminders'),

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,18 +16,22 @@ use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\ReminderIsNotValid;
+use App\Helpers\VaultPeople;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\User;
+use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Helpers\SharedVaultPeople;
 use Tests\TestCase;
 
 final class UpdateReminderTest extends TestCase
@@ -337,6 +341,44 @@ final class UpdateReminderTest extends TestCase
             timeOfDay: '09:00',
             startsOn: '2027-05-20',
         )->execute();
+    }
+
+    #[Test]
+    public function it_changes_who_receives_a_reminder_about_a_task(): void
+    {
+        Queue::fake();
+
+        $angela = User::factory()->create();
+        $dwight = User::factory()->create();
+        $this->app->instance(VaultPeople::class, new SharedVaultPeople($angela, $dwight));
+        $task = Task::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+        $reminder = Reminder::factory()->manual($task, now()->addMonth()->toDateString())->once()->create();
+        $reminder->recipients()->attach($angela);
+        $update = fn (?array $recipients, ?bool $notifiesAssignees): Reminder => new UpdateReminder(
+            user: $angela,
+            reminder: $reminder,
+            cadence: $reminder->cadence,
+            timeOfDay: $reminder->time_of_day,
+            name: $reminder->name,
+            recipients: $recipients,
+            notifiesAssignees: $notifiesAssignees,
+        )->execute();
+
+        $update(null, null);
+        Queue::assertNothingPushed();
+        $this->assertSame([$angela->id], $reminder->recipients()->pluck('users.id')->all());
+
+        $update([$dwight->id], null);
+        $this->assertSame([$dwight->id], $reminder->recipients()->pluck('users.id')->all());
+        Queue::assertPushed(LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TaskReminderUpdate && $job->parameters === null);
+
+        $update([], true);
+        $this->assertSame(0, $reminder->recipients()->count());
+        $this->assertTrue($reminder->refresh()->notifies_assignees);
+
+        $this->expectException(ReminderIsNotValid::class);
+
+        $update(null, false);
     }
 
     private function ruleOf(User $user): Reminder

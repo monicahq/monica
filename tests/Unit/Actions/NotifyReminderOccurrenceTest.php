@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,6 +14,7 @@ use App\Enums\CalendarSystemEnum;
 use App\Enums\NotificationChannelEnum;
 use App\Enums\NotificationTypeEnum;
 use App\Enums\ReminderInactiveReasonEnum;
+use App\Helpers\VaultPeople;
 use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Notification;
@@ -21,11 +22,15 @@ use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
+use App\Models\TaskAssignment;
 use App\Models\User;
+use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Helpers\SharedVaultPeople;
 use Tests\TestCase;
 
 final class NotifyReminderOccurrenceTest extends TestCase
@@ -331,6 +336,41 @@ final class NotifyReminderOccurrenceTest extends TestCase
 
         $this->assertSame(1, $written);
         $this->assertDatabaseMissing('notifications', ['channel' => NotificationChannelEnum::Email->value]);
+    }
+
+    #[Test]
+    public function a_reminder_about_a_task_tells_each_person_once_as_long_as_they_have_access(): void
+    {
+        $occurrence = $this->dueOccurrence();
+        $angela = $occurrence->account->user;
+        [$dwight, $kevin, $toby] = User::factory()->count(3)->create();
+        $this->app->instance(VaultPeople::class, new SharedVaultPeople($angela, $dwight, $kevin));
+        $task = Task::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+
+        foreach ([$angela, $dwight, $toby] as $assignee) {
+            TaskAssignment::factory()->create(['task_id' => $task->id, 'user_id' => $assignee->id]);
+        }
+
+        $occurrence->reminder->update(['remindable_type' => $task->getMorphClass(), 'remindable_id' => $task->id, 'notifies_assignees' => true]);
+        $occurrence->reminder->recipients()->attach([$angela->id, $kevin->id, $toby->id]);
+
+        new NotifyReminderOccurrence(occurrence: $occurrence->refresh())->execute();
+
+        $told = Notification::query()->where('notifiable_id', $occurrence->id)->where('channel', NotificationChannelEnum::InApp->value)->orderBy('user_id')->pluck('user_id')->all();
+        $this->assertSame([$angela->id, $dwight->id, $kevin->id], $told);
+        $this->assertSame($task->title, Notification::query()->firstOrFail()->payload['record_name']);
+    }
+
+    #[Test]
+    public function a_reminder_about_a_task_leaves_its_assignees_out_unless_it_says_otherwise(): void
+    {
+        $occurrence = $this->dueOccurrence();
+        $angela = $occurrence->account->user;
+        $task = Task::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+        TaskAssignment::factory()->create(['task_id' => $task->id, 'user_id' => $angela->id]);
+        $occurrence->reminder->update(['remindable_type' => $task->getMorphClass(), 'remindable_id' => $task->id]);
+
+        $this->assertSame(0, new NotifyReminderOccurrence(occurrence: $occurrence->refresh())->execute());
     }
 
     private function dueOccurrence(string $dueAt = '2027-05-12 07:00'): ReminderOccurrence

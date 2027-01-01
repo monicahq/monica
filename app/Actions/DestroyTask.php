@@ -11,13 +11,15 @@ namespace App\Actions;
 
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
+use App\Models\Reminder;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 
 /**
- * Delete a task for good, with its assignments, its links and its relationships. The records it was
- * linked to and the tasks it was related to stay.
+ * Delete a task for good, with its assignments, its links, its relationships and its reminders. The
+ * records it was linked to and the tasks it was related to stay.
  */
 class DestroyTask
 {
@@ -29,7 +31,15 @@ class DestroyTask
     public function execute(): void
     {
         $this->validate();
-        $this->task->delete();
+
+        DB::transaction(function (): void {
+            new EraseReminders(
+                Reminder::withTrashed()->where('remindable_type', $this->task->getMorphClass())->where('remindable_id', $this->task->id),
+            )->execute();
+
+            $this->task->delete();
+        });
+
         $this->log();
     }
 

@@ -96,7 +96,7 @@ class AccountImportItem extends Model
         'vaults', 'templates', 'life_event_types', 'relationship_types', 'files', 'photos', 'documents',
         'contacts', 'entities', 'life_events', 'calls', 'conversations', 'pets', 'activities',
         'reminders', 'relationships', 'groups', 'journal_entries', 'day_ratings',
-        'vault_tasks', 'task_links', 'task_relationships',
+        'vault_tasks', 'task_links', 'task_reminders', 'task_relationships',
     ];
 
     /**
@@ -128,6 +128,7 @@ class AccountImportItem extends Model
         'journal_entry' => 6,
         'task' => 6,
         'task_link' => 7,
+        'task_reminder' => 7,
         'task_relationship' => 7,
         'me' => 7,
         'archive' => 8,

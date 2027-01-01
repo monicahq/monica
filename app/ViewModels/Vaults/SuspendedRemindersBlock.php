@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -69,7 +69,7 @@ class SuspendedRemindersBlock
             ReminderInactiveReasonEnum::RecordDeleted => __('Stopped because the record was deleted.'),
             ReminderInactiveReasonEnum::FieldRemoved => __('Stopped because the field it reads has left the template.'),
             ReminderInactiveReasonEnum::CalendarNotSupported => __('Stopped because its date is now in a calendar that only comes back once a year.'),
-            null => __('Stopped.'),
+            ReminderInactiveReasonEnum::TaskClosed, null => __('Stopped.'),
         };
     }
 }

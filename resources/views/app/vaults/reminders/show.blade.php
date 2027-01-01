@@ -1,6 +1,6 @@
 {{-- One reminder: who it is about, when it fires, the dates waiting for an answer, and what was answered. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\ReminderViewModel $viewModel --}}
@@ -63,6 +63,14 @@
               <span class="text-muted" aria-hidden="true"><x-entity-icon :name="$entity['icon']" :size="16" /></span>
 
               <a href="{{ $entity['url'] }}" data-turbo="true" class="rounded-xs font-medium focus-ring text-ink underline decoration-hairline-strong underline-offset-2 hover:decoration-ink">{{ $entity['name'] }}</a>
+            </span>
+          @endif
+
+          @if ($viewModel->taskTitle() !== null)
+            <span class="flex items-center gap-2">
+              <x-icon name="tasks" :size="16" class="shrink-0 text-muted" />
+
+              <span class="font-medium text-ink">{{ $viewModel->taskTitle() }}</span>
             </span>
           @endif
 

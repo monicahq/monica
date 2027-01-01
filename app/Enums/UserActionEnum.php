@@ -346,6 +346,9 @@ enum UserActionEnum: string implements Translatable
     case TaskRelationshipCreation = 'task_relationship_created';
     case TaskRelationshipDeletion = 'task_relationship_deleted';
     case TaskPersonRemoval = 'task_person_removed';
+    case TaskReminderCreation = 'task_reminder_created';
+    case TaskReminderUpdate = 'task_reminder_updated';
+    case TaskReminderRemoval = 'task_reminder_removed';
     case NotificationChannelEnabled = 'notification_channel_enabled';
     case NotificationChannelDisabled = 'notification_channel_disabled';
     case NotificationChannelUpdate = 'notification_channel_updated';
@@ -693,6 +696,9 @@ enum UserActionEnum: string implements Translatable
             self::TaskRelationshipCreation => 'Related two tasks',
             self::TaskRelationshipDeletion => 'Removed the relationship between two tasks',
             self::TaskPersonRemoval => 'Removed :name from the tasks of the vault :vault',
+            self::TaskReminderCreation => 'Added a reminder to a task',
+            self::TaskReminderUpdate => 'Changed a reminder of a task',
+            self::TaskReminderRemoval => 'Removed a reminder from a task',
             self::NotificationChannelEnabled => 'Switched :name on for notifications',
             self::NotificationChannelDisabled => 'Switched :name off for notifications',
             self::NotificationChannelUpdate => 'Changed the settings of :name',

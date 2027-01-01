@@ -2279,6 +2279,46 @@ final class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/relationships/{$task->outgoingRelationships()->sole()->uuid}");
             }),
 
+            'task-reminders-index' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders");
+            }),
+
+            'task-reminders-show' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $reminder = $task->reminders()->sole();
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders/{$reminder->uuid}");
+            }),
+
+            'task-reminders-create' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('POST', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders", ['name' => 'Call Chili’s', 'starts_on' => now()->addWeek()->toDateString(), 'cadence' => 'once', 'time' => '09:00']);
+            }),
+
+            'task-reminders-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $reminder = $task->reminders()->sole();
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders/{$reminder->uuid}", ['name' => 'Call Chili’s again']);
+            }),
+
+            'task-reminders-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $reminder = $task->reminders()->sole();
+
+                return $this->json('DELETE', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders/{$reminder->uuid}");
+            }),
+
+            'task-reminder-occurrences-answer-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $occurrence = ReminderOccurrence::factory()->past()->create(['reminder_id' => $task->reminders()->sole()->id]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminder-occurrences/{$occurrence->uuid}/answer", ['answer' => 'remembered']);
+            }),
+
             'possession-tags-show' => $this->asSomebody(function (User $user): TestResponse {
                 $tag = PossessionTag::factory()->create(['account_id' => $user->account_id, 'name' => 'Insured']);
 
@@ -4037,6 +4077,8 @@ final class ApiDocsReturnFieldsTest extends TestCase
             'task_id' => $task->id,
             'linkable_id' => Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id])->id,
         ]);
+
+        Reminder::factory()->manual($task, now()->addWeek()->toDateString())->create()->recipients()->attach($user);
 
         return $task;
     }

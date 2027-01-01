@@ -9,17 +9,19 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\TaskStatusEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Say a task is done, for everybody it is assigned to. Asked twice, it keeps who completed it first
- * and when. A cancelled task has to be reopened before.
+ * Say a task is done, for everybody it is assigned to, and silence its reminders. Asked twice, it
+ * keeps who completed it first and when. A cancelled task has to be reopened before.
  */
 class CompleteTask
 {
@@ -32,7 +34,17 @@ class CompleteTask
     {
         $this->validate();
 
-        if ($this->complete()) {
+        $hasChanged = DB::transaction(function (): bool {
+            $hasChanged = $this->complete();
+
+            if ($hasChanged) {
+                new DeactivateReminders(user: $this->user, subject: $this->task, reason: ReminderInactiveReasonEnum::TaskClosed, writesToLog: false)->execute();
+            }
+
+            return $hasChanged;
+        });
+
+        if ($hasChanged) {
             $this->log();
         }
 

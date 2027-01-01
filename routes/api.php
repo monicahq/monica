@@ -203,6 +203,8 @@ use App\Http\Controllers\Api\Tasks\TaskController;
 use App\Http\Controllers\Api\Tasks\TaskLinkController;
 use App\Http\Controllers\Api\Tasks\TaskLinkKindController;
 use App\Http\Controllers\Api\Tasks\TaskRelationshipController;
+use App\Http\Controllers\Api\Tasks\TaskReminderController;
+use App\Http\Controllers\Api\Tasks\TaskReminderOccurrenceAnswerController;
 use App\Http\Controllers\Api\Tasks\TaskReopeningController;
 use App\Http\Controllers\Api\TemplateActivationController;
 use App\Http\Controllers\Api\TemplateChangeController;
@@ -624,6 +626,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/relationships', [TaskRelationshipController::class, 'index'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.relationships');
         Route::post('vaults/{vault}/tasks/{task}/relationships', [TaskRelationshipController::class, 'create'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.relationships.create');
         Route::delete('vaults/{vault}/tasks/{task}/relationships/{relationship}', [TaskRelationshipController::class, 'destroy'])->where(['task' => '[0-9a-fA-F-]{36}', 'relationship' => '[0-9a-fA-F-]{36}'])->name('tasks.relationships.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/reminders', [TaskReminderController::class, 'index'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.reminders');
+        Route::post('vaults/{vault}/tasks/{task}/reminders', [TaskReminderController::class, 'create'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.reminders.create');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/reminders/{reminder}', [TaskReminderController::class, 'show'])->where(['task' => '[0-9a-fA-F-]{36}', 'reminder' => '[0-9a-fA-F-]{36}'])->name('tasks.reminders.show');
+        Route::put('vaults/{vault}/tasks/{task}/reminders/{reminder}', [TaskReminderController::class, 'update'])->where(['task' => '[0-9a-fA-F-]{36}', 'reminder' => '[0-9a-fA-F-]{36}'])->name('tasks.reminders.update');
+        Route::delete('vaults/{vault}/tasks/{task}/reminders/{reminder}', [TaskReminderController::class, 'destroy'])->where(['task' => '[0-9a-fA-F-]{36}', 'reminder' => '[0-9a-fA-F-]{36}'])->name('tasks.reminders.destroy');
+        Route::put('vaults/{vault}/tasks/{task}/reminder-occurrences/{occurrence}/answer', [TaskReminderOccurrenceAnswerController::class, 'update'])->where(['task' => '[0-9a-fA-F-]{36}', 'occurrence' => '[0-9a-fA-F-]{36}'])->name('tasks.reminderOccurrences.answer.update');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/task-link-kinds', [TaskLinkKindController::class, 'index'])->name('taskLinkKinds');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts', [ContactController::class, 'index'])->name('contacts');

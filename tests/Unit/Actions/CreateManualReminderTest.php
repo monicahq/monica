@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,17 +14,21 @@ use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\ReminderIsNotValid;
+use App\Helpers\VaultPeople;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Helpers\SharedVaultPeople;
 use Tests\TestCase;
 
 final class CreateManualReminderTest extends TestCase
@@ -251,6 +255,86 @@ final class CreateManualReminderTest extends TestCase
             'source' => ReminderSourceEnum::Manual->value,
         ]);
         $this->assertDatabaseHas('reminder_occurrences', ['reminder_id' => $reminder->id, 'local_date' => '2027-05-20']);
+    }
+
+    #[Test]
+    public function a_reminder_about_a_task_goes_to_its_author_and_keeps_the_title_out_of_the_journal(): void
+    {
+        Queue::fake();
+        $this->travelTo(CarbonImmutable::parse('2027-02-01 08:00:00'));
+
+        $angela = User::factory()->create();
+        $task = Task::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+
+        $reminder = new CreateManualReminder(
+            user: $angela,
+            record: $task,
+            name: 'Order the cake',
+            startsOn: '2027-02-10',
+            cadence: ReminderCadenceEnum::Once,
+            timeOfDay: '09:00',
+        )->execute();
+
+        $this->assertTrue($reminder->remindable->is($task));
+        $this->assertSame([$angela->id], $reminder->recipients->pluck('id')->all());
+        $this->assertFalse($reminder->notifies_assignees);
+        $this->assertSame(1, $reminder->occurrences()->count());
+
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TaskReminderCreation && $job->parameters === null);
+    }
+
+    #[Test]
+    public function a_reminder_about_a_task_names_people_or_its_assignees_and_never_nobody(): void
+    {
+        Queue::fake();
+        $this->travelTo(CarbonImmutable::parse('2027-02-01 08:00:00'));
+
+        $angela = User::factory()->create();
+        $dwight = User::factory()->create();
+        $this->app->instance(VaultPeople::class, new SharedVaultPeople($angela, $dwight));
+        $task = Task::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+        $create = fn (?array $recipients, bool $notifiesAssignees): Reminder => new CreateManualReminder(
+            user: $angela,
+            record: $task,
+            name: 'Order the cake',
+            startsOn: '2027-02-10',
+            cadence: ReminderCadenceEnum::Once,
+            timeOfDay: '09:00',
+            recipients: $recipients,
+            notifiesAssignees: $notifiesAssignees,
+        )->execute();
+
+        $this->assertSame([], $create(null, true)->recipients->pluck('id')->all());
+        $this->assertSame([$dwight->id], $create([$dwight->id, $dwight->id], false)->recipients->pluck('id')->all());
+
+        try {
+            $create([], false);
+            $this->fail('A reminder was written for nobody.');
+        } catch (ReminderIsNotValid $e) {
+            $this->assertSame('recipients', $e->field);
+        }
+
+        $this->expectException(ValidationException::class);
+
+        $create([User::factory()->create()->id], false);
+    }
+
+    #[Test]
+    public function it_refuses_a_task_that_is_closed(): void
+    {
+        $angela = User::factory()->create();
+        $task = Task::factory()->cancelled()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+
+        $this->expectException(ReminderIsNotValid::class);
+
+        new CreateManualReminder(
+            user: $angela,
+            record: $task,
+            name: 'Order the cake',
+            startsOn: now()->addMonth()->toDateString(),
+            cadence: ReminderCadenceEnum::Once,
+            timeOfDay: '09:00',
+        )->execute();
     }
 
     private function contactOf(User $user): Contact

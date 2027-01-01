@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -15,6 +15,7 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -165,6 +166,22 @@ final class VaultReminderControllerTest extends TestCase
         $this->app['auth']->forgetGuards();
         $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
         $this->json('GET', $url)->assertOk()->assertJsonPath('meta.total', 3)->assertSee('Sober since');
+    }
+
+    #[Test]
+    public function it_lists_the_reminders_about_tasks(): void
+    {
+        [$user, $vault] = $this->dunderMifflin();
+        $task = Task::factory()->create(['vault_id' => $vault->id, 'title' => 'Plan the party']);
+        Reminder::factory()->manual($task, '2030-02-10')->create(['name' => 'Order the cake']);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminders")->assertOk()->assertJsonPath('meta.total', 3);
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminders", ['about' => 'task'])
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.attributes.task.name', 'Plan the party');
     }
 
     /** @return array{0: User, 1: Vault} */

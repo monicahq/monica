@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,6 +20,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
     case RuleChanged = 'rule_changed';
     case ContactDeceased = 'contact_deceased';
     case CalendarNotSupported = 'calendar_not_supported';
+    case TaskClosed = 'task_closed';
 
     public function isReversible(): bool
     {
@@ -29,6 +30,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
             self::RecordDeleted,
             self::FieldRemoved,
             self::ContactDeceased,
+            self::TaskClosed,
         ], true);
     }
 
@@ -41,6 +43,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
             ReminderInactiveReasonEnum::FieldRemoved => self::FieldRemoved,
             ReminderInactiveReasonEnum::ContactDeceased => self::ContactDeceased,
             ReminderInactiveReasonEnum::CalendarNotSupported => self::CalendarNotSupported,
+            ReminderInactiveReasonEnum::TaskClosed => self::TaskClosed,
         };
     }
 

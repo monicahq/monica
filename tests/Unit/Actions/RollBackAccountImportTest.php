@@ -830,6 +830,21 @@ final class RollBackAccountImportTest extends TestCase
         Notification::assertNothingSent();
     }
 
+    #[Test]
+    public function it_removes_a_reminder_added_by_hand_to_a_task_it_wrote(): void
+    {
+        $import = AccountImport::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $import->account_id]);
+        $task = Task::factory()->create(['vault_id' => $vault->id]);
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'record_type' => $task->getMorphClass(), 'record_id' => $task->id]);
+        $reminder = Reminder::factory()->manual($task, '2027-12-01')->create();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($task);
+        $this->assertModelMissing($reminder);
+    }
+
     private function accountHolder(string $firstName, string $lastName): User
     {
         $user = User::factory()->create(['first_name' => $firstName, 'last_name' => $lastName]);

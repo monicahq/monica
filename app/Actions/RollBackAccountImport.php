@@ -31,13 +31,11 @@ use App\Models\KnowledgeNote;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
-use App\Models\Notification;
 use App\Models\Possession;
 use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
-use App\Models\ReminderOccurrence;
 use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\ShareLink;
@@ -230,13 +228,13 @@ class RollBackAccountImport
 
     private function removeTheRecords(): void
     {
-        $this->removeTheReminders(Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class)));
+        new EraseReminders(Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class)))->execute();
         Relationship::withTrashed()->whereIn('id', $this->recordsOf(Relationship::class))->forceDelete();
 
-        foreach ([Group::class, Contact::class, Entity::class] as $class) {
-            $this->removeTheReminders(Reminder::withTrashed()
+        foreach ([Group::class, Contact::class, Entity::class, Task::class] as $class) {
+            new EraseReminders(Reminder::withTrashed()
                 ->where('remindable_type', new $class()->getMorphClass())
-                ->whereIn('remindable_id', $this->recordsOf($class)));
+                ->whereIn('remindable_id', $this->recordsOf($class)))->execute();
         }
 
         Task::query()->whereIn('id', $this->recordsOf(Task::class))->delete();
@@ -308,17 +306,6 @@ class RollBackAccountImport
         $this->recountLifeEventsOf($participants);
 
         $this->removeFromStorage($files);
-    }
-
-    /** @param Builder<Reminder> $reminders */
-    private function removeTheReminders(Builder $reminders): void
-    {
-        Notification::query()
-            ->where('notifiable_type', ReminderOccurrence::class)
-            ->whereIn('notifiable_id', ReminderOccurrence::query()->whereIn('reminder_id', $reminders->clone()->select('id'))->select('id'))
-            ->delete();
-
-        $reminders->forceDelete();
     }
 
     /** @param Builder<AccountImportItem> $ids */

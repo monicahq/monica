@@ -12,6 +12,7 @@ namespace App\Models;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
+use App\Helpers\VaultPeople;
 use App\Models\Concerns\GoesToTheTrashWithItsOwner;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
@@ -24,9 +25,11 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection as BaseCollection;
 use Override;
 
 /**
@@ -90,6 +93,7 @@ use Override;
  * @property ReminderInactiveReasonEnum|null $inactive_reason
  * @property CarbonImmutable|null $deactivated_at
  * @property int|null $created_by_user_id
+ * @property bool $notifies_assignees
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
@@ -97,11 +101,12 @@ use Override;
  * @property int|null $deleted_with_id
  * @property-read Account $account
  * @property-read Vault $vault
- * @property-read Contact|Entity|Group $remindable
+ * @property-read Contact|Entity|Group|Task $remindable
  * @property-read Field|null $field
  * @property-read FieldValue|null $fieldValue
  * @property-read User|null $createdBy
  * @property-read Collection<int, ReminderOccurrence> $occurrences
+ * @property-read Collection<int, User> $recipients
  */
 #[RouteKey('uuid')]
 #[Fillable([
@@ -125,6 +130,7 @@ use Override;
     'inactive_reason',
     'deactivated_at',
     'created_by_user_id',
+    'notifies_assignees',
 ])]
 class Reminder extends Model
 {
@@ -163,6 +169,7 @@ class Reminder extends Model
      */
     protected $attributes = [
         'schedule_revision' => 1,
+        'notifies_assignees' => false,
     ];
 
     /**
@@ -184,6 +191,7 @@ class Reminder extends Model
             'is_active' => 'boolean',
             'inactive_reason' => ReminderInactiveReasonEnum::class,
             'deactivated_at' => 'datetime',
+            'notifies_assignees' => 'boolean',
         ];
     }
 
@@ -208,8 +216,7 @@ class Reminder extends Model
     }
 
     /**
-     * Get the record the rule is about: a contact, a group, or an entity once
-     * entities have screens.
+     * Get the record the rule is about: a contact, a group, an entity or a task.
      *
      * @return MorphTo<Model, $this>
      */
@@ -265,6 +272,47 @@ class Reminder extends Model
     }
 
     /**
+     * Get the people a reminder about a task names. Whoever the task is assigned to is not among
+     * them, since `notifies_assignees` follows the assignments as they change.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function recipients(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'reminder_recipients')
+            ->withTimestamps()
+            ->orderBy('reminder_recipients.id');
+    }
+
+    /**
+     * Who the reminder reaches right now, each person once. About a task, it is the people it names
+     * and, when it says so, the current assignees, as long as they have access to the vault. About
+     * anything else, it is the person of the account.
+     *
+     * @return BaseCollection<int, User>
+     */
+    public function peopleToNotify(): BaseCollection
+    {
+        $task = $this->remindable;
+
+        if (! $task instanceof Task) {
+            return new BaseCollection([$this->account->user])->filter()->values();
+        }
+
+        $people = $this->recipients()->get();
+
+        if ($this->notifies_assignees) {
+            $people = $people->concat($task->assignees()->get());
+        }
+
+        return $people
+            ->unique('id')
+            ->filter(fn (User $person): bool => app(VaultPeople::class)->includes($this->vault, $person))
+            ->values()
+            ->toBase();
+    }
+
+    /**
      * Scope the query to the rules still producing something.
      *
      * @param  Builder<$this>  $query
@@ -278,6 +326,8 @@ class Reminder extends Model
      * Scope the query to the rules that read no sensitive value. A rule is named after its field and
      * its next date is the value itself, so a rule reading a sensitive value says as much as the value.
      *
+     * A rule about a task somebody may not read names that task, so it is left out as well.
+     *
      * The field of the value is asked as well as the field of the rule, because a rule in the trash is
      * left on the old field when its record moves to another version of the template.
      *
@@ -286,6 +336,9 @@ class Reminder extends Model
     public function scopeWithoutSensitiveValues(Builder $query): void
     {
         $query->whereDoesntHave('field', fn (Builder $field): Builder => $field->withSensitiveValues())
-            ->whereDoesntHave('fieldValue.field', fn (Builder $field): Builder => $field->withSensitiveValues());
+            ->whereDoesntHave('fieldValue.field', fn (Builder $field): Builder => $field->withSensitiveValues())
+            ->whereNot(fn (Builder $rule): Builder => $rule
+                ->where('remindable_type', new Task()->getMorphClass())
+                ->whereIn('remindable_id', Task::query()->where('is_sensitive', true)->select('id')));
     }
 }

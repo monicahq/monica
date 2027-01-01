@@ -37,6 +37,7 @@ use App\Models\TaskAssignment;
 use App\Models\TaskLink;
 use App\Models\TaskRelationship;
 use App\Models\Template;
+use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Generator;
@@ -539,7 +540,7 @@ class WriteAccountExport
     {
         $tasks = Task::query()
             ->where('vault_id', $vault->id)
-            ->with(['assignments', 'links.linkable' => TaskLink::namedRecords(...)])
+            ->with(['assignments', 'links.linkable' => TaskLink::namedRecords(...), 'reminders.recipients'])
             ->lazyById(self::CHUNK);
 
         foreach ($tasks as $task) {
@@ -572,6 +573,21 @@ class WriteAccountExport
                         'record' => $link->linkable?->getAttribute('uuid'),
                         'created_by' => $this->personReference($link->created_by_user_id),
                         'created_at' => $link->created_at->toIso8601ZuluString(),
+                    ])
+                    ->values()
+                    ->all(),
+                'reminders' => $task->reminders
+                    ->map(fn (Reminder $reminder): array => [
+                        'uuid' => $reminder->uuid,
+                        'created_at' => $reminder->created_at->toIso8601ZuluString(),
+                        'name' => $reminder->name,
+                        'starts_on' => $reminder->starts_on?->format('Y-m-d'),
+                        'cadence' => $reminder->cadence->value,
+                        'frequency_interval' => $reminder->frequency_interval,
+                        'time_of_day' => $reminder->time_of_day,
+                        'timezone' => $reminder->timezone,
+                        'recipients' => $reminder->recipients->map(fn (User $person): ?string => $this->personReference($person->id))->all(),
+                        'notifies_assignees' => $reminder->notifies_assignees,
                     ])
                     ->values()
                     ->all(),

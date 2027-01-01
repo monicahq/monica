@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -22,6 +22,7 @@ use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Relationship;
 use App\Models\Reminder;
+use App\Models\Task;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
 
@@ -153,7 +154,7 @@ class TrashItem
             $record instanceof Relationship => [$record->contactA, $record->contactB],
             $record instanceof GroupMember => [$record->contact, $record->group],
             $record instanceof GroupNote, $record instanceof GroupFile => [$record->group],
-            $record instanceof Reminder => [$record->remindable],
+            $record instanceof Reminder && ! $record->remindable instanceof Task => [$record->remindable],
             default => [],
         };
 

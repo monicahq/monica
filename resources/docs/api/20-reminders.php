@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -29,6 +29,9 @@ $reminder = [
         'contact' => ['id' => $contactId, 'name' => 'Pam Beesly'],
         'entity' => null,
         'group' => null,
+        'task' => null,
+        'recipients' => [],
+        'notifies_assignees' => false,
         'cadence' => 'monthly',
         'interval' => 1,
         'time' => '09:00',
@@ -51,6 +54,7 @@ $occurrence = [
         'name' => 'Ask how the art school application went',
         'group' => null,
         'entity' => null,
+        'task' => null,
         'date' => '2026-09-14',
         'scheduled_for' => 1789390800,
         'category' => null,
@@ -105,12 +109,15 @@ $reminderAttributes = [
     ['name' => 'contact.name', 'type' => 'string', 'description' => 'The name of the contact.'],
     ['name' => 'group', 'type' => 'object', 'description' => 'The group the reminder is about, as an object holding id and name. Always null here, since these reminders are about a contact. A reminder about a group is read from the group reminders endpoints.'],
     ['name' => 'entity', 'type' => 'object', 'description' => 'The record the reminder is about, as an object holding id and name. Always null here, since these reminders are about a contact.'],
+    ['name' => 'task', 'type' => 'object', 'description' => 'The task the reminder is about, as an object holding id and name. Always null here, since these reminders are about a contact.', 'opaque' => true],
+    ['name' => 'recipients', 'type' => 'array', 'description' => 'The people a reminder about a task names, each with their id and their name. Always empty here: a reminder about a contact is for you.', 'opaque' => true],
+    ['name' => 'notifies_assignees', 'type' => 'boolean', 'description' => 'Whether a reminder about a task also goes to whoever the task is assigned to. Always false here.'],
     ['name' => 'cadence', 'type' => 'string', 'description' => 'How often it comes back: once, weekly, monthly or yearly.'],
     ['name' => 'interval', 'type' => 'integer', 'description' => 'How many of those between two dates. Every 3 months is monthly with an interval of 3.'],
     ['name' => 'time', 'type' => 'string', 'description' => 'The local hour it is told at, on the day itself.'],
     ['name' => 'timezone', 'type' => 'string', 'description' => 'The time zone that hour is read in, fixed when the reminder was made.'],
     ['name' => 'is_active', 'type' => 'boolean', 'description' => 'Whether it still produces dates. A reminder about an archived contact, or one whose date was cleared, stops and says why.'],
-    ['name' => 'inactive_reason', 'type' => 'string', 'description' => 'Why it stopped: value_cleared, record_archived, record_deleted, field_removed, or contact_deceased when it was suspended as the contact was marked as deceased. Null while it is active.'],
+    ['name' => 'inactive_reason', 'type' => 'string', 'description' => 'Why it stopped: value_cleared, record_archived, record_deleted, field_removed, contact_deceased when it was suspended as the contact was marked as deceased, or task_closed while the task it is about is completed or cancelled. Null while it is active.'],
     ['name' => 'next_date', 'type' => 'string', 'description' => 'The next date it comes due, or null when nothing is ahead of it.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the reminder was made, as a count of seconds since 1970.'],
 ];
@@ -120,12 +127,13 @@ $occurrenceAttributes = [
     ['name' => 'name', 'type' => 'string', 'description' => 'What the reminder says.'],
     ['name' => 'group', 'type' => 'object', 'description' => 'The group the reminder is about, as an object holding id and name. Always null here, since these dates belong to reminders about a contact.'],
     ['name' => 'entity', 'type' => 'object', 'description' => 'The record the reminder is about, as an object holding id and name. Always null here, since these dates belong to reminders about a contact.'],
+    ['name' => 'task', 'type' => 'object', 'description' => 'The task the reminder is about, as an object holding id and name. Always null here, since these dates belong to reminders about a contact.', 'opaque' => true],
     ['name' => 'date', 'type' => 'string', 'description' => "The day it falls on, written as a year, a month and a day, in the reminder's time zone."],
     ['name' => 'scheduled_for', 'type' => 'timestamp', 'description' => 'The instant it is told at, as a count of seconds since 1970.'],
     ['name' => 'category', 'type' => 'string', 'description' => 'Where it stands while it waits for an answer, read against today in your time zone: upcoming before its day, today on its day, overdue from the day after. Null once it is answered or cancelled.'],
     ['name' => 'answer', 'type' => 'string', 'description' => 'What you said about this date: remembered or forgotten. Null while nobody answered. No answer is ever filled in for you, and a notification sent or read never counts as one.'],
     ['name' => 'answered_at', 'type' => 'timestamp', 'description' => 'When the answer was given, as a count of seconds, or null.'],
-    ['name' => 'cancelled_reason', 'type' => 'string', 'description' => 'Why the date will not be asked about any more: rule_deleted, record_archived, record_deleted, field_removed, value_cleared, source_changed or rule_changed. Null otherwise. A cancelled date is never counted as forgotten.'],
+    ['name' => 'cancelled_reason', 'type' => 'string', 'description' => 'Why the date will not be asked about any more: rule_deleted, record_archived, record_deleted, field_removed, value_cleared, source_changed, rule_changed or task_closed. Null otherwise. A cancelled date is never counted as forgotten.'],
 ];
 
 return [
@@ -325,6 +333,9 @@ return [
                 'contact' => [...$field, 'description' => 'The contact the reminder is about, or null for a reminder about anything else.'],
                 'entity' => [...$field, 'description' => "The record the reminder is about, as an object holding id and name, or null for a reminder about anything else. Its links.self is null: such a reminder is changed through the record's update."],
                 'group' => [...$field, 'description' => 'The group the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
+                'task' => [...$field, 'description' => 'The task the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
+                'recipients' => [...$field, 'description' => 'The people a reminder about a task names, each with their id and their name. Empty for any other reminder, which is for you.'],
+                'notifies_assignees' => [...$field, 'description' => 'Whether a reminder about a task also goes to whoever the task is assigned to. False for any other reminder.'],
                 'field' => [...$field, 'description' => 'The date the reminder reads, as an object holding key and label. Null for a manual reminder, and always null for a group.'],
                 default => $field,
             }, $reminderAttributes)),
@@ -333,11 +344,11 @@ return [
             'method' => 'GET',
             'path' => '/vaults/{vault}/reminders',
             'examplePath' => '/vaults/'.$vaultSlug.'/reminders',
-            'description' => 'List every reminder of a vault about a contact, a record or a group, whatever its date: the ones still producing dates, the ones that stopped, and the ones whose next date is far off.',
+            'description' => 'List every reminder of a vault about a contact, a record, a group or a task, whatever its date: the ones still producing dates, the ones that stopped, and the ones whose next date is far off.',
             'body' => [
-                'Each reminder names who or what it is about: contact holds the contact, entity the record, group the group, and the other two are null. The reminders are listed in the order they were made.',
+                'Each reminder names who or what it is about: contact holds the contact, entity the record, group the group, task the task, and the other three are null. The reminders are listed in the order they were made.',
                 'Deleted reminders are left out. While groups are not available to your account, the reminders about a group are left out too.',
-                'A reminder reading a date held in a sensitive field is left out, unless the key holds the sensitive-fields scope.',
+                'A reminder reading a date held in a sensitive field, or about a task created from such a date, is left out, unless the key holds the sensitive-fields scope.',
                 "This lists the reminders themselves. The dates they produce, and what was answered for each, are read from the vault's dates endpoint.",
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
@@ -345,7 +356,7 @@ return [
                 ['name' => 'vault', 'type' => 'string', 'required' => true, 'description' => 'The vault, named either by the readable name it reports as slug or by its id. A vault of another account answers 404.'],
             ],
             'queryParams' => [
-                ['name' => 'about', 'type' => 'string', 'required' => false, 'description' => 'contact keeps the reminders about a contact, entity the reminders about a record, group the reminders about a group. Left out, all three are listed. Anything else answers 422.', 'example' => 'contact'],
+                ['name' => 'about', 'type' => 'string', 'required' => false, 'description' => 'contact keeps the reminders about a contact, entity the reminders about a record, group the reminders about a group, task the reminders about a task. Left out, all four are listed. Anything else answers 422.', 'example' => 'contact'],
                 ...$pageParams,
             ],
             'returns' => 'A page of reminder objects, and how many there are in all. A vault of another account answers 404.',
@@ -361,10 +372,11 @@ return [
                     ...array_map(fn (array $field): array => match ($field['name']) {
                         'group' => [...$field, 'description' => 'The group the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
                         'entity' => [...$field, 'description' => 'The record the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
+                        'task' => [...$field, 'description' => 'The task the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
                         default => $field,
                     }, $occurrenceAttributes),
                     ['name' => 'subject', 'type' => 'object', 'description' => 'Who or what the date is about, or null once that record is gone.'],
-                    ['name' => 'subject.type', 'type' => 'string', 'description' => 'contact, group or entity, an entity being a record of a type you invented.'],
+                    ['name' => 'subject.type', 'type' => 'string', 'description' => 'contact, group, task or entity, an entity being a record of a type you invented.'],
                     ['name' => 'subject.id', 'type' => 'uuid', 'description' => 'Its id.'],
                     ['name' => 'subject.name', 'type' => 'string', 'description' => 'Its name.'],
                     ['name' => 'age', 'type' => 'integer', 'description' => 'For a birthday, the age reached on that day. Null when the year of birth is unknown, and for any other date.'],
@@ -378,7 +390,7 @@ return [
             'method' => 'GET',
             'path' => '/vaults/{vault}/reminder-occurrences',
             'examplePath' => '/vaults/'.$vaultSlug.'/reminder-occurrences',
-            'description' => 'List the dates of a whole vault, for every contact, group and record in it: what is overdue, what falls today and what comes next. The same dates as the vault dashboard.',
+            'description' => 'List the dates of a whole vault, for every contact, group, record and task in it: what is overdue, what falls today and what comes next. The same dates as the vault dashboard.',
             'body' => [
                 'Without a category, the dates overdue, today and upcoming are listed together, earliest first, as the vault dashboard lists them. This differs from the dates of one contact, which list every date newest first.',
                 'upcoming lists the next date of each active reminder up to days ahead. A date too far off to have been generated yet comes back with a null id, and cannot be answered.',

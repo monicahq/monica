@@ -1,6 +1,6 @@
 {{-- One reminder on the list, drawn as an envelope: when it fires, who it is about, and what it says. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -39,6 +39,14 @@
       <span class="flex min-w-0 items-center gap-2">
         @if ($row->recordName() === null)
           <span class="text-base font-semibold text-muted">{{ __('A deleted contact') }}</span>
+        @elseif ($row->isAboutATask())
+          <x-icon name="tasks" :size="18" class="shrink-0 text-muted" />
+
+          <span class="truncate text-base font-semibold text-ink">{{ $row->recordName() }}</span>
+
+          @if ($isLink)
+            <x-icon name="chevron-right" :size="14" :stroke-width="1.6" class="shrink-0 text-muted" />
+          @endif
         @elseif ($isLink)
           <x-contact-avatar :name="$row->recordName()" :url="$row->avatarUrl()" :size="24" />
 

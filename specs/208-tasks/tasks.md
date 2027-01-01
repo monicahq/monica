@@ -99,20 +99,20 @@ description: "Task list for tasks"
 
 **Independent Test**: `php artisan test --filter='Reminder|DeliverDueNotifications|Notification'` passes; a task completed between two reminders, then reopened, sends only what is still ahead.
 
-- [ ] T050 [US3] Create data-model.md `reminder_recipients` and `reminders.notifies_assignees`, and add `TaskClosed` to both reason enums, reversible, in database/migrations/ and app/Enums/
-- [ ] T051 [US3] Accept a task as the record of a reminder, and refuse one on a closed task, in app/Models/Reminder.php, app/Models/Task.php, app/Actions/CreateManualReminder.php and tests/Unit/Actions/CreateManualReminderTest.php
-- [ ] T052 [P] [US3] Use the three log cases of a task's reminder (research R9) in app/Enums/UserActionEnum.php, app/Actions/CreateManualReminder.php, UpdateReminder.php, DestroyReminder.php, RestoreReminder.php and their tests
-- [ ] T053 [US3] Test and silence on completion and cancellation, revive on reopening, and keep a restored reminder silent while its task is closed (research R8), in app/Actions/CompleteTask.php, CancelTask.php, ReopenTask.php, DeactivateReminders.php, ReactivateReminders.php, RestoreReminder.php and their tests
-- [ ] T054 [US3] Test and notify each recipient, the author by default, people and current assignees once each, in app/Actions/NotifyReminderOccurrence.php and tests/Unit/Actions/NotifyReminderOccurrenceTest.php
-- [ ] T055 [US3] Test and check again, when sending, that the task is pending and the recipient still has access and is still named or assigned, in app/Models/ReminderOccurrence.php, app/Actions/DeliverNotifications.php and their tests
-- [ ] T056 [US3] Extract `EraseReminders` from `DestroyTrashItem` and `RollBackAccountImport` with no change in behaviour, then call it from `DestroyTask`, in app/Actions/ and their tests
-- [ ] T057 [US3] Test and create `TaskReminderController` and `TaskReminderOccurrenceAnswerController`, with their routes, in app/Http/Controllers/Api/Tasks/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
-- [ ] T058 [US3] Add `task`, `recipients`, `notifies_assignees` and `about=task` in app/Http/Resources/ReminderResource.php, ReminderOccurrenceResource.php, app/Http/Controllers/Api/VaultReminderController.php, VaultReminderOccurrenceController.php and their tests
-- [ ] T059 [US3] Create and register the five reminder tools of a task in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
-- [ ] T060 [US3] List every reader with `rg remindable app resources`, then test and name a task without a link in each (research R12), in app/ViewModels/Vaults/, resources/views/app/vaults/reminders/, app/Helpers/TrashItem.php and VaultTrash.php
-- [ ] T061 [P] [US3] Test a task's reminder in the CalDAV list of deadlines, and no task elsewhere, in tests/Unit/Http/Dav/
-- [ ] T062 [US3] Abandon the person's unsent notifications and remove them from recipients in app/Actions/RemovePersonFromVaultTasks.php and its test
-- [ ] T063 [US3] Carry a task's reminders inside the task, recipients included, both ways, in app/Actions/WriteAccountExport.php, ReadMonicaFile.php, WritesMonicaItems.php and tests/Unit/Actions/AccountTransferRoundTripTest.php
+- [X] T050 [US3] Create data-model.md `reminder_recipients` and `reminders.notifies_assignees`, and add `TaskClosed` to both reason enums, reversible, in database/migrations/ and app/Enums/
+- [X] T051 [US3] Accept a task as the record of a reminder, and refuse one on a closed task, in app/Models/Reminder.php, app/Models/Task.php, app/Actions/CreateManualReminder.php and tests/Unit/Actions/CreateManualReminderTest.php
+- [X] T052 [P] [US3] Use the three log cases of a task's reminder (research R9) in app/Enums/UserActionEnum.php, app/Actions/CreateManualReminder.php, UpdateReminder.php, DestroyReminder.php, RestoreReminder.php and their tests
+- [X] T053 [US3] Test and silence on completion and cancellation, revive on reopening, and keep a restored reminder silent while its task is closed (research R8), in app/Actions/CompleteTask.php, CancelTask.php, ReopenTask.php, DeactivateReminders.php, ReactivateReminders.php, RestoreReminder.php and their tests
+- [X] T054 [US3] Test and notify each recipient, the author by default, people and current assignees once each, in app/Actions/NotifyReminderOccurrence.php and tests/Unit/Actions/NotifyReminderOccurrenceTest.php
+- [X] T055 [US3] Test and check again, when sending, that the task is pending and the recipient still has access and is still named or assigned, in app/Models/ReminderOccurrence.php, app/Actions/DeliverNotifications.php and their tests
+- [X] T056 [US3] Extract `EraseReminders` from `DestroyTrashItem` and `RollBackAccountImport` with no change in behaviour, then call it from `DestroyTask`, in app/Actions/ and their tests
+- [X] T057 [US3] Test and create `TaskReminderController` and `TaskReminderOccurrenceAnswerController`, with their routes, in app/Http/Controllers/Api/Tasks/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
+- [X] T058 [US3] Add `task`, `recipients`, `notifies_assignees` and `about=task` in app/Http/Resources/ReminderResource.php, ReminderOccurrenceResource.php, app/Http/Controllers/Api/VaultReminderController.php, VaultReminderOccurrenceController.php and their tests
+- [X] T059 [US3] Create and register the five reminder tools of a task in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
+- [X] T060 [US3] List every reader with `rg remindable app resources`, then test and name a task without a link in each (research R12), in app/ViewModels/Vaults/, resources/views/app/vaults/reminders/, app/Helpers/TrashItem.php and VaultTrash.php
+- [X] T061 [P] [US3] Test a task's reminder in the CalDAV list of deadlines, and no task elsewhere, in tests/Unit/Http/Dav/
+- [X] T062 [US3] Abandon the person's unsent notifications and remove them from recipients in app/Actions/RemovePersonFromVaultTasks.php and its test
+- [X] T063 [US3] Carry a task's reminders inside the task, recipients included, both ways, in app/Actions/WriteAccountExport.php, ReadMonicaFile.php, WritesMonicaItems.php and tests/Unit/Actions/AccountTransferRoundTripTest.php
 
 ## Phase 9: User Story 4, let a reminder create the task (P2)
 

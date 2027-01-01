@@ -13,6 +13,9 @@ use App\Actions\CancelTask;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\LifeEvent;
+use App\Models\Notification;
+use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
@@ -94,5 +97,23 @@ final class CancelTaskTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new CancelTask(user: User::factory()->create(), task: Task::factory()->create())->execute();
+    }
+
+    #[Test]
+    public function a_notification_already_waiting_is_abandoned(): void
+    {
+        Queue::fake();
+
+        $angela = User::factory()->create();
+        $task = Task::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+        $reminder = Reminder::factory()->manual($task, '2027-01-01')->create();
+        $occurrence = ReminderOccurrence::factory()->today()->create(['reminder_id' => $reminder->id]);
+        $waiting = Notification::factory()->create(['account_id' => $angela->account_id, 'user_id' => $angela->id, 'notifiable_id' => $occurrence->id]);
+
+        new CancelTask(user: $angela, task: $task)->execute();
+
+        $this->assertFalse($reminder->refresh()->is_active);
+        $this->assertSame('task_closed', $occurrence->refresh()->cancelled_reason?->value);
+        $this->assertNotNull($waiting->refresh()->failed_at);
     }
 }

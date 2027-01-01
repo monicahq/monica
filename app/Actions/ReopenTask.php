@@ -9,16 +9,19 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\TaskStatusEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Bring a completed or cancelled task back to pending, forgetting who closed it and when.
+ * Bring a completed or cancelled task back to pending, forgetting who closed it and when. Its
+ * reminders start again with their later dates, the missed ones staying missed.
  */
 class ReopenTask
 {
@@ -30,7 +33,13 @@ class ReopenTask
     public function execute(): Task
     {
         $this->validate();
-        $this->reopen();
+
+        DB::transaction(function (): void {
+            $this->reopen();
+
+            new ReactivateReminders(user: $this->user, subject: $this->task, reason: ReminderInactiveReasonEnum::TaskClosed, writesToLog: false)->execute();
+        });
+
         $this->log();
 
         return $this->task;

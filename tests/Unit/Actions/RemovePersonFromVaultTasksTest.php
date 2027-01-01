@@ -13,6 +13,9 @@ use App\Actions\RemovePersonFromVaultTasks;
 use App\Enums\UserActionEnum;
 use App\Helpers\VaultPeople;
 use App\Jobs\LogUserAction;
+use App\Models\Notification;
+use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\Task;
 use App\Models\TaskAssignment;
 use App\Models\User;
@@ -66,5 +69,36 @@ final class RemovePersonFromVaultTasksTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new RemovePersonFromVaultTasks(user: User::factory()->create(), vault: Vault::factory()->create(), person: User::factory()->create())->execute();
+    }
+
+    #[Test]
+    public function they_receive_nothing_more_about_the_tasks_of_that_vault(): void
+    {
+        Queue::fake();
+
+        $phyllis = User::factory()->create();
+        $bob = User::factory()->create();
+        $notify = function (Vault $vault) use ($phyllis, $bob): array {
+            $reminder = Reminder::factory()->manual(Task::factory()->create(['vault_id' => $vault->id]), '2027-01-01')->create();
+            $reminder->recipients()->attach([$phyllis->id, $bob->id]);
+            $occurrence = ReminderOccurrence::factory()->today()->create(['reminder_id' => $reminder->id]);
+
+            return [$reminder, ...array_map(fn (User $person): Notification => Notification::factory()->create([
+                'account_id' => $vault->account_id,
+                'user_id' => $person->id,
+                'notifiable_id' => $occurrence->id,
+            ]), [$phyllis, $bob])];
+        };
+        $vault = Vault::factory()->create(['account_id' => $phyllis->account_id]);
+        [$reminder, $kept, $dropped] = $notify($vault);
+        [$elsewhere, , $alsoKept] = $notify(Vault::factory()->create(['account_id' => $phyllis->account_id]));
+
+        new RemovePersonFromVaultTasks(user: $phyllis, vault: $vault, person: $bob)->execute();
+
+        $this->assertSame([$phyllis->id], $reminder->recipients()->pluck('users.id')->all());
+        $this->assertSame(2, $elsewhere->recipients()->count());
+        $this->assertNotNull($dropped->refresh()->failed_at);
+        $this->assertNull($kept->refresh()->failed_at);
+        $this->assertNull($alsoKept->refresh()->failed_at);
     }
 }

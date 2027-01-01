@@ -13,6 +13,10 @@ use App\Actions\DestroyTask;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
+use App\Models\IntegrationCall;
+use App\Models\Notification;
+use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\Task;
 use App\Models\TaskAssignment;
 use App\Models\TaskLink;
@@ -65,5 +69,32 @@ final class DestroyTaskTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new DestroyTask(user: User::factory()->create(), task: Task::factory()->create())->execute();
+    }
+
+    #[Test]
+    public function its_reminders_go_with_it_even_from_the_trash(): void
+    {
+        Queue::fake();
+
+        $angela = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $angela->account_id]);
+        $task = Task::factory()->create(['vault_id' => $vault->id]);
+        $reminder = Reminder::factory()->manual($task, '2027-12-01')->create();
+        $trashed = Reminder::factory()->manual($task, '2027-12-02')->create(['deleted_at' => now()]);
+        $other = Reminder::factory()->manual(Task::factory()->create(['vault_id' => $vault->id]), '2027-12-01')->create();
+        $notification = Notification::factory()->sent()->create([
+            'account_id' => $angela->account_id,
+            'user_id' => $angela->id,
+            'notifiable_id' => ReminderOccurrence::factory()->create(['reminder_id' => $reminder->id])->id,
+        ]);
+        $call = IntegrationCall::factory()->create(['subject_type' => $reminder->getMorphClass(), 'subject_id' => $reminder->id, 'subject_label' => 'Order the cake']);
+
+        new DestroyTask(user: $angela, task: $task)->execute();
+
+        $this->assertModelMissing($reminder);
+        $this->assertModelMissing($trashed);
+        $this->assertModelMissing($notification);
+        $this->assertModelExists($other);
+        $this->assertNull($call->refresh()->subject_label);
     }
 }

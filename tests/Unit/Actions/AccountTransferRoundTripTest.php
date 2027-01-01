@@ -406,6 +406,11 @@ final class AccountTransferRoundTripTest extends TestCase
             TaskLink::factory()->create(['task_id' => $venue->id, 'linkable_type' => $record->getMorphClass(), 'linkable_id' => $record->id, 'created_by_user_id' => $this->michael->id]);
         }
 
+        $nextMonth = CarbonImmutable::now()->addMonth()->toDateString();
+        Reminder::factory()->manual($venue, '2026-03-02')->create(['name' => 'Call them again', 'cadence' => ReminderCadenceEnum::Weekly, 'frequency_interval' => 2, 'notifies_assignees' => true]);
+        Reminder::factory()->manual($venue, $nextMonth)->once()->create(['name' => 'Confirm the room'])->recipients()->attach($this->michael);
+        Reminder::factory()->manual($trophies, '2026-03-02')->once()->inactive(ReminderInactiveReasonEnum::TaskClosed)->create(['name' => 'Check the spelling'])->recipients()->attach($this->michael);
+
         $import = $this->importedByPam();
 
         $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
@@ -443,6 +448,23 @@ final class AccountTransferRoundTripTest extends TestCase
 
         $this->assertSame(1, TaskRelationship::query()->whereHas('task', fn ($query) => $query->where('vault_id', $import->vault_id))->count());
         $this->assertSame(['task_relationship' => AccountImportReasonEnum::TaskLoop->value], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
+    }
+
+    #[Test]
+    public function it_reports_the_reminders_of_a_task_that_change_or_stay_behind(): void
+    {
+        $task = Task::factory()->create(['vault_id' => $this->dunderMifflin->id]);
+        Reminder::factory()->manual($task, '2026-03-02')->once()->create();
+        Reminder::factory()->manual($task, CarbonImmutable::now()->addMonth()->toDateString())->once()->create()->recipients()->attach(User::factory()->create());
+
+        $import = $this->importedByPam();
+
+        $this->assertSame(
+            [AccountImportReasonEnum::OneTimeReminderInThePast->value, AccountImportReasonEnum::PartlyWritten->value],
+            $import->items()->where('kind', 'task_reminder')->orderBy('position')->pluck('reason')->all(),
+        );
+        $copy = Task::query()->where('vault_id', $import->vault_id)->sole();
+        $this->assertSame([$import->user_id], $copy->reminders()->sole()->recipients()->pluck('users.id')->all());
     }
 
     private function remindOnceInNewYork(Contact|Group $record, string $startsOn): void
@@ -630,6 +652,18 @@ final class AccountTransferRoundTripTest extends TestCase
                         $this->isOwnerOf($vault, $link->created_by_user_id),
                         $link->created_at->format('Y-m-d H:i:s'),
                     ])->sort()->values()->all(),
+                    $task->reminders->map(fn (Reminder $reminder): array => [
+                        $reminder->name,
+                        $reminder->starts_on?->format('Y-m-d'),
+                        $reminder->cadence->value,
+                        $reminder->frequency_interval,
+                        $reminder->time_of_day,
+                        $reminder->timezone,
+                        $reminder->is_active,
+                        $reminder->inactive_reason?->value,
+                        $reminder->notifies_assignees,
+                        $reminder->recipients->map(fn (User $person): ?bool => $this->isOwnerOf($vault, $person->id))->all(),
+                    ])->all(),
                     $task->outgoingRelationships->map(fn (TaskRelationship $relationship): array => [
                         $relationship->type->value,
                         $relationship->relatedTask->title,

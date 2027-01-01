@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,6 +16,7 @@ use App\Models\Contact;
 use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Override;
 
@@ -50,7 +51,7 @@ class ReminderFactory extends Factory
         ];
     }
 
-    public function manual(Contact|Group $record, string $startsOn): static
+    public function manual(Contact|Group|Task $record, string $startsOn): static
     {
         return $this->state(fn (array $attributes): array => [
             'field_value_id' => null,

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -24,14 +24,11 @@ use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\GroupNote;
-use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
-use App\Models\Notification;
 use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\Reminder;
-use App\Models\ReminderOccurrence;
 use App\Models\ShareLink;
 use App\Models\StructureVersion;
 use App\Models\User;
@@ -113,7 +110,7 @@ class DestroyTrashItem
             $record instanceof Group => $this->eraseGroup($record),
             $record instanceof LifeEvent => $this->eraseLifeEvent($record),
             $record instanceof GroupFile => $this->eraseAttachment($record),
-            $record instanceof Reminder => $this->eraseReminder($record),
+            $record instanceof Reminder => new EraseReminders(Reminder::withTrashed()->whereKey($record->id))->execute(),
             default => $record->forceDelete(),
         };
     }
@@ -190,33 +187,9 @@ class DestroyTrashItem
 
     private function eraseTheReminders(string $remindableType, int $remindableId): void
     {
-        $reminders = Reminder::withTrashed()->where('remindable_type', $remindableType)->where('remindable_id', $remindableId);
-
-        IntegrationCall::query()
-            ->where('subject_type', new Reminder()->getMorphClass())
-            ->whereIn('subject_id', $reminders->clone()->select('id'))
-            ->whereNotNull('subject_label')
-            ->update(['subject_label' => null]);
-
-        $this->eraseTheNotificationsOf($reminders->clone());
-
-        $reminders->forceDelete();
-    }
-
-    private function eraseReminder(Reminder $reminder): void
-    {
-        $this->eraseTheNotificationsOf(Reminder::withTrashed()->whereKey($reminder->id));
-
-        $reminder->forceDelete();
-    }
-
-    /** @param Builder<Reminder> $reminders */
-    private function eraseTheNotificationsOf(Builder $reminders): void
-    {
-        Notification::query()
-            ->where('notifiable_type', ReminderOccurrence::class)
-            ->whereIn('notifiable_id', ReminderOccurrence::query()->whereIn('reminder_id', $reminders->select('id'))->select('id'))
-            ->delete();
+        new EraseReminders(
+            Reminder::withTrashed()->where('remindable_type', $remindableType)->where('remindable_id', $remindableId),
+        )->execute();
     }
 
     private function eraseLifeEvent(LifeEvent $lifeEvent): void

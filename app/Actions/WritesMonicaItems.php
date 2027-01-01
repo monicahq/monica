@@ -89,6 +89,7 @@ trait WritesMonicaItems
             'group' => $this->writeAMonicaGroup(),
             'task' => $this->writeAMonicaTask(),
             'task_link' => $this->writeATaskLink(),
+            'task_reminder' => $this->writeATaskReminder(),
             'task_relationship' => $this->writeATaskRelationship(),
             'me' => null,
             'archive' => $this->archive(),
@@ -849,6 +850,50 @@ trait WritesMonicaItems
             ['task_id' => $taskId, 'linkable_type' => $kind->morphClass(), 'linkable_id' => $recordId],
             ['created_by_user_id' => $this->ownerIdFrom($this->payload('created_by'))],
         );
+    }
+
+    /** A reminder that was only for people who do not come over goes to whoever imports it. */
+    private function writeATaskReminder(): void
+    {
+        $task = Task::query()->find($this->recordIdOf('task', $this->payload('task')));
+
+        if ($task === null) {
+            $this->leaveOut(AccountImportReasonEnum::RecordNotImported);
+
+            return;
+        }
+
+        $cadence = ReminderCadenceEnum::tryFrom((string) $this->payload('cadence')) ?? ReminderCadenceEnum::Once;
+        $timezone = $this->text($this->payload('timezone'));
+        $startsOn = CarbonImmutable::parse((string) $this->payload('starts_on'))->toDateString();
+        $isClosed = $task->status !== TaskStatusEnum::Pending;
+
+        if (! $isClosed && $cadence === ReminderCadenceEnum::Once && $startsOn < CarbonImmutable::today($timezone ?? $this->user->timezone)->toDateString()) {
+            $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
+
+            return;
+        }
+
+        $recipients = collect((array) $this->payload('recipients', []));
+
+        $this->record = new CreateManualReminder(
+            user: $this->user,
+            record: $task,
+            name: $this->shortText($this->payload('name')) ?? __('Reminder'),
+            startsOn: $startsOn,
+            cadence: $cadence,
+            timeOfDay: $this->text($this->payload('time_of_day')) ?? Reminder::DEFAULT_TIME,
+            frequencyInterval: max(1, min(Reminder::MAXIMUM_INTERVAL, (int) $this->payload('frequency_interval', 1))),
+            timezone: $timezone,
+            allowPastStart: $cadence->recurs() || $isClosed,
+            inactiveReason: $isClosed ? ReminderInactiveReasonEnum::TaskClosed : null,
+            recipients: $recipients->contains('owner') ? [$this->user->id] : null,
+            notifiesAssignees: $this->payload('notifies_assignees') === true,
+        )->execute();
+
+        if ($recipients->contains(fn (mixed $person): bool => $person !== 'owner')) {
+            $this->reason = AccountImportReasonEnum::PartlyWritten;
+        }
     }
 
     private function writeATaskRelationship(): void

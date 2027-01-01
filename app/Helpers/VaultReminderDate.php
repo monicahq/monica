@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -13,6 +13,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Group;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use Carbon\CarbonImmutable;
 
 /**
@@ -23,7 +24,7 @@ class VaultReminderDate
 {
     public function __construct(
         public readonly ?ReminderOccurrence $occurrence,
-        public readonly Contact|Group|Entity|null $subject,
+        public readonly Contact|Group|Entity|Task|null $subject,
         public readonly CarbonImmutable $date,
         public readonly ?int $age,
     ) {}

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -17,6 +17,7 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -160,6 +161,22 @@ final class VaultReminderOccurrenceControllerTest extends TestCase
         Sanctum::actingAs(User::factory()->create());
 
         $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminder-occurrences")->assertNotFound();
+    }
+
+    #[Test]
+    public function it_names_a_task_and_says_where_to_answer(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $task = Task::factory()->create(['vault_id' => $vault->id, 'title' => 'Renew the passports']);
+        $occurrence = ReminderOccurrence::factory()->today()->create(['reminder_id' => Reminder::factory()->manual($task, '2027-01-01')->create()->id]);
+
+        Sanctum::actingAs($user, ['*']);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminder-occurrences")
+            ->assertOk()
+            ->assertJsonPath('data.0.attributes.subject', ['type' => 'task', 'id' => $task->uuid, 'name' => 'Renew the passports'])
+            ->assertJsonPath('data.0.links.answer', route('api.v1.tasks.reminderOccurrences.answer.update', [$vault, $task, $occurrence->uuid]));
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact} */

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,6 +14,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Group;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -43,6 +44,10 @@ class ReminderOccurrenceResource extends JsonResource
                     'id' => $record->uuid,
                     'name' => $record->name,
                 ] : null,
+                'task' => $record instanceof Task ? [
+                    'id' => $record->uuid,
+                    'name' => $record->name,
+                ] : null,
                 'date' => $this->local_date->format('Y-m-d'),
                 'scheduled_for' => $this->scheduled_for->timestamp,
                 'category' => $this->resource->isActive()
@@ -57,6 +62,7 @@ class ReminderOccurrenceResource extends JsonResource
                     $rule === null, $rule->deleted_at !== null => null,
                     $record instanceof Contact => route('api.v1.contacts.reminders.show', [$this->vault, $record, $rule]),
                     $record instanceof Group => route('api.v1.groups.reminders.show', [$this->vault, $record->uuid, $rule]),
+                    $record instanceof Task => route('api.v1.tasks.reminders.show', [$this->vault, $record, $rule]),
                     default => null,
                 },
             ],

@@ -72,6 +72,11 @@ class ReadMonicaFile
 
     private const array TASK_LINK_KEYS = ['kind', 'record', 'created_by', 'created_at'];
 
+    private const array TASK_REMINDER_KEYS = [
+        'created_at', 'name', 'starts_on', 'cadence', 'frequency_interval', 'time_of_day', 'timezone', 'recipients',
+        'notifies_assignees',
+    ];
+
     private const array TASK_RELATIONSHIP_KEYS = ['created_at', 'type', 'task', 'related_task', 'created_by'];
 
     private const array RELATIONSHIP_TYPE_KEYS = ['category', 'name', 'role_a', 'role_b', 'is_symmetric'];
@@ -325,6 +330,13 @@ class ReadMonicaFile
                 'task' => $uuid,
                 'name' => $title,
             ], name: $title);
+        }
+
+        foreach (is_array($task['reminders'] ?? null) ? $task['reminders'] : [] as $reminder) {
+            $reminder = is_array($reminder) ? $reminder : [];
+
+            $this->count('task_reminders');
+            $this->add('task_reminder', $reminder['uuid'] ?? null, [...Arr::only($reminder, self::TASK_REMINDER_KEYS), 'task' => $uuid]);
         }
     }
 
