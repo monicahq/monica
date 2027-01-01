@@ -99,7 +99,7 @@
     ":count hour|:count hours": ":count గంట|:count గంటలు",
     ":count in another currency left out|:count in other currencies left out": "వేరే కరెన్సీలో ఉన్న :count విలువను లెక్కలోకి తీసుకోలేదు|వేరే కరెన్సీల్లో ఉన్న :count విలువలను లెక్కలోకి తీసుకోలేదు",
     ":count installation|:count installations": ":count ఇన్‌స్టాలేషన్|:count ఇన్‌స్టాలేషన్‌లు",
-    ":count issue|:count issues": ":count సంచిక|:count సంచికలు",
+    ":count issue|:count issues": ":count ఇష్యూ|:count ఇష్యూలు",
     ":count item came over.|:count items came over.": ":count అంశం బదిలీ అయింది.|:count అంశాలు బదిలీ అయ్యాయి.",
     ":count item did not come over, and the report says why.|:count items did not come over, and the report says why.": ":count అంశం బదిలీ కాలేదు, ఎందుకో నివేదిక చెబుతుంది.|:count అంశాలు బదిలీ కాలేదు, ఎందుకో నివేదిక చెబుతుంది.",
     ":count item in the trash|:count items in the trash": "ట్రాష్‌లో :count అంశం|ట్రాష్‌లో :count అంశాలు",
