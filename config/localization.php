@@ -340,6 +340,21 @@ return [
                 'phonetic_scripts' => ['Hira', 'Kana'],
             ],
         ],
+        'ka_GE' => [
+            'label' => 'ქართული',
+            'region' => 'საქართველო',
+            'currency' => 'gel',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(#f00, #f00) 20.31% 12.03% / 4% 21% no-repeat, linear-gradient(#f00, #f00) 16.86% 18.09% / 14% 6% no-repeat, linear-gradient(#f00, #f00) 20.31% 87.97% / 4% 21% no-repeat, linear-gradient(#f00, #f00) 16.86% 81.91% / 14% 6% no-repeat, linear-gradient(#f00, #f00) 79.69% 12.03% / 4% 21% no-repeat, linear-gradient(#f00, #f00) 83.14% 18.09% / 14% 6% no-repeat, linear-gradient(#f00, #f00) 79.69% 87.97% / 4% 21% no-repeat, linear-gradient(#f00, #f00) 83.14% 81.91% / 14% 6% no-repeat, linear-gradient(to right, transparent 43%, #f00 43% 57%, transparent 57%), linear-gradient(to bottom, transparent 40%, #f00 40% 60%, transparent 60%), #fff',
+            'typography' => [
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '“',
+                ],
+                'forbidden_words' => ['შენ', 'შენი', 'შენს', 'შენმა', 'შენით', 'შენთვის', 'შენგან', 'შენთან', 'შენზე', 'შენში'],
+            ],
+        ],
         'ko_KR' => [
             'label' => '한국어',
             'region' => '대한민국',

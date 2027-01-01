@@ -62,6 +62,20 @@ final class AppServiceProviderTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_georgian_month_without_a_day_in_the_nominative(): void
+    {
+        app()->setLocale('ka_GE');
+        app()->setLocale('fr_FR');
+        app()->setLocale('ka_GE');
+
+        $date = CarbonImmutable::create(2027, 3, 21);
+
+        $this->assertSame('მარტი 2027', $date->translatedFormat('F Y'));
+        $this->assertSame('მარტი 2027', $date->locale('ka_GE')->translatedFormat('F Y'));
+        $this->assertSame('21 მარტი 2027', $date->translatedFormat('j F Y'));
+    }
+
+    #[Test]
     public function it_purges_a_flag_no_longer_declared_and_keeps_the_declared_ones(): void
     {
         Feature::discover('Tests\Fixtures\Features', base_path('tests/Fixtures/Features'));

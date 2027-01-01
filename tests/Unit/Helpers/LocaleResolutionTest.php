@@ -148,6 +148,8 @@ final class LocaleResolutionTest extends TestCase
             'ukrainian with no region' => ['uk', 'uk_UA'],
             'hebrew, named' => ['he-IL', 'he_IL'],
             'hebrew with no region' => ['he', 'he_IL'],
+            'georgian, named' => ['ka-GE', 'ka_GE'],
+            'georgian with no region' => ['ka', 'ka_GE'],
             'american english, named' => ['en-US', 'en_US'],
             'british english, named' => ['en-GB', 'en'],
             'english of a region not shipped, which one locale answers for' => ['en-AU', 'en'],
