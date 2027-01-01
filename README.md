@@ -78,7 +78,7 @@ Here are some of the things you can do to help.
 
 ### Contribute as a developer
 
-- [The developer setup guide](docs/DEVELOPER_SETUP.md) gives every command to run to get Monica working on your machine, and to check a change before you send it.
+- [The developer setup guide](docs/contributing/developer-setup.md) gives every command to run to get Monica working on your machine, and to check a change before you send it.
 
 ## Product strategy
 

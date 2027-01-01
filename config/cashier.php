@@ -61,7 +61,7 @@ return [
          * the tab is charged and left on the free offer, and without `invoice.paid` no renewal is
          * ever recorded. `cashier:webhook` would create an endpoint that looks right and opens
          * nothing. It is invisible in development, where `stripe listen` forwards everything.
-         * docs/STRIPE.md says what each event is for.
+         * docs/operations/stripe.md says what each event is for.
          */
         'events' => [
             ...WebhookCommand::DEFAULT_EVENTS,

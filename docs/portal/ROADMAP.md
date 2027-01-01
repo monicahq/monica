@@ -77,7 +77,7 @@ value (`Remember me for :count days`, the magic link email).
   `app/Console/Commands`, `config/{monica,localization,services,passkeys,turnstile}.php`, `.env.example`,
   `database/seeders`, `lang/en.json`, `resources/views/app/**`, `resources/views/shared/**`.
 - Existing documentation: `resources/docs/api/*.php`, `app/ViewModels/Docs/*`, `resources/views/app/docs/**`,
-  `docs/FEATURES.md`, `docs/STRIPE.md`, `README.md`, `specs/*` (intent only).
+  `docs/operations/stripe.md`, `README.md`, `specs/*` (intent only).
 - Operations: `Dockerfile`, `compose.yaml`, `docker-entrypoint.sh`, `.env.docker`, `composer.json` scripts,
   `.github/workflows/*`.
 
@@ -180,7 +180,7 @@ P2 later.
 | Logs and emails sent | implemented | `Logs/*`, `UserActionEnum` | none | `account.logs` | P1 |
 | Security emails (what each means) | implemented | `app/Notifications/*` | none | `reference.emails`, `security.suspicious-activity` | P0 |
 | Delete the account | implemented | `DestroyAccount` | none | `account.delete` | P1 |
-| Free offer, full access, subscribe, cancel, invoices | implemented (hosted) | `Billing/*`, `OfferKindEnum` | `docs/STRIPE.md` (operator) | `billing.*` | P1, needs sources |
+| Free offer, full access, subscribe, cancel, invoices | implemented (hosted) | `Billing/*`, `OfferKindEnum` | `docs/operations/stripe.md` (operator) | `billing.*` | P1, needs sources |
 | API | implemented, v1 | `routes/api.php` | `/docs/api` complete by route; D13, D15, D16 fixed in #293 | revise existing | P0 corrections |
 | MCP | implemented, OAuth and keys | `routes/ai.php`, `app/Mcp` | `/docs/mcp`, OAuth documented in #293 | revise existing | P0 corrections |
 | Install an instance | implemented (Docker development setup, `composer setup`) | `Dockerfile`, `compose.yaml` | README partial and inaccurate (D18, D19) | `hosting.*` | P1, partly blocked |
@@ -1247,7 +1247,7 @@ pages never print a price.
 - **Scope:** the three offers; checkout; currency choice; upgrading from monthly to yearly (no charge that
   day, renewal date kept); invoices and card through the payment portal; access withdrawn after a refund or dispute.
 - **Applicability:** hosted. **Links:** related `billing.cancel`.
-- **Evidence:** `Billing/*` controllers, `OfferKindEnum`, `docs/STRIPE.md`; billing tests.
+- **Evidence:** `Billing/*` controllers, `OfferKindEnum`, `docs/operations/stripe.md`; billing tests.
 - **Examples:** none. **Acceptance:** no price printed; tax statement only with a source.
 - **Delivery:** P1, blocked on hosted sources (tax, refunds).
 
