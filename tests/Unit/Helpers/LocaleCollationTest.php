@@ -50,6 +50,26 @@ final class LocaleCollationTest extends TestCase
     }
 
     #[Test]
+    public function it_sorts_latvian_softened_letters_after_their_plain_ones_and_long_vowels_with_the_short(): void
+    {
+        $names = collect(['Žagars', 'Zariņš', 'Šmits', 'Saulīte', 'Ņikitins', 'Neimanis', 'Ļaudis', 'Liepa', 'Ķēniņš', 'Kalniņš', 'Čakste', 'Cielēns', 'Ģērmanis', 'Gailis', 'Āboliņš', 'Abra', 'Ērglis', 'Eglīte', 'Ūdris', 'Upītis']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'lv_LV'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Āboliņš', 'Abra', 'Cielēns', 'Čakste', 'Eglīte', 'Ērglis', 'Gailis', 'Ģērmanis', 'Kalniņš', 'Ķēniņš', 'Liepa', 'Ļaudis', 'Neimanis', 'Ņikitins', 'Saulīte', 'Šmits', 'Ūdris', 'Upītis', 'Zariņš', 'Žagars'], $sorted);
+    }
+
+    #[Test]
+    public function it_gives_a_latvian_long_vowel_the_heading_of_its_short_one_and_a_softened_letter_its_own(): void
+    {
+        $this->assertSame('A', LocaleCollation::headingLetter('Āboliņš', 'lv_LV'));
+        $this->assertSame('Č', LocaleCollation::headingLetter('Čakste', 'lv_LV'));
+        $this->assertSame('Ķ', LocaleCollation::headingLetter('Ķēniņš', 'lv_LV'));
+        $this->assertSame('eriks', LocaleCollation::foldForSearch('Ēriks', 'lv_LV'));
+        $this->assertSame('ņina', LocaleCollation::foldForSearch('Ņina', 'lv_LV'));
+    }
+
+    #[Test]
     public function it_lowers_a_turkish_capital_to_its_own_small_letter(): void
     {
         $this->assertSame('ırmak', LocaleCollation::lower('Irmak', 'tr_TR'));

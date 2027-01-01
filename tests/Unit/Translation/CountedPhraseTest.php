@@ -44,6 +44,7 @@ final class CountedPhraseTest extends TestCase
         'ja_JP' => 1,
         'ko_KR' => 1,
         'lt_LT' => 3,
+        'lv_LV' => 3,
         'ms_MY' => 1,
         'nb_NO' => 2,
         'nl_NL' => 2,
@@ -126,6 +127,21 @@ final class CountedPhraseTest extends TestCase
         $this->assertSame('1 persona', trans_choice(':count person|:count people', 1));
         $this->assertSame('2 personas', trans_choice(':count person|:count people', 2));
         $this->assertSame('1000 personas', trans_choice(':count person|:count people', 1000));
+    }
+
+    #[Test]
+    public function it_says_the_latvian_wording_for_zero_for_a_number_ending_in_one_and_for_the_rest(): void
+    {
+        $this->app->setLocale('lv_LV');
+
+        $this->assertSame('0 kontaktu', trans_choice(':count contact|:count contacts', 0));
+        $this->assertSame('1 kontakts', trans_choice(':count contact|:count contacts', 1));
+        $this->assertSame('2 kontakti', trans_choice(':count contact|:count contacts', 2));
+        $this->assertSame('11 kontakti', trans_choice(':count contact|:count contacts', 11));
+        $this->assertSame('21 kontakts', trans_choice(':count contact|:count contacts', 21));
+        $this->assertSame('Vakar', trans_choice('{1}Yesterday|:count days ago', 1));
+        $this->assertSame('pirms 2 dienām', trans_choice('{1}Yesterday|:count days ago', 2));
+        $this->assertSame('pirms 21 dienas', trans_choice('{1}Yesterday|:count days ago', 21));
     }
 
     #[Test]
