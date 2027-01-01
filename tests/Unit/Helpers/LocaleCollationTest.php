@@ -50,6 +50,16 @@ final class LocaleCollationTest extends TestCase
     }
 
     #[Test]
+    public function it_sorts_the_serbian_latin_letters_in_the_order_of_their_alphabet(): void
+    {
+        $names = collect(['Žarko', 'Đorđe', 'Šime', 'Džej', 'Njegoš', 'Ljubica', 'Zoran', 'Nada', 'Dušan', 'Ćira', 'Sava', 'Luka', 'Čeda', 'Cveta']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'sr_Latn'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Cveta', 'Čeda', 'Ćira', 'Dušan', 'Džej', 'Đorđe', 'Luka', 'Ljubica', 'Nada', 'Njegoš', 'Sava', 'Šime', 'Zoran', 'Žarko'], $sorted);
+    }
+
+    #[Test]
     public function it_lowers_a_turkish_capital_to_its_own_small_letter(): void
     {
         $this->assertSame('ırmak', LocaleCollation::lower('Irmak', 'tr_TR'));
