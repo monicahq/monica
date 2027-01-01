@@ -174,6 +174,17 @@ return [
                 'skipped_particles' => ['de la', 'de las', 'de los', 'del', 'de'],
             ],
         ],
+        'fa_IR' => [
+            'label' => 'فارسی',
+            'region' => 'ایران',
+            /* Slashes, since a browser shows the parts of a date written with hyphens in reverse after Persian letters. */
+            'date_format' => 'Y/m/d',
+            'number_format' => 'comma_dot',
+            'direction' => 'rtl',
+            'numbers' => 'latn',
+            /* The emblem is a red dot: at 20 by 14 pixels its shape and the lettering on the bands would read as a smudge. */
+            'flag' => 'radial-gradient(circle at 50% 50%, #da0000 0 15%, transparent 15%), linear-gradient(to bottom, #239f40 0 33%, #fff 33% 66%, #da0000 66%)',
+        ],
         'fi_FI' => [
             'label' => 'Suomi',
             'region' => 'Suomi',
