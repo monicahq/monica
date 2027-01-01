@@ -99,7 +99,7 @@
     ":count hour|:count hours": ":count hodina|:count hodiny|:count hodín",
     ":count in another currency left out|:count in other currencies left out": "vynechaná :count v inej mene|vynechané :count v iných menách|vynechaných :count v iných menách",
     ":count installation|:count installations": ":count inštalácia|:count inštalácie|:count inštalácií",
-    ":count issue|:count issues": ":count číslo|:count čísla|:count čísel",
+    ":count issue|:count issues": ":count issue|:count issues|:count issues",
     ":count item came over.|:count items came over.": ":count položka sa preniesla.|:count položky sa preniesli.|:count položiek sa prenieslo.",
     ":count item did not come over, and the report says why.|:count items did not come over, and the report says why.": ":count položka sa nepreniesla a správa vysvetľuje prečo.|:count položky sa nepreniesli a správa vysvetľuje prečo.|:count položiek sa neprenieslo a správa vysvetľuje prečo.",
     ":count item in the trash|:count items in the trash": ":count položka v koši|:count položky v koši|:count položiek v koši",
