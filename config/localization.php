@@ -142,7 +142,8 @@ return [
         'fa_IR' => [
             'label' => 'فارسی',
             'region' => 'ایران',
-            'date_format' => 'Y-m-d',
+            /* Slashes, since a browser shows the parts of a date written with hyphens in reverse after Persian letters. */
+            'date_format' => 'Y/m/d',
             'number_format' => 'comma_dot',
             'direction' => 'rtl',
             'numbers' => 'latn',
