@@ -99,7 +99,7 @@
     ":count hour|:count hours": ":count час|:count часа",
     ":count in another currency left out|:count in other currencies left out": ":count в друга валута е изключено|:count в други валути са изключени",
     ":count installation|:count installations": ":count инсталация|:count инсталации",
-    ":count issue|:count issues": ":count брой|:count броя",
+    ":count issue|:count issues": ":count задача|:count задачи",
     ":count item came over.|:count items came over.": ":count елемент беше прехвърлен.|:count елемента бяха прехвърлени.",
     ":count item did not come over, and the report says why.|:count items did not come over, and the report says why.": ":count елемент не беше прехвърлен и отчетът обяснява защо.|:count елемента не бяха прехвърлени и отчетът обяснява защо.",
     ":count item in the trash|:count items in the trash": ":count елемент в кошчето|:count елемента в кошчето",
