@@ -4,6 +4,9 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var array $type --}}
+@php
+  $movedDirection = session('moved') === $type['id'] ? session('direction') : null;
+@endphp
 <x-sortable-row
   :row-id="$type['id']"
   :action="route('settings.relationshipTypePosition.update', $type['id'])"
@@ -33,7 +36,37 @@
     @endunless
   </div>
 
-  <div class="ms-auto flex shrink-0 items-center">
+  <div class="ms-auto flex shrink-0 items-center gap-1.5">
+    @unless ($type['isFirst'])
+      <x-form method="put" :action="route('settings.relationshipTypePosition.update', $type['id'])" x-target="relationship-types">
+        <input type="hidden" name="position" value="{{ $type['position'] - 1 }}" />
+        <input type="hidden" name="direction" value="up" />
+
+        <x-icon-button
+          type="submit"
+          icon="chevron-up"
+          align="right"
+          :label="__('Move :name above :other', ['name' => $type['name'], 'other' => $type['previous']])"
+          :x-autofocus="$movedDirection === 'up' || ($movedDirection === 'down' && $type['isLast'])"
+        />
+      </x-form>
+    @endunless
+
+    @unless ($type['isLast'])
+      <x-form method="put" :action="route('settings.relationshipTypePosition.update', $type['id'])" x-target="relationship-types">
+        <input type="hidden" name="position" value="{{ $type['position'] + 1 }}" />
+        <input type="hidden" name="direction" value="down" />
+
+        <x-icon-button
+          type="submit"
+          icon="chevron-down"
+          align="right"
+          :label="__('Move :name below :other', ['name' => $type['name'], 'other' => $type['next']])"
+          :x-autofocus="$movedDirection === 'down' || ($movedDirection === 'up' && $type['isFirst'])"
+        />
+      </x-form>
+    @endunless
+
     <x-button.secondary
       size="small"
       :href="route('settings.relationshipTypes.edit', $type['id'])"

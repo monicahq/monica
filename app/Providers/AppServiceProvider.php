@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -18,6 +18,7 @@ use App\Helpers\InstanceAdministrators;
 use App\Helpers\InstanceSettings;
 use App\Helpers\LocaleCollation;
 use App\Helpers\MaterializedDatabaseEngine;
+use App\Helpers\RegionalMessageSelector;
 use App\Http\Responses\PasskeyConfirmationResponse;
 use App\Http\Responses\PasskeyDeletedResponse;
 use App\Http\Responses\PasskeyLoginResponse;
@@ -33,12 +34,14 @@ use App\Notifications\Channels\ApplicationUrlMailChannel;
 use App\ViewModels\Auth\OAuthAuthorizationViewModel;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
+use Carbon\Translator as CarbonTranslator;
 use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Events\DiagnosingHealth;
+use Illuminate\Foundation\Events\LocaleUpdated;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -57,6 +60,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Translation\Translator;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Cashier\Cashier;
 use Laravel\Head\Enums\OgType;
@@ -102,11 +106,21 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->configurePasskeys();
+        $this->configurePluralRules();
 
         $this->app->scoped(CountryCodes::class);
         $this->app->scoped(InstanceAdministrators::class);
 
         Passport::$deviceCodeGrantEnabled = false;
+    }
+
+    private function configurePluralRules(): void
+    {
+        $this->app->extend('translator', function (Translator $translator): Translator {
+            $translator->setSelector(new RegionalMessageSelector);
+
+            return $translator;
+        });
     }
 
     /**
@@ -148,12 +162,42 @@ class AppServiceProvider extends ServiceProvider
         $this->configureMail();
         $this->configureAssets();
         $this->configureHead();
+        $this->configurePersianDates();
         $this->configureNightwatch();
         $this->configureSignInWithApple();
         $this->configureInstanceAdministrators();
         $this->refuseDeactivatedUsers();
 
         Event::listen('eloquent.deleted: *', [EraseIntegrationCallSubjectLabel::class, 'handle']);
+    }
+
+    /**
+     * Carbon writes Persian digits in the dates of its own Persian formats, while counts, amounts
+     * and the dates a person formats use Western ones. Carbon discards a translator when the locale
+     * changes, so the formats are set again each time.
+     */
+    private function configurePersianDates(): void
+    {
+        $useWesternDigits = function (): void {
+            foreach ([CarbonTranslator::get('fa_IR'), CarbonImmutable::getTranslator()] as $translator) {
+                if (! $translator instanceof CarbonTranslator) {
+                    continue;
+                }
+
+                $translator->setMessages('fa_IR', ['formats' => [
+                    'LT' => 'HH:mm',
+                    'LTS' => 'HH:mm:ss',
+                    'L' => 'YYYY/MM/DD',
+                    'LL' => 'D MMMM YYYY',
+                    'LLL' => 'D MMMM YYYY HH:mm',
+                    'LLLL' => 'dddd، D MMMM YYYY HH:mm',
+                ]]);
+            }
+        };
+
+        $useWesternDigits();
+
+        Event::listen(LocaleUpdated::class, $useWesternDigits);
     }
 
     /**
