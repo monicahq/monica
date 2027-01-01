@@ -108,6 +108,26 @@ final class ContactSectionControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_names_where_the_focus_goes_when_a_block_is_opened_and_closed(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+
+        $version = $this->versionWithSections($user, 'Health', ['Ongoing' => 'Knee']);
+        $michael->update(['structure_version_id' => $version->id]);
+        $row = $this->sectionNamed($version, 'Ongoing');
+        $editUrl = route('contacts.sections.edit', ['vault' => $vault, 'contact' => $michael, 'structureVersionSection' => $row]);
+        $headers = ['X-Alpine-Request' => 'true', 'X-Alpine-Target' => 'section-'.$row->id];
+
+        $opened = $this->actingAs($user)->get($editUrl, $headers)->assertStatus(200)->getContent();
+        $this->assertMatchesRegularExpression('/tabindex="-1"[^>]*x-autofocus[^>]*>\s*Editing/', $opened);
+
+        $closed = $this->get(route('contacts.show', ['vault' => $vault, 'contact' => $michael, 'page' => 'health']), $headers)->assertStatus(200)->getContent();
+        $this->assertMatchesRegularExpression('/<a[^>]*href="'.preg_quote($editUrl, '/').'"[^>]*x-autofocus/', $closed);
+    }
+
+    #[Test]
     public function saving_a_block_reaches_the_facts_beside_the_photograph_too(): void
     {
         $user = User::factory()->create();

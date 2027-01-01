@@ -73,8 +73,8 @@ final class KnowledgeMarkdownTest extends TestCase
     {
         $html = KnowledgeMarkdown::toHtml("- [x] Book the Dundies\n- [ ] Buy the trophies");
 
-        $this->assertStringContainsString('<input data-task="1" aria-label="Book the Dundies" type="checkbox" checked="">', $html);
-        $this->assertStringContainsString('<input data-task="2" aria-label="Buy the trophies" type="checkbox">', $html);
+        $this->assertStringContainsString('<input id="task-1" data-task="1" aria-label="Book the Dundies" type="checkbox" checked="">', $html);
+        $this->assertStringContainsString('<input id="task-2" data-task="2" aria-label="Buy the trophies" type="checkbox">', $html);
         $this->assertStringNotContainsString('disabled', $html);
     }
 

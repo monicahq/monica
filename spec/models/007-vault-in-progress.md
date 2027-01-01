@@ -7,7 +7,7 @@
 
 A watertight compartment of data. "Famille", "Pro", "Amis". Contacts, entities and life events live in one, and nothing reaches across.
 
-The word is inherited from Monica v2, where a vault was also a unit of collaboration: people were invited into one and given a role. That half is gone (4.1). What remains is the useful half: separating contexts, so a work search does not return a family contact, so a webhook feeding a work automation never sees anything personal, and so a private link can be scoped to one part of a life without exposing the rest.
+Monica v2 let people invite others into a vault and assign roles. Under the [current account rules](../spec.md#41-one-account-one-person), a vault separates one person's contexts. A work search does not return a family contact, a work webhook cannot see personal records, and a private link can cover one part of a life without exposing the rest. A vault does not grant membership.
 
 The vault is in the immutable core (3.2). Its nature is never personalisable, though section 15 leaves room for personalising its fields later.
 

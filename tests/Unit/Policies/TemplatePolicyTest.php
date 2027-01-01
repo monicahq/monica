@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Policies;
 
+use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\StructureVersion;
 use App\Models\Template;
 use App\Models\User;
@@ -42,6 +44,46 @@ final class TemplatePolicyTest extends TestCase
         $response = Gate::forUser($user)->inspect('delete', $template);
 
         $this->assertSame('The template still renders records and stays.', $response->message());
+    }
+
+    #[Test]
+    public function it_refuses_deleting_a_template_a_contact_in_the_trash_would_come_back_to(): void
+    {
+        $user = User::factory()->create();
+        Template::factory()->published()->create(['account_id' => $user->account_id]);
+        $template = Template::factory()->published()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'structure_version_id' => $template->versions()->sole()->id])->delete();
+
+        $response = Gate::forUser($user)->inspect('delete', $template);
+
+        $this->assertSame('The template still renders records and stays.', $response->message());
+    }
+
+    #[Test]
+    public function it_refuses_deleting_a_template_an_animal_in_the_trash_would_come_back_to(): void
+    {
+        $user = User::factory()->create();
+        $template = Template::factory()->forEntity()->published()->create(['account_id' => $user->account_id]);
+        Entity::factory()->create(['account_id' => $user->account_id, 'structure_version_id' => $template->versions()->sole()->id])->delete();
+
+        $response = Gate::forUser($user)->inspect('delete', $template);
+
+        $this->assertSame('The template still renders records and stays.', $response->message());
+    }
+
+    #[Test]
+    public function it_allows_deleting_a_template_only_a_deleted_vault_used(): void
+    {
+        $user = User::factory()->create();
+        Template::factory()->published()->create(['account_id' => $user->account_id]);
+        $template = Template::factory()->published()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create([
+            'account_id' => $user->account_id,
+            'structure_version_id' => $template->versions()->sole()->id,
+            'deleted_with_vault' => true,
+        ])->delete();
+
+        $this->assertTrue(Gate::forUser($user)->allows('delete', $template));
     }
 
     #[Test]

@@ -31,6 +31,7 @@ use App\Models\Reminder;
 use App\Models\ShareLink;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -77,6 +78,7 @@ class MergeContacts
         DB::transaction(function () use ($decisions): void {
             // A deadlock reruns this closure, so drop what a rolled back attempt left in memory.
             $this->ledger = [];
+            $this->guardAgainstADeletion();
             $this->kept->refresh();
             $this->absorbed->refresh();
 
@@ -117,6 +119,19 @@ class MergeContacts
         $this->log();
 
         return $this->merge;
+    }
+
+    private function guardAgainstADeletion(): void
+    {
+        $stillThere = Contact::query()
+            ->whereKey([$this->kept->id, $this->absorbed->id])
+            ->orderBy('id')
+            ->lockForUpdate()
+            ->pluck('id');
+
+        if ($stillThere->count() !== 2) {
+            throw new ModelNotFoundException('One of these contacts is already deleted.');
+        }
     }
 
     /** @param  array{fingerprint: string}  $preview */

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,6 +19,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Sabre\DAV\Exception\Forbidden;
@@ -155,6 +156,22 @@ final class CalendarBackendTest extends TestCase
     }
 
     #[Test]
+    public function it_asks_nothing_more_of_the_database_for_each_contact_that_changed(): void
+    {
+        CarbonImmutable::setTestNow('2026-06-17 10:00:00');
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $this->birthdaysIn($vault, 1);
+        $since = (string) CarbonImmutable::now()->getTimestamp();
+
+        $withOne = $this->queriesOfChanges($user, $vault, $since);
+        $this->birthdaysIn($vault, 4);
+        $withFive = $this->queriesOfChanges($user, $vault, $since);
+
+        $this->assertSame($withOne, $withFive);
+    }
+
+    #[Test]
     public function it_reports_the_events_of_a_date_moved_to_another_calendar_as_gone(): void
     {
         CarbonImmutable::setTestNow('2026-06-17 10:00:00');
@@ -217,6 +234,23 @@ final class CalendarBackendTest extends TestCase
             'change an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId): ?string => $backend->updateCalendarObject($calendarId, 'invented.ics', 'BEGIN:VCALENDAR')],
             'remove an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId) => $backend->deleteCalendarObject($calendarId, 'invented.ics')],
         ];
+    }
+
+    private function birthdaysIn(Vault $vault, int $count): void
+    {
+        foreach (range(1, $count) as $ignored) {
+            $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+            FieldValue::factory()->recurringDate()->create(['valuable_id' => $contact->id]);
+        }
+    }
+
+    private function queriesOfChanges(User $user, Vault $vault, string $since): int
+    {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $since, 1);
+
+        return count(DB::getQueryLog());
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: FieldValue} */

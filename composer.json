@@ -113,7 +113,11 @@
             "@php artisan dev"
         ],
         "lint": [
+            "@licence:year",
             "pint --parallel"
+        ],
+        "licence:year": [
+            "scripts/update_licence_year.sh"
         ],
         "lint:check": [
             "pint --parallel --test"

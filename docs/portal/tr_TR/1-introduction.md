@@ -4,18 +4,20 @@ title: Monica rehberine hoş geldiniz
 description: Monica’nın ne olduğunu, neler tuttuğunu ve monicahq.com’u da kendi örneğinizi de kullansanız nereden başlayacağınızı öğrenin.
 slug: monica-rehberine-hos-geldiniz
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Monica rehberine hoş geldiniz
 
-Monica, hayatınızdaki insanları hatırlamanıza yardımcı olur: kim oldukları, birbirleriyle nasıl bağlantılı oldukları, başlarından neler geçtiği ve ne zaman iletişime geçmeniz gerektiği.
+Monica, hayatınız için açık kaynaklı bir kişisel veritabanıdır. Değer verdiğiniz insanların, sahip olduğunuz eşyaların, bildiğiniz yerlerin ve yol boyunca öğrendiklerinizin kaydını tutun.
 
 ## Monica nedir
 
-Monica, açık kaynaklı bir kişisel ilişki yöneticisidir. Çevrenizdeki insanlar hakkında tuttuğunuz özel bir defter gibi düşünün. Bir sosyal ağ değildir: hakkında yazdığınız kişilere asla haber verilmez ve hesabınızı başka kimse açamaz.
+Monica’yı, kayıtları birbirine bağlayabildiğiniz özel bir defter gibi düşünün. Rachel Green ile yediğiniz bir akşam yemeğini bir kez kaydedin; onu hem kasanızın zaman çizelgesinde hem de Rachel’in sayfasında bulun. Rachel’i kişi olarak eklemek ona bildirim göndermez.
 
-Diyelim ki Rachel Green’in doğum gününün 5 Mayıs olduğunu ve onun Ross Geller’in arkadaşı olduğunu hatırlamak istiyorsunuz. İkisini de bir kez kaydedersiniz. Monica bunları Rachel’in sayfasında tutar ve her yıl doğum gününü size hatırlatır.
+Hesabınız size özeldir. İsterseniz @doc(sharing.create-link, "bir kişiyi bağlantıyla paylaşabilirsiniz"). Bağlantıya erişebilen herkes göstermeyi seçtiklerinizi okuyabilir, ancak düzenleyemez. Monica henüz birden fazla kişinin kayıtları birlikte düzenleyebileceği ortak ortamlar sunmuyor.
+
+Monica’yı tek başına kullanabilirsiniz. Bir yapay zekâ asistanı bağlamayı seçerseniz, erişimini sonradan iptal edebilirsiniz.
 
 ## Monica neler tutar
 
@@ -24,8 +26,10 @@ Diyelim ki Rachel Green’in doğum gününün 5 Mayıs olduğunu ve onun Ross G
 - **Etkinlikler.** Birinin başından geçenler, örneğin bir taşınma, yeni bir iş ya da bir düğün, gerçekleştikleri sırayla.
 - **Hatırlatıcılar.** Monica’nın size bildirdiği tarihler, bir kez ya da her yıl.
 - **Şablonlar.** Her sayfanın biçimi: bir kişinin hangi bölümlere sahip olduğu ve her bölümde hangi alanların bulunduğu. Bunları, tutmak istediklerinize göre değiştirebilirsiniz.
+- **Eşyalar ve konumlar.** Bir bisikleti, onu nerede tuttuğunuzu ve en son ne zaman onardığınızı kaydedin.
+- **Bilgi.** Tarifler ya da okuduğunuz kitaplar gibi notlar ve listeler tutun. @doc(knowledge.introduction) sayfasına bakın.
 
-Kaydettiğiniz her şey bir kasada durur; hayatınızın bir bölümü için ayırabileceğiniz bir bölmedir bu. @doc(concepts.model) bu parçaların nasıl bir araya geldiğini anlatır.
+Bir kasa, hayatınızın bir bölümünü diğerinden ayrı tutar. Kişileriniz, eşyalarınız ve notlarınız bir kasaya aittir. Aynı konumları birden fazla kasada kullanabilirsiniz. @doc(concepts.model) bu parçaların nasıl bir araya geldiğini anlatır.
 
 ## Monica nerede çalışır
 

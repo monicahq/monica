@@ -27,6 +27,8 @@ use Illuminate\Support\Facades\DB;
  */
 class DestroyFieldValueRow
 {
+    use ReleasesValueListItems;
+
     private string $label;
 
     public function __construct(
@@ -64,6 +66,7 @@ class DestroyFieldValueRow
         DB::transaction(function (): void {
             $this->letGoOfTheFiles();
             $this->silenceTheReminders();
+            $this->releaseTheChoicesOf(FieldValue::query()->where('field_value_row_id', $this->row->id));
 
             FieldValue::query()->where('field_value_row_id', $this->row->id)->delete();
 
