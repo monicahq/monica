@@ -52,7 +52,7 @@ Nothing reported. Fix the code, never the baseline unless the user asks.
 
 ```bash
 composer licence:year
-vendor/bin/ecs check --dirty --fix
+vendor/bin/ecs check --fix
 uvx reuse lint
 ```
 

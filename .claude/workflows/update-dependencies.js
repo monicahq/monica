@@ -31,7 +31,7 @@ const CHECKS = `How the checks run in this repository, from the worktree:
 - Failures en masse reading "touch(): Utime failed" come from compiled views owned by www-data: run 'php artisan view:clear --quiet' and start again.
 - A test that fails now and then, or that also fails at the base commit, is not a regression. Name it and go on: never look for its cause, never repeat it to measure how often it fails.
 - PHPStan: 'vendor/bin/phpstan analyse --no-progress'.
-- ECS: 'vendor/bin/ecs check --dirty --fix', before the commit and only when a PHP file changed. The whole tree only when symplify/easy-coding-standard itself moved.
+- ECS: 'vendor/bin/ecs check --fix', before the commit and only when a PHP file changed.
 - Translations: 'php artisan monica:localize --check'.
 - Assets: 'bun run build'.
 - Composer: 'composer validate --no-check-publish' and 'composer audit --locked --abandoned=report --no-interaction' (two abandoned dragon-code packages make a plain 'composer audit' fail on main already).
