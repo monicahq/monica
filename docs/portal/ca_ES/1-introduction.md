@@ -15,6 +15,8 @@ Monica és una base de dades personal de codi obert per a la teva vida. Porta el
 
 Pensa en Monica com en una llibreta privada on pots connectar entrades. Registra un sopar amb Rachel Green una sola vegada i el trobaràs tant a la cronologia de la teva caixa forta com a la pàgina de Rachel. Afegir Rachel com a contacte no li envia cap avís.
 
+El teu compte és personal. Pots @doc(sharing.create-link, "compartir un contacte amb un enllaç"). Qualsevol persona amb accés a l’enllaç pot llegir el que triïs mostrar, però no ho pot editar. Monica encara no ofereix espais on diverses persones puguin editar registres juntes.
+
 Pots fer servir Monica per si sola. Si decideixes connectar un assistent d’IA, més endavant en pots revocar l’accés.
 
 ## Què conté Monica

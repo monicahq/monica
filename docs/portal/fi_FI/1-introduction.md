@@ -15,6 +15,8 @@ Monica on elämäsi henkilökohtainen, avoimen lähdekoodin tietokanta. Pidä ki
 
 Ajattele Monicaa yksityisenä muistikirjana, jossa voit yhdistää merkintöjä toisiinsa. Kirjaa illallinen Rachel Greenin kanssa kerran, ja löydät sen sekä holvisi aikajanalta että Rachelin sivulta. Rachelin lisääminen yhteystiedoksi ei ilmoita hänelle mitään.
 
+Tilisi on henkilökohtainen. Voit @doc(sharing.create-link, "jakaa yhteystiedon linkillä"). Jokainen, jolla on pääsy linkkiin, voi lukea sen, minkä päätät näyttää, mutta ei voi muokata sitä. Monica ei vielä tarjoa tiloja, joissa useat ihmiset voisivat muokata tietueita yhdessä.
+
 Voit käyttää Monicaa sellaisenaan. Jos päätät yhdistää tekoälyavustajan, voit kumota sen käyttöoikeuden myöhemmin.
 
 ## Mitä Monicaan voi tallentaa

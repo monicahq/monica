@@ -15,6 +15,8 @@ Monica es una base de datos personal de código abierto para su vida. Lleve el c
 
 Piense en Monica como en una libreta privada en la que puede conectar entradas. Registre una cena con Rachel Green una sola vez y encuéntrela tanto en la cronología de su bóveda como en la página de Rachel. Añadir a Rachel como contacto no le envía ningún aviso.
 
+Su cuenta es personal. Puede @doc(sharing.create-link, "compartir un contacto con un enlace"). Cualquier persona con acceso al enlace puede leer lo que usted elija mostrar, pero no puede editarlo. Monica todavía no ofrece espacios en los que varias personas puedan editar registros juntas.
+
 Puede usar Monica sin nada más. Si decide conectar un asistente de IA, más adelante puede revocar su acceso.
 
 ## Qué contiene Monica

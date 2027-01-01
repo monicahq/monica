@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 This repository keeps its domain language and its decisions in places that already exist. There is no root `GLOSSARY.md` and no `docs/adr/`, and none should be created: a second home for a term or a decision is how the two drift apart.
 
 - **The glossary**: the section "The glossary" in `.claude/rules/translations.md`. It names the product nouns (vault, contact, template, field, possession type, and so on) and how each is said in every locale.
-- **The strategy**: [Monica's product strategy](../STRATEGY.md) decides which problems belong in Monica. It takes precedence over product specifications and the constitution.
+- **The strategy**: [Monica's product strategy](../STRATEGY.md) decides which problems belong in Monica and [who we build for](../STRATEGY.md#who-we-build-for). It takes precedence over product specifications and the constitution on product direction. Apply the [current access rules](../../spec/spec.md#41-one-account-one-person) when describing what people can share today.
 - **The product**: the [product specification](../../spec/spec.md) and [model rules](../../spec/models/) define the expected behaviour.
 - **The engineering principles**: the [constitution](../../.specify/memory/constitution.md) sets constraints such as WCAG 2.2 AA and data portability.
 - **The decisions**: `specs/NNN-<name>/`, one folder per feature, holding the spec, the plan and the research with its reasoning. Read the specs that touch the area you are about to work in (`ls specs`, then `grep -ril '<term>' specs`).

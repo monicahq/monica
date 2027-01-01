@@ -15,6 +15,8 @@ Is bunachar sonraí pearsanta foinse oscailte do do shaol é Monica. Coinnigh s�
 
 Smaoinigh ar Monica mar leabhar nótaí príobháideach inar féidir leat iontrálacha a nascadh le chéile. Taifead dinnéar le Rachel Green uair amháin agus gheobhaidh tú é ar amlíne do thaisceadáin agus ar leathanach Rachel araon. Má chuireann tú Rachel leis mar theagmhálaí, ní chuirtear é sin in iúl di.
 
+Is leatsa amháin do chuntas. Is féidir leat @doc(sharing.create-link, "teagmhálaí a chomhroinnt le nasc"). Is féidir le duine ar bith a bhfuil rochtain aige ar an nasc an méid a roghnaíonn tú a thaispeáint a léamh, ach ní féidir leis é a chur in eagar. Níl spásanna ar fáil fós in Monica inar féidir le roinnt daoine taifid a chur in eagar le chéile.
+
 Is féidir leat Monica a úsáid as féin. Má roghnaíonn tú cúntóir AI a nascadh, is féidir leat a rochtain a chúlghairm níos déanaí.
 
 ## Cad a choinníonn Monica

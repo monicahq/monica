@@ -44,7 +44,7 @@ Seven objects are never personalisable in their nature: the **Account**, the **V
 
 Note the nuance: **it is the concept that is fixed, not its content.** A life event will always be something that happened on a date with people, but the list of life event natures and the fields they carry are entirely configurable (see 9.3). The same logic applies to the contact: its name has a stable product-owned structure, but every part of it may be unknown.
 
-Monica is a **mono-user** product. An account corresponds to a single person who signs in. There are therefore no invitations, no roles, no permissions between users, and no shared vault. This simplicity is deliberate: multi-user was little used and added disproportionate complexity to access, reminders, the journal and files.
+Each person signs in to their own [personal account](#41-one-account-one-person). Sharing a record by link never gives the recipient access to the account.
 
 Everything else is open.
 
@@ -139,9 +139,9 @@ Ten words to know before reading on.
 
 ### 4.1. One account, one person
 
-Monica is deliberately **mono-user**. An account belongs to a single person and contains only one sign in identity.
+An account belongs to one person and has one sign-in identity. There are no account invitations, member roles or jointly editable vaults. A group organizes contacts and grants no access. A [private link](#44-read-only-sharing-by-link) allows reading only.
 
-There are no account roles, invitations, members, permissions between users or real time collaboration. This decision removes a layer of complexity that was little used in previous versions and makes the rules for privacy, notification, history and storage far more predictable.
+The [primary audiences](../docs/STRATEGY.md#primary-audiences) include people who want to keep records together. Before introducing shared editing, maintainers must approve a separate specification under the [constitution](../.specify/memory/constitution.md#product-invariants). It must explain who controls shared records, how access ends and how the group keeps its history when someone leaves. Until then, the access rules above apply.
 
 ### 4.2. Vaults as personal compartments
 
@@ -165,11 +165,11 @@ Me does, however, have invariants:
 
 When importing old data, Monica has to allow identifying which existing contact represents Me, or creating one.
 
-### 4.4. Sharing without reintroducing multi-user
+### 4.4. Read-only sharing by link
 
 Monica allows sharing a **contact record** or a **vault** by means of a private link, the way you share a document.
 
-That share gives read access, not collaborative access to the application. The recipient does not need an Monica account and never becomes a user of the source account.
+The recipient needs no Monica account. A link never grants membership or editing rights.
 
 Every share link is:
 
@@ -615,7 +615,7 @@ This is the part that decides whether the feature is usable or not.
 
 **In v1**
 
-- The complete core: mono-user account, personal vaults, the Me contact, contacts, groups and read only private share links.
+- The complete core: a personal account, personal vaults, the Me contact, contacts, groups and read-only private share links.
 - The complete personalisation engine: templates, pages, sections, fields, versions, shared value lists.
 - Custom entities.
 - **The journal and life events** (see 9), with configurable natures, their own fields, the day view, the timeline on a contact's record and quick capture. This is half the product, not a side feature: without it, inactivity reminders and statistics have nothing to measure.

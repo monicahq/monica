@@ -15,6 +15,8 @@ Monica is an open source personal database for your life. Keep track of the peop
 
 Think of Monica as a private notebook where you can connect entries. Record a dinner with Rachel Green once and find it on the timeline of your vault and on Rachel’s page. Adding Rachel as a contact does not notify her.
 
+Your account is personal. You can @doc(sharing.create-link, "share a contact by link"). Anyone with access to the link can read what you choose to show, but cannot edit it. Monica does not yet offer spaces where several people can edit records together.
+
 You can use Monica on its own. If you choose to connect an AI assistant, you can revoke its access later.
 
 ## What Monica holds

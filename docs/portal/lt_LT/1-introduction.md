@@ -15,6 +15,8 @@ Monica yra atvirojo kodo asmeninė jūsų gyvenimo duomenų bazė. Sekite žmone
 
 Įsivaizduokite Monica kaip privatų užrašų sąsiuvinį, kuriame galite susieti įrašus. Vieną kartą užrašykite vakarienę su Rachel Green ir rasite ją tiek savo seifo laiko juostoje, tiek Rachel puslapyje. Pridėjus Rachel kaip kontaktą, jai apie tai nepranešama.
 
+Jūsų paskyra yra asmeninė. Galite @doc(sharing.create-link, "bendrinti kontaktą nuoroda"). Kiekvienas, turintis prieigą prie nuorodos, gali skaityti tai, ką nusprendėte parodyti, bet negali to redaguoti. Monica kol kas nesiūlo erdvių, kuriose keli žmonės galėtų kartu redaguoti įrašus.
+
 Monica galite naudotis ir be kitų priemonių. Jei nuspręsite prijungti DI asistentą, vėliau galėsite atšaukti jo prieigą.
 
 ## Ką saugo Monica

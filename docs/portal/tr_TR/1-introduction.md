@@ -15,6 +15,8 @@ Monica, hayatınız için açık kaynaklı bir kişisel veritabanıdır. Değer 
 
 Monica’yı, kayıtları birbirine bağlayabildiğiniz özel bir defter gibi düşünün. Rachel Green ile yediğiniz bir akşam yemeğini bir kez kaydedin; onu hem kasanızın zaman çizelgesinde hem de Rachel’in sayfasında bulun. Rachel’i kişi olarak eklemek ona bildirim göndermez.
 
+Hesabınız size özeldir. İsterseniz @doc(sharing.create-link, "bir kişiyi bağlantıyla paylaşabilirsiniz"). Bağlantıya erişebilen herkes göstermeyi seçtiklerinizi okuyabilir, ancak düzenleyemez. Monica henüz birden fazla kişinin kayıtları birlikte düzenleyebileceği ortak ortamlar sunmuyor.
+
 Monica’yı tek başına kullanabilirsiniz. Bir yapay zekâ asistanı bağlamayı seçerseniz, erişimini sonradan iptal edebilirsiniz.
 
 ## Monica neler tutar

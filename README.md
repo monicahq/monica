@@ -33,7 +33,9 @@ Monica started as a personal CRM. Remembering the people you care about is still
 
 You can start with one birthday you keep forgetting, a list of books you lend to friends or the repair history of your bike. You don't need to design a database or connect an AI assistant.
 
-Each account belongs to one person. Adding a friend doesn't invite them to a social network. A reminder can tell you when to call, and you decide what to say.
+Each account belongs to one person. Adding a friend doesn't notify them. You can share a contact by link and choose what the recipient can read. They can't edit the record.
+
+We also want couples, families, households and small organizations and communities to keep records together without giving up their private notes. Shared editing is a [goal for the people we build for](docs/STRATEGY.md#who-we-build-for), not a feature available today.
 
 ### Where to start
 

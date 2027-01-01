@@ -7,7 +7,7 @@
 
 The root of everything. Every row of user data in the application hangs off an account, directly or through a vault. An account is the unit of billing on the hosted version, the unit of configuration everywhere, and the boundary no query may cross.
 
-Monica is mono-user (4.1), so an account holds exactly one person. The account still exists as its own object rather than being folded into the user, for three reasons: it is what the storage quota is counted against, it is what a purchase is attached to, and it is the natural owner of everything that is configured once and reused everywhere (value lists, life event types, templates, notification preferences).
+A [personal account](../spec.md#41-one-account-one-person) holds exactly one user. The account owns the storage quota, purchases and settings reused across vaults (value lists, life event types, templates and notification preferences).
 
 ## Fields
 

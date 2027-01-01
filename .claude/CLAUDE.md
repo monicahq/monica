@@ -6,7 +6,7 @@
 
 ## Product strategy
 
-Read the [product strategy](../docs/STRATEGY.md) before assessing a feature or writing product copy. Use the [repository guide](../AGENTS.md) to find the applicable specification and engineering rules. Flag conflicts before proceeding. Change the strategy only on an explicit request from a maintainer.
+Read the [product strategy](../docs/STRATEGY.md) before assessing a feature or writing product copy. Check [who we build for](../docs/STRATEGY.md#who-we-build-for) and [which needs we exclude](../docs/STRATEGY.md#who-we-do-not-primarily-build-for). Use the [repository guide](../AGENTS.md) to find the applicable specification and engineering rules. Flag conflicts before proceeding. Change the strategy only on an explicit request from a maintainer.
 
 ## When to keep going and when to stop
 

@@ -7,7 +7,7 @@
 
 A private link giving read access to one contact page or one vault, the way a document is shared.
 
-Section 4.4 is careful about what this is not. It is not collaborative access to the application. The recipient needs no account and never becomes a user of the account they are looking into. Sharing a vault does not recreate fine grained permissions, multi person editing, shared notifications or collective ownership. This is how the product answers the sharing need without letting multi user back in through the side door.
+The recipient needs no account. Under the [account rules](../spec.md#41-one-account-one-person), a link grants read access only. It never creates membership, shared notifications or collective ownership. Any future shared editing must use a separate access grant.
 
 Section 4.4 lists what every link must be, and every item on that list is a column here.
 

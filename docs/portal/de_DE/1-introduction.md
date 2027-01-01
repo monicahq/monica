@@ -15,6 +15,8 @@ Monica ist eine quelloffene persönliche Datenbank für Ihr Leben. Behalten Sie 
 
 Stellen Sie sich Monica als privates Notizbuch vor, in dem Sie Einträge miteinander verknüpfen können. Halten Sie ein Abendessen mit Rachel Green einmal fest und finden Sie es sowohl in der Chronik Ihres Tresors als auch auf Rachels Seite. Wenn Sie Rachel als Kontakt hinzufügen, wird sie nicht benachrichtigt.
 
+Ihr Konto ist persönlich. Sie können @doc(sharing.create-link, "einen Kontakt per Link teilen"). Wer Zugriff auf den Link hat, kann lesen, was Sie zeigen möchten, es aber nicht bearbeiten. Monica bietet noch keine Bereiche, in denen mehrere Personen gemeinsam Einträge bearbeiten können.
+
 Sie können Monica für sich allein nutzen. Wenn Sie sich entscheiden, einen KI-Assistenten zu verbinden, können Sie ihm den Zugriff später wieder entziehen.
 
 ## Was Monica enthält

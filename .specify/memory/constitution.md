@@ -1,12 +1,12 @@
 <!--
 Sync Impact Report
-Version change: 2.21.0 -> 2.22.0
-Rationale: docs/STRATEGY.md now defines why Monica exists, and its data ownership pillar had no rule
-here. A new principle and a new order of authority between the documents: MINOR.
+Version change: 2.21.0 -> 3.0.0
+Rationale: replacing the blanket ban on collaboration with conditions for shared spaces changes a
+product invariant: MAJOR. Personal accounts and private links keep their existing access rules.
 
-Modified: Governance (the strategy comes before spec/ and this file).
+Modified: Product Invariants (optional collaboration), Governance (strategy takes precedence).
 Added: XII. Personal Data Is Portable.
-Removed: none.
+Removed: the permanent prohibition on collaboration.
 
 Follow-up owed: close the adoption gaps listed in XII. This supersedes the temporary export
 exclusion in specs/104-knowledge FR-012 without changing its restriction on sharing.
@@ -263,18 +263,24 @@ misses one kind of content fails without warning, on the day somebody needs it.
 These are facts about the shape of the product. A change MUST NOT bend them, and reversing one is
 an amendment.
 
-- Monica is mono-user. An account is one person and one sign in identity. There are no account roles,
-  invitations, members, permissions between users, shared vaults or real time collaboration, and no
-  change may reintroduce them. The instance administrator capacity is not a counterexample: it
-  governs the instance, meaning moderation, accounts and storage, and never the contents of somebody
-  else's vaults.
+- Each person signs in with their own identity. A personal account MUST remain fully usable alone.
+  Instance administration covers moderation, accounts and storage. It grants no access to personal
+  or shared content.
+- [Collaboration](../../docs/STRATEGY.md#the-role-of-collaboration) is optional. Before anyone can
+  jointly maintain records, maintainers MUST approve a dedicated specification covering ownership,
+  access grants and revocation, departure, continuity, deletion and portable exports. Until then,
+  [the current account rules](../../spec/spec.md#41-one-account-one-person) remain binding.
+  Joining a space MUST NOT expose private records. Access MUST be explicit, limited and revocable.
+  Tools and assistants MUST stay within both the person's rights and the access delegated to them.
+  Shared knowledge MUST survive the departure of any one participant, including the creator.
 - A vault is a compartment, not a permission boundary. A contact, entity or life event belongs to
   exactly one vault, and moving data between vaults is an explicit, recorded action.
 - Every vault holds exactly one Me contact, created with the vault, and each of them stands for the
   same person. It is a real contact, carrying a template, fields, life events and relationships, but
   it MUST NOT be deleted on its own, merged into another contact or moved out of its vault, and it
   MUST stay stably identifiable by the API, MCP, imports and modules.
-- Sharing is a revocable read only link, never collaboration. A share is scoped to one record or one
+- A private link is revocable and read only. It MUST NOT confer membership or editing rights.
+  A link is scoped to one record or one
   vault, protected by an unguessable token, optionally given an expiry and a password, and
   journalled. Sensitive fields, journal narratives, the modification history and technical data are
   excluded by default, and the default is closed: a new kind of content is outside shares until
@@ -451,4 +457,4 @@ test and the translations for the change under review, and to say which of the t
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 2.22.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01
+**Version**: 3.0.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01

@@ -15,6 +15,8 @@ A Monica egy nyílt forráskódú személyes adatbázis az életedhez. Tartsd sz
 
 Gondolj a Monicára úgy, mint egy privát jegyzetfüzetre, amelyben összekapcsolhatod a bejegyzéseket. Rögzíts egyszer egy vacsorát Rachel Greennel, és megtalálod a széfed idővonalán és Rachel oldalán is. Ha Rachelt felveszed névjegynek, arról nem kap értesítést.
 
+A fiókod személyes. Lehetőséged van @doc(sharing.create-link, "egy névjegy megosztására hivatkozással"). Aki hozzáfér a hivatkozáshoz, elolvashatja, amit megmutatni választasz, de nem szerkesztheti. A Monica még nem kínál olyan közös felületeket, ahol többen együtt szerkeszthetik a rekordokat.
+
 A Monicát önmagában is használhatod. Ha úgy döntesz, hogy MI-asszisztenst kapcsolsz hozzá, a hozzáférését később visszavonhatod.
 
 ## Mit tárol a Monica

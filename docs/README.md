@@ -12,6 +12,7 @@ To use Monica today, start with the [user guide](https://my.monicahq.com/docs). 
 | Connect my tools | [API reference](https://my.monicahq.com/docs/api) or [MCP guide](https://my.monicahq.com/docs/mcp) |
 | Run Monica locally | [Developer setup](DEVELOPER_SETUP.md) |
 | Understand how the product works | [Product specification](../spec/spec.md) and [model rules](../spec/models/) |
+| Understand who Monica serves | [Primary audiences](STRATEGY.md#primary-audiences) and [the role of collaboration](STRATEGY.md#the-role-of-collaboration) |
 | Propose a feature | [Product decision questions](STRATEGY.md#how-we-make-product-decisions) and [previous feature decisions](../specs/) |
 | Check an engineering constraint | [Constitution](../.specify/memory/constitution.md) |
 | Find the right term | [Domain guide](agents/domain.md) |

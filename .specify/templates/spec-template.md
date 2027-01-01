@@ -13,8 +13,10 @@
 <!-- For product decisions only. Omit this section for fixes that restore existing behaviour and routine maintenance. Read docs/STRATEGY.md first. On a conflict, follow its Governance section before drafting the specification. -->
 
 - **Problem**: [What real problem does this solve?]
+- **Primary audience**: [Who needs this? Link to the relevant audience in ../../docs/STRATEGY.md#primary-audiences.]
 - **Strategic pillar**: [Link to the relevant pillar in ../../docs/STRATEGY.md.]
 - **User benefit**: [What becomes easier for the person using Monica?]
+- **Privacy and ownership**: [Who can read, change, export or delete the records? For shared records, what stays private and what happens when someone leaves?]
 - **Boundaries**: [What should this feature leave out? Explain any trade-off.]
 
 ## User Scenarios & Testing *(mandatory)*

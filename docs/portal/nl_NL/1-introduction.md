@@ -15,6 +15,8 @@ Monica is een open source persoonlijke database voor je leven. Houd bij om welke
 
 Zie Monica als een privénotitieboek waarin je gegevens aan elkaar kunt koppelen. Leg een etentje met Rachel Green één keer vast en vind het terug op de tijdlijn van je kluis én op Rachels pagina. Rachel krijgt geen melding als je haar als contact toevoegt.
 
+Je account is persoonlijk. Je kunt @doc(sharing.create-link, "een contact delen met een link"). Iedereen met toegang tot de link kan lezen wat je ervoor kiest te tonen, maar kan het niet bewerken. Monica biedt nog geen ruimtes waarin meerdere mensen samen gegevens kunnen bewerken.
+
 Je kunt Monica op zichzelf gebruiken. Kies je ervoor een AI-assistent te koppelen, dan kun je de toegang later weer intrekken.
 
 ## Wat Monica bewaart

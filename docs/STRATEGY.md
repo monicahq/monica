@@ -13,15 +13,15 @@ This strategy guides product decisions across the application, marketing website
 
 ## Mission
 
-Help people remember what matters in their lives and remain in control of their personal information.
+Help people remember what matters in their lives, preserve what they know together, and stay in control of their personal information.
 
 We believe technology should help people live richer lives, maintain meaningful relationships, and preserve the information that matters to them, without exploiting their attention or their data.
 
 ## Vision
 
-Become the most trusted personal database for documenting a lifetime, accessible to both people and the AI assistants they choose to use.
+Become the most trusted personal database for documenting a lifetime and passing on shared knowledge across generations.
 
-We want information documented today to remain useful and accessible decades from now, regardless of how technology evolves.
+We want information documented today to remain useful decades from now, accessible to people and the AI assistants they choose, regardless of how technology evolves.
 
 ## Positioning
 
@@ -31,7 +31,7 @@ Unlike traditional note-taking applications, Monica organizes personal informati
 
 Monica pioneered the personal CRM category. Personal relationship management remains a fundamental part of the product, but our ambition extends beyond relationships to the documentation of life itself.
 
-Monica can be used independently or connected to external applications, scripts, and AI assistants.
+Monica works on its own and connects to external applications, scripts, and AI assistants. Our ambition is to make it just as natural for a family or a small community to keep a common record as it is for one person to keep a private one.
 
 ## Strategic pillars
 
@@ -47,15 +47,13 @@ We help people maintain meaningful relationships. We do not automate the human e
 
 Give people a place to document the information that matters throughout their lives.
 
-This includes personal knowledge, possessions, places, experiences, memories, important events, and the connections between them.
+This includes personal and shared knowledge, possessions, places, experiences, memories, important events, and the connections between them.
 
 Everyone's life is different. Monica should provide enough flexibility to accommodate these differences without imposing unnecessary complexity.
 
-### 3. Personal memory for AI
+### 3. Independent memory for AI
 
-Give people an independent, persistent, structured source of personal context that their AI assistants can use.
-
-Personal memory should belong to the individual, not to an AI provider.
+Give people and groups a lasting, structured source of context for the assistants they choose. The people who maintain that knowledge should control it, independently of any AI provider.
 
 People should be able to change assistants without losing years of accumulated knowledge about themselves and their lives.
 
@@ -67,13 +65,19 @@ People choose whether to connect an assistant, what it can access, and when to r
 
 ### 4. Data ownership
 
-Personal information belongs to the person who documents it.
+People control their private records. For shared records, everyone involved should know who can read, change, export, or delete them and what happens when someone leaves.
 
 Users should be able to access, export, move, and self-host their data without unnecessary restrictions.
 
 Open source, interoperability, portability, and transparency are fundamental characteristics of Monica, not optional selling points.
 
 People should stay because they love Monica, not because leaving is difficult.
+
+### 5. Shared memory and continuity
+
+Help people build a common record without giving up a private one. People should be able to choose what they share, with whom, and under what conditions.
+
+A family history should outlast its first author. An association should be able to hand its records to the next committee without handing over a volunteer's personal account. Shared knowledge should never depend on one person staying in the group.
 
 ## Product principles
 
@@ -83,6 +87,7 @@ People should stay because they love Monica, not because leaving is difficult.
 - **Longevity.** Build for decades, not technology cycles.
 - **Interoperability.** Personal information should be accessible through documented APIs and open protocols.
 - **Flexibility.** Monica should adapt to people's lives, not the other way around.
+- **Collaboration.** Keep participation optional and private information private by default. Joining a shared space should never expose someone's personal records.
 - **Accessibility.** The product should be usable by people regardless of their abilities, language, or technical expertise.
 - **Transparency.** Be honest about what we build, why we build it, and how the product works.
 - **Respect.** Respect people's time, intelligence, attention, privacy, and money.
@@ -90,17 +95,49 @@ People should stay because they love Monica, not because leaving is difficult.
 
 ## Who we build for
 
-Monica is for people who:
+Monica is for individuals and small groups who deliberately document the people, relationships, knowledge, and experiences that matter to them. Some need a private record, others need a shared one, and many need both.
 
-- Want to remember more about the people they care about.
-- Want to document and organize their personal lives.
-- Value ownership and control of their information.
-- Want their personal knowledge to remain accessible over many years.
-- Want AI assistants to understand their personal context without being locked into a specific provider.
+### Primary audiences
 
-Monica should be useful to both non-technical users and technically advanced users.
+#### Individuals
 
-Using Monica should never require an interest in technology, databases, or artificial intelligence.
+People who want to maintain meaningful relationships, organize personal knowledge, and remember important details. They might keep track of a friend's preferences, the places they have lived, or the history of a possession.
+
+This includes personal CRM users and people who enjoy managing their own knowledge. Someone who never shares a record or learns how databases work should feel equally at home.
+
+#### Couples, families, and households
+
+People who share parts of their lives and want a common record of family ties, friendships, possessions, experiences, important documents, or responsibilities.
+
+A couple should be able to maintain one home inventory together while keeping their personal notes private. Relatives should be able to add their memories to a family history without each maintaining a separate copy.
+
+#### Small organizations and communities
+
+Charities, nonprofits, community organizations, clubs, associations, volunteer groups, and small professional networks whose work depends on lasting relationships.
+
+A charity may want to remember how volunteers and supporters have contributed. A club's next committee may need to understand why earlier members made a decision. They need continuity without the complexity of enterprise software.
+
+### Cross-cutting audience: AI power users
+
+People in any of these audiences may want an assistant to understand their context without explaining it again every time they change tools. They need [independent memory](#3-independent-memory-for-ai) they can use with their chosen provider.
+
+An assistant may only access what the person using it can access and has chosen to delegate. Connecting an assistant to a club's records must never give it access to other members' private notes. Nobody needs an interest in AI to use Monica.
+
+### What our audiences have in common
+
+Their information often sits in several tools. They want to connect related facts, retrieve them years later, and decide who can see them. They value simple, flexible tools, privacy, portability, and long-term control over personal and shared knowledge.
+
+### Who we do not primarily build for
+
+We do not design Monica around sales pipelines, marketing campaigns, complex enterprise workflows, project management, or real-time team communication. Employee surveillance and performance management are outside our purpose. People who only need file storage or document editing are better served by dedicated tools.
+
+The problem matters more than the organization's label. A charity's need to remember a volunteer's contributions fits. Its need to run a marketing campaign does not.
+
+### The role of collaboration
+
+Collaboration should help people maintain one reliable record together without duplicating information or giving up privacy. Monica should be as natural to use alone as it is to use together.
+
+Shared editing is a direction for the product. [Today's personal accounts and read-only links](../spec/spec.md#41-one-account-one-person) do not provide it.
 
 ## What Monica is not
 
@@ -109,6 +146,7 @@ Monica is not:
 - A social network.
 - A sales CRM or marketing automation platform.
 - A general-purpose productivity suite.
+- A general-purpose workplace collaboration platform.
 - A replacement for every application someone uses.
 - A general-purpose file storage service.
 - An AI assistant.
@@ -123,11 +161,11 @@ A feature being useful does not necessarily mean it belongs in Monica.
 
 Before introducing a feature, ask:
 
-1. Does it help people document, remember, retrieve, or make better use of important personal information?
+1. Which [primary audience](#primary-audiences) needs this, and what personal or shared knowledge will it help them preserve or use?
 2. Does it strengthen one of our strategic pillars?
 3. Does it solve a real problem?
 4. Can we make it simple to use?
-5. Does it respect privacy and data ownership?
+5. Who controls the information, who can access it, and what happens if someone leaves?
 6. Will it remain relevant in ten years?
 7. Are we willing and able to maintain it over the long term?
 8. Does it make Monica a better personal database rather than simply a bigger application?
@@ -163,6 +201,7 @@ When we depart from a preference, record what we chose and why in the feature sp
 | Remember a trip, the places I visited and the people I met | Book flights | I want to revisit the experience. |
 | Save a recipe and a friend's food preferences | Manage weekly meals and grocery orders | I want to remember what my guests enjoy. |
 | Keep my employment history and remember former colleagues | Assign tasks to my team | My work history belongs to me. |
+| Preserve a club's decisions for its next committee | Monitor volunteer performance | The group needs continuity without scoring its members. |
 | Attach a receipt to a bicycle | Store arbitrary files as a cloud drive | The file gives context to something I own. |
 | Let an assistant I choose retrieve a memory | Require one AI provider to read my notes | I keep access when I change tools. |
 | Export my records in an open format | Make me renew my subscription to get them back | My data stays mine when I leave. |
@@ -186,6 +225,8 @@ Monica succeeds when:
 
 - Someone remembers something important they would otherwise have forgotten.
 - Someone better understands or maintains a meaningful relationship.
+- A family passes its history to the next generation without losing the stories behind it.
+- New volunteers can continue an association's work after its founders leave.
 - Someone retrieves information they documented many years ago.
 - Someone's personal knowledge remains accessible despite changes in technology.
 - Someone can use their personal information with the tools and assistants of their choice.

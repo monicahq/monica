@@ -15,6 +15,8 @@ Monica to otwartoźródłowa osobista baza danych o twoim życiu. Zapisuj inform
 
 Pomyśl o Monice jak o prywatnym notesie, w którym możesz łączyć wpisy. Zapisz raz kolację z Rachel Green, a znajdziesz ją zarówno na osi czasu swojego sejfu, jak i na stronie Rachel. Dodanie Rachel jako kontaktu nie powiadamia jej o tym.
 
+Twoje konto jest osobiste. Możesz @doc(sharing.create-link, "udostępnić kontakt przez link"). Każdy, kto ma dostęp do linku, może przeczytać to, co zdecydujesz się pokazać, ale nie może tego edytować. Monica nie oferuje jeszcze przestrzeni, w których kilka osób może wspólnie edytować wpisy.
+
 Z Monici możesz korzystać samodzielnie. Jeśli zdecydujesz się połączyć asystenta AI, możesz później unieważnić jego dostęp.
 
 ## Co przechowuje Monica
