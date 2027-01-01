@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -58,7 +58,7 @@ class WriteAccountImportItem implements SourceFormatVisitor
 
     private const array KINDS_KEEPING_THEIR_CREATION_DATE = [
         'file', 'contact', 'entity', 'reminder', 'life_event', 'call', 'conversation',
-        'pet', 'activity', 'relationship', 'group', 'journal_entry',
+        'pet', 'activity', 'relationship', 'group', 'journal_entry', 'task_link', 'task_relationship',
     ];
 
     private ?Model $record = null;

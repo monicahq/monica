@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,6 +19,9 @@ use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\RhythmFrequencyEnum;
+use App\Enums\TaskLinkKindEnum;
+use App\Enums\TaskRelationshipTypeEnum;
+use App\Enums\TaskStatusEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\ContactIsAlreadyInTheGroup;
@@ -52,6 +55,8 @@ use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
+use App\Models\Task;
+use App\Models\TaskLink;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
@@ -59,6 +64,7 @@ use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 /**
@@ -81,6 +87,9 @@ trait WritesMonicaItems
             'reminder' => $this->writeAMonicaReminder(),
             'relationship' => $this->writeAMonicaRelationship(),
             'group' => $this->writeAMonicaGroup(),
+            'task' => $this->writeAMonicaTask(),
+            'task_link' => $this->writeATaskLink(),
+            'task_relationship' => $this->writeATaskRelationship(),
             'me' => null,
             'archive' => $this->archive(),
             'deceased' => $this->markAsDeceased(),
@@ -766,6 +775,111 @@ trait WritesMonicaItems
                 $this->valuesNotWritten++;
             }
         }
+    }
+
+    private function writeAMonicaTask(): void
+    {
+        $title = $this->shortText($this->payload('name'));
+
+        if ($title === null) {
+            $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting);
+
+            return;
+        }
+
+        $assignments = collect((array) $this->payload('assignees', []))->filter(fn (mixed $assignment): bool => is_array($assignment));
+        $mine = $assignments->first(fn (array $assignment): bool => ($assignment['person'] ?? null) === 'owner');
+        $this->valuesNotWritten += $assignments->count() - ($mine === null ? 0 : 1);
+
+        $task = new CreateTask(
+            user: $this->user,
+            vault: $this->vault(),
+            title: $title,
+            description: $this->text($this->payload('description'), keepAsWritten: true),
+            dueDate: $this->exportedDate($this->payload('due_date')),
+            assignees: $mine === null ? [] : [$this->user->id],
+        )->execute();
+
+        $status = TaskStatusEnum::tryFrom((string) $this->payload('status')) ?? TaskStatusEnum::Pending;
+        $isCompleted = $status === TaskStatusEnum::Completed;
+        $isCancelled = $status === TaskStatusEnum::Cancelled;
+        $createdAt = $this->exportedDate($this->payload('created_at')) ?? $task->created_at;
+
+        $task->forceFill([
+            'status' => $status,
+            'created_by_user_id' => $this->ownerIdFrom($this->payload('created_by')),
+            'completed_by_user_id' => $isCompleted ? $this->ownerIdFrom($this->payload('completed_by')) : null,
+            'completed_at' => $isCompleted ? $this->exportedDate($this->payload('completed_at')) ?? $createdAt : null,
+            'cancelled_by_user_id' => $isCancelled ? $this->ownerIdFrom($this->payload('cancelled_by')) : null,
+            'cancelled_at' => $isCancelled ? $this->exportedDate($this->payload('cancelled_at')) ?? $createdAt : null,
+            'is_sensitive' => $this->payload('is_sensitive') === true,
+            'created_at' => $createdAt,
+            'updated_at' => $this->exportedDate($this->payload('updated_at')) ?? $createdAt,
+        ])->saveQuietly();
+
+        if ($mine !== null) {
+            $task->assignments()->update([
+                'assigned_by_user_id' => $this->ownerIdFrom($mine['assigned_by'] ?? null),
+                'created_at' => $this->exportedDate($mine['assigned_at'] ?? null) ?? $createdAt,
+            ]);
+        }
+
+        $this->record = $task;
+
+        if ($this->valuesNotWritten > 0) {
+            $this->reason = AccountImportReasonEnum::PartlyWritten;
+        }
+    }
+
+    private function writeATaskLink(): void
+    {
+        $taskId = $this->recordIdOf('task', $this->payload('task'));
+        $kind = TaskLinkKindEnum::tryFrom((string) $this->payload('kind'));
+        $recordId = $kind === TaskLinkKindEnum::Contact
+            ? $this->contactOf($this->payload('record'))?->id
+            : $this->recordIdOf((string) $kind?->value, $this->payload('record'));
+
+        if ($taskId === null || $kind === null || $recordId === null) {
+            $this->leaveOut(AccountImportReasonEnum::RecordNotImported);
+
+            return;
+        }
+
+        $this->record = TaskLink::query()->firstOrCreate(
+            ['task_id' => $taskId, 'linkable_type' => $kind->morphClass(), 'linkable_id' => $recordId],
+            ['created_by_user_id' => $this->ownerIdFrom($this->payload('created_by'))],
+        );
+    }
+
+    private function writeATaskRelationship(): void
+    {
+        $task = Task::query()->find($this->recordIdOf('task', $this->payload('task')));
+        $relatedTask = Task::query()->find($this->recordIdOf('task', $this->payload('related_task')));
+        $type = TaskRelationshipTypeEnum::tryFrom((string) $this->payload('type'));
+
+        if ($task === null || $relatedTask === null || $type === null) {
+            $this->leaveOut(AccountImportReasonEnum::RecordNotImported);
+
+            return;
+        }
+
+        try {
+            $relationship = new CreateTaskRelationship(user: $this->user, task: $task, relatedTask: $relatedTask, type: $type)->execute();
+        } catch (ValidationException) {
+            $this->leaveOut(AccountImportReasonEnum::TaskLoop);
+
+            return;
+        }
+
+        $relationship->created_by_user_id = $this->ownerIdFrom($this->payload('created_by'));
+        $relationship->saveQuietly();
+
+        $this->record = $relationship;
+    }
+
+    private function ownerIdFrom(mixed $person): ?int
+    {
+        return $person === 'owner' ? $this->user->id : null;
     }
 
     private function exportedDate(mixed $date): ?CarbonImmutable

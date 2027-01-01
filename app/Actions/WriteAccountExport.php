@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -32,6 +32,10 @@ use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
 use App\Models\StructureVersion;
+use App\Models\Task;
+use App\Models\TaskAssignment;
+use App\Models\TaskLink;
+use App\Models\TaskRelationship;
 use App\Models\Template;
 use App\Models\ValueListItem;
 use App\Models\Vault;
@@ -284,6 +288,10 @@ class WriteAccountExport
         $this->putList('life_events', $this->lifeEvents($vault));
         $this->put(',');
         $this->putList('reminders', $this->reminders($vault));
+        $this->put(',');
+        $this->putList('tasks', $this->tasks($vault));
+        $this->put(',');
+        $this->putList('task_relationships', $this->taskRelationships($vault));
         $this->put(',"files":[');
         $this->putFiles();
         $this->put(']}');
@@ -524,6 +532,86 @@ class WriteAccountExport
                 'inactive_reason' => $reminder->inactive_reason?->value,
             ];
         }
+    }
+
+    /** @return Generator<int, array<string, mixed>> */
+    private function tasks(Vault $vault): Generator
+    {
+        $tasks = Task::query()
+            ->where('vault_id', $vault->id)
+            ->with(['assignments', 'links.linkable' => TaskLink::namedRecords(...)])
+            ->lazyById(self::CHUNK);
+
+        foreach ($tasks as $task) {
+            yield [
+                'uuid' => $task->uuid,
+                'created_at' => $task->created_at->toIso8601ZuluString(),
+                'updated_at' => $task->updated_at?->toIso8601ZuluString(),
+                'title' => $task->title,
+                'description' => $task->description,
+                'status' => $task->status->value,
+                'due_date' => $task->due_date?->format('Y-m-d'),
+                'created_by' => $this->personReference($task->created_by_user_id),
+                'completed_by' => $this->personReference($task->completed_by_user_id),
+                'completed_at' => $task->completed_at?->toIso8601ZuluString(),
+                'cancelled_by' => $this->personReference($task->cancelled_by_user_id),
+                'cancelled_at' => $task->cancelled_at?->toIso8601ZuluString(),
+                'is_sensitive' => $task->is_sensitive,
+                'assignees' => $task->assignments
+                    ->map(fn (TaskAssignment $assignment): array => [
+                        'person' => $this->personReference($assignment->user_id),
+                        'assigned_by' => $this->personReference($assignment->assigned_by_user_id),
+                        'assigned_at' => $assignment->created_at->toIso8601ZuluString(),
+                    ])
+                    ->values()
+                    ->all(),
+                'links' => $task->links
+                    ->filter(fn (TaskLink $link): bool => $link->linkable !== null)
+                    ->map(fn (TaskLink $link): array => [
+                        'kind' => $link->kind()?->value,
+                        'record' => $link->linkable?->getAttribute('uuid'),
+                        'created_by' => $this->personReference($link->created_by_user_id),
+                        'created_at' => $link->created_at->toIso8601ZuluString(),
+                    ])
+                    ->values()
+                    ->all(),
+            ];
+        }
+    }
+
+    /** @return Generator<int, array<string, mixed>> */
+    private function taskRelationships(Vault $vault): Generator
+    {
+        $relationships = TaskRelationship::query()
+            ->whereHas('task', fn ($query) => $query->where('vault_id', $vault->id))
+            ->with(['task:id,uuid', 'relatedTask:id,uuid'])
+            ->lazyById(self::CHUNK);
+
+        foreach ($relationships as $relationship) {
+            yield [
+                'uuid' => $relationship->uuid,
+                'created_at' => $relationship->created_at->toIso8601ZuluString(),
+                'type' => $relationship->type->value,
+                'task' => $relationship->task->uuid,
+                'related_task' => $relationship->relatedTask->uuid,
+                'created_by' => $this->personReference($relationship->created_by_user_id),
+            ];
+        }
+    }
+
+    /**
+     * Who somebody is, as another account can read it: the owner of the export becomes the owner of
+     * the import, and nobody else can be named there.
+     *
+     * @return 'owner'|'other'|null
+     */
+    private function personReference(?int $userId): ?string
+    {
+        return match ($userId) {
+            null => null,
+            $this->export->user_id => 'owner',
+            default => 'other',
+        };
     }
 
     /** @return array{day: ?int, month: ?int, year: ?int} */

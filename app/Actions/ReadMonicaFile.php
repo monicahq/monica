@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -64,6 +64,15 @@ class ReadMonicaFile
         'created_at', 'record', 'name', 'source', 'value', 'starts_on', 'cadence', 'frequency_interval', 'time_of_day',
         'timezone', 'is_active', 'inactive_reason',
     ];
+
+    private const array TASK_KEYS = [
+        'created_at', 'updated_at', 'description', 'status', 'due_date', 'created_by', 'completed_by', 'completed_at',
+        'cancelled_by', 'cancelled_at', 'is_sensitive', 'assignees',
+    ];
+
+    private const array TASK_LINK_KEYS = ['kind', 'record', 'created_by', 'created_at'];
+
+    private const array TASK_RELATIONSHIP_KEYS = ['created_at', 'type', 'task', 'related_task', 'created_by'];
 
     private const array RELATIONSHIP_TYPE_KEYS = ['category', 'name', 'role_a', 'role_b', 'is_symmetric'];
 
@@ -138,6 +147,8 @@ class ReadMonicaFile
                 '/account/vaults/-/groups',
                 '/account/vaults/-/life_events',
                 '/account/vaults/-/reminders',
+                '/account/vaults/-/tasks',
+                '/account/vaults/-/task_relationships',
                 '/account/vaults/-/files',
             ],
             'decoder' => new ExtJsonDecoder(true),
@@ -179,6 +190,8 @@ class ReadMonicaFile
             '/account/vaults/-/groups' => $this->readAGroup($entry),
             '/account/vaults/-/life_events' => $this->readALifeEvent($entry),
             '/account/vaults/-/reminders' => $this->readAReminder($entry),
+            '/account/vaults/-/tasks' => $this->readATask($entry),
+            '/account/vaults/-/task_relationships' => $this->readATaskRelationship($entry),
             '/account/vaults/-/files' => $this->readAFile($entry),
             default => null,
         };
@@ -294,6 +307,32 @@ class ReadMonicaFile
     {
         $this->count('reminders');
         $this->add('reminder', $reminder['uuid'] ?? null, Arr::only($reminder, self::REMINDER_KEYS));
+    }
+
+    /** @param array<string, mixed> $task */
+    private function readATask(array $task): void
+    {
+        $uuid = (string) ($task['uuid'] ?? '');
+        $title = is_string($task['title'] ?? null) ? $task['title'] : null;
+
+        $this->count('vault_tasks');
+        $this->add('task', $uuid, [...Arr::only($task, self::TASK_KEYS), 'name' => $title], name: $title);
+
+        foreach (is_array($task['links'] ?? null) ? $task['links'] : [] as $link) {
+            $this->count('task_links');
+            $this->add('task_link', null, [
+                ...Arr::only(is_array($link) ? $link : [], self::TASK_LINK_KEYS),
+                'task' => $uuid,
+                'name' => $title,
+            ], name: $title);
+        }
+    }
+
+    /** @param array<string, mixed> $relationship */
+    private function readATaskRelationship(array $relationship): void
+    {
+        $this->count('task_relationships');
+        $this->add('task_relationship', $relationship['uuid'] ?? null, Arr::only($relationship, self::TASK_RELATIONSHIP_KEYS));
     }
 
     /** @param array<string, mixed> $file */

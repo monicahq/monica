@@ -89,11 +89,11 @@ description: "Task list for tasks"
 
 **Independent Test**: `php artisan test --filter='AccountTransferRoundTrip|WriteAccountExport|RollBackAccountImport'` passes with every status, kind of link and relationship.
 
-- [ ] T045 [P] [US6] Extend the round trip with tasks, history, dates, assignees, links and relationships in tests/Unit/Actions/AccountTransferRoundTripTest.php
-- [ ] T046 [US6] Write tasks in each vault, the exporting owner marked as such (research R11), in app/Actions/WriteAccountExport.php
-- [ ] T047 [US6] Read tasks, then `task_link` and `task_relationship` as items of their own so each omission is reported, in app/Actions/ReadMonicaFile.php
-- [ ] T048 [US6] Write the three kinds after every record they point at, give the owner's part to the importing owner, and add the reasons for a missing record, person or a loop, in app/Actions/WritesMonicaItems.php, app/Actions/WriteAccountImportItem.php and app/Enums/AccountImportReasonEnum.php
-- [ ] T049 [US6] Test and remove imported tasks when an import is undone in app/Actions/RollBackAccountImport.php and tests/Unit/Actions/RollBackAccountImportTest.php
+- [X] T045 [P] [US6] Extend the round trip with tasks, history, dates, assignees, links and relationships in tests/Unit/Actions/AccountTransferRoundTripTest.php
+- [X] T046 [US6] Write tasks in each vault, the exporting owner marked as such (research R11), in app/Actions/WriteAccountExport.php
+- [X] T047 [US6] Read tasks, then `task_link` and `task_relationship` as items of their own so each omission is reported, in app/Actions/ReadMonicaFile.php
+- [X] T048 [US6] Write the three kinds after every record they point at, give the owner's part to the importing owner, and add the reasons for a missing record, person or a loop, in app/Actions/WritesMonicaItems.php, app/Actions/WriteAccountImportItem.php and app/Enums/AccountImportReasonEnum.php
+- [X] T049 [US6] Test and remove imported tasks when an import is undone in app/Actions/RollBackAccountImport.php and tests/Unit/Actions/RollBackAccountImportTest.php
 
 ## Phase 8: User Story 3, be reminded about a task (P2)
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -43,6 +43,7 @@ use App\Models\SectionVersion;
 use App\Models\ShareLink;
 use App\Models\Structure;
 use App\Models\StructureVersion;
+use App\Models\Task;
 use App\Models\Template;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -238,6 +239,7 @@ class RollBackAccountImport
                 ->whereIn('remindable_id', $this->recordsOf($class)));
         }
 
+        Task::query()->whereIn('id', $this->recordsOf(Task::class))->delete();
         Group::withTrashed()->whereIn('id', $this->recordsOf(Group::class))->forceDelete();
 
         $rowIds = array_values(array_unique([
@@ -343,7 +345,7 @@ class RollBackAccountImport
         }
 
         $softDeleted = [Entity::class, LifeEvent::class, Group::class, File::class, Reminder::class, Relationship::class];
-        $removedForGood = [Possession::class, KnowledgeFolder::class, KnowledgeNote::class, KnowledgeList::class];
+        $removedForGood = [Possession::class, KnowledgeFolder::class, KnowledgeNote::class, KnowledgeList::class, Task::class];
 
         return collect($softDeleted)->contains(fn (string $class): bool => $class::withTrashed()->where('vault_id', $vault->id)->exists())
             || collect($removedForGood)->contains(fn (string $class): bool => $class::query()->where('vault_id', $vault->id)->exists());

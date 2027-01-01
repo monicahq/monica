@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -32,6 +32,8 @@ enum AccountImportReasonEnum: string implements Translatable
     case GroupCardNotImported = 'group_card_not_imported';
     case ContactAlreadyHeld = 'contact_already_held';
     case KeepInTouchNotPossible = 'keep_in_touch_not_possible';
+    case RecordNotImported = 'record_not_imported';
+    case TaskLoop = 'task_loop';
 
     public function label(): string
     {
@@ -54,6 +56,8 @@ enum AccountImportReasonEnum: string implements Translatable
             self::GroupCardNotImported => 'A group card, which this import does not bring over.',
             self::ContactAlreadyHeld => 'The vault already holds this contact.',
             self::KeepInTouchNotPossible => 'Keep in touch cannot be turned on for this contact.',
+            self::RecordNotImported => 'It points at a record that did not come over.',
+            self::TaskLoop => 'These tasks would end up waiting for one another.',
         };
     }
 
