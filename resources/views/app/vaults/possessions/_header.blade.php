@@ -82,7 +82,7 @@
         :action="$page->destroyUrl()"
       >
         <x-slot:trigger>
-          <button type="button" role="menuitem" @click="open = true" class="{{ $item }} text-error">
+          <button type="button" role="menuitem" @click="$refs.trigger.focus(); open = true" class="{{ $item }} text-error">
             <span class="shrink-0" aria-hidden="true"><x-icon name="close" :size="15" /></span>
             {{ __('Delete this possession') }}
           </button>
