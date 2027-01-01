@@ -15,6 +15,7 @@ of ISO 15924 codes). All optional. A locale without the key files family first a
 | Locale | Files under | Skipped particles | Reading scripts | Source |
 | --- | --- | --- | --- | --- |
 | is_IS, si_LK, ta_IN | given | | | CLDR: the pattern opens with `{given}` |
+| ms_MY | given | a/k, a/l, a/p, anak, b., bin, binte, binti, bt, bt., bte, bte., d/o, s/o | | National Library of Malaysia, "Names of Persons: National Usages for Entry in Catalogues, Malaysia" (2014 rules, IFLA repository): Malay, Indian, Iban and indigenous names are entered under the given name in direct order and filial indicators are ignored in filing; ibni stays in the names of nobility. Read on 2027-01-01 |
 | vi_VN | given | | | Chicago Manual of Style, quoted by Wikipedia, "Vietnamese name": "Diem, Ngo Dinh", and Vietnamese sources order names the same way |
 | nl_NL | family | af, aan, bij, de, den, der, het, 't, ’t, in, onder, op, over, 's, ’s, te, ten, ter, tot, uit, uijt, van, voor | | AACR2, Dutch. Wikipedia, "Tussenvoegsel": ignored when sorting in the Netherlands |
 | de_DE | family | von und zu, von der, von dem, von den, von, zu, van der, van den, van de, van | | AACR2, German |
@@ -23,6 +24,11 @@ of ISO 15924 codes). All optional. A locale without the key files family first a
 | pt_PT, pt_BR | family | da, das, de, do, dos, d', d’ | | AACR2, Portuguese: every prefix is skipped. Its examples are da and dos, none is elided |
 | ja_JP | family | | Hira, Kana | Wikipedia, "Gojūon": the prevalent order for collating Japanese. Checked here: the collation orders 山田 before 鈴木, against their readings |
 | The other 21 | family | | | CLDR: the pattern opens with the surname. AACR2 files English and modern Italian names under the prefix |
+
+Malaysian Chinese names are filed under the family name by the same rules, and one locale holds one rule,
+so one whose family name is typed in its own field files under the given name. A whole name typed as the
+first name files in the order typed. CLDR gives `ms` the family first sorting pattern; the national
+library's rules are followed instead.
 
 One row goes against CLDR, on purpose: it files Vietnamese under the surname. The source above
 describes what those readers do, and the spec fixed that row. Thai follows CLDR, which gives it the

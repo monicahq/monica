@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,8 +19,10 @@ class MarketingSite
 {
     /** @var array<string, string> */
     private const array LOCALES = [
+        'fr_CA' => 'fr',
         'fr_FR' => 'fr',
         'de_DE' => 'de',
+        'es_419' => 'es',
         'es_ES' => 'es',
         'pt_BR' => 'pt',
         'pt_PT' => 'pt',

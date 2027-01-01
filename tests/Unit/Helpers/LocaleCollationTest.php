@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -37,6 +37,16 @@ final class LocaleCollationTest extends TestCase
         $key = LocaleCollation::sortKey(str_repeat('é', 511), 'fr_FR');
 
         $this->assertLessThanOrEqual(LocaleCollation::SORT_KEY_LENGTH, strlen($key));
+    }
+
+    #[Test]
+    public function it_sorts_czech_letters_after_the_ones_they_are_built_on_and_ch_after_h(): void
+    {
+        $names = collect(['Žák', 'Šimek', 'Ivanov', 'Řezníček', 'Chalupa', 'Zeman', 'Čermák', 'Svoboda', 'Hrubý', 'Ryba', 'Cibulka']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'cs_CZ'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Cibulka', 'Čermák', 'Hrubý', 'Chalupa', 'Ivanov', 'Ryba', 'Řezníček', 'Svoboda', 'Šimek', 'Zeman', 'Žák'], $sorted);
     }
 
     #[Test]

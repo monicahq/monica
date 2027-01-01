@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -1296,6 +1296,8 @@ final class WriteAccountImportItemTest extends TestCase
     #[Test]
     public function it_updates_a_contact_as_often_however_many_notes_the_file_holds(): void
     {
+        $this->freezeSecond();
+
         $updates = 0;
         DB::listen(function (QueryExecuted $query) use (&$updates): void {
             if (str_starts_with(str_replace(['"', '`'], '', $query->sql), 'update contacts')) {
