@@ -295,6 +295,21 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #ce2939 0 33%, #fff 33% 66%, #477050 66%)',
         ],
+        'hy_AM' => [
+            'label' => 'Հայերեն',
+            'region' => 'Հայաստան',
+            'currency' => 'amd',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #d90012 0 33.33%, #0033a0 33.33% 66.66%, #f2a800 66.66%)',
+            'typography' => [
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                ],
+                'forbidden_words' => ['դու', 'քո', 'քեզ', 'քոնը', 'քոնն', 'քեզնից', 'քեզանից', 'քեզնով', 'քեզանով', 'քեզնում', 'քեզանում'],
+            ],
+        ],
         'id_ID' => [
             'label' => 'Bahasa Indonesia',
             'region' => 'Indonesia',

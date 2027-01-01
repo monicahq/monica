@@ -23,6 +23,7 @@ of ISO 15924 codes). All optional. A locale without the key files family first a
 | es_ES | family | de la, de las, de los, del, de | | AACR2, Spanish: an article alone is not skipped |
 | pt_PT, pt_BR | family | da, das, de, do, dos, d', d’ | | AACR2, Portuguese: every prefix is skipped. Its examples are da and dos, none is elided |
 | ja_JP | family | | Hira, Kana | Wikipedia, "Gojūon": the prevalent order for collating Japanese. Checked here: the collation orders 山田 before 鈴木, against their readings |
+| hy_AM | family | | | CLDR: every `hy` sorting pattern opens with the surname. Read on 2027-01-01 |
 | The other 21 | family | | | CLDR: the pattern opens with the surname. AACR2 files English and modern Italian names under the prefix |
 
 Malaysian Chinese names are filed under the family name by the same rules, and one locale holds one rule,
