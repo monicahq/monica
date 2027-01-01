@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -36,6 +36,17 @@ final class LanguagePickerTest extends TestCase
         );
 
         $rendered->assertDontSee('aria-current="true"', escape: false);
+    }
+
+    #[Test]
+    public function its_list_is_anchored_to_the_button_where_no_panel_can_hide_it(): void
+    {
+        $rendered = $this->blade(
+            '<x-language-picker :locales="$locales" :current="$current" />',
+            ['locales' => $this->locales(), 'current' => 'fr_FR'],
+        );
+
+        $rendered->assertSee('x-anchor.fixed.top-end.offset.6="$refs.trigger"', escape: false);
     }
 
     /** @return array<int, array{code: string, label: string, region: string, flag: string}> */
