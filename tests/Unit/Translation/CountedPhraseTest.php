@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Translation;
 
 use App\Helpers\AvailableLocales;
-use Illuminate\Translation\MessageSelector;
+use Illuminate\Support\Facades\Lang;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -19,30 +19,37 @@ final class CountedPhraseTest extends TestCase
     /** @var array<string, int> */
     private const array WORDINGS_PER_LOCALE = [
         'ar_SA' => 6,
+        'fa_IR' => 2,
         'bn_BD' => 2,
         'ca_ES' => 2,
+        'cs_CZ' => 3,
         'da_DK' => 2,
         'de_DE' => 2,
         'el_GR' => 2,
         'en' => 2,
         'en_US' => 2,
+        'es_419' => 2,
         'es_ES' => 2,
         'fi_FI' => 2,
         'fil_PH' => 2,
+        'fr_CA' => 2,
         'fr_FR' => 2,
         'ga_IE' => 3,
         'hi_IN' => 2,
         'hu_HU' => 2,
+        'id_ID' => 1,
         'is_IS' => 2,
         'it_IT' => 2,
         'ja_JP' => 1,
         'ko_KR' => 1,
         'lt_LT' => 3,
+        'ms_MY' => 1,
         'nb_NO' => 2,
         'nl_NL' => 2,
         'pl_PL' => 3,
         'pt_BR' => 2,
         'pt_PT' => 2,
+        'ro_RO' => 3,
         'ru_RU' => 3,
         'si_LK' => 1,
         'sv_SE' => 2,
@@ -58,7 +65,7 @@ final class CountedPhraseTest extends TestCase
     #[Test]
     public function it_asks_each_shipped_language_for_the_number_of_wordings_that_language_needs(): void
     {
-        $selector = new MessageSelector;
+        $selector = Lang::getSelector();
 
         $needed = function (string $locale) use ($selector): int {
             $highest = 0;
@@ -106,6 +113,17 @@ final class CountedPhraseTest extends TestCase
                 }
             }
         }
+    }
+
+    #[Test]
+    public function it_says_the_plural_in_latin_american_spanish(): void
+    {
+        $this->app->setLocale('es_419');
+
+        $this->assertSame('0 personas', trans_choice(':count person|:count people', 0));
+        $this->assertSame('1 persona', trans_choice(':count person|:count people', 1));
+        $this->assertSame('2 personas', trans_choice(':count person|:count people', 2));
+        $this->assertSame('1000 personas', trans_choice(':count person|:count people', 1000));
     }
 
     #[Test]

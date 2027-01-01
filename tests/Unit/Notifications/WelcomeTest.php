@@ -75,6 +75,18 @@ final class WelcomeTest extends TestCase
     }
 
     #[Test]
+    public function it_links_a_canadian_french_reader_to_the_french_guide_without_calling_it_english(): void
+    {
+        app()->setLocale('fr_CA');
+        $michael = User::factory()->create();
+
+        $rendered = (string) new Welcome()->toMail($michael)->render();
+
+        $this->assertStringContainsString(route('docs.portal.index', ['locale' => 'fr_FR']), $rendered);
+        $this->assertStringNotContainsString('en anglais', $rendered);
+    }
+
+    #[Test]
     public function it_says_the_user_guide_is_in_english_when_it_is_not_written_in_the_language_of_the_reader(): void
     {
         app()->setLocale('xx');

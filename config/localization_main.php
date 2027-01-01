@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -26,24 +26,29 @@ return [
         'bn' => 'bn_BD',
         'fr' => 'fr_FR',
         'ca' => 'ca_ES',
+        'cs' => 'cs_CZ',
         'da' => 'da_DK',
         'de' => 'de_DE',
         'el' => 'el_GR',
         'es' => 'es_ES',
+        'fa' => 'fa_IR',
         'fi' => 'fi_FI',
         'fil' => 'fil_PH',
         'ga' => 'ga_IE',
         'hi' => 'hi_IN',
         'hu' => 'hu_HU',
+        'id' => 'id_ID',
         'is' => 'is_IS',
         'it' => 'it_IT',
         'ja' => 'ja_JP',
         'ko' => 'ko_KR',
         'lt' => 'lt_LT',
+        'ms' => 'ms_MY',
         'nb' => 'nb_NO',
         'nl' => 'nl_NL',
         'pl' => 'pl_PL',
         'pt' => 'pt_PT',
+        'ro' => 'ro_RO',
         'ru' => 'ru_RU',
         'si' => 'si_LK',
         'sv' => 'sv_SE',
