@@ -50,6 +50,22 @@ final class LocaleCollationTest extends TestCase
     }
 
     #[Test]
+    public function it_sorts_croatian_letters_and_digraphs_after_the_ones_they_are_built_on(): void
+    {
+        $names = collect(['Žagar', 'Zorić', 'Šimić', 'Sabo', 'Njavro', 'Nuić', 'Ljubić', 'Lukić', 'Đurić', 'Džaja', 'Dubravčić', 'Ćosić', 'Čović', 'Cvitković']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'hr_HR'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Cvitković', 'Čović', 'Ćosić', 'Dubravčić', 'Džaja', 'Đurić', 'Lukić', 'Ljubić', 'Nuić', 'Njavro', 'Sabo', 'Šimić', 'Zorić', 'Žagar'], $sorted);
+    }
+
+    #[Test]
+    public function it_keeps_the_croatian_letters_because_croatian_calls_them_their_own(): void
+    {
+        $this->assertSame('čćđšž', LocaleCollation::foldForSearch('ČĆĐŠŽ', 'hr_HR'));
+    }
+
+    #[Test]
     public function it_lowers_a_turkish_capital_to_its_own_small_letter(): void
     {
         $this->assertSame('ırmak', LocaleCollation::lower('Irmak', 'tr_TR'));
