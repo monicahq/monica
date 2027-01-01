@@ -154,7 +154,7 @@ final class ReadMonicaFileTest extends TestCase
     #[Test]
     public function it_never_writes_a_file_outside_the_folder_of_the_import(): void
     {
-        $import = $this->read((string) json_encode([
+        $import = $this->read(json_encode([
             'version' => '2.0-preview.1',
             'account' => ['vaults' => [[
                 'uuid' => '20000000-0000-4000-8000-000000000001',
@@ -278,7 +278,7 @@ final class ReadMonicaFileTest extends TestCase
     #[Test]
     public function it_reads_an_identifier_written_as_a_number(): void
     {
-        $import = $this->read((string) json_encode([
+        $import = $this->read(json_encode([
             'version' => '2.0-preview.1',
             'account' => ['vaults' => [[
                 'uuid' => '20000000-0000-4000-8000-000000000001',
