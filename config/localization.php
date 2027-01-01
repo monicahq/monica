@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -315,6 +315,21 @@ return [
             ],
             'name_filing' => [
                 'skipped_particles' => ['da', 'das', 'de', 'do', 'dos', "d'", "d\u{2019}"],
+            ],
+        ],
+        'ro_RO' => [
+            'label' => 'Română',
+            'region' => 'România',
+            'currency' => 'ron',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'dot_comma',
+            'flag' => 'linear-gradient(to right, #002b7f 0 33%, #fcd116 33% 66%, #ce1126 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
             ],
         ],
         'ru_RU' => [
