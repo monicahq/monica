@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -89,6 +89,14 @@ final class PortalCatalogueTest extends TestCase
 
         app()->setLocale('xx');
         $this->assertSame('en', PortalCatalogue::localeForReader());
+    }
+
+    #[Test]
+    public function it_gives_a_latin_american_reader_the_spanish_guide(): void
+    {
+        app()->setLocale('es_419');
+
+        $this->assertSame('es_ES', PortalCatalogue::localeForReader());
     }
 
     #[Test]
