@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\App\Settings\Account\Locations;
 
 use App\Models\Location;
+use App\Models\PossessionLocationStay;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -29,6 +30,38 @@ final class LocationControllerTest extends TestCase
         $this->actingAs($user)->get(route('settings.locations.index'))
             ->assertStatus(200)
             ->assertSee('Dunder Mifflin Scranton');
+    }
+
+    #[Test]
+    public function it_describes_the_refused_delete_button_with_the_possession_stays_that_block_it(): void
+    {
+        $user = User::factory()->create();
+        $warehouse = Location::factory()->create(['account_id' => $user->account_id, 'name' => 'Warehouse']);
+        PossessionLocationStay::factory()->create([
+            'account_id' => $user->account_id,
+            'location_id' => $warehouse->id,
+        ]);
+        $reasonId = "location-{$warehouse->uuid}-delete-reason";
+
+        $this->actingAs($user)->get(route('settings.locations.index'))
+            ->assertStatus(200)
+            ->assertSee('aria-describedby="'.$reasonId.'"', false)
+            ->assertSeeInOrder(['id="'.$reasonId.'"', '1 stay of a possession is here. Correct or delete it first.'], false);
+    }
+
+    #[Test]
+    public function it_describes_the_refused_delete_button_with_the_locations_inside_that_block_it(): void
+    {
+        $user = User::factory()->create();
+        $scranton = Location::factory()->create(['account_id' => $user->account_id, 'name' => 'Scranton']);
+        Location::factory()->inside($scranton)->create(['name' => 'Annex']);
+        $lineId = "location-{$scranton->uuid}-line";
+
+        $this->actingAs($user)->get(route('settings.locations.index'))
+            ->assertStatus(200)
+            ->assertSee('aria-describedby="'.$lineId.'"', false)
+            ->assertSeeInOrder(['id="'.$lineId.'"', '1 location inside'], false)
+            ->assertDontSee('-delete-reason', false);
     }
 
     #[Test]
