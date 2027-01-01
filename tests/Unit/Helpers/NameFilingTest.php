@@ -26,6 +26,7 @@ final class NameFilingTest extends TestCase
             'ar_SA' => ['ar_SA', [['حداد', 'ليلى', null], ['خوري', 'عمر', null], ['سعيد', 'سلمى', null], ['عباس', 'كريم', null], ['نصار', 'هدى', null]], ['ليلى', 'عمر', 'سلمى', 'كريم', 'هدى']],
             'bn_BD' => ['bn_BD', [['চৌধুরী', 'তানিয়া', null], ['দাস', 'অমিত', null], ['বসু', 'রিনা', null], ['রায়', 'কবির', null], ['সেন', 'নীলা', null]], ['তানিয়া', 'অমিত', 'রিনা', 'কবির', 'নীলা']],
             'ca_ES' => ['ca_ES', [['Ferrer', 'Xavier', null], ['Garcia', 'Roser', null], ['Puig', 'Montse', null], ['Serra', 'Jordi', null], ['Vidal', 'Anna', null]], ['Xavier', 'Roser', 'Montse', 'Jordi', 'Anna']],
+            'cs_CZ' => ['cs_CZ', [['Řezníček', 'Jana', null], ['Hrubý', 'Petr', null], ['Čermák', 'Tomáš', null], ['Chalupa', 'Lucie', null], ['Cibulka', 'Martin', null]], ['Martin', 'Tomáš', 'Petr', 'Lucie', 'Jana']],
             'da_DK' => ['da_DK', [['Andersen', 'Søren', null], ['Christensen', 'Mette', null], ['Hansen', 'Lars', null], ['Jensen', 'Freja', null], ['Nielsen', 'Anders', null]], ['Søren', 'Mette', 'Lars', 'Freja', 'Anders']],
             'de_DE' => ['de_DE', [['Becker', 'Ursula', null], ['Fischer', 'Stefan', null], ['Müller', 'Klaus', null], ['Schmidt', 'Heike', null], ['Weber', 'Anke', null]], ['Ursula', 'Stefan', 'Klaus', 'Heike', 'Anke']],
             'el_GR' => ['el_GR', [['Αλεξίου', 'Σοφία', null], ['Βλάχος', 'Νίκος', null], ['Γεωργίου', 'Μαρία', null], ['Δημητρίου', 'Ελένη', null], ['Παπαδόπουλος', 'Γιώργος', null]], ['Σοφία', 'Νίκος', 'Μαρία', 'Ελένη', 'Γιώργος']],

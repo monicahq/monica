@@ -26,6 +26,7 @@ return [
         'bn' => 'bn_BD',
         'fr' => 'fr_FR',
         'ca' => 'ca_ES',
+        'cs' => 'cs_CZ',
         'da' => 'da_DK',
         'de' => 'de_DE',
         'el' => 'el_GR',
