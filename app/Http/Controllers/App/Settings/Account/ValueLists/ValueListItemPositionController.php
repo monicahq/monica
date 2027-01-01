@@ -23,14 +23,20 @@ class ValueListItemPositionController extends Controller
             'position' => ['required', 'integer', 'min:1'],
         ]);
 
-        new UpdateValueListItemPosition(
+        // Deleting a value leaves a gap in the stored positions, so its place on the screen is counted.
+        $place = $valueListItem->valueList->items()->where('position', '<', $valueListItem->position)->count() + 1;
+        $direction = $request->integer('position') < $place ? 'up' : 'down';
+
+        $valueListItem = new UpdateValueListItemPosition(
             user: $request->user(),
             item: $valueListItem,
             position: $request->integer('position'),
         )->execute();
 
         return redirect()->route('settings.valueLists.index')
-            ->with('status', __('The order is saved.'))
-            ->with('status_description', __('The values are offered in the order you put them in.'));
+            ->with('status', __('“:name” is moved to position :position.', ['name' => $valueListItem->label, 'position' => $valueListItem->position]))
+            ->with('status_description', __('The values are offered in the order you put them in.'))
+            ->with('moved', $valueListItem->id)
+            ->with('direction', $direction);
     }
 }

@@ -306,6 +306,28 @@ final class ContactShareLinkControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_moves_the_focus_to_the_link_that_was_just_revoked(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        ShareLink::factory()->for($contact, 'shareable')->create(['label' => 'For the family doctor']);
+        $link = ShareLink::factory()->for($contact, 'shareable')->create(['label' => 'For the notaire']);
+        $list = route('contacts.shareLinks.index', ['vault' => $contact->vault, 'contact' => $contact]);
+
+        $this->actingAs($user)->get($list)->assertDontSee('x-autofocus', false);
+
+        $content = $this->actingAs($user)
+            ->followingRedirects()
+            ->delete(route('contacts.shareLinks.destroy', ['vault' => $contact->vault, 'contact' => $contact, 'shareLink' => $link]))
+            ->assertStatus(200)
+            ->getContent();
+
+        $this->assertSame(1, substr_count($content, 'x-autofocus'));
+        $this->assertMatchesRegularExpression('/<a[^>]*x-autofocus[^>]*>For the notaire<\/a>/', $content);
+    }
+
+    #[Test]
     public function it_refuses_a_link_that_is_onto_another_contact(): void
     {
         $user = User::factory()->create();

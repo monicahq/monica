@@ -1,6 +1,6 @@
 # Data model: Resend delivery webhooks
 
-Nothing new is stored beyond one timestamp. One column joins a table that already holds three like it, and one index joins a column that already exists. See [model 005](../../spec/models/005-email-sent-in-progress.md) for the object itself.
+Nothing new is stored beyond one timestamp. One column joins a table that already holds three like it, and one index joins a column that already exists. See model 005 for the object itself.
 
 ## `emails_sent`, altered in place
 

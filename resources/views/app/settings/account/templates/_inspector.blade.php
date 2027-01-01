@@ -20,6 +20,10 @@
       :title="__('Field')"
       :subtitle="__('In :section', ['section' => $field['sectionName']])"
       icon="file"
+      tabindex="-1"
+      :x-autofocus="! $viewModel->isEditable()"
+      :aria-label="$field['label']"
+      class="focus-ring"
     >
       <div class="flex flex-col gap-5">
         <x-form
@@ -37,6 +41,7 @@
             :error="$errors->get('label')"
             maxlength="255"
             required
+            :x-autofocus="$viewModel->isEditable()"
             :disabled="! $viewModel->isEditable()"
           />
 

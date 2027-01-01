@@ -5,7 +5,7 @@ description: "Task list for Add a relationship"
 
 # Tasks: Add a relationship
 
-**Input**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [quickstart.md](quickstart.md), [spec/models/026](../../spec/models/026-relationship-not-yet.md)
+**Input**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [quickstart.md](quickstart.md), spec/models/026
 
 **Tests**: required, not optional. Constitution principle III is non-negotiable and every model, action, controller and view model here carries one.
 

@@ -4,7 +4,7 @@ title: Hoe Monica is opgebouwd
 description: Begrijp hoe accounts, kluizen, contacten, profielen en sjablonen in elkaar passen en wat in Monica bij wat hoort.
 slug: hoe-monica-is-opgebouwd
 section: begin-hier
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Hoe Monica is opgebouwd
@@ -21,9 +21,12 @@ Alles wat je vastlegt staat in één account, zo:
   - **Kluizen**, een of meer. Monica zet **Persoonlijk** voor je klaar.
     - **Contacten**: de personen die je vastlegt, zoals Rachel Green en Ross Geller.
     - **Profielen**: records van dingen die geen personen zijn, zoals een huisdier.
-- **Sjablonen**, die elk contact en elk profiel zijn tabbladen, secties en velden geven.
+    - **Bezittingen**: dingen die je bezit, zoals een fiets, met hun reparatiegeschiedenis.
+    - **Kennis**: mappen met notities en lijsten. Zie @doc(knowledge.introduction).
+  - **Locaties**: plekken die je in meerdere kluizen kunt gebruiken, zoals je garage.
+  - **Sjablonen**, die elk contact en elk profiel zijn tabbladen, secties en velden geven.
 
-De onderstaande delen behandelen elk daarvan afzonderlijk.
+Twee fietsen in verschillende kluizen kunnen bijvoorbeeld dezelfde garage delen. De geschiedenis van elke fiets blijft in zijn eigen kluis.
 
 ## Je account is alleen van jou
 
@@ -49,7 +52,7 @@ Een **profiel** is een record van iets dat geen persoon is, zoals een huisdier. 
 
 Het verschil is belangrijk voor relaties. Ross kan Rachels **vriend** zijn, omdat beiden personen zijn. Relaties verbinden alleen contacten, dus een profiel verschijnt nooit op het tabblad **Relaties** van een contact.
 
-## Sjablonen geven elke pagina vorm
+## Sjablonen geven contact- en profielpagina’s vorm
 
 Een sjabloon bepaalt wat een pagina bevat: welke tabbladen hij heeft, welke secties elk tabblad toont en welke velden elke sectie biedt. Elke nieuwe kluis gebruikt **Basiscontact** voor personen en **Basisdier** voor huisdieren. Monica biedt ook **Essentieel**, **Vrienden en familie**, **Professioneel netwerk** en **Volledig portret** voor personen, en **Dier** voor huisdieren, om in plaats daarvan te kiezen.
 
@@ -61,7 +64,7 @@ Je kunt een sjabloon wijzigen, of een eigen sjabloon maken, zodat het bevat wat 
 
 Sommige begrippen in Monica staan vast, omdat de rest van het product erop leunt: het account, de kluis, het contact, de relatie, de activiteit en de herinnering. Een contact heeft bijvoorbeeld altijd een naam die uit de gebruikelijke delen bestaat.
 
-Al het andere kun je zelf vormgeven met sjablonen. Een verjaardag of een geslacht is niet ingebouwd: het zijn gewone velden die **Basiscontact** toevallig meelevert, en je kunt ze verwijderen of velden van jezelf toevoegen.
+Bij een contact of profiel kies je de velden via sjablonen. **Basiscontact** levert bijvoorbeeld velden voor de verjaardag en het geslacht. Je kunt ze verwijderen of velden van jezelf toevoegen. Bij een bezitting bepaalt het type de velden. In een lijst onder Kennis kies je zelf de kolommen.
 
 ## Het contact dat jou voorstelt
 

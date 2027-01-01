@@ -9,7 +9,7 @@
 **Input**: Let somebody choose their time zone on the preferences screen, from the design `Preferences time zone.dc.html`: a search field, a world map that is clicked, and a save over ajax with a confirmation.
 
 `users.timezone` exists, is filled from the browser at sign up, and cannot be changed afterwards
-([user model](../../spec/models/002-user-done.md), line 63). This feature makes it changeable, and
+(user model, line 63). This feature makes it changeable, and
 leaves line 64, that nothing else reads it yet, standing.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -116,4 +116,4 @@ sign up used.
 - The time zone gets its own section and its own save, so it stays out of the set the four format rows carry between one another.
 - The map is drawn in the palette the application already defines, in both themes, not in the design's literal hexadecimal values, which belong to a warmer palette the application has not adopted.
 - The design's shell, rows, panel, dropdown, form, icons and confirmation exist as components already.
-- Rendering the rest of the product's dates in the chosen zone is out of scope and stays with [Reminder](../../spec/models/040-reminder-not-yet.md).
+- Rendering the rest of the product's dates in the chosen zone is out of scope and stays with Reminder.

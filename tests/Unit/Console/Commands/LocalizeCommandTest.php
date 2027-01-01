@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Console\Commands;
 
 use App\Helpers\ChangelogEntries;
+use App\Helpers\CountedPhraseWordings;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
@@ -130,7 +131,7 @@ final class LocalizeCommandTest extends TestCase
     public function it_writes_a_counted_phrase_handed_to_the_browser(): void
     {
         $this->app->useLangPath($this->langPath);
-        $this->writeScratch('return implode(\\App\\Helpers\\CountedPhraseWordings::of(\':count gadget|:count gadgets\'));');
+        $this->writeScratch('return implode(\\'.CountedPhraseWordings::class."::of(':count gadget|:count gadgets'));");
 
         $this->artisan('monica:localize')->assertSuccessful();
 
