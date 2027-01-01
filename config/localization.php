@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -199,6 +199,16 @@ return [
             'date_format' => 'Y. m. d.',
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #ce2939 0 33%, #fff 33% 66%, #477050 66%)',
+        ],
+        'id_ID' => [
+            'label' => 'Bahasa Indonesia',
+            'region' => 'Indonesia',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'dot_comma',
+            'flag' => 'linear-gradient(to bottom, #ce1126 0 50%, #fff 50%)',
+            'name_filing' => [
+                'files_under' => 'given',
+            ],
         ],
         'is_IS' => [
             'label' => 'Íslenska',
