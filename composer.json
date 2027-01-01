@@ -66,7 +66,6 @@
         "laravel-notification-channels/telegram": "^8.0",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
-        "laravel/pint": "^1.27",
         "laravel/sail": "^1.68",
         "laravel/vonage-notification-channel": "^3.3",
         "meilisearch/meilisearch-php": "^1.17",
@@ -77,6 +76,7 @@
         "rector/rector": "^2.9",
         "roave/security-advisories": "dev-master",
         "socialiteproviders/apple": "^6.1",
+        "symplify/easy-coding-standard": "^13.4.3",
         "typesense/typesense-php": "^6.0"
     },
     "suggest": {
@@ -114,13 +114,13 @@
         ],
         "lint": [
             "@licence:year",
-            "pint --parallel"
+            "ecs check --fix"
         ],
         "licence:year": [
             "scripts/update_licence_year.sh"
         ],
         "lint:check": [
-            "pint --parallel --test"
+            "ecs check"
         ],
         "ci:check": [
             "Composer\\Config::disableProcessTimeout",

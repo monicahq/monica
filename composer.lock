@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c890762d226dfcecb8013e63638f2758",
+    "content-hash": "dec26199e5c145df6854b9dacf2da631",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -15151,76 +15151,6 @@
             "time": "2026-12-20T16:28:54+00:00"
         },
         {
-            "name": "laravel/pint",
-            "version": "v1.33.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/laravel/pint.git",
-                "reference": "56b81ee527ee7478615b53ac5c344839f8a9f131"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/laravel/pint/zipball/56b81ee527ee7478615b53ac5c344839f8a9f131",
-                "reference": "56b81ee527ee7478615b53ac5c344839f8a9f131",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "ext-mbstring": "*",
-                "ext-tokenizer": "*",
-                "ext-xml": "*",
-                "php": "^8.3.0"
-            },
-            "require-dev": {
-                "composer/semver": "^3.6.2",
-                "friendsofphp/php-cs-fixer": "^3.95.33",
-                "illuminate/view": "^13.47.0",
-                "larastan/larastan": "^3.16.0",
-                "laravel-zero/framework": "^13.1.0",
-                "laravel/agent-detector": "^2.0.5",
-                "laravel/prompts": "^0.3.29",
-                "mockery/mockery": "^1.6.15",
-                "nunomaduro/termwind": "^2.4.1",
-                "pestphp/pest": "^4.7.8"
-            },
-            "bin": [
-                "builds/pint"
-            ],
-            "type": "project",
-            "autoload": {
-                "psr-4": {
-                    "App\\": "app/",
-                    "Database\\Seeders\\": "database/seeders/",
-                    "Database\\Factories\\": "database/factories/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Nuno Maduro",
-                    "email": "enunomaduro@gmail.com"
-                }
-            ],
-            "description": "An opinionated code formatter for PHP.",
-            "homepage": "https://laravel.com",
-            "keywords": [
-                "dev",
-                "format",
-                "formatter",
-                "lint",
-                "linter",
-                "php"
-            ],
-            "support": {
-                "issues": "https://github.com/laravel/pint/issues",
-                "source": "https://github.com/laravel/pint"
-            },
-            "time": "2026-12-15T22:50:58+00:00"
-        },
-        {
             "name": "laravel/sail",
             "version": "v1.72.0",
             "source": {
@@ -19470,6 +19400,55 @@
                 }
             ],
             "time": "2026-12-21T06:49:43+00:00"
+        },
+        {
+            "name": "symplify/easy-coding-standard",
+            "version": "13.4.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ecsphp/ecs.git",
+                "reference": "74407288bc0934d10e17cd4a6c80fe7f414e6c34"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ecsphp/ecs/zipball/74407288bc0934d10e17cd4a6c80fe7f414e6c34",
+                "reference": "74407288bc0934d10e17cd4a6c80fe7f414e6c34",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0"
+            },
+            "conflict": {
+                "friendsofphp/php-cs-fixer": "<3.95.20",
+                "phpcsstandards/php_codesniffer": "<4.0.4",
+                "symplify/coding-standard": "<13.0"
+            },
+            "bin": [
+                "bin/ecs"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Use Coding Standard with 0-knowledge of PHP-CS-Fixer and PHP_CodeSniffer",
+            "keywords": [
+                "Code style",
+                "automation",
+                "fixer",
+                "static analysis"
+            ],
+            "support": {
+                "issues": "https://github.com/ecsphp/ecs/issues",
+                "source": "https://github.com/ecsphp/ecs/tree/13.4.3"
+            },
+            "time": "2027-01-01T11:17:28+00:00",
+            "published-time": "2027-01-01T11:17:35+00:00"
         },
         {
             "name": "typesense/typesense-php",
