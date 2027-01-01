@@ -68,7 +68,7 @@
 
             @if ($mayRemove)
               <div class="flex">
-                <x-button.ghost type="button" size="small" class="ms-auto" x-ref="remove" @click="removed = true; $nextTick(() => $refs.keep.focus())">
+                <x-button.ghost type="button" size="small" class="ms-auto" x-ref="remove" @click="removed = true; $nextTick(() => requestAnimationFrame(() => $refs.keep.focus()))">
                   <x-icon name="close" :size="14" :stroke-width="1.8" />
                   {{ __('Remove') }}
                 </x-button.ghost>
@@ -83,7 +83,7 @@
               type="button"
               x-ref="keep"
               aria-describedby="field-{{ $field->id }}-{{ $index }}-removed"
-              @click="removed = false; $nextTick(() => $refs.remove.focus())"
+              @click="removed = false; $nextTick(() => requestAnimationFrame(() => $refs.remove.focus()))"
               class="cursor-pointer font-medium text-ink underline underline-offset-2 decoration-hairline-strong hover:decoration-ink"
             >{{ __('Keep it') }}</button>
           </p>
@@ -114,7 +114,7 @@
 
   @if ($blanks > 0)
     <div class="flex flex-wrap items-center gap-2.5">
-      <x-button.secondary type="button" size="small" x-show="shown < {{ $blanks }}" @click="shown++; if (shown >= {{ $blanks }}) $nextTick(() => $refs.full.focus())">
+      <x-button.secondary type="button" size="small" x-show="shown < {{ $blanks }}" @click="shown++; if (shown >= {{ $blanks }}) $nextTick(() => requestAnimationFrame(() => $refs.full.focus()))">
         <x-icon name="plus" :size="14" :stroke-width="1.8" />
         {{ __('Add another') }}
       </x-button.secondary>

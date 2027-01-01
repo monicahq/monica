@@ -25,7 +25,7 @@ final class FieldRepetitionsTest extends TestCase
     {
         $rendered = $this->render(Field::factory()->create(['type' => FieldTypeEnum::Repeater]));
 
-        $rendered->assertSee('removed = true; $nextTick(() => $refs.keep.focus())', escape: false);
+        $rendered->assertSee('removed = true; $nextTick(() => requestAnimationFrame(() => $refs.keep.focus()))', escape: false);
         $rendered->assertSee('x-ref="keep"', escape: false);
     }
 
@@ -34,7 +34,7 @@ final class FieldRepetitionsTest extends TestCase
     {
         $rendered = $this->render(Field::factory()->create(['type' => FieldTypeEnum::Repeater]));
 
-        $rendered->assertSee('removed = false; $nextTick(() => $refs.remove.focus())', escape: false);
+        $rendered->assertSee('removed = false; $nextTick(() => requestAnimationFrame(() => $refs.remove.focus()))', escape: false);
         $rendered->assertSee('x-ref="remove"', escape: false);
     }
 
@@ -56,7 +56,7 @@ final class FieldRepetitionsTest extends TestCase
     {
         $rendered = $this->render(Field::factory()->create(['type' => FieldTypeEnum::Repeater]));
 
-        $rendered->assertSee('if (shown >= 3) $nextTick(() => $refs.full.focus())', escape: false);
+        $rendered->assertSee('if (shown >= 3) $nextTick(() => requestAnimationFrame(() => $refs.full.focus()))', escape: false);
         $rendered->assertSee('x-ref="full" tabindex="-1"', escape: false);
     }
 
