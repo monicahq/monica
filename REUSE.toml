@@ -23,13 +23,13 @@ path = [
     "specs/**",
     "tests/Fixtures/**",
 ]
-SPDX-FileCopyrightText = "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>"
+SPDX-FileCopyrightText = "2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
 [[annotations]]
 path = "README.md"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>"
+SPDX-FileCopyrightText = "2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
 [[annotations]]
@@ -99,7 +99,7 @@ path = "lang/**"
 precedence = "override"
 SPDX-FileCopyrightText = [
     "2013-2026 Laravel Lang Team",
-    "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
+    "2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
 ]
 SPDX-License-Identifier = "MIT AND AGPL-3.0-or-later"
 
@@ -108,7 +108,7 @@ path = "resources/views/vendor/**"
 precedence = "override"
 SPDX-FileCopyrightText = [
     "Taylor Otwell",
-    "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
+    "2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
 ]
 SPDX-License-Identifier = "MIT AND AGPL-3.0-or-later"
 
@@ -117,7 +117,7 @@ path = "CODE_OF_CONDUCT.md"
 precedence = "override"
 SPDX-FileCopyrightText = [
     "Contributor Covenant <https://www.contributor-covenant.org>",
-    "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
+    "2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
 
@@ -131,7 +131,7 @@ SPDX-License-Identifier = "BSD-3-Clause"
 path = "tests/Fixtures/Calendars/korean-month-starts.txt"
 precedence = "override"
 SPDX-FileCopyrightText = [
-    "2018-2026 Jinil Lee (korean_lunar_calendar, <https://github.com/usingsky/korean_lunar_calendar_py>)",
+    "2018-2027 Jinil Lee (korean_lunar_calendar, <https://github.com/usingsky/korean_lunar_calendar_py>)",
     "Korea Astronomy and Space Science Institute",
 ]
 SPDX-License-Identifier = "MIT"
