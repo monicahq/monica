@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Scegli lingua, formati e fuso orario
-description: Imposta la lingua, i formati di ora e data, i separatori dei numeri, il fuso orario e la lista delle casseforti che Monica usa per te su ogni dispositivo.
+description: Imposta la lingua, i formati di ora e data, i separatori dei numeri, il fuso orario, la lista delle casseforti e la guida introduttiva che Monica usa per te su ogni dispositivo.
 slug: preferenze
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Scegli lingua, formati e fuso orario
@@ -49,13 +49,25 @@ Il tuo fuso orario decide come vengono scritte per te date e ore. Non sposta i p
 
 ## La lista delle casseforti
 
-Quando accedi, Monica mostra **Le tue casseforti**, con una scheda per ognuna delle tue casseforti. Se tieni tutto in una sola cassaforte, quella lista contiene una sola scheda che apri ogni volta.
+Accedere, fare clic sul logo e uscire dalle impostazioni ti portano direttamente alla tua cassaforte predefinita. Per aprirne un’altra, usa il selettore delle casseforti in alto nella schermata, che offre anche **Nuova cassaforte**.
 
-In **Archivi**, disattiva **Mostra la lista delle casseforti** per saltarla. Accedere, fare clic sul logo e uscire dalle impostazioni ti portano allora direttamente alla tua cassaforte predefinita. Per aprirne un’altra, usa il selettore delle casseforti in alto nella schermata, che offre anche **Nuova cassaforte**.
+Se tieni diverse casseforti e preferisci sceglierne una ogni volta, vai in **Archivi** e attiva **Mostra la lista delle casseforti**. Monica mostra allora **Le tue casseforti** in quei momenti, con una scheda per ogni cassaforte.
+
+La lista è disattivata per un nuovo account. Se hai creato il tuo account prima di gennaio 2027, resta attiva finché non la disattivi.
 
 Finché la lista è disattivata, la tua cassaforte predefinita non può essere eliminata, perché è lì che Monica ti porta. Il suo pulsante **Elimina questa cassaforte** è disattivato e ne spiega il motivo. Per eliminarla, riattiva prima **Mostra la lista delle casseforti**. Le altre casseforti possono ancora essere eliminate. @doc(vaults.delete) spiega cosa rimuove l’eliminazione di una cassaforte.
 
 Se non hai nessuna cassaforte, Monica mostra comunque **Le tue casseforti**, così puoi crearne una.
+
+## La guida introduttiva
+
+La guida è un piccolo riquadro nell’angolo di ogni schermata. Elenca otto passi, dall’aggiunta del tuo primo contatto alla personalizzazione di un modello di contatto. Ogni passo porta alla schermata in cui lo compi, ed è spuntato appena lo hai fatto, in qualsiasi ordine e da qualsiasi schermata.
+
+Scegli **Riduci la guida** per ridurla al titolo e ai tuoi progressi, oppure **Nascondi la guida** per toglierla. Per riaverla, attiva **Mostra la guida introduttiva** in **Guida introduttiva**.
+
+I tuoi progressi vengono conservati mentre la guida è nascosta, e ciò che fai nel frattempo conta comunque. Eliminare un record in seguito non annulla il suo passo.
+
+La guida è attiva per un nuovo account. Se hai creato il tuo account prima di gennaio 2027, è disattivata finché non la attivi. Monica spunta allora i passi che può riconoscere come già fatti.
 
 ## La lingua nella schermata di accesso
 

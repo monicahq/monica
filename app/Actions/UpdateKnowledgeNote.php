@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Actions;
 
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\UserActionEnum;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
@@ -37,6 +38,7 @@ class UpdateKnowledgeNote
         $this->validate();
         $this->update();
         $this->log();
+        $this->completeGettingStartedStep();
 
         return $this->note;
     }
@@ -88,5 +90,14 @@ class UpdateKnowledgeNote
             parameters: ['name' => $this->note->title],
             loggable: $this->note,
         );
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        if ($this->note->body === null) {
+            return;
+        }
+
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::FirstKnowledgeNote)->execute();
     }
 }

@@ -4,7 +4,7 @@ title: Skapa ditt konto
 description: Registrera dig med en passnyckel eller ett lösenord, bekräfta din e-postadress och öppna det första valvet som Monica förbereder åt dig.
 slug: skapa-ditt-konto
 section: borja-har
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Skapa ditt konto
@@ -88,11 +88,13 @@ Tills du bekräftar adressen visar Monica bekräftelseskärmen i stället för d
 
 Första gången du kommer in visar Monica ett kort brev från oss. Läs det och välj sedan **Släpp in mig**. Det visas bara en gång.
 
-## Öppna ditt valv Privat
+## Upptäck ditt valv Privat
 
-Du kommer till **Dina valv**. Monica har redan skapat ett valv åt dig, med namnet **Privat**. Ett valv är ett fack för en del av ditt liv, och varje person du registrerar finns i ett. @doc(concepts.model) förklarar valv närmare.
+Du hamnar i ditt första valv, som Monica redan har skapat åt dig och gett namnet **Privat**. Ett valv är ett fack för en del av ditt liv, och varje person du registrerar finns i ett. @doc(concepts.model) förklarar valv närmare.
 
-Öppna **Privat**. Dess översikt är tom tills vidare, och det är väntat: ingen finns i det ännu.
+Dess översikt är tom tills vidare, och det är väntat: ingen finns i det ännu.
+
+Guiden **Kom igång**, i hörnet på skärmen, listar åtta steg för att upptäcka Monica. Välj ett steg för att gå till skärmen där du gör det. Du kan när som helst minimera eller dölja guiden, och @doc(account.preferences, "visa den igen från dina inställningar").
 
 :::note
 Direkt efter att du har registrerat dig förbereder Monica dina andra mallar, dina relationstyper och dina aktivitetstyper i bakgrunden. Om ett formulär under den första minuten säger att det ännu inte finns något att välja, vänta en stund och öppna det igen.

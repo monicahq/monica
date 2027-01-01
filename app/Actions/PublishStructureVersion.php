@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Actions;
 
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\CannotPublishAnEmptyPage;
@@ -59,6 +60,7 @@ class PublishStructureVersion
         });
 
         $this->log();
+        $this->completeGettingStartedStep();
 
         return $this->structureVersion;
     }
@@ -179,5 +181,14 @@ class PublishStructureVersion
             ],
             loggable: $owner,
         );
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        if (! $this->structureVersion->isACustomContactTemplate()) {
+            return;
+        }
+
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::CustomContactTemplate)->execute();
     }
 }

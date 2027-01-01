@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -56,6 +56,11 @@ class PreferencesViewModel
     public function showsVaultList(): bool
     {
         return $this->user->shows_vault_list;
+    }
+
+    public function showsGettingStartedGuide(): bool
+    {
+        return $this->user->shows_getting_started_guide;
     }
 
     /** @return array<int, array{value: string, label: string, hint: string, selected: bool}> */

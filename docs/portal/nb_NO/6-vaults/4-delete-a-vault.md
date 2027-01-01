@@ -4,7 +4,7 @@ title: Slett et hvelv
 description: Lær hva sletting av et hvelv fjerner sammen med det, hva du bør sjekke først, og trinnene for å slette det for godt.
 slug: slett-et-hvelv
 section: hvelv
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Slett et hvelv
@@ -49,7 +49,7 @@ Velg **Slett hvelvet**. For å stoppe velger du **Behold den**.
 :::
 ::::
 
-Monica sier **Hvelvet er slettet.** og tar deg tilbake til **Hvelvene dine**.
+Monica sier **Hvelvet er slettet.** og tar deg til standardhvelvet ditt, eller tilbake til **Hvelvene dine** hvis du har slått på listen over hvelv.
 
 ## Hvis det var standardhvelvet ditt
 
@@ -57,11 +57,11 @@ Når hvelvet du sletter, er standard, blir et annet av hvelvene dine standard, o
 
 ## Hvis knappen er nedtonet
 
-Når du har slått av listen over hvelv, kan ikke standardhvelvet ditt slettes, fordi det er dit Monica tar deg når du logger inn. **Slett dette hvelvet** er nedtonet og sier det. Slå **Vis listen over hvelv** på igjen under **Innstillinger**, og slett deretter hvelvet. @doc(account.preferences) forklarer innstillingen.
+Så lenge listen over hvelv er av, slik den er for en ny konto, kan ikke standardhvelvet ditt slettes, fordi det er dit Monica tar deg når du logger inn. **Slett dette hvelvet** er nedtonet og sier det. Slå på **Vis listen over hvelv** under **Innstillinger**, og slett deretter hvelvet. @doc(account.preferences) forklarer innstillingen.
 
 ## Hvis det var det eneste hvelvet ditt
 
-Du kan slette det siste hvelvet ditt. Bekreftelsen advarer om at kontoen din da ikke vil inneholde noe. **Hvelvene dine** sier **Ingen hvelv ennå**, og **Lag den første** starter et nytt hvelv, som blir standard.
+Når listen over hvelv er på, kan du slette det siste hvelvet ditt. Bekreftelsen advarer om at kontoen din da ikke vil inneholde noe. **Hvelvene dine** sier **Ingen hvelv ennå**, og **Lag den første** starter et nytt hvelv, som blir standard.
 
 ## Neste steg
 

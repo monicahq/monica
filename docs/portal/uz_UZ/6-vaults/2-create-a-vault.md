@@ -4,7 +4,7 @@ title: Seyf yaratish
 description: Hayotingizning boshqa qismi, masalan ish uchun yangi seyf boshlang va bepul tarif nimaga ruxsat berishini koʻring.
 slug: seyf-yaratish
 section: seyflar
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Seyf yaratish
@@ -21,7 +21,7 @@ monicahq.com saytida bepul tarif bitta seyfni sigʻdiradi va **Shaxsiy** seyfing
 
 ::::steps
 :::step title="Shaklni oching"
-**Seyflaringiz** ga, yaʼni tizimga kirgandan keyin ochiladigan ekranga oʻting va **Yangi seyf** ni tanlang. Seyflaringiz yonidagi **Yana bir seyf boshlash** xuddi shu shaklni ochadi.
+Ekran tepasidagi seyf almashtirgichni oching va **Yangi seyf** ni tanlang. Seyflar roʻyxatini yoqqan boʻlsangiz, **Seyflaringiz** dagi **Yangi seyf** va **Yana bir seyf boshlash** xuddi shu shaklni ochadi.
 :::
 
 :::step title="Unga nom bering"
@@ -43,7 +43,7 @@ Yangi yozuvlar bundan keyin shu seyfga tushishini istasangiz, **Buni standart se
 :::
 ::::
 
-Monica **Seyf yaratildi.** deb xabar beradi va uni **Seyflaringiz** da koʻrsatadi. Odamlarni qoʻshishni boshlash uchun uni oching.
+Monica **Seyf yaratildi.** deb xabar beradi va odamlarni qoʻshishni boshlashingiz uchun uni ochadi. Seyflar roʻyxatini yoqqan boʻlsangiz, Monica buning oʻrniga yangi seyfni **Seyflaringiz** da koʻrsatadi.
 
 ## Yangi seyf nimadan boshlanadi
 

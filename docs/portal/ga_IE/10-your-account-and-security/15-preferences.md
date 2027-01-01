@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Roghnaigh do theanga, do fhormáidí agus do chrios ama
-description: Socraigh an teanga, na formáidí ama agus dáta, na deighilteoirí uimhreacha, an crios ama agus liosta na dtaisceadán a úsáideann Monica duit ar gach gléas.
+description: Socraigh an teanga, na formáidí ama agus dáta, na deighilteoirí uimhreacha, an crios ama, liosta na dtaisceadán agus an treoir tosaithe a úsáideann Monica duit ar gach gléas.
 slug: roghanna
 section: do-chuntas-agus-slandail
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Roghnaigh do theanga, do fhormáidí agus do chrios ama
@@ -49,13 +49,25 @@ Socraíonn do chrios ama conas a scríobhtar dátaí agus amanna duit. Ní bhoga
 
 ## Liosta na dtaisceadán
 
-Nuair a shíníonn tú isteach, taispeánann Monica **Do thaisceadáin**, le cárta amháin do gach ceann de do thaisceadáin. Má choinníonn tú gach rud in aon taisceadán amháin, tá cárta amháin sa liosta sin a osclaíonn tú gach uair.
+Tógann síniú isteach, cliceáil ar an lógó agus fágáil na socruithe thú go díreach chuig do thaisceadán réamhshocraithe. Chun taisceadán eile a oscailt, úsáid roghnóir na dtaisceadán ag barr an scáileáin, a thairgeann **Taisceadán nua** freisin.
 
-In **Taisceadáin**, cas as **Taispeáin liosta na dtaisceadán** chun é a scipeáil. Ansin tógann síniú isteach, cliceáil ar an lógó agus fágáil na socruithe thú go díreach chuig do thaisceadán réamhshocraithe. Chun taisceadán eile a oscailt, úsáid roghnóir na dtaisceadán ag barr an scáileáin, a thairgeann **Taisceadán nua** freisin.
+Má choinníonn tú roinnt taisceadán agus más fearr leat ceann a roghnú gach uair, téigh go **Taisceadáin** agus cas air **Taispeáin liosta na dtaisceadán**. Ansin taispeánann Monica **Do thaisceadáin** sna háiteanna sin ina ionad sin, le cárta amháin do gach taisceadán.
+
+Bíonn an liosta múchta ag cuntas nua. Má chruthaigh tú do chuntas roimh Eanáir 2027, fanann sé air go dtí go múchann tú é.
 
 Cé go bhfuil an liosta as, ní féidir do thaisceadán réamhshocraithe a scriosadh, ós ann a thógann Monica thú. Tá a chnaipe **Scrios an taisceadán seo** liath agus deir sé cén fáth. Chun é a scriosadh, cas **Taispeáin liosta na dtaisceadán** air arís ar dtús. Is féidir do thaisceadáin eile a scriosadh fós. Míníonn @doc(vaults.delete) cad a bhaineann scriosadh taisceadáin.
 
 Mura bhfuil aon taisceadán agat ar chor ar bith, taispeánann Monica **Do thaisceadáin** ar aon nós, ionas gur féidir leat do chéad cheann a dhéanamh.
+
+## An treoir tosaithe
+
+Is painéal beag i gcúinne gach scáileáin í an treoir. Liostaíonn sí ocht gcéim, ó do chéad teagmhálaí a chur leis go dtí teimpléad teagmhálaí a shaincheapadh. Tugann gach céim thú chuig an scáileán ina ndéanann tú í, agus cuirtear tic léi a luaithe a bhíonn sí déanta agat, in aon ord agus ó aon scáileán.
+
+Roghnaigh **Íoslaghdaigh an treoir** chun í a laghdú go dtí a teideal agus do dhul chun cinn, nó **Folaigh an treoir** chun í a bhaint. Chun í a thabhairt ar ais, cas air **Taispeáin an treoir tosaithe** faoi **Treoir tosaithe**.
+
+Coinnítear do dhul chun cinn fad atá an treoir i bhfolach, agus áirítear fós a ndéanann tú idir an dá linn. Má scriostar taifead níos déanaí, ní chealaítear a chéim.
+
+Bíonn an treoir ar siúl ag cuntas nua. Má chruthaigh tú do chuntas roimh Eanáir 2027, bíonn sí múchta go dtí go gcasann tú air í. Ansin cuireann Monica tic leis na céimeanna ar féidir léi a aithint go bhfuil siad déanta agat cheana.
 
 ## An teanga ar an scáileán síniú isteach
 

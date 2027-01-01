@@ -4,7 +4,7 @@ title: Een kluis aanmaken
 description: Begin een nieuwe kluis voor een ander deel van je leven, zoals werk, en zie wat het gratis pakket toestaat.
 slug: een-kluis-aanmaken
 section: kluizen
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Een kluis aanmaken
@@ -21,7 +21,7 @@ Op monicahq.com bevat het gratis pakket één kluis, en je kluis **Persoonlijk**
 
 ::::steps
 :::step title="Het formulier openen"
-Ga naar **Je kluizen**, het scherm waar je na het aanmelden op landt, en kies **Nieuwe kluis**. **Nog een kluis beginnen**, naast je kluizen, opent hetzelfde formulier.
+Open de kluiswisselaar bovenaan het scherm en kies **Nieuwe kluis**. Heb je de lijst met kluizen aangezet, dan openen **Nieuwe kluis** en **Nog een kluis beginnen** bij **Je kluizen** hetzelfde formulier.
 :::
 
 :::step title="Een naam geven"
@@ -43,7 +43,7 @@ Kies **Kluis aanmaken**.
 :::
 ::::
 
-Monica zegt **De kluis is aangemaakt.** en toont haar bij **Je kluizen**. Open haar om personen toe te voegen.
+Monica zegt **De kluis is aangemaakt.** en opent haar, zodat je personen kunt toevoegen. Heb je de lijst met kluizen aangezet, dan toont Monica de nieuwe kluis in plaats daarvan bij **Je kluizen**.
 
 ## Waarmee de nieuwe kluis begint
 

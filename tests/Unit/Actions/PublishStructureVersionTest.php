@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -11,7 +11,11 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\CreateLifeEventType;
 use App\Actions\CreateStructureVersionDraft;
+use App\Actions\MakeSectionVersionEditable;
 use App\Actions\PublishStructureVersion;
+use App\Actions\RemoveSectionFromStructureVersion;
+use App\Actions\UpdateStructureVersionPage;
+use App\Actions\UpdateStructureVersionSectionPosition;
 use App\Enums\FieldTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
@@ -25,11 +29,13 @@ use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
+use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
@@ -58,6 +64,8 @@ final class PublishStructureVersionTest extends TestCase
             return $job->action === UserActionEnum::TemplateVersionPublished
                 && $job->parameters === ['name' => 'Contact', 'version' => 1];
         });
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'custom_contact_template']);
     }
 
     #[Test]
@@ -295,5 +303,77 @@ final class PublishStructureVersionTest extends TestCase
         )->execute();
 
         return new CreateStructureVersionDraft(user: $user, structureVersion: $lifeEventType->structure->publishedVersion)->execute();
+    }
+
+    #[Test]
+    public function an_unchanged_version_of_a_supplied_template_does_not_complete_the_getting_started_step(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $draft = $this->draftOfASuppliedTemplate($user);
+
+        new PublishStructureVersion(user: $user, structureVersion: $draft, changeNote: 'Nothing new.')->execute();
+
+        $this->assertDatabaseCount('getting_started_completions', 0);
+    }
+
+    /** @param  Closure(User, StructureVersion): mixed  $change */
+    #[Test]
+    #[DataProvider('changes')]
+    public function a_changed_version_of_a_supplied_template_completes_the_getting_started_step(Closure $change): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $draft = $this->draftOfASuppliedTemplate($user);
+        $change($user, $draft);
+
+        new PublishStructureVersion(user: $user, structureVersion: $draft->fresh(), changeNote: 'Made it ours.')->execute();
+
+        $this->assertSame(['custom_contact_template'], $user->gettingStartedCompletions()->pluck('step')->map->value->all());
+    }
+
+    /** @return array<string, array{Closure(User, StructureVersion): mixed}> */
+    public static function changes(): array
+    {
+        return [
+            'a section whose fields are edited' => [fn (User $user, StructureVersion $draft): mixed => new MakeSectionVersionEditable(user: $user, row: $draft->assembly->first())->execute()],
+            'a section moved' => [fn (User $user, StructureVersion $draft): mixed => new UpdateStructureVersionSectionPosition(user: $user, row: $draft->assembly->first(), position: 2)->execute()],
+            'a section removed' => [fn (User $user, StructureVersion $draft): mixed => new RemoveSectionFromStructureVersion(user: $user, row: $draft->assembly->first())->execute()],
+            'a page renamed' => [fn (User $user, StructureVersion $draft): mixed => new UpdateStructureVersionPage(user: $user, page: $draft->pages->first(), label: 'Work')->execute()],
+        ];
+    }
+
+    #[Test]
+    public function a_template_for_something_else_than_a_contact_does_not_complete_the_getting_started_step(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $template = Template::factory()->forEntity()->create(['account_id' => $user->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+
+        new PublishStructureVersion(user: $user, structureVersion: $version)->execute();
+
+        $this->assertDatabaseCount('getting_started_completions', 0);
+    }
+
+    private function draftOfASuppliedTemplate(User $user): StructureVersion
+    {
+        $template = Template::factory()->supplied()->create(['account_id' => $user->account_id]);
+        $published = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+
+        foreach ([1, 2] as $position) {
+            StructureVersionSection::factory()->create([
+                'structure_version_id' => $published->id,
+                'section_version_id' => SectionVersion::factory()->published()->create(['account_id' => $user->account_id])->id,
+                'position' => $position,
+            ]);
+        }
+
+        $published->update(['status' => VersionStatusEnum::Published, 'published_at' => now()]);
+
+        return new CreateStructureVersionDraft(user: $user, structureVersion: $published->fresh())->execute();
     }
 }

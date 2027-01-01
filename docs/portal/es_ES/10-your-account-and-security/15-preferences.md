@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Elegir su idioma, sus formatos y su zona horaria
-description: Defina el idioma, los formatos de hora y de fecha, los separadores de números, la zona horaria y la lista de bóvedas que Monica usa para usted en cada dispositivo.
+description: Defina el idioma, los formatos de hora y de fecha, los separadores de números, la zona horaria, la lista de bóvedas y la guía de primeros pasos que Monica usa para usted en cada dispositivo.
 slug: preferencias
 section: su-cuenta-y-su-seguridad
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Elegir su idioma, sus formatos y su zona horaria
@@ -49,13 +49,25 @@ Su zona horaria decide cómo se escriben las fechas y las horas para usted. No m
 
 ## La lista de bóvedas
 
-Cuando inicia sesión, Monica muestra **Sus bóvedas**, con una tarjeta por cada una de sus bóvedas. Si lo guarda todo en una sola bóveda, esa lista contiene una única tarjeta que abre cada vez.
+Iniciar sesión, hacer clic en el logotipo y salir de los ajustes le llevan directamente a su bóveda por defecto. Para abrir otra bóveda, use el selector de bóvedas de la parte superior de la pantalla, que también ofrece **Nueva bóveda**.
 
-En **Cámaras**, desactive **Mostrar la lista de bóvedas** para saltársela. Iniciar sesión, hacer clic en el logotipo y salir de los ajustes le llevan entonces directamente a su bóveda por defecto. Para abrir otra bóveda, use el selector de bóvedas de la parte superior de la pantalla, que también ofrece **Nueva bóveda**.
+Si mantiene varias bóvedas y prefiere elegir una cada vez, vaya a **Cámaras** y active **Mostrar la lista de bóvedas**. Monica muestra entonces **Sus bóvedas** en esos momentos, con una tarjeta por cada bóveda.
+
+La lista está desactivada en una cuenta nueva. Si creó su cuenta antes de enero de 2027, sigue activada hasta que usted la desactive.
 
 Mientras la lista está desactivada, su bóveda por defecto no se puede eliminar, ya que es adonde Monica le lleva. Su botón **Eliminar esta bóveda** aparece atenuado y dice por qué. Para eliminarla, vuelva a activar antes **Mostrar la lista de bóvedas**. Sus otras bóvedas sí se pueden eliminar. @doc(vaults.delete) explica qué elimina el borrado de una bóveda.
 
 Si no tiene ninguna bóveda, Monica muestra **Sus bóvedas** de todos modos, para que pueda crear la primera.
+
+## La guía de primeros pasos
+
+La guía es un pequeño panel en la esquina de cada pantalla. Enumera ocho pasos, desde añadir su primer contacto hasta personalizar una plantilla de contacto. Cada paso lleva a la pantalla donde se hace, y se marca en cuanto lo ha hecho, en cualquier orden y desde cualquier pantalla.
+
+Elija **Minimizar la guía** para reducirla a su título y su progreso, u **Ocultar la guía** para quitarla. Para recuperarla, active **Mostrar la guía de primeros pasos** en **Guía de primeros pasos**.
+
+Su progreso se conserva mientras la guía está oculta, y lo que haga entretanto también cuenta. Eliminar un registro más tarde no deshace su paso.
+
+La guía está activada en una cuenta nueva. Si creó su cuenta antes de enero de 2027, está desactivada hasta que usted la active. Monica marca entonces los pasos que puede saber que ya ha hecho.
 
 ## El idioma en la pantalla de inicio de sesión
 

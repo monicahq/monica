@@ -4,7 +4,7 @@ title: Criar um cofre
 description: Comece um novo cofre para outra parte da sua vida, como o trabalho, e veja o que o plano gratuito permite.
 slug: criar-um-cofre
 section: cofres
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Criar um cofre
@@ -21,7 +21,7 @@ No monicahq.com, o plano gratuito comporta um cofre, e o seu cofre **Pessoal** j
 
 ::::steps
 :::step title="Abra o formulário"
-Vá a **Os seus cofres**, a tela em que você chega depois de entrar, e escolha **Novo cofre**. **Começar outro cofre**, ao lado dos seus cofres, abre o mesmo formulário.
+Abra o seletor de cofres no alto da tela e escolha **Novo cofre**. Se você ativou a lista de cofres, **Novo cofre** e **Começar outro cofre** em **Os seus cofres** abrem o mesmo formulário.
 :::
 
 :::step title="Dê um nome"
@@ -43,7 +43,7 @@ Escolha **Criar o cofre**.
 :::
 ::::
 
-O Monica diz **O cofre está criado** e o mostra em **Os seus cofres**. Abra-o para começar a adicionar pessoas.
+O Monica diz **O cofre está criado** e o abre, para que você possa começar a adicionar pessoas. Se você ativou a lista de cofres, o Monica mostra o novo cofre em **Os seus cofres**.
 
 ## Com o que o novo cofre começa
 

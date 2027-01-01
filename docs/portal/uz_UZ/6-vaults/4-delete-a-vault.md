@@ -4,7 +4,7 @@ title: Seyfni oʻchirish
 description: Seyfni oʻchirish u bilan birga nimani olib tashlashini, avval nimani tekshirish kerakligini va uni butunlay oʻchirish qadamlarini bilib oling.
 slug: seyfni-ochirish
 section: seyflar
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Seyfni oʻchirish
@@ -49,7 +49,7 @@ Monica seyfingiz nomi bilan **«Ish» oʻchirilsinmi?** deb soʻraydi va u bilan
 :::
 ::::
 
-Monica **Seyf oʻchirildi.** deb xabar beradi va sizni **Seyflaringiz** ga qaytaradi.
+Monica **Seyf oʻchirildi.** deb xabar beradi va sizni standart seyfingizga olib boradi, seyflar roʻyxatini yoqqan boʻlsangiz esa **Seyflaringiz** ga qaytaradi.
 
 ## Agar u standart seyfingiz boʻlsa
 
@@ -57,11 +57,11 @@ Oʻchirayotgan seyfingiz standart boʻlsa, boshqa seyfingiz standart boʻladi va
 
 ## Agar tugma kulrang boʻlsa
 
-Seyflar roʻyxatini oʻchirib qoʻygan boʻlsangiz, standart seyfingizni oʻchirib boʻlmaydi, chunki tizimga kirganingizda Monica sizni shu yerga olib boradi. **Bu seyfni oʻchirish** kulrang boʻladi va buni aytadi. **Sozlamalar** da **Seyflar roʻyxatini koʻrsatish** ni qayta yoqing, soʻng seyfni oʻchiring. Bu sozlamani @doc(account.preferences) tushuntiradi.
+Yangi hisobdagidek seyflar roʻyxati oʻchiq turganda standart seyfingizni oʻchirib boʻlmaydi, chunki tizimga kirganingizda Monica sizni shu yerga olib boradi. **Bu seyfni oʻchirish** kulrang boʻladi va buni aytadi. **Sozlamalar** da **Seyflar roʻyxatini koʻrsatish** ni yoqing, soʻng seyfni oʻchiring. Bu sozlamani @doc(account.preferences) tushuntiradi.
 
 ## Agar u yagona seyfingiz boʻlsa
 
-Oxirgi seyfingizni oʻchirishingiz mumkin. Tasdiqlash hisobingizda keyin hech narsa qolmasligi haqida ogohlantiradi. **Seyflaringiz** da **Hali seyf yoʻq** deb yoziladi, **Birinchisini yaratish** esa yangi seyfni boshlaydi, u standart boʻladi.
+Seyflar roʻyxati yoqilgach, oxirgi seyfingizni oʻchirishingiz mumkin. Tasdiqlash hisobingizda keyin hech narsa qolmasligi haqida ogohlantiradi. **Seyflaringiz** da **Hali seyf yoʻq** deb yoziladi, **Birinchisini yaratish** esa yangi seyfni boshlaydi, u standart boʻladi.
 
 ## Keyingi qadamlar
 

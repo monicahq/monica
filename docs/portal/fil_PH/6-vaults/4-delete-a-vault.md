@@ -4,7 +4,7 @@ title: Burahin ang kaban
 description: Alamin kung ano ang kasamang binubura ng pagbura ng kaban, ano ang titingnan muna, at ang mga hakbang para burahin ito nang tuluyan.
 slug: burahin-ang-kaban
 section: mga-kaban
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Burahin ang kaban
@@ -49,7 +49,7 @@ Piliin ang **Burahin ang kaban**. Para huminto, piliin ang **Itago ito**.
 :::
 ::::
 
-Sasabihin ng Monica na **Naburang kaban** at ibabalik ka sa **Ang mga kaban mo**.
+Sasabihin ng Monica na **Naburang kaban** at dadalhin ka sa default na kaban mo, o pabalik sa **Ang mga kaban mo** kung in-on mo ang listahan ng mga kaban.
 
 ## Kung ito ang default na kaban mo
 
@@ -57,11 +57,11 @@ Kapag default ang kabang binubura mo, magiging default ang isa pa sa mga kaban m
 
 ## Kung naka-grey ang button
 
-Kapag in-off mo ang listahan ng mga kaban, hindi mabubura ang default na kaban mo, dahil doon ka dinadala ng Monica kapag nag-sign in ka. Naka-grey ang **Burahin ang kabang ito** at sinasabi ang dahilan. I-on ulit ang **Ipakita ang listahan ng mga kaban** sa **Mga kagustuhan**, saka burahin ang kaban. Ipinapaliwanag ng @doc(account.preferences) ang setting.
+Habang naka-off ang listahan ng mga kaban, gaya sa bagong account, hindi mabubura ang default na kaban mo, dahil doon ka dinadala ng Monica kapag nag-sign in ka. Naka-grey ang **Burahin ang kabang ito** at sinasabi ang dahilan. I-on ang **Ipakita ang listahan ng mga kaban** sa **Mga kagustuhan**, saka burahin ang kaban. Ipinapaliwanag ng @doc(account.preferences) ang setting.
 
 ## Kung ito ang tanging kaban mo
 
-Maaari mong burahin ang huli mong kaban. Babalaan ka ng kumpirmasyon na wala nang laman ang account mo. Sasabihin ng **Ang mga kaban mo** na **Wala pang kaban**, at magsisimula ng bagong kaban ang **Gawin ang unang isa**, na magiging default.
+Kapag naka-on na ang listahan ng mga kaban, maaari mong burahin ang huli mong kaban. Babalaan ka ng kumpirmasyon na wala nang laman ang account mo. Sasabihin ng **Ang mga kaban mo** na **Wala pang kaban**, at magsisimula ng bagong kaban ang **Gawin ang unang isa**, na magiging default.
 
 ## Mga susunod na hakbang
 

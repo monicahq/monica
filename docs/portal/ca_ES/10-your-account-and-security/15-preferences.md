@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Tria la llengua, els formats i el fus horari
-description: Defineix la llengua, els formats d’hora i de data, els separadors dels números, el fus horari i la llista de caixes fortes que Monica fa servir per a tu a tots els dispositius.
+description: Defineix la llengua, els formats d’hora i de data, els separadors dels números, el fus horari, la llista de caixes fortes i la guia de primers passos que Monica fa servir per a tu a tots els dispositius.
 slug: tria-la-llengua-els-formats-i-el-fus-horari
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Tria la llengua, els formats i el fus horari
@@ -49,13 +49,25 @@ El teu fus horari decideix com s’escriuen les dates i les hores per a tu. No m
 
 ## La llista de caixes fortes
 
-Quan inicies la sessió, Monica mostra **Les teves caixes fortes**, amb una targeta per a cadascuna. Si ho guardes tot en una sola caixa forta, aquesta llista té una única targeta que obres cada vegada.
+Iniciar la sessió, fer clic al logotip i sortir de la configuració et porten directament a la teva caixa forta predeterminada. Per obrir-ne una altra, fes servir el selector de caixes fortes de la part superior de la pantalla, que també ofereix **Caixa forta nova**.
 
-A **Caixes fortes**, desactiva **Mostra la llista de caixes fortes** per saltar-te-la. Iniciar la sessió, fer clic al logotip i sortir de la configuració et porten llavors directament a la teva caixa forta predeterminada. Per obrir-ne una altra, fes servir el selector de caixes fortes de la part superior de la pantalla, que també ofereix **Caixa forta nova**.
+Si tens diverses caixes fortes i prefereixes triar-ne una cada vegada, vés a **Caixes fortes** i activa **Mostra la llista de caixes fortes**. Llavors Monica mostra **Les teves caixes fortes** en aquests moments, amb una targeta per a cada caixa forta.
+
+La llista està desactivada en un compte nou. Si vas crear el compte abans del gener del 2027, continua activada fins que la desactivis.
 
 Mentre la llista està desactivada, la teva caixa forta predeterminada no es pot esborrar, perquè és on et porta Monica. El seu botó **Esborra aquesta caixa forta** apareix en gris i en diu el motiu. Per esborrar-la, torna a activar primer **Mostra la llista de caixes fortes**. Les altres caixes fortes encara es poden esborrar. @doc(vaults.delete) explica què elimina esborrar una caixa forta.
 
 Si no tens cap caixa forta, Monica mostra igualment **Les teves caixes fortes**, perquè en puguis crear la primera.
+
+## La guia de primers passos
+
+La guia és un petit plafó a la cantonada de cada pantalla. Enumera vuit passos, des d’afegir el primer contacte fins a personalitzar una plantilla de contacte. Cada pas porta a la pantalla on el fas, i es marca tan bon punt l’has fet, en qualsevol ordre i des de qualsevol pantalla.
+
+Tria **Minimitza la guia** per reduir-la al títol i al teu progrés, o **Amaga la guia** per treure-la. Per recuperar-la, activa **Mostra la guia de primers passos** a **Guia de primers passos**.
+
+El teu progrés es conserva mentre la guia està amagada, i el que facis mentrestant també compta. Si més tard esborres un registre, el seu pas no es desfà.
+
+La guia està activada en un compte nou. Si vas crear el compte abans del gener del 2027, està desactivada fins que l’activis. Llavors Monica marca els passos que pot saber que ja has fet.
 
 ## La llengua a la pantalla d’inici de sessió
 

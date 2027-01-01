@@ -4,7 +4,7 @@ title: Créer votre compte
 description: Créez un compte avec une clé d’accès ou un mot de passe, confirmez votre adresse e-mail et ouvrez le premier coffre que Monica prépare pour vous.
 slug: creer-votre-compte
 section: pour-commencer
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Créer votre compte
@@ -88,11 +88,13 @@ Tant que vous n’avez pas confirmé l’adresse, Monica affiche l’écran de c
 
 La première fois que vous entrez, Monica affiche une courte lettre de notre part. Lisez-la, puis choisissez **Entrer**. Elle n’apparaît qu’une seule fois.
 
-## Ouvrir votre coffre Personnel
+## Découvrir votre coffre Personnel
 
-Vous arrivez sur **Vos coffres**. Monica a déjà créé un coffre pour vous, nommé **Personnel**. Un coffre est un compartiment réservé à une partie de votre vie, et chaque personne que vous enregistrez se trouve dans l’un d’eux. @doc(concepts.model) explique les coffres plus en détail.
+Vous arrivez dans votre premier coffre, que Monica a déjà créé pour vous et nommé **Personnel**. Un coffre est un compartiment réservé à une partie de votre vie, et chaque personne que vous enregistrez se trouve dans l’un d’eux. @doc(concepts.model) explique les coffres plus en détail.
 
-Ouvrez **Personnel**. Son tableau de bord est vide pour l’instant, ce qui est normal : personne n’y figure encore.
+Son tableau de bord est vide pour l’instant, ce qui est normal : personne n’y figure encore.
+
+Le guide **Premiers pas**, dans un coin de l’écran, énumère huit étapes pour découvrir Monica. Choisissez une étape pour aller à l’écran où vous l’accomplissez. Vous pouvez réduire ou masquer le guide à tout moment, et @doc(account.preferences, "le réafficher depuis vos préférences").
 
 :::note
 Juste après votre inscription, Monica prépare en arrière-plan vos autres modèles, vos types de relation et vos types d’événement de vie. Si, durant la première minute, un formulaire indique qu’il n’y a encore rien à choisir, patientez un instant et rouvrez-le.

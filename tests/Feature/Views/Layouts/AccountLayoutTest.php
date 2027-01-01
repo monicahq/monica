@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -37,5 +37,20 @@ final class AccountLayoutTest extends TestCase
         $this->actingAs($user)
             ->blade('<x-account-layout>Anything</x-account-layout>')
             ->assertSee('href="'.route('vaults.index').'"', escape: false);
+    }
+
+    #[Test]
+    public function it_draws_the_getting_started_guide_for_somebody_who_has_it_shown(): void
+    {
+        $this->actingAs(User::factory()->create(['shows_getting_started_guide' => true]))
+            ->get(route('vaults.index'))
+            ->assertOk()
+            ->assertSee('0 of 8 completed');
+
+        $this->actingAs(User::factory()->create(['shows_getting_started_guide' => false]))
+            ->get(route('vaults.index'))
+            ->assertOk()
+            ->assertSee('id="getting-started"', escape: false)
+            ->assertDontSee('0 of 8 completed');
     }
 }

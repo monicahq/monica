@@ -4,7 +4,7 @@ title: Opret en boks
 description: Start en ny boks til en anden del af dit liv, for eksempel arbejde, og se, hvad den gratis plan tillader.
 slug: opret-en-boks
 section: bokse
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Opret en boks
@@ -21,7 +21,7 @@ På monicahq.com rummer den gratis plan én boks, og din boks **Privat** bruger 
 
 ::::steps
 :::step title="Åbn formularen"
-Gå til **Dine bokse**, den skærm, du lander på efter at have logget ind, og vælg **Ny boks**. **Start endnu en boks** ved siden af dine bokse åbner den samme formular.
+Åbn boksskifteren øverst på skærmen, og vælg **Ny boks**. Hvis du har slået listen over bokse til, åbner **Ny boks** og **Start endnu en boks** under **Dine bokse** den samme formular.
 :::
 
 :::step title="Giv den et navn"
@@ -43,7 +43,7 @@ Vælg **Opret boks**.
 :::
 ::::
 
-Monica siger **Boksen er oprettet.** og viser den under **Dine bokse**. Åbn den for at begynde at tilføje personer.
+Monica siger **Boksen er oprettet.** og åbner den, så du kan begynde at tilføje personer. Hvis du har slået listen over bokse til, viser Monica i stedet den nye boks under **Dine bokse**.
 
 ## Hvad den nye boks starter med
 

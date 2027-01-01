@@ -4,7 +4,7 @@ title: Delete a vault
 description: Learn what deleting a vault removes along with it, what to check first, and the steps to delete it for good.
 slug: delete-a-vault
 section: vaults
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Delete a vault
@@ -49,7 +49,7 @@ Choose **Delete the vault**. To stop, choose **Keep it**.
 :::
 ::::
 
-Monica says **The vault is deleted** and takes you back to **Your vaults**.
+Monica says **The vault is deleted** and takes you to your default vault, or back to **Your vaults** if you turned on the list of vaults.
 
 ## If it was your default vault
 
@@ -57,11 +57,11 @@ When the vault you delete is the default, another of your vaults becomes the def
 
 ## If the button is greyed out
 
-When you have turned off the list of vaults, your default vault cannot be deleted, because it is where Monica takes you when you sign in. **Delete this vault** is greyed out and says so. Turn **Show the list of vaults** back on in **Preferences**, then delete the vault. @doc(account.preferences) explains the setting.
+While the list of vaults is off, as it is for a new account, your default vault cannot be deleted, because it is where Monica takes you when you sign in. **Delete this vault** is greyed out and says so. Turn on **Show the list of vaults** in **Preferences**, then delete the vault. @doc(account.preferences) explains the setting.
 
 ## If it was your only vault
 
-You can delete your last vault. The confirmation warns you that your account will then hold nothing. **Your vaults** says **No vault yet**, and **Make the first one** starts a new vault, which becomes the default.
+Once the list of vaults is on, you can delete your last vault. The confirmation warns you that your account will then hold nothing. **Your vaults** says **No vault yet**, and **Make the first one** starts a new vault, which becomes the default.
 
 ## Next steps
 

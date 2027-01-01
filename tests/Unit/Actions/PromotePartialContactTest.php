@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -57,6 +57,8 @@ final class PromotePartialContactTest extends TestCase
                 && $job->isAbout($contact)
                 && $job->parameters === ['name' => 'Holly Flax'],
         );
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_contact']);
     }
 
     #[Test]

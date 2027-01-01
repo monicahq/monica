@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Escolher o idioma, os formatos e o fuso horário
-description: Defina o idioma, os formatos de hora e de data, os separadores dos números, o fuso horário e a lista de cofres que o Monica usa para si em todos os dispositivos.
+description: Defina o idioma, os formatos de hora e de data, os separadores dos números, o fuso horário, a lista de cofres e o guia de primeiros passos que o Monica usa para si em todos os dispositivos.
 slug: preferencias
 section: a-sua-conta-e-a-seguranca
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Escolher o idioma, os formatos e o fuso horário
@@ -49,13 +49,25 @@ O seu fuso horário decide como as datas e as horas lhe são escritas. Não desl
 
 ## A lista de cofres
 
-Quando inicia sessão, o Monica mostra **Os seus cofres**, com um cartão para cada um dos seus cofres. Se guarda tudo num só cofre, essa lista tem um único cartão que abre sempre.
+Iniciar sessão, clicar no logótipo e sair das definições levam-no diretamente ao seu cofre por omissão. Para abrir outro cofre, use o seletor de cofres no topo do ecrã, que também oferece **Novo cofre**.
 
-Em **Cofres**, desligue **Mostrar a lista de cofres** para a saltar. Iniciar sessão, clicar no logótipo e sair das definições levam-no então diretamente ao seu cofre por omissão. Para abrir outro cofre, use o seletor de cofres no topo do ecrã, que também oferece **Novo cofre**.
+Se mantém vários cofres e prefere escolher um de cada vez, vá a **Cofres** e ligue **Mostrar a lista de cofres**. O Monica passa então a mostrar **Os seus cofres** nesses momentos, com um cartão para cada cofre.
+
+A lista está desligada numa conta nova. Se criou a sua conta antes de janeiro de 2027, continua ligada até a desligar.
 
 Enquanto a lista estiver desligada, o seu cofre por omissão não pode ser eliminado, porque é para lá que o Monica o leva. O botão **Eliminar este cofre** fica cinzento e diz porquê. Para o eliminar, volte primeiro a ligar **Mostrar a lista de cofres**. Os seus outros cofres continuam a poder ser eliminados. @doc(vaults.delete) explica o que a eliminação de um cofre remove.
 
 Se não tem nenhum cofre, o Monica mostra **Os seus cofres** na mesma, para que possa criar o primeiro.
+
+## O guia de primeiros passos
+
+O guia é um pequeno painel no canto de todos os ecrãs. Enumera oito passos, desde adicionar o seu primeiro contacto até personalizar um modelo de contacto. Cada passo leva ao ecrã onde o faz e fica assinalado assim que o tiver feito, por qualquer ordem e a partir de qualquer ecrã.
+
+Escolha **Minimizar o guia** para o reduzir ao título e ao seu progresso, ou **Esconder o guia** para o remover. Para o trazer de volta, ligue **Mostrar o guia de primeiros passos** em **Guia de primeiros passos**.
+
+O seu progresso é mantido enquanto o guia está escondido, e o que fizer entretanto continua a contar. Eliminar um registo mais tarde não anula o respetivo passo.
+
+O guia está ligado numa conta nova. Se criou a sua conta antes de janeiro de 2027, está desligado até o ligar. O Monica assinala então os passos que consegue saber que já fez.
 
 ## O idioma no ecrã de início de sessão
 

@@ -4,7 +4,7 @@ title: Skapa ett valv
 description: Starta ett nytt valv för en annan del av ditt liv, till exempel jobbet, och se vad gratisplanen tillåter.
 slug: skapa-ett-valv
 section: valv
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Skapa ett valv
@@ -21,7 +21,7 @@ På monicahq.com rymmer gratisplanen ett valv, och ditt valv **Privat** använde
 
 ::::steps
 :::step title="Öppna formuläret"
-Gå till **Dina valv**, skärmen du kommer till efter inloggningen, och välj **Nytt valv**. **Börja ett valv till**, bredvid dina valv, öppnar samma formulär.
+Öppna valvväxlaren högst upp på skärmen och välj **Nytt valv**. Om du har slagit på listan över valv öppnar **Nytt valv** och **Börja ett valv till** under **Dina valv** samma formulär.
 :::
 
 :::step title="Ge det ett namn"
@@ -43,7 +43,7 @@ Välj **Skapa valv**.
 :::
 ::::
 
-Monica säger **Valvet är skapat** och visar det under **Dina valv**. Öppna det för att börja lägga till personer.
+Monica säger **Valvet är skapat** och öppnar det, så att du kan börja lägga till personer. Om du har slagit på listan över valv visar Monica i stället det nya valvet under **Dina valv**.
 
 ## Vad det nya valvet börjar med
 

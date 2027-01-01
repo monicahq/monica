@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -60,6 +60,8 @@ final class CreateKnowledgeNoteTest extends TestCase
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::KnowledgeNoteCreation
                 && $job->parameters === ['name' => 'Water shutoff'],
         );
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_knowledge_note']);
     }
 
     #[Test]
@@ -79,6 +81,8 @@ final class CreateKnowledgeNoteTest extends TestCase
             'name' => 'General',
             'position' => 1,
         ]);
+
+        $this->assertDatabaseCount('getting_started_completions', 0);
     }
 
     #[Test]

@@ -4,7 +4,7 @@ title: Opprett kontoen din
 description: Registrer deg med en passnøkkel eller et passord, bekreft e-postadressen din og åpne det første hvelvet Monica gjør klart for deg.
 slug: opprett-kontoen-din
 section: kom-i-gang
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Opprett kontoen din
@@ -88,11 +88,13 @@ Inntil adressen er bekreftet, viser Monica bekreftelsesskjermen i stedet for kon
 
 Første gang du kommer inn, viser Monica et kort brev fra oss. Les det, og velg deretter **Slipp meg inn**. Det vises bare én gang.
 
-## Åpne hvelvet Privat
+## Oppdag hvelvet Privat
 
-Du kommer til **Hvelvene dine**. Monica har allerede opprettet ett hvelv for deg, kalt **Privat**. Et hvelv er et rom for én del av livet ditt, og hver person du registrerer, hører hjemme i ett. @doc(concepts.model) forklarer hvelv mer utførlig.
+Du kommer til det første hvelvet ditt, som Monica allerede har opprettet for deg og kalt **Privat**. Et hvelv er et rom for én del av livet ditt, og hver person du registrerer, hører hjemme i ett. @doc(concepts.model) forklarer hvelv mer utførlig.
 
-Åpne **Privat**. Oversikten er tom foreløpig, og det er forventet: ingen er i det ennå.
+Oversikten er tom foreløpig, og det er forventet: ingen er i det ennå.
+
+Guiden **Kom i gang**, i hjørnet av skjermen, viser åtte trinn for å oppdage Monica. Velg et trinn for å gå til skjermen der du gjør det. Du kan når som helst minimere eller skjule guiden, og @doc(account.preferences, "vise den igjen fra innstillingene dine").
 
 :::note
 Rett etter at du har registrert deg, gjør Monica klar de andre malene dine, relasjonstypene dine og aktivitetstypene dine i bakgrunnen. Hvis et skjema i løpet av det første minuttet sier at det ikke er noe å velge mellom ennå, vent litt og åpne det på nytt.

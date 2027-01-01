@@ -4,7 +4,7 @@ title: Crea il tuo account
 description: Registrati con una passkey o una password, conferma il tuo indirizzo email e apri la prima cassaforte che Monica prepara per te.
 slug: crea-il-tuo-account
 section: inizia-da-qui
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crea il tuo account
@@ -88,11 +88,13 @@ Finché non confermi l’indirizzo, Monica mostra la schermata di conferma al po
 
 La prima volta che entri, Monica mostra una breve lettera da parte nostra. Leggila, poi scegli **Fammi entrare**. Compare una sola volta.
 
-## Apri la tua cassaforte Personale
+## Scopri la tua cassaforte Personale
 
-Arrivi su **Le tue casseforti**. Monica ha già creato una cassaforte per te, chiamata **Personale**. Una cassaforte è uno scomparto per una parte della tua vita, e ogni persona che registri si trova in una. @doc(concepts.model) spiega le casseforti più nel dettaglio.
+Arrivi nella tua prima cassaforte, che Monica ha già creato per te e chiamato **Personale**. Una cassaforte è uno scomparto per una parte della tua vita, e ogni persona che registri si trova in una. @doc(concepts.model) spiega le casseforti più nel dettaglio.
 
-Apri **Personale**. Il suo pannello per ora è vuoto, ed è normale: non c’è ancora nessuno.
+Il suo pannello per ora è vuoto, ed è normale: non c’è ancora nessuno.
+
+La guida **Per iniziare**, nell’angolo della schermata, elenca otto passi per scoprire Monica. Scegli un passo per andare alla schermata in cui lo compi. Puoi ridurre o nascondere la guida in qualsiasi momento, e @doc(account.preferences, "mostrarla di nuovo dalle tue preferenze").
 
 :::note
 Subito dopo la registrazione, Monica prepara in background i tuoi altri modelli, i tuoi tipi di relazione e i tuoi tipi di attività. Se, nel primo minuto, un modulo dice che non c’è ancora nulla da scegliere, aspetta un momento e riaprilo.

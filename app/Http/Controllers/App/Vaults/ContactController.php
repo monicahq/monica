@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -15,6 +15,7 @@ use App\Actions\UpdateContactListView;
 use App\Actions\UpdateContactNameRepresentations;
 use App\Enums\ContactGroupingEnum;
 use App\Enums\ContactSortEnum;
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\SortDirectionEnum;
 use App\Enums\ValueListEnum;
 use App\Exceptions\VaultHasNoContactDefault;
@@ -189,13 +190,17 @@ class ContactController extends Controller
             'viewModel' => new ContactFormViewModel(
                 user: $request->user(),
                 vault: $vault,
+                gettingStartedStep: $request->enum('getting_started_step', GettingStartedStepEnum::class),
             ),
         ]);
     }
 
     public function create(Request $request, Vault $vault): RedirectResponse
     {
-        $validated = $request->validate($this->rules($request), [], UpdateContactNameRepresentations::attributes('names'));
+        $validated = $request->validate([
+            ...$this->rules($request),
+            'getting_started_step' => ['nullable', Rule::enum(GettingStartedStepEnum::class)],
+        ], [], UpdateContactNameRepresentations::attributes('names'));
 
         try {
             $contact = new CreateContact(
@@ -215,9 +220,11 @@ class ContactController extends Controller
             return back()->withErrors(['names' => __('This vault has no template for new contacts to start from. Choose one in the vault settings.')])->withInput();
         }
 
-        $destination = $request->boolean('keep_going')
-            ? redirect()->route('contacts.new', $vault)
-            : redirect()->route('contacts.show', ['vault' => $vault, 'contact' => $contact]);
+        $destination = match (true) {
+            $request->boolean('keep_going') => redirect()->route('contacts.new', $vault),
+            $request->filled('getting_started_step') => redirect()->route('gettingStarted.steps.show', ['step' => $validated['getting_started_step'], 'vault' => $vault]),
+            default => redirect()->route('contacts.show', ['vault' => $vault, 'contact' => $contact]),
+        };
 
         return $destination
             ->with('status', __(':name is written down.', ['name' => $contact->name]))

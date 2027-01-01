@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Valitse kielesi, muotosi ja aikavyöhykkeesi
-description: Aseta kieli, kellonajan ja päivämäärän muodot, lukujen erottimet, aikavyöhyke ja holvien luettelo, joita Monica käyttää sinulle kaikilla laitteilla.
+description: Aseta kieli, kellonajan ja päivämäärän muodot, lukujen erottimet, aikavyöhyke, holvien luettelo ja aloitusopas, joita Monica käyttää sinulle kaikilla laitteilla.
 slug: asetukset
 section: tilisi-ja-turvallisuus
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Valitse kielesi, muotosi ja aikavyöhykkeesi
@@ -49,13 +49,25 @@ Aikavyöhykkeesi määrää, miten päivämäärät ja ajat kirjoitetaan sinulle
 
 ## Holvien luettelo
 
-Kun kirjaudut sisään, Monica näyttää **Holvisi**, ja jokaisesta holvistasi on yksi kortti. Jos pidät kaiken yhdessä holvissa, luettelossa on yksi kortti, jonka avaat joka kerta.
+Kirjautuminen, logon napsauttaminen ja asetuksista poistuminen vievät sinut suoraan oletusholviisi. Avataksesi toisen holvin käytä näkymän yläreunan holvinvaihtajaa, joka tarjoaa myös **Uusi holvi**.
 
-Poista kohdassa **Holvit** **Näytä holvien luettelo** käytöstä ohittaaksesi sen. Kirjautuminen, logon napsauttaminen ja asetuksista poistuminen vievät sinut silloin suoraan oletusholviisi. Avataksesi toisen holvin käytä näkymän yläreunan holvinvaihtajaa, joka tarjoaa myös **Uusi holvi**.
+Jos sinulla on useita holveja ja haluat valita niistä yhden joka kerta, mene kohtaan **Holvit** ja ota **Näytä holvien luettelo** käyttöön. Silloin Monica näyttää näissä tilanteissa **Holvisi**, ja jokaisesta holvista on yksi kortti.
+
+Uudella tilillä luettelo on pois päältä. Jos loit tilisi ennen tammikuuta 2027, se pysyy päällä, kunnes kytket sen pois.
 
 Kun luettelo on pois päältä, oletusholviasi ei voi poistaa, koska Monica vie sinut sinne. Sen **Poista tämä holvi** -painike on harmaana ja kertoo syyn. Poistaaksesi sen ota ensin **Näytä holvien luettelo** takaisin käyttöön. Muut holvisi voi silti poistaa. @doc(vaults.delete) selittää, mitä holvin poistaminen poistaa.
 
 Jos sinulla ei ole yhtään holvia, Monica näyttää **Holvisi** joka tapauksessa, jotta voit tehdä ensimmäisen.
+
+## Aloitusopas
+
+Opas on pieni paneeli jokaisen näkymän kulmassa. Siinä on kahdeksan vaihetta ensimmäisen yhteystiedon lisäämisestä yhteystietomallin mukauttamiseen. Jokainen vaihe vie näkymään, jossa teet sen, ja se merkitään tehdyksi heti, kun olet tehnyt sen, missä tahansa järjestyksessä ja mistä tahansa näkymästä.
+
+Valitse **Pienennä opas**, niin siitä näkyvät vain otsikko ja edistymisesi, tai **Piilota opas** poistaaksesi sen. Saat sen takaisin ottamalla **Näytä aloitusopas** käyttöön kohdassa **Aloitusopas**.
+
+Edistymisesi säilyy, kun opas on piilotettu, ja sillä välin tekemäsi asiat lasketaan silti. Tietueen poistaminen myöhemmin ei kumoa sen vaihetta.
+
+Uudella tilillä opas on päällä. Jos loit tilisi ennen tammikuuta 2027, se on pois päältä, kunnes kytket sen päälle. Silloin Monica merkitsee tehdyiksi ne vaiheet, jotka se pystyy toteamaan sinun jo tehneen.
 
 ## Kieli kirjautumisnäkymässä
 

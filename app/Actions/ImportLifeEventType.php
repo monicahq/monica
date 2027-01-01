@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Actions;
 
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
@@ -57,6 +58,7 @@ class ImportLifeEventType
         $this->validate();
         $this->import();
         $this->log();
+        $this->completeGettingStartedStep();
 
         return $this->lifeEventType;
     }
@@ -183,5 +185,10 @@ class ImportLifeEventType
             parameters: ['name' => $this->lifeEventType->name],
             loggable: $this->lifeEventType,
         );
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::CustomLifeEventType)->execute();
     }
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -71,6 +71,8 @@ use Override;
  * @property bool $uses_readable_addresses
  * @property bool $shows_vault_list
  * @property bool $uses_gravatar
+ * @property bool $shows_getting_started_guide
+ * @property bool|null $is_getting_started_guide_minimized
  * @property CarbonImmutable|null $last_login_at
  * @property string|null $last_login_ip
  * @property string|null $two_factor_secret
@@ -105,6 +107,8 @@ use Override;
     'uses_readable_addresses',
     'shows_vault_list',
     'uses_gravatar',
+    'shows_getting_started_guide',
+    'is_getting_started_guide_minimized',
     'last_login_at',
     'last_login_ip',
     'two_factor_secret',
@@ -130,6 +134,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
         'uses_readable_addresses' => true,
         'shows_vault_list' => true,
         'uses_gravatar' => false,
+        'shows_getting_started_guide' => false,
     ];
 
     use HasApiTokens;
@@ -166,6 +171,8 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
             'uses_readable_addresses' => 'boolean',
             'shows_vault_list' => 'boolean',
             'uses_gravatar' => 'boolean',
+            'shows_getting_started_guide' => 'boolean',
+            'is_getting_started_guide_minimized' => 'boolean',
             'dashboard_expanded_sections' => 'array',
             'last_login_at' => 'datetime',
             'is_active' => 'boolean',
@@ -221,6 +228,16 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     public function logs(): HasMany
     {
         return $this->hasMany(Log::class);
+    }
+
+    /**
+     * Get the steps of the getting started guide the user completed.
+     *
+     * @return HasMany<GettingStartedCompletion, $this>
+     */
+    public function gettingStartedCompletions(): HasMany
+    {
+        return $this->hasMany(GettingStartedCompletion::class);
     }
 
     /**

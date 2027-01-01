@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Kalbos, formatų ir laiko juostos pasirinkimas
-description: Nustatykite kalbą, laiko ir datos formatus, skaičių skyriklius, laiko juostą ir seifų sąrašą, kuriuos Monica naudoja jums visuose įrenginiuose.
+description: Nustatykite kalbą, laiko ir datos formatus, skaičių skyriklius, laiko juostą, seifų sąrašą ir pradžios vadovą, kuriuos Monica naudoja jums visuose įrenginiuose.
 slug: nustatymai
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Kalbos, formatų ir laiko juostos pasirinkimas
@@ -49,13 +49,25 @@ Jūsų laiko juosta nulemia, kaip jums rašomos datos ir laikai. Ji nepakeičia 
 
 ## Seifų sąrašas
 
-Kai prisijungiate, Monica parodo **Jūsų seifai**, su viena kortele kiekvienam jūsų seifui. Jei viską laikote viename seife, tame sąraše yra viena kortelė, kurią atidarote kaskart.
+Prisijungimas, spustelėjimas ant logotipo ir išėjimas iš nustatymų nukreipia tiesiai į jūsų numatytąjį seifą. Norėdami atidaryti kitą seifą, naudokite seifų perjungiklį ekrano viršuje, kuris taip pat siūlo **Naujas seifas**.
 
-Skiltyje **Seifai** išjunkite **Rodyti seifų sąrašą**, kad jį praleistumėte. Prisijungimas, spustelėjimas ant logotipo ir išėjimas iš nustatymų tada nukreipia tiesiai į jūsų numatytąjį seifą. Norėdami atidaryti kitą seifą, naudokite seifų perjungiklį ekrano viršuje, kuris taip pat siūlo **Naujas seifas**.
+Jei turite kelis seifus ir norite kaskart pasirinkti vieną iš jų, eikite į skiltį **Seifai** ir įjunkite **Rodyti seifų sąrašą**. Tada tose vietose Monica vietoj to rodo **Jūsų seifai**, su viena kortele kiekvienam seifui.
+
+Naujoje paskyroje sąrašas išjungtas. Jei paskyrą sukūrėte iki 2027 m. sausio, jis lieka įjungtas, kol jo neišjungsite.
 
 Kol sąrašas išjungtas, jūsų numatytojo seifo ištrinti negalima, nes būtent ten Monica jus nukreipia. Jo mygtukas **Ištrinti šį seifą** pilkas ir parašo kodėl. Norėdami jį ištrinti, pirmiausia vėl įjunkite **Rodyti seifų sąrašą**. Kitus seifus vis dar galima ištrinti. @doc(vaults.delete) paaiškina, ką pašalina seifo ištrynimas.
 
 Jei neturite jokio seifo, Monica vis tiek rodo **Jūsų seifai**, kad galėtumėte sukurti pirmąjį.
+
+## Pradžios vadovas
+
+Vadovas yra nedidelis skydelis kiekvieno ekrano kampe. Jame išvardyti aštuoni žingsniai, nuo pirmojo kontakto pridėjimo iki kontakto šablono pritaikymo. Kiekvienas žingsnis nuveda į ekraną, kuriame jį atliekate, ir pažymimas, vos tik jį atliekate, bet kokia tvarka ir iš bet kurio ekrano.
+
+Pasirinkite **Suskleisti vadovą**, kad liktų tik jo pavadinimas ir jūsų pažanga, arba **Slėpti vadovą**, kad jį pašalintumėte. Norėdami jį susigrąžinti, skiltyje **Pradžios vadovas** įjunkite **Rodyti pradžios vadovą**.
+
+Kol vadovas paslėptas, jūsų pažanga išsaugoma, o tai, ką padarote per tą laiką, vis tiek įskaitoma. Vėliau ištrynus įrašą, jo žingsnis neatšaukiamas.
+
+Naujoje paskyroje vadovas įjungtas. Jei paskyrą sukūrėte iki 2027 m. sausio, jis išjungtas, kol jo neįjungsite. Tada Monica pažymi žingsnius, apie kuriuos gali nustatyti, kad juos jau atlikote.
 
 ## Kalba prisijungimo ekrane
 

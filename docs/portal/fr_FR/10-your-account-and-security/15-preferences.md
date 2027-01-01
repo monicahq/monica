@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Choisir votre langue, vos formats et votre fuseau horaire
-description: Réglez la langue, les formats d’heure et de date, les séparateurs de nombres, le fuseau horaire et la liste des coffres que Monica utilise pour vous sur chaque appareil.
+description: Réglez la langue, les formats d’heure et de date, les séparateurs de nombres, le fuseau horaire, la liste des coffres et le guide des premiers pas que Monica utilise pour vous sur chaque appareil.
 slug: choisir-votre-langue-vos-formats-et-votre-fuseau-horaire
 section: votre-compte-et-securite
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Choisir votre langue, vos formats et votre fuseau horaire
@@ -49,13 +49,25 @@ Votre fuseau horaire décide de la façon dont les dates et les heures sont écr
 
 ## La liste des coffres
 
-Quand vous vous connectez, Monica affiche **Vos coffres**, avec une carte pour chacun de vos coffres. Si vous gardez tout dans un seul coffre, cette liste contient une seule carte que vous ouvrez à chaque fois.
+Se connecter, cliquer sur le logo et quitter les paramètres vous mènent directement à votre coffre par défaut. Pour ouvrir un autre coffre, utilisez le sélecteur de coffre en haut de l’écran, qui propose aussi **Nouveau coffre**.
 
-Dans **Coffres**, désactivez **Afficher la liste des coffres** pour la sauter. Se connecter, cliquer sur le logo et quitter les paramètres vous mènent alors directement à votre coffre par défaut. Pour ouvrir un autre coffre, utilisez le sélecteur de coffre en haut de l’écran, qui propose aussi **Nouveau coffre**.
+Si vous tenez plusieurs coffres et préférez en choisir un à chaque fois, allez dans **Coffres** et activez **Afficher la liste des coffres**. Monica affiche alors **Vos coffres** à ces endroits, avec une carte pour chaque coffre.
+
+La liste est désactivée pour un nouveau compte. Si vous avez créé votre compte avant janvier 2027, elle reste activée jusqu’à ce que vous la désactiviez.
 
 Tant que la liste est désactivée, votre coffre par défaut ne peut pas être supprimé, puisque c’est là que Monica vous emmène. Son bouton **Supprimer ce coffre** est grisé et en dit la raison. Pour le supprimer, réactivez d’abord **Afficher la liste des coffres**. Vos autres coffres peuvent toujours être supprimés. @doc(vaults.delete) explique ce que supprime la suppression d’un coffre.
 
 Si vous n’avez aucun coffre, Monica affiche tout de même **Vos coffres**, pour que vous puissiez créer le premier.
+
+## Le guide des premiers pas
+
+Le guide est un petit panneau dans un coin de chaque écran. Il énumère huit étapes, depuis l’ajout de votre premier contact jusqu’à la personnalisation d’un modèle de contact. Chaque étape mène à l’écran où vous l’accomplissez, et elle est cochée dès que vous l’avez faite, dans n’importe quel ordre et depuis n’importe quel écran.
+
+Choisissez **Réduire le guide** pour le ramener à son titre et à votre progression, ou **Masquer le guide** pour le retirer. Pour le faire revenir, activez **Afficher le guide des premiers pas** dans **Guide des premiers pas**.
+
+Votre progression est conservée tant que le guide est masqué, et ce que vous faites entre-temps compte quand même. Supprimer une fiche par la suite n’annule pas son étape.
+
+Le guide est activé pour un nouveau compte. Si vous avez créé votre compte avant janvier 2027, il est désactivé jusqu’à ce que vous l’activiez. Monica coche alors les étapes dont elle peut constater que vous les avez déjà faites.
 
 ## La langue sur l’écran de connexion
 

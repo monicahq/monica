@@ -4,7 +4,7 @@ title: Konto erstellen
 description: Registrieren Sie sich mit einem Passkey oder einem Passwort, bestätigen Sie Ihre E-Mail-Adresse und öffnen Sie den ersten Tresor, den Monica für Sie vorbereitet.
 slug: konto-erstellen
 section: hier-beginnen
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Konto erstellen
@@ -88,11 +88,13 @@ Solange Sie die Adresse nicht bestätigt haben, zeigt Monica statt Ihres Kontos 
 
 Beim ersten Besuch zeigt Monica einen kurzen Brief von uns. Lesen Sie ihn und wählen Sie dann **Los geht’s**. Er erscheint nur einmal.
 
-## Ihren Tresor Persönlich öffnen
+## Ihren Tresor Persönlich entdecken
 
-Sie landen auf **Ihre Tresore**. Monica hat bereits einen Tresor für Sie angelegt, mit dem Namen **Persönlich**. Ein Tresor ist ein Fach für einen Teil Ihres Lebens, und jede Person, die Sie festhalten, liegt in einem. @doc(concepts.model) erklärt Tresore ausführlicher.
+Sie kommen in Ihrem ersten Tresor an, den Monica bereits für Sie angelegt und **Persönlich** genannt hat. Ein Tresor ist ein Fach für einen Teil Ihres Lebens, und jede Person, die Sie festhalten, liegt in einem. @doc(concepts.model) erklärt Tresore ausführlicher.
 
-Öffnen Sie **Persönlich**. Seine Übersicht ist vorerst leer, das ist normal: Es ist noch niemand darin.
+Seine Übersicht ist vorerst leer, das ist normal: Es ist noch niemand darin.
+
+Die Anleitung **Erste Schritte** in der Ecke des Bildschirms führt acht Schritte auf, um Monica zu entdecken. Wählen Sie einen Schritt, um zu dem Bildschirm zu gelangen, auf dem Sie ihn erledigen. Sie können die Anleitung jederzeit minimieren oder ausblenden und @doc(account.preferences, "sie in Ihren Einstellungen wieder anzeigen").
 
 :::note
 Direkt nach der Registrierung bereitet Monica im Hintergrund Ihre weiteren Vorlagen, Ihre Beziehungstypen und Ihre Aktivitätstypen vor. Wenn ein Formular in der ersten Minute meldet, dass es noch nichts zur Auswahl gibt, warten Sie einen Moment und öffnen Sie es erneut.

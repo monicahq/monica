@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Actions\CreateAccount;
 use App\Enums\CountryEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\NameOrderEnum;
@@ -1077,5 +1078,27 @@ final class ContactControllerTest extends TestCase
             ->assertStatus(200)
             ->assertSee('aria-disabled="true"', false)
             ->assertSee('aria-describedby="contact-ceiling"', false);
+    }
+
+    #[Test]
+    public function it_returns_to_the_getting_started_step_the_form_was_opened_from(): void
+    {
+        Queue::fake();
+
+        $vault = new CreateAccount(firstName: 'Pam', lastName: 'Beesly', email: 'pam.beesly@dundermifflin.com')->execute()->vaults()->sole();
+        $user = $vault->account->user;
+        $user->markEmailAsVerified();
+
+        $this->actingAs($user)->get(route('contacts.new', ['vault' => $vault, 'getting_started_step' => 'first_keep_in_touch']))
+            ->assertOk()
+            ->assertSee('name="getting_started_step" value="first_keep_in_touch"', escape: false);
+
+        $contact = ['names' => [['kind' => 'written', 'given_name' => 'Jim', 'family_name' => 'Halpert']], 'display' => 0];
+
+        $this->actingAs($user)->post(route('contacts.create', $vault), [...$contact, 'getting_started_step' => 'first_keep_in_touch'])
+            ->assertRedirect(route('gettingStarted.steps.show', ['step' => 'first_keep_in_touch', 'vault' => $vault]));
+
+        $this->actingAs($user)->post(route('contacts.create', $vault), [...$contact, 'getting_started_step' => 'second_contact'])
+            ->assertSessionHasErrors('getting_started_step');
     }
 }

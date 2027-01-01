@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -280,6 +280,8 @@ final class CreateRelationshipTest extends TestCase
             'last_name' => 'Schrute',
             'is_partial' => true,
         ]);
+
+        $this->assertSame(['first_relationship'], $user->gettingStartedCompletions()->pluck('step')->map->value->all());
     }
 
     #[Test]
@@ -305,6 +307,8 @@ final class CreateRelationshipTest extends TestCase
             'first_name' => 'Dwight',
             'is_partial' => false,
         ]);
+
+        $this->assertEqualsCanonicalizing(['first_contact', 'first_relationship'], $user->gettingStartedCompletions()->pluck('step')->map->value->all());
     }
 
     #[Test]

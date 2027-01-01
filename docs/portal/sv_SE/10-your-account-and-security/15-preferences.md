@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Välj ditt språk, dina format och din tidszon
-description: Ställ in språket, tids- och datumformaten, talavgränsarna, tidszonen och listan över valv som Monica använder för dig på alla enheter.
+description: Ställ in språket, tids- och datumformaten, talavgränsarna, tidszonen, listan över valv och Kom igång-guiden som Monica använder för dig på alla enheter.
 slug: installningar
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Välj ditt språk, dina format och din tidszon
@@ -49,13 +49,25 @@ Din tidszon avgör hur datum och tider skrivs för dig. Den flyttar inte de påm
 
 ## Listan över valv
 
-När du loggar in visar Monica **Dina valv**, med ett kort för varje valv du har. Om du förvarar allt i ett valv innehåller listan ett enda kort som du öppnar varje gång.
+Att logga in, klicka på logotypen och lämna inställningarna tar dig direkt till ditt standardvalv. För att öppna ett annat valv, använd valvväxlaren högst upp på skärmen, som också erbjuder **Nytt valv**.
 
-I **Valv**, stäng av **Visa listan över valv** för att hoppa över den. Att logga in, klicka på logotypen och lämna inställningarna tar dig då direkt till ditt standardvalv. För att öppna ett annat valv, använd valvväxlaren högst upp på skärmen, som också erbjuder **Nytt valv**.
+Om du har flera valv och hellre vill välja ett varje gång går du till **Valv** och slår på **Visa listan över valv**. Då visar Monica i stället **Dina valv** på de ställena, med ett kort för varje valv.
+
+Listan är avstängd för ett nytt konto. Om du skapade ditt konto före januari 2027 förblir den på tills du stänger av den.
 
 Så länge listan är avstängd kan ditt standardvalv inte raderas, eftersom det är dit Monica tar dig. Dess knapp **Radera det här valvet** är nedtonad och säger varför. För att radera det, slå först på **Visa listan över valv** igen. Dina andra valv kan fortfarande raderas. @doc(vaults.delete) förklarar vad som tas bort när ett valv raderas.
 
 Om du inte har något valv alls visar Monica ändå **Dina valv**, så att du kan skapa ditt första.
+
+## Kom igång-guiden
+
+Guiden är en liten panel i hörnet på varje skärm. Den listar åtta steg, från att lägga till din första kontakt till att anpassa en kontaktmall. Varje steg leder till skärmen där du gör det, och bockas av så snart du har gjort det, i valfri ordning och från vilken skärm som helst.
+
+Välj **Minimera guiden** för att minska den till rubriken och dina framsteg, eller **Dölj guiden** för att ta bort den. För att få tillbaka den slår du på **Visa Kom igång-guiden** under **Kom igång-guide**.
+
+Dina framsteg sparas medan guiden är dold, och det du gör under tiden räknas ändå. Att radera en post senare ångrar inte dess steg.
+
+Guiden är på för ett nytt konto. Om du skapade ditt konto före januari 2027 är den avstängd tills du slår på den. Monica bockar då av de steg som hon kan se att du redan har gjort.
 
 ## Språket på inloggningsskärmen
 

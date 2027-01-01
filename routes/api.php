@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -126,6 +126,7 @@ use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\MeDashboardSectionController;
 use App\Http\Controllers\Api\MeEmailController;
 use App\Http\Controllers\Api\MeFullAccessOfferController;
+use App\Http\Controllers\Api\MeGettingStartedController;
 use App\Http\Controllers\Api\MePhotoController;
 use App\Http\Controllers\Api\MePreferencesController;
 use App\Http\Controllers\Api\MeTimezoneController;
@@ -238,6 +239,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('me/preferences', [MePreferencesController::class, 'update'])->name('me.preferences.update');
         Route::put('me/timezone', [MeTimezoneController::class, 'update'])->name('me.timezone.update');
         Route::put('me/vault-list', [MeVaultListController::class, 'update'])->name('me.vaultList.update');
+        Route::put('me/getting-started', [MeGettingStartedController::class, 'update'])->name('me.gettingStarted.update');
         Route::put('me/contact-list-view', [MeContactListViewController::class, 'update'])->name('me.contactListView.update');
         Route::put('me/dashboard-sections', [MeDashboardSectionController::class, 'update'])->name('me.dashboardSections.update');
         Route::put('me/welcome', [MeWelcomeController::class, 'update'])->name('me.welcome.update');

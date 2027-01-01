@@ -4,7 +4,7 @@ title: Supprimer un coffre
 description: Découvrez ce que la suppression d’un coffre emporte avec lui, ce qu’il faut vérifier d’abord, et les étapes pour le supprimer définitivement.
 slug: supprimer-un-coffre
 section: coffres
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Supprimer un coffre
@@ -49,7 +49,7 @@ Choisissez **Supprimer le coffre**. Pour arrêter, choisissez **La garder**.
 :::
 ::::
 
-Monica affiche **Le coffre est supprimé** et vous ramène à **Vos coffres**.
+Monica affiche **Le coffre est supprimé** et vous emmène dans votre coffre par défaut, ou vous ramène à **Vos coffres** si vous avez activé la liste des coffres.
 
 ## Si c’était votre coffre par défaut
 
@@ -57,11 +57,11 @@ Quand le coffre que vous supprimez est celui par défaut, un autre de vos coffre
 
 ## Si le bouton est grisé
 
-Quand vous avez désactivé la liste des coffres, votre coffre par défaut ne peut pas être supprimé, car c’est là que Monica vous emmène quand vous vous connectez. **Supprimer ce coffre** est grisé et le dit. Réactivez **Afficher la liste des coffres** dans **Préférences**, puis supprimez le coffre. @doc(account.preferences) explique ce réglage.
+Tant que la liste des coffres est désactivée, comme c’est le cas pour un nouveau compte, votre coffre par défaut ne peut pas être supprimé, car c’est là que Monica vous emmène quand vous vous connectez. **Supprimer ce coffre** est grisé et le dit. Activez **Afficher la liste des coffres** dans **Préférences**, puis supprimez le coffre. @doc(account.preferences) explique ce réglage.
 
 ## Si c’était votre seul coffre
 
-Vous pouvez supprimer votre dernier coffre. La confirmation vous avertit que votre compte ne contiendra alors plus rien. **Vos coffres** affiche **Aucun coffre pour l’instant**, et **Créer le premier** commence un nouveau coffre, qui devient le coffre par défaut.
+Une fois la liste des coffres activée, vous pouvez supprimer votre dernier coffre. La confirmation vous avertit que votre compte ne contiendra alors plus rien. **Vos coffres** affiche **Aucun coffre pour l’instant**, et **Créer le premier** commence un nouveau coffre, qui devient le coffre par défaut.
 
 ## Pour aller plus loin
 

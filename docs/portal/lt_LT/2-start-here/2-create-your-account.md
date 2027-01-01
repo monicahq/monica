@@ -4,7 +4,7 @@ title: Susikurkite paskyrą
 description: Užsiregistruokite su prieigos raktu arba slaptažodžiu, patvirtinkite el. pašto adresą ir atidarykite pirmąjį seifą, kurį Monica paruošia jums.
 slug: susikurkite-paskyra
 section: pradekite-cia
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Susikurkite paskyrą
@@ -88,11 +88,13 @@ Kol adreso nepatvirtinate, vietoj paskyros Monica rodo patvirtinimo ekraną. Jei
 
 Pirmą kartą įėjus Monica parodo trumpą mūsų laišką. Perskaitykite jį ir pasirinkite **Įleiskite mane**. Jis rodomas tik vieną kartą.
 
-## Atidarykite savo seifą Asmeninis
+## Susipažinkite su savo seifu Asmeninis
 
-Patenkate į **Jūsų seifai**. Monica jau sukūrė jums vieną seifą, pavadintą **Asmeninis**. Seifas yra skyrius vienai jūsų gyvenimo daliai, ir kiekvienas įrašomas žmogus yra viename iš jų. @doc(concepts.model) paaiškina seifus plačiau.
+Patenkate į savo pirmąjį seifą, kurį Monica jau sukūrė jums ir pavadino **Asmeninis**. Seifas yra skyrius vienai jūsų gyvenimo daliai, ir kiekvienas įrašomas žmogus yra viename iš jų. @doc(concepts.model) paaiškina seifus plačiau.
 
-Atidarykite **Asmeninis**. Jo skydelis kol kas tuščias, ir taip turi būti: dar nieko jame nėra.
+Jo suvestinė kol kas tuščia, ir taip turi būti: jame dar nieko nėra.
+
+Ekrano kampe esančiame vadove **Pradžia** išvardyti aštuoni žingsniai, padedantys susipažinti su Monica. Pasirinkite žingsnį, kad patektumėte į ekraną, kuriame jį atliekate. Vadovą bet kada galite suskleisti arba paslėpti, o vėliau @doc(account.preferences, "vėl jį parodyti savo nustatymuose").
 
 :::note
 Iškart po registracijos Monica fone paruošia jūsų kitus šablonus, ryšių tipus ir veiklos tipus. Jei per pirmą minutę forma praneša, kad dar nėra iš ko rinktis, šiek tiek palaukite ir atidarykite ją iš naujo.

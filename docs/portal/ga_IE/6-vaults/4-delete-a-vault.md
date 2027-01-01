@@ -4,7 +4,7 @@ title: Scrios taisceadán
 description: Foghlaim cad a bhaineann scriosadh taisceadáin leis, cad atá le seiceáil ar dtús, agus na céimeanna chun é a scriosadh go buan.
 slug: scrios-taisceadan
 section: taisceadain
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Scrios taisceadán
@@ -49,7 +49,7 @@ Roghnaigh **Scrios an taisceadán**. Chun stopadh, roghnaigh **Coinnigh é**.
 :::
 ::::
 
-Deir Monica **Scriostar an taisceadán.** agus tógann sí thú ar ais chuig **Do thaisceadáin**.
+Deir Monica **Scriostar an taisceadán.** agus tógann sí thú chuig do thaisceadán réamhshocraithe, nó ar ais chuig **Do thaisceadáin** má chas tú air liosta na dtaisceadán.
 
 ## Más é do thaisceadán réamhshocraithe é
 
@@ -57,11 +57,11 @@ Nuair is é an taisceadán a scriosann tú an réamhshocrú, éiríonn taiscead�
 
 ## Má tá an cnaipe liath
 
-Nuair a mhúch tú liosta na dtaisceadán, ní féidir do thaisceadán réamhshocraithe a scriosadh, mar is ann a thógann Monica thú nuair a shíníonn tú isteach. Tá **Scrios an taisceadán seo** liath agus deir sé amhlaidh. Cuir **Taispeáin liosta na dtaisceadán** ar siúl arís in **Roghanna**, ansin scrios an taisceadán. Míníonn @doc(account.preferences) an socrú.
+Fad atá liosta na dtaisceadán múchta, mar a bhíonn ag cuntas nua, ní féidir do thaisceadán réamhshocraithe a scriosadh, mar is ann a thógann Monica thú nuair a shíníonn tú isteach. Tá **Scrios an taisceadán seo** liath agus deir sé amhlaidh. Cas air **Taispeáin liosta na dtaisceadán** in **Roghanna**, ansin scrios an taisceadán. Míníonn @doc(account.preferences) an socrú.
 
 ## Más é do thaisceadán amháin é
 
-Is féidir leat do thaisceadán deireanach a scriosadh. Tugann an deimhniú rabhadh duit nach mbeidh aon rud ag do chuntas ansin. Deir **Do thaisceadáin** **Gan taisceadán go fóill**, agus tosaíonn **Déan an chéad cheann** taisceadán nua, a éiríonn an réamhshocrú.
+Nuair a bhíonn liosta na dtaisceadán ar siúl, is féidir leat do thaisceadán deireanach a scriosadh. Tugann an deimhniú rabhadh duit nach mbeidh aon rud ag do chuntas ansin. Deir **Do thaisceadáin** **Gan taisceadán go fóill**, agus tosaíonn **Déan an chéad cheann** taisceadán nua, a éiríonn an réamhshocrú.
 
 ## Na chéad chéimeanna eile
 

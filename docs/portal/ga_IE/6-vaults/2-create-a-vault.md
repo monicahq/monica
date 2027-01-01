@@ -4,7 +4,7 @@ title: Cruthaigh taisceadán
 description: Tosaigh taisceadán nua do chuid eile de do shaol, mar an obair, agus féach cad a cheadaíonn an plean saor in aisce.
 slug: cruthaigh-taisceadan
 section: taisceadain
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Cruthaigh taisceadán
@@ -21,7 +21,7 @@ Ar monicahq.com, coinníonn an plean saor in aisce taisceadán amháin, agus ús
 
 ::::steps
 :::step title="Oscail an fhoirm"
-Téigh go **Do thaisceadáin**, an scáileán a bhfuil tú air tar éis síniú isteach, agus roghnaigh **Taisceadán nua**. Osclaíonn **Tosaigh taisceadán eile**, in aice le do thaisceadáin, an fhoirm chéanna.
+Oscail roghnóir na dtaisceadán ag barr an scáileáin agus roghnaigh **Taisceadán nua**. Má chas tú air liosta na dtaisceadán, osclaíonn **Taisceadán nua** agus **Tosaigh taisceadán eile** ar **Do thaisceadáin** an fhoirm chéanna.
 :::
 
 :::step title="Tabhair ainm dó"
@@ -43,7 +43,7 @@ Roghnaigh **Cruthaigh taisceadán**.
 :::
 ::::
 
-Deir Monica **Cruthaítear an taisceadán.** agus taispeánann sí é ar **Do thaisceadáin**. Oscail é chun tosú ag cur daoine leis.
+Deir Monica **Cruthaítear an taisceadán.** agus osclaíonn sí é, ionas gur féidir leat tosú ag cur daoine leis. Má chas tú air liosta na dtaisceadán, taispeánann Monica an taisceadán nua ar **Do thaisceadáin** ina ionad sin.
 
 ## Cad as a dtosaíonn an taisceadán nua
 

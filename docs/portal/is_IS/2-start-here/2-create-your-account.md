@@ -4,7 +4,7 @@ title: Búðu til aðgang
 description: Skráðu þig með aðgangslykli eða lykilorði, staðfestu netfangið og opnaðu fyrstu hvelfinguna sem Monica útbýr fyrir þig.
 slug: budu-til-adgang
 section: byrjadu-her
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Búðu til aðgang
@@ -88,11 +88,13 @@ Monica opnast og segir **Netfangið þitt er staðfest**.
 
 Í fyrsta skipti sem þú kemur inn sýnir Monica stutt bréf frá okkur. Lestu það og veldu síðan **Hleyptu mér inn**. Það birtist aðeins einu sinni.
 
-## Opnaðu hvelfinguna Einkamál
+## Kynnstu hvelfingunni Einkamál
 
-Þú kemur á **Hvelfingarnar þínar**. Monica hefur þegar búið til eina hvelfingu fyrir þig, sem heitir **Einkamál**. Hvelfing er hólf fyrir einn hluta lífs þíns og hver manneskja sem þú skráir er í einni. @doc(concepts.model) útskýrir hvelfingar nánar.
+Þú kemur í fyrstu hvelfinguna þína, sem Monica hefur þegar búið til fyrir þig og nefnt **Einkamál**. Hvelfing er hólf fyrir einn hluta lífs þíns og hver manneskja sem þú skráir er í einni. @doc(concepts.model) útskýrir hvelfingar nánar.
 
-Opnaðu **Einkamál**. Stjórnborðið er tómt í bili, sem er eðlilegt: enginn er í henni enn.
+Stjórnborðið er tómt í bili, sem er eðlilegt: enginn er í henni enn.
+
+Leiðarvísirinn **Að byrja**, í horni skjásins, telur upp átta skref til að kynnast Monicu. Veldu skref til að fara á skjáinn þar sem þú vinnur það. Þú getur lágmarkað eða falið leiðarvísinn hvenær sem er og @doc(account.preferences, "sýnt hann aftur í stillingunum þínum").
 
 :::note
 Rétt eftir að þú skráir þig útbýr Monica hin sniðmátin þín, tegundir tengsla og tegundir athafna í bakgrunni. Ef eyðublað segir fyrstu mínútuna að ekkert sé enn til að velja úr skaltu bíða augnablik og opna það aftur.
