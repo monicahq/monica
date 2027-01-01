@@ -34,8 +34,13 @@ class SmartListPositionController extends Controller
             'position' => ['required', 'integer', 'min:1'],
         ]);
 
+        $direction = (int) $validated['position'] < $smartList->position ? 'up' : 'down';
+
         new UpdateSmartListPosition(user: $request->user(), smartList: $smartList, position: (int) $validated['position'])->execute();
 
-        return back()->with('status', __('The smart list is moved.'));
+        return back()
+            ->with('status', __('The smart list is moved.'))
+            ->with('moved', $smartList->uuid)
+            ->with('direction', $direction);
     }
 }
