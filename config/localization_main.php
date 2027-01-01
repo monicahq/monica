@@ -46,6 +46,7 @@ return [
         'lt' => 'lt_LT',
         'ms' => 'ms_MY',
         'nb' => 'nb_NO',
+        'ne' => 'ne_NP',
         'nl' => 'nl_NL',
         'pl' => 'pl_PL',
         'pt' => 'pt_PT',

@@ -22,6 +22,7 @@ of ISO 15924 codes). All optional. A locale without the key files family first a
 | fr_FR | family | de, d', d’ | | AACR2, French: a preposition is skipped, elided or not (Aubigné, Agrippa d'), an article (Le, Du) is not |
 | es_ES | family | de la, de las, de los, del, de | | AACR2, Spanish: an article alone is not skipped |
 | pt_PT, pt_BR | family | da, das, de, do, dos, d', d’ | | AACR2, Portuguese: every prefix is skipped. Its examples are da and dos, none is elided |
+| ne_NP | family | | | CLDR 49.0.0, `ne`: the long formal sorting pattern is `{surname-core}, {given} {given2} {surname-prefix}`, so the surname opens it. No particle is listed. Read on 2027-01-01 |
 | ja_JP | family | | Hira, Kana | Wikipedia, "Gojūon": the prevalent order for collating Japanese. Checked here: the collation orders 山田 before 鈴木, against their readings |
 | The other 21 | family | | | CLDR: the pattern opens with the surname. AACR2 files English and modern Italian names under the prefix |
 

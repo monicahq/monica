@@ -374,6 +374,17 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, transparent 43%, #00205b 43% 57%, transparent 57%), linear-gradient(to right, transparent 33.5%, #00205b 33.5% 41.5%, transparent 41.5%), linear-gradient(to bottom, transparent 36%, #fff 36% 64%, transparent 64%), linear-gradient(to right, transparent 28%, #fff 28% 47%, transparent 47%), #ba0c2f',
         ],
+        'ne_NP' => [
+            'label' => 'नेपाली',
+            'region' => 'नेपाल',
+            'currency' => 'npr',
+            'date_format' => 'Y-m-d',
+            'number_format' => 'comma_dot',
+            /* intl writes money in Devanagari digits, while counts and dates are written with Western ones. */
+            'numbers' => 'latn',
+            /* Two crimson pennants edged in blue, with the moon above and the sun below drawn as dots. */
+            'flag' => 'radial-gradient(circle at 36% 33%, #fff 0 7%, transparent 7%), radial-gradient(circle at 36% 78%, #fff 0 11%, transparent 11%), linear-gradient(to top right, #dc143c 0 50%, transparent 50%) 47.83% 14.81% / 54% 46% no-repeat, linear-gradient(to top right, #dc143c 0 50%, transparent 50%) 47.83% 92.59% / 54% 46% no-repeat, linear-gradient(to top right, #003893 0 50%, transparent 50%) 50% 0 / 64% 58% no-repeat, linear-gradient(to top right, #003893 0 50%, transparent 50%) 50% 100% / 64% 58% no-repeat',
+        ],
         'nl_NL' => [
             'label' => 'Nederlands',
             'region' => 'Nederland',
