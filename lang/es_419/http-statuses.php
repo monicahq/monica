@@ -74,7 +74,7 @@ return [
     '521' => 'El servidor web está caído',
     '522' => 'Tiempo de conexión agotado',
     '523' => 'El origen es inalcanzable',
-    '524' => 'Se produjo un tiempo de espera',
+    '524' => 'Se agotó el tiempo de espera',
     '525' => 'Protocolo de enlace SSL fallido',
     '526' => 'Certificado SSL no válido',
     '527' => 'Error de Railgun',
