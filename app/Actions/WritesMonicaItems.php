@@ -578,7 +578,7 @@ trait WritesMonicaItems
             return;
         }
 
-        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(CarbonImmutable::today($timezone ?? $this->user->timezone))) {
+        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->toDateString() < CarbonImmutable::today($timezone ?? $this->user->timezone)->toDateString()) {
             $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
 
             return;
