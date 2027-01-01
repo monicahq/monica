@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -132,8 +132,9 @@ final class SmartListControllerTest extends TestCase
             'template_scope' => 'all',
             'definition' => '{"match":"all","conditions":[]}',
         ])
+            ->assertSee('\u0022refused\u0022:true', false)
             ->assertSee('id="definition-error"', false)
-            ->assertSee('x-bind:aria-describedby="refused && tree.conditions.length === 0 ? \'definition-error\' : null"', false);
+            ->assertSee('x-bind:aria-describedby="refused && tree.conditions.length === 0 ? \'definition-error\' : (issueOf([]) ? issueId([]) : null)"', false);
     }
 
     #[Test]
