@@ -484,6 +484,13 @@ return [
                 'files_under' => 'given',
             ],
         ],
+        'te_IN' => [
+            'label' => 'తెలుగు',
+            'region' => 'భారతదేశం',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+        ],
         'th_TH' => [
             'label' => 'ไทย',
             'region' => 'ประเทศไทย',
