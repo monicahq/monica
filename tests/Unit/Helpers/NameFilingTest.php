@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -52,6 +52,7 @@ final class NameFilingTest extends TestCase
             'ta_IN' => ['ta_IN', [['வேலு', 'அருண்', null], ['சுப்பிரமணியம்', 'கமலா', null], ['ரவி', 'செல்வம்', null], ['அண்ணாமலை', 'பிரியா', null], ['கண்ணன்', 'முருகன்', null]], ['அருண்', 'கமலா', 'செல்வம்', 'பிரியா', 'முருகன்']],
             'th_TH' => ['th_TH', [['วงศ์สวัสดิ์', 'กมล', null], ['บุญมา', 'ชาย', null], ['ทองดี', 'ธนา', null], ['จันทร์', 'พร', null], ['กิตติ', 'สมชาย', null]], ['สมชาย', 'พร', 'ธนา', 'ชาย', 'กมล']],
             'tr_TR' => ['tr_TR', [['Demir', 'Zeynep', null], ['Irmak', 'Mehmet', null], ['İnce', 'Can', null], ['Kaya', 'Ayşe', null], ['Yılmaz', 'Emre', null]], ['Zeynep', 'Mehmet', 'Can', 'Ayşe', 'Emre']],
+            'uk_UA' => ['uk_UA', [['Ґудзь', 'Оксана', null], ['Гнатюк', 'Тарас', null], ['Іваненко', 'Андрій', null], ['Єфименко', 'Соломія', null], ['Їжакевич', 'Богдан', null]], ['Тарас', 'Оксана', 'Соломія', 'Андрій', 'Богдан']],
             'uz_UZ' => ['uz_UZ', [['Aliyev', 'Zarina', null], ['Karimov', 'Rustam', null], ['Nazarov', 'Malika', null], ['Rahimov', 'Dilshod', null], ['Yusupov', 'Bekzod', null]], ['Zarina', 'Rustam', 'Malika', 'Dilshod', 'Bekzod']],
             'vi_VN' => ['vi_VN', [['Trần', 'Bình', 'Thị'], ['Nguyễn', 'An', 'Văn'], ['Nguyễn', 'Chi', 'Thị'], ['Lê', 'Dũng', 'Văn'], ['Phạm', 'Hoa', 'Thị']], ['An', 'Bình', 'Chi', 'Dũng', 'Hoa']],
             'zh_CN' => ['zh_CN', [['白', '伟', null], ['陈', '涛', null], ['李', '娜', null], ['王', '芳', null], ['张', '安', null]], ['伟', '涛', '娜', '芳', '安']],

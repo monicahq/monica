@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -372,6 +372,22 @@ return [
                     'open' => '“',
                     'close' => '”',
                 ],
+            ],
+        ],
+        'uk_UA' => [
+            'label' => 'Українська',
+            'region' => 'Україна',
+            'currency' => 'uah',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #0057b7 0 50%, #ffd700 50%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                ],
+                'forbidden_words' => ['ти', 'тебе', 'тобі', 'тобою', 'твій', 'твоя', 'твоє', 'твої', 'твого', 'твоєї', 'твоєму', 'твоїх'],
             ],
         ],
         'uz_UZ' => [

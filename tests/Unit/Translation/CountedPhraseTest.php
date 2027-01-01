@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -48,6 +48,7 @@ final class CountedPhraseTest extends TestCase
         'ta_IN' => 2,
         'th_TH' => 1,
         'tr_TR' => 1,
+        'uk_UA' => 3,
         'uz_UZ' => 1,
         'vi_VN' => 1,
         'zh_CN' => 1,
