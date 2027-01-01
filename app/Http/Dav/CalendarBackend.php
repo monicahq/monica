@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,6 +19,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 use Override;
 use Sabre\CalDAV\Backend\BackendInterface;
@@ -414,10 +415,14 @@ class CalendarBackend implements BackendInterface, SyncSupport
     /** @return Collection<int, Contact> */
     private function members(Vault $vault): Collection
     {
+        $recurringDates = fn (Builder|MorphMany $values): Builder|MorphMany => $values
+            ->whereHas('field', fn (Builder $field): Builder => $field->where('type', FieldTypeEnum::RecurringDate));
+
         return Contact::query()
             ->where('vault_id', $vault->id)
             ->inGrouping(ContactGroupingEnum::Everyone)
-            ->with(['fieldValues.field.parent'])
+            ->whereHas('fieldValues', $recurringDates)
+            ->with(['fieldValues' => $recurringDates, 'fieldValues.field.parent'])
             ->get();
     }
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -130,6 +130,29 @@ final class CalendarBackendTest extends TestCase
         $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2027.ics", $changes['modified']);
         $this->assertEmpty(array_intersect($changes['modified'], $changes['deleted']));
         $this->assertCount(6, $changes['modified']);
+    }
+
+    #[Test]
+    public function it_reads_only_the_recurring_dates_of_the_vault(): void
+    {
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        FieldValue::factory()->count(3)->create(['valuable_id' => $contact->id]);
+        $pam = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        FieldValue::factory()->create(['valuable_id' => $pam->id]);
+        $contacts = [];
+        $values = [];
+        Contact::retrieved(function (Contact $read) use (&$contacts): void {
+            $contacts[] = $read->id;
+        });
+        FieldValue::retrieved(function (FieldValue $read) use (&$values): void {
+            $values[] = $read->id;
+        });
+
+        $entries = new CalendarBackend($user)->getCalendarObjects($vault->id.':dates');
+
+        $this->assertNotEmpty($entries);
+        $this->assertSame([$contact->id], $contacts);
+        $this->assertSame([$value->id], $values);
     }
 
     #[Test]
