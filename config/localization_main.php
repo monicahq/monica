@@ -45,6 +45,7 @@ return [
         'nl' => 'nl_NL',
         'pl' => 'pl_PL',
         'pt' => 'pt_PT',
+        'ro' => 'ro_RO',
         'ru' => 'ru_RU',
         'si' => 'si_LK',
         'sv' => 'sv_SE',
