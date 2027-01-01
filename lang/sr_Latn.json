@@ -2,7 +2,7 @@
     " or ": " ili ",
     "(:count answer)|(:count answers)": "(:count odgovor)|(:count odgovora)|(:count odgovora)",
     "(:count will not come over)|(:count will not come over)": "(:count neće biti preneta)|(:count neće biti prenete)|(:count neće biti preneto)",
-    "(and :count more error)": "(i još :count greška)|(i još :count greške)|(i još :count grešaka)",
+    "(and :count more error)": "(i još :count greška)",
     "(and :count more errors)": "(i još grešaka: :count)",
     "(done)": "(gotovo)",
     "(older versions only)": "(samo starije verzije)",
