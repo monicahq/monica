@@ -35,6 +35,7 @@ return [
         'fi' => 'fi_FI',
         'fil' => 'fil_PH',
         'ga' => 'ga_IE',
+        'he' => 'he_IL',
         'hi' => 'hi_IN',
         'hu' => 'hu_HU',
         'id' => 'id_ID',

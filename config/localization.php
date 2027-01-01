@@ -272,6 +272,15 @@ return [
             'number_format' => 'comma_dot',
             'flag' => 'linear-gradient(to right, #169b62 0 33%, #fff 33% 66%, #ff883e 66%)',
         ],
+        'he_IL' => [
+            'label' => 'עברית',
+            'region' => 'ישראל',
+            'currency' => 'ils',
+            'date_format' => 'j.n.Y',
+            'number_format' => 'comma_dot',
+            'direction' => 'rtl',
+            'flag' => 'radial-gradient(circle at 50% 50%, #fff 0 9%, transparent 9%), conic-gradient(from 150deg at 50% 0, #0038b8 0 60deg, transparent 60deg) 50% 38.8% / 32% 39.3% no-repeat, conic-gradient(from -30deg at 50% 100%, #0038b8 0 60deg, transparent 60deg) 50% 61.2% / 32% 39.3% no-repeat, linear-gradient(to bottom, #fff 0 9%, #0038b8 9% 23%, #fff 23% 77%, #0038b8 77% 91%, #fff 91%)',
+        ],
         'hi_IN' => [
             'label' => 'हिन्दी',
             'region' => 'भारत',

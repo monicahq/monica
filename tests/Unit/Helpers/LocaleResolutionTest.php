@@ -144,6 +144,8 @@ final class LocaleResolutionTest extends TestCase
             'the traditional script, with a region' => ['zh-Hant-TW', 'zh_TW'],
             'hong kong, which reads traditional chinese' => ['zh-HK', 'zh_TW'],
             'macau, which reads traditional chinese' => ['zh-MO', 'zh_TW'],
+            'hebrew, named' => ['he-IL', 'he_IL'],
+            'hebrew with no region' => ['he', 'he_IL'],
             'american english, named' => ['en-US', 'en_US'],
             'british english, named' => ['en-GB', 'en'],
             'english of a region not shipped, which one locale answers for' => ['en-AU', 'en'],
