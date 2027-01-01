@@ -57,6 +57,7 @@ final class NameFilingTest extends TestCase
             'ro_RO' => ['ro_RO', [['Stanciu', 'Andrei', null], ['Șerban', 'Ioana', null], ['Tănase', 'Mihai', null], ['Toma', 'Elena', null], ['Țurcanu', 'Radu', null]], ['Andrei', 'Ioana', 'Mihai', 'Elena', 'Radu']],
             'ru_RU' => ['ru_RU', [['Андреев', 'Юлия', null], ['Белов', 'Сергей', null], ['Волков', 'Ольга', null], ['Иванов', 'Дмитрий', null], ['Смирнов', 'Анна', null]], ['Юлия', 'Сергей', 'Ольга', 'Дмитрий', 'Анна']],
             'si_LK' => ['si_LK', [['විජේසිංහ', 'අනුර', null], ['බණ්ඩාර', 'ගයාන්', null], ['ජයසූරිය', 'චමරි', null], ['ගුණවර්ධන', 'නිමල්', null], ['කුමාර', 'සුනිල්', null]], ['අනුර', 'ගයාන්', 'චමරි', 'නිමල්', 'සුනිල්']],
+            'sq_AL' => ['sq_AL', [['Shehu', 'Genti', null], ['Dhima', 'Ilir', null], ['Çela', 'Arben', null], ['Dervishi', 'Mirela', null], ['Cana', 'Blerta', null]], ['Blerta', 'Arben', 'Mirela', 'Ilir', 'Genti']],
             'sv_SE' => ['sv_SE', [['Andersson', 'Ulf', null], ['Berg', 'Sara', null], ['Johansson', 'Lars', null], ['Lindqvist', 'Karin', null], ['Svensson', 'Anna', null]], ['Ulf', 'Sara', 'Lars', 'Karin', 'Anna']],
             'ta_IN' => ['ta_IN', [['வேலு', 'அருண்', null], ['சுப்பிரமணியம்', 'கமலா', null], ['ரவி', 'செல்வம்', null], ['அண்ணாமலை', 'பிரியா', null], ['கண்ணன்', 'முருகன்', null]], ['அருண்', 'கமலா', 'செல்வம்', 'பிரியா', 'முருகன்']],
             'th_TH' => ['th_TH', [['วงศ์สวัสดิ์', 'กมล', null], ['บุญมา', 'ชาย', null], ['ทองดี', 'ธนา', null], ['จันทร์', 'พร', null], ['กิตติ', 'สมชาย', null]], ['สมชาย', 'พร', 'ธนา', 'ชาย', 'กมล']],
