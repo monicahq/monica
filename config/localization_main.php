@@ -56,6 +56,7 @@ return [
         'ta' => 'ta_IN',
         'th' => 'th_TH',
         'tr' => 'tr_TR',
+        'uk' => 'uk_UA',
         'uz_Latn' => 'uz_UZ',
         'vi' => 'vi_VN',
     ],

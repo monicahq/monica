@@ -57,6 +57,7 @@ final class CountedPhraseTest extends TestCase
         'ta_IN' => 2,
         'th_TH' => 1,
         'tr_TR' => 1,
+        'uk_UA' => 3,
         'uz_UZ' => 1,
         'vi_VN' => 1,
         'zh_CN' => 1,

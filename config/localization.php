@@ -507,6 +507,22 @@ return [
                 ],
             ],
         ],
+        'uk_UA' => [
+            'label' => 'Українська',
+            'region' => 'Україна',
+            'currency' => 'uah',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #0057b7 0 50%, #ffd700 50%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                ],
+                'forbidden_words' => ['ти', 'тебе', 'тобі', 'тобою', 'твій', 'твоя', 'твоє', 'твої', 'твого', 'твоєї', 'твоєму', 'твоїх', 'твою', 'твоїм', 'твоїми', 'твоєю'],
+            ],
+        ],
         'uz_UZ' => [
             'label' => 'Oʻzbekcha',
             'region' => 'Oʻzbekiston',
