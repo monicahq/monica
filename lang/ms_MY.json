@@ -1,7 +1,7 @@
 {
     " or ": " atau ",
-    "(:count answer)|(:count answers)": ":count jawapan",
-    "(:count will not come over)|(:count will not come over)": ":count tidak akan dibawa",
+    "(:count answer)|(:count answers)": "(:count jawapan)",
+    "(:count will not come over)|(:count will not come over)": "(:count tidak akan dibawa)",
     "(and :count more error)": "(dan :count lagi ralat)",
     "(and :count more errors)": "(dan :count lagi ralat)",
     "(done)": "(selesai)",
