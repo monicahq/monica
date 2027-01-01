@@ -99,7 +99,7 @@
     ":count hour|:count hours": ":count گھنٹہ|:count گھنٹے",
     ":count in another currency left out|:count in other currencies left out": "دوسری کرنسی والی :count رقم شامل نہیں|دوسری کرنسیوں والی :count رقوم شامل نہیں",
     ":count installation|:count installations": ":count تنصیب|:count تنصیبات",
-    ":count issue|:count issues": ":count شمارہ|:count شمارے",
+    ":count issue|:count issues": ":count ایشو|:count ایشوز",
     ":count item came over.|:count items came over.": ":count آئٹم منتقل ہوا۔|:count آئٹمز منتقل ہوئے۔",
     ":count item did not come over, and the report says why.|:count items did not come over, and the report says why.": ":count آئٹم منتقل نہیں ہوا، اور رپورٹ وجہ بتاتی ہے۔|:count آئٹمز منتقل نہیں ہوئے، اور رپورٹ وجہ بتاتی ہے۔",
     ":count item in the trash|:count items in the trash": "ردی میں :count آئٹم|ردی میں :count آئٹمز",
