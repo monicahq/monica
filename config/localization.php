@@ -68,6 +68,21 @@ return [
                 ],
             ],
         ],
+        'af_ZA' => [
+            'label' => 'Afrikaans',
+            'region' => 'Suid-Afrika',
+            'currency' => 'zar',
+            'date_format' => 'Y-m-d',
+            'number_format' => 'space_comma',
+            'flag' => 'conic-gradient(from 236deg at 30% 50%, #000 0 68deg, transparent 68deg), conic-gradient(from 236deg at 38% 50%, #ffb612 0 68deg, transparent 68deg), conic-gradient(from 236deg at 54% 50%, #007a4d 0 68deg, transparent 68deg), linear-gradient(to bottom, transparent 40%, #007a4d 40% 60%, transparent 60%), linear-gradient(to bottom, #de3831 0 33%, #fff 33% 67%, #002395 67%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'ar_SA' => [
             'label' => 'العربية',
             'region' => 'السعودية',

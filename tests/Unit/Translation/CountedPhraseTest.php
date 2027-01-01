@@ -18,6 +18,7 @@ final class CountedPhraseTest extends TestCase
 {
     /** @var array<string, int> */
     private const array WORDINGS_PER_LOCALE = [
+        'af_ZA' => 2,
         'ar_SA' => 6,
         'fa_IR' => 2,
         'bn_BD' => 2,
