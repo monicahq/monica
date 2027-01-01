@@ -4,18 +4,18 @@ title: Bem-vindo ao guia do Monica
 description: Saiba o que é o Monica, o que guarda e por onde começar, quer utilize o monicahq.com quer uma instância própria.
 slug: bem-vindo-ao-guia-do-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Bem-vindo ao guia do Monica
 
-O Monica ajuda-o a recordar as pessoas da sua vida: quem são, como estão ligadas, o que lhes aconteceu e quando lhes deve falar.
+O Monica é uma base de dados pessoal de código aberto para a sua vida. Acompanhe as pessoas de quem gosta, as coisas que tem, os sítios que conhece e o que aprende pelo caminho.
 
 ## O que é o Monica
 
-O Monica é um gestor de relações pessoais de código aberto. Pense nele como um caderno privado sobre as pessoas à sua volta. Não é uma rede social: as pessoas sobre quem escreve nunca são avisadas, e mais ninguém pode abrir a sua conta.
+Pense no Monica como um caderno privado onde pode ligar entradas. Registe um jantar com Rachel Green uma só vez e encontre-o tanto no seu diário como na página da Rachel. Adicionar a Rachel como contacto não a notifica.
 
-Imagine que quer recordar que o aniversário de Rachel Green é a 5 de maio e que ela é amiga de Ross Geller. Regista as duas coisas uma só vez. O Monica guarda-as na página da Rachel e lembra-o do aniversário dela todos os anos.
+Pode utilizar o Monica por si só. Se optar por ligar um assistente de IA, pode revogar o acesso dele mais tarde.
 
 ## O que o Monica guarda
 
@@ -24,8 +24,10 @@ Imagine que quer recordar que o aniversário de Rachel Green é a 5 de maio e qu
 - **Atividades.** O que aconteceu a alguém, como uma mudança de casa, um novo emprego ou um casamento, pela ordem em que aconteceu.
 - **Lembretes.** Datas sobre as quais o Monica o avisa, uma vez ou todos os anos.
 - **Modelos.** A forma de cada página: que secções tem um contacto e que campos tem cada secção. Pode alterá-los para os adaptar ao que quer guardar.
+- **Bens e locais.** Registe uma bicicleta, onde a guarda e quando a reparou pela última vez.
+- **Conhecimento.** Guarde notas e listas, como receitas ou livros que leu. Consulte @doc(knowledge.introduction).
 
-Tudo o que registar fica num cofre, um compartimento que pode reservar para uma parte da sua vida. @doc(concepts.model) explica como estas peças se encaixam.
+Um cofre mantém uma parte da sua vida separada das outras. Os seus contactos, bens e notas pertencem a um cofre. Pode utilizar os mesmos locais em vários cofres. @doc(concepts.model) explica como estas peças se encaixam.
 
 ## Onde o Monica funciona
 

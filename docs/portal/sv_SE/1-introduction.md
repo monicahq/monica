@@ -4,18 +4,18 @@ title: Välkommen till Monicas guide
 description: Lär dig vad Monica är, vad den innehåller och var du ska börja, oavsett om du använder monicahq.com eller en egen instans.
 slug: valkommen-till-monicas-guide
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Välkommen till Monicas guide
 
-Monica hjälper dig att minnas människorna i ditt liv: vilka de är, hur de hänger ihop, vad som har hänt dem och när du ska höra av dig.
+Monica är en personlig databas med öppen källkod för ditt liv. Håll reda på människorna du bryr dig om, sakerna du äger, platserna du känner till och det du lär dig längs vägen.
 
 ## Vad Monica är
 
-Monica är en personlig relationshanterare med öppen källkod. Tänk på den som ett privat anteckningsblock om människorna omkring dig. Det är inte ett socialt nätverk: människorna du skriver om får aldrig veta det, och ingen annan kan öppna ditt konto.
+Tänk på Monica som ett privat anteckningsblock där du kan koppla ihop olika poster. Registrera en middag med Rachel Green en gång och hitta den både i din dagbok och på Rachels sida. Rachel får inget meddelande när du lägger till henne som kontakt.
 
-Säg att du vill komma ihåg att Rachel Greens födelsedag är den 5 maj och att hon är vän med Ross Geller. Du registrerar båda en gång. Monica sparar dem på Rachels sida och påminner dig om hennes födelsedag varje år.
+Du kan använda Monica helt för sig. Om du väljer att ansluta en AI-assistent kan du återkalla dess åtkomst senare.
 
 ## Vad Monica innehåller
 
@@ -24,8 +24,10 @@ Säg att du vill komma ihåg att Rachel Greens födelsedag är den 5 maj och att
 - **Aktiviteter.** Saker som har hänt någon, till exempel en flytt, ett nytt jobb eller ett bröllop, i den ordning de hände.
 - **Påminnelser.** Datum som Monica berättar om, en gång eller varje år.
 - **Mallar.** Formen på varje sida: vilka avsnitt en kontakt har och vilka fält varje avsnitt innehåller. Du kan ändra dem så att de passar det du vill spara.
+- **Ägodelar och platser.** Registrera en cykel, var du förvarar den och när du senast lagade den.
+- **Kunskap.** Spara anteckningar och listor, till exempel recept eller böcker du har läst. Se @doc(knowledge.introduction).
 
-Allt du registrerar finns i ett valv, ett fack som du kan ha för en del av ditt liv. @doc(concepts.model) förklarar hur de här delarna hänger ihop.
+Ett valv håller en del av ditt liv åtskild från en annan. Dina kontakter, ägodelar och anteckningar hör till ett valv. Du kan använda samma platser i flera valv. @doc(concepts.model) förklarar hur de här delarna hänger ihop.
 
 ## Var Monica körs
 

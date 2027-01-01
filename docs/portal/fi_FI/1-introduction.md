@@ -4,18 +4,18 @@ title: Tervetuloa Monican oppaaseen
 description: Opi, mitä Monica on, mitä siihen voi tallentaa ja mistä aloittaa, käytitpä monicahq.comia tai omaa instanssiasi.
 slug: tervetuloa-monican-oppaaseen
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Tervetuloa Monican oppaaseen
 
-Monica auttaa sinua muistamaan elämäsi ihmiset: keitä he ovat, miten he liittyvät toisiinsa, mitä heille on tapahtunut ja milloin on aika ottaa yhteyttä.
+Monica on elämäsi henkilökohtainen, avoimen lähdekoodin tietokanta. Pidä kirjaa sinulle tärkeistä ihmisistä, omistamistasi tavaroista, tuntemistasi paikoista ja siitä, mitä opit matkan varrella.
 
 ## Mitä Monica on
 
-Monica on avoimen lähdekoodin henkilökohtainen ihmissuhteiden hallintatyökalu. Ajattele sitä yksityisenä muistikirjana ympärilläsi olevista ihmisistä. Se ei ole sosiaalinen verkosto: ihmisille, joista kirjoitat, ei kerrota siitä koskaan, eikä kukaan muu voi avata tiliäsi.
+Ajattele Monicaa yksityisenä muistikirjana, jossa voit yhdistää merkintöjä toisiinsa. Kirjaa illallinen Rachel Greenin kanssa kerran, ja löydät sen sekä päiväkirjastasi että Rachelin sivulta. Rachelin lisääminen yhteystiedoksi ei ilmoita hänelle mitään.
 
-Sanotaan, että haluat muistaa Rachel Greenin syntymäpäivän olevan 5. toukokuuta ja hänen olevan Ross Gellerin ystävä. Tallennat molemmat kerran. Monica pitää ne Rachelin sivulla ja muistuttaa sinua hänen syntymäpäivästään joka vuosi.
+Voit käyttää Monicaa sellaisenaan. Jos päätät yhdistää tekoälyavustajan, voit kumota sen käyttöoikeuden myöhemmin.
 
 ## Mitä Monicaan voi tallentaa
 
@@ -24,8 +24,10 @@ Sanotaan, että haluat muistaa Rachel Greenin syntymäpäivän olevan 5. toukoku
 - **Aktiviteetit.** Asiat, jotka ovat tapahtuneet jollekulle, kuten muutto, uusi työpaikka tai häät, tapahtumajärjestyksessä.
 - **Muistutukset.** Päivämäärät, joista Monica kertoo sinulle, kerran tai joka vuosi.
 - **Mallit.** Jokaisen sivun muoto: mitä osioita yhteystiedolla on ja mitä kenttiä kukin osio sisältää. Voit muokata niitä sopimaan siihen, mitä haluat tallentaa.
+- **Omaisuus ja sijainnit.** Kirjaa polkupyörä, missä säilytät sitä ja milloin viimeksi korjasit sen.
+- **Tietopankki.** Pidä muistiinpanoja ja listoja, kuten reseptejä tai lukemiasi kirjoja. Katso @doc(knowledge.introduction).
 
-Kaikki tallentamasi sijaitsee holvissa, osastossa, jonka voit varata yhdelle elämäsi osa-alueelle. @doc(concepts.model) selittää, miten nämä osat sopivat yhteen.
+Holvi pitää yhden elämäsi osa-alueen erillään muista. Yhteystietosi, omaisuutesi ja muistiinpanosi kuuluvat holviin. Voit käyttää samoja sijainteja eri holveissa. @doc(concepts.model) selittää, miten nämä osat sopivat yhteen.
 
 ## Missä Monica toimii
 

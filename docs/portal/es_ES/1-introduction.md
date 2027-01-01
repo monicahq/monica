@@ -4,18 +4,18 @@ title: Bienvenido a la guía de Monica
 description: Descubra qué es Monica, qué contiene y por dónde empezar, tanto si usa monicahq.com como si usa su propia instancia.
 slug: bienvenido-a-la-guia-de-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Bienvenido a la guía de Monica
 
-Monica le ayuda a recordar a las personas de su vida: quiénes son, cómo se relacionan, qué les ha pasado y cuándo ponerse en contacto con ellas.
+Monica es una base de datos personal de código abierto para su vida. Lleve el control de las personas que le importan, las cosas que posee, los lugares que conoce y lo que aprende por el camino.
 
 ## Qué es Monica
 
-Monica es un gestor de relaciones personales de código abierto. Piense en ella como una libreta privada sobre las personas que le rodean. No es una red social: las personas sobre las que escribe nunca reciben ningún aviso y nadie más puede abrir su cuenta.
+Piense en Monica como en una libreta privada en la que puede conectar entradas. Registre una cena con Rachel Green una sola vez y encuéntrela tanto en su diario como en la página de Rachel. Añadir a Rachel como contacto no le envía ningún aviso.
 
-Imagine que quiere recordar que el cumpleaños de Rachel Green es el 5 de mayo y que es amiga de Ross Geller. Registra ambos datos una sola vez. Monica los conserva en la página de Rachel y le recuerda su cumpleaños cada año.
+Puede usar Monica sin nada más. Si decide conectar un asistente de IA, más adelante puede revocar su acceso.
 
 ## Qué contiene Monica
 
@@ -24,8 +24,10 @@ Imagine que quiere recordar que el cumpleaños de Rachel Green es el 5 de mayo y
 - **Actividades.** Cosas que le han ocurrido a alguien, como una mudanza, un nuevo trabajo o una boda, en el orden en que sucedieron.
 - **Recordatorios.** Fechas de las que Monica le avisa, una vez o cada año.
 - **Plantillas.** La forma de cada página: qué secciones tiene un contacto y qué campos contiene cada sección. Puede modificarlas para adaptarlas a lo que quiere conservar.
+- **Pertenencias y ubicaciones.** Registre una bicicleta, dónde la guarda y cuándo la reparó por última vez.
+- **Conocimiento.** Guarde notas y listas, como recetas o libros que ha leído. Consulte @doc(knowledge.introduction).
 
-Todo lo que registra vive en una bóveda, un compartimento que puede reservar para una parte de su vida. @doc(concepts.model) explica cómo encajan estas piezas.
+Una bóveda mantiene una parte de su vida separada de otra. Sus contactos, pertenencias y notas pertenecen a una bóveda. Puede usar las mismas ubicaciones en distintas bóvedas. @doc(concepts.model) explica cómo encajan estas piezas.
 
 ## Dónde funciona Monica
 

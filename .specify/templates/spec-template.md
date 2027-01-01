@@ -8,6 +8,15 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+## Strategic alignment
+
+<!-- For product decisions only. Omit this section for fixes that restore existing behaviour and routine maintenance. Read docs/STRATEGY.md before filling it in. -->
+
+- **Problem**: [What real problem does this solve?]
+- **Strategic pillar**: [Link to the relevant pillar in ../../docs/STRATEGY.md.]
+- **User benefit**: [What becomes easier for the person using Monica?]
+- **Boundaries**: [What should this feature leave out? Explain any trade-off.]
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

@@ -5,9 +5,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Monica strategy
 
-This document defines why Monica exists, what we want it to become, and what guides our product decisions.
+**Monica is your open-source personal database for life.**
 
-It is the strategic reference for all Monica projects, including the application, marketing website, mobile applications, CLI, integrations, and documentation.
+This strategy guides product decisions across the application, marketing website, mobile applications, CLI, integrations, and documentation. It describes what we want Monica to become. For what you can do today, see the [user guide](https://my.monicahq.com/docs).
 
 ## Mission
 
@@ -23,9 +23,9 @@ We want information documented today to remain useful and accessible decades fro
 
 ## Positioning
 
-Monica is your open-source personal database for life.
+Use the opening sentence as our tagline. When a longer introduction is needed, use this description:
 
-It is a place to document the people you care about, the things you own, the experiences you live, and everything you want to remember.
+> Monica is an open-source personal database for documenting your life. It helps you remember the people you care about, the things you own, the experiences you live, and the knowledge you accumulate, while keeping you in control of your information.
 
 Unlike traditional note-taking applications, Monica organizes personal information into structured, interconnected records that become more valuable over time.
 
@@ -63,6 +63,10 @@ Monica should be as useful to external agents and applications as it is to human
 
 AI is a means of making personal information more useful, not the reason Monica exists.
 
+Monica must remain fully useful without AI. People choose whether to connect an assistant, what it can access, and when to revoke that access. Before granting access, they should understand what the assistant can read or change. No particular provider should be required.
+
+We build the memory. People choose the intelligence that uses it.
+
 ### 4. Data ownership
 
 Personal information belongs to the person who documents it.
@@ -76,7 +80,7 @@ People should stay because they love Monica, not because leaving is difficult.
 ## Product principles
 
 - **Simplicity.** Powerful features should be easy to understand and use.
-- **Privacy.** Personal information should never become an advertising asset.
+- **Privacy.** Monica will never track people or rely on advertising. Personal information should never become an advertising asset.
 - **Independence.** Users should not depend on a particular company, platform, or AI provider to access their personal knowledge.
 - **Longevity.** Build for decades, not technology cycles.
 - **Interoperability.** Personal information should be accessible through documented APIs and open protocols.
@@ -132,6 +136,35 @@ Before introducing a feature, ask:
 
 If a feature does not align with our strategy, we should be comfortable saying no.
 
+### How we resolve trade-offs
+
+When two desirable outcomes conflict, we generally favour:
+
+- Data ownership over customer retention.
+- Privacy over convenience.
+- Long-term usefulness over short-term engagement.
+- Simple defaults over exposing every possibility up front.
+- User choice over dependence on a vendor.
+- Interoperability over proprietary advantages.
+- Sustainable maintenance over shipping features faster.
+- Explicit user intent over automatic decisions.
+- Meaningful human relationships over automated interactions.
+
+When we make an exception, record what we chose and why in the feature specification.
+
+### Where we draw the line
+
+These examples illustrate decisions, not a roadmap.
+
+| We would consider | We would decline | Why |
+| --- | --- | --- |
+| Remind me of a friend's birthday | Send birthday wishes on my behalf automatically | I decide how to reach out. |
+| Show when I last saw a friend | Score the quality of our friendship | Memories help me reflect without ranking people. |
+| Keep a bicycle's repair history and receipts | Store arbitrary files as a cloud drive | The files give context to something I own. |
+| Let an assistant I choose retrieve a memory | Require one AI provider to read my notes | I keep access when I change tools. |
+| Export my records in an open format | Make me renew my subscription to get them back | My data stays mine when I leave. |
+| Remind me about a date I chose | Reward me for opening Monica every day | My time matters more than daily engagement. |
+
 ## Business philosophy
 
 We want Monica to remain an independent, sustainable, open-source project.
@@ -161,8 +194,8 @@ Ultimately, Monica should help people be more present in their lives, not spend 
 
 This document is the authoritative reference for Monica's product strategy.
 
-Product specifications, marketing content, documentation, and agent instructions should remain consistent with it.
+The [product specification](../spec/spec.md) defines what Monica does. The [constitution](../.specify/memory/constitution.md) defines how we build it. [Feature specifications](../specs/) record individual decisions. This document defines why.
 
-Feature specifications define what we build. Technical constitutions define how we build it. This document defines why.
+If a proposal conflicts with this strategy, name the conflict before proceeding. Correct conflicting specifications, marketing content, documentation, or [agent instructions](../AGENTS.md). When the product falls short, describe the current limitation honestly rather than presenting the goal as a feature. See [how to contribute](../README.md#contribute).
 
-Changes to the product strategy must be deliberate decisions made by the project maintainers, not incidental consequences of individual feature implementations or marketing changes.
+Only the project maintainers can approve a change in strategy. Propose it explicitly in a pull request, explain the decision and its consequences, and identify the documents that need to change. A feature implementation or a change in marketing copy cannot silently change the strategy.

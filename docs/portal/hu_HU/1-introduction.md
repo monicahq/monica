@@ -4,18 +4,18 @@ title: Üdvözlünk a Monica útmutatójában
 description: Ismerd meg, mi a Monica, mit tárol, és hol kezdd, akár a monicahq.com-ot használod, akár saját példányt.
 slug: udvozlunk-a-monica-utmutatojaban
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Üdvözlünk a Monica útmutatójában
 
-A Monica segít emlékezni az életedben élő emberekre: kik ők, hogyan kapcsolódnak egymáshoz, mi történt velük, és mikor érdemes felvenned velük a kapcsolatot.
+A Monica egy nyílt forráskódú személyes adatbázis az életedhez. Tartsd számon a számodra fontos embereket, a tárgyaidat, az ismert helyeket és mindazt, amit útközben megtanulsz.
 
 ## Mi a Monica
 
-A Monica egy nyílt forráskódú személyes kapcsolatkezelő. Gondolj rá úgy, mint egy privát jegyzetfüzetre a körülötted lévő emberekről. Nem közösségi hálózat: azokat, akikről írsz, soha nem értesítjük, és senki más nem nyithatja meg a fiókodat.
+Gondolj a Monicára úgy, mint egy privát jegyzetfüzetre, amelyben összekapcsolhatod a bejegyzéseket. Rögzíts egyszer egy vacsorát Rachel Greennel, és megtalálod a naplódban és Rachel oldalán is. Ha Rachelt felveszed névjegynek, arról nem kap értesítést.
 
-Tegyük fel, hogy emlékezni szeretnél rá, hogy Rachel Green születésnapja május 5-én van, és hogy Ross Geller barátja. Mindkettőt egyszer rögzíted. A Monica Rachel oldalán tartja őket, és minden évben emlékeztet a születésnapjára.
+A Monicát önmagában is használhatod. Ha úgy döntesz, hogy MI-asszisztenst kapcsolsz hozzá, a hozzáférését később visszavonhatod.
 
 ## Mit tárol a Monica
 
@@ -24,8 +24,10 @@ Tegyük fel, hogy emlékezni szeretnél rá, hogy Rachel Green születésnapja m
 - **Tevékenységek.** Valakivel történt dolgok, például költözés, új munka vagy esküvő, a megtörténtük sorrendjében.
 - **Emlékeztetők.** Dátumok, amelyekről a Monica szól, egyszer vagy minden évben.
 - **Sablonok.** Az egyes oldalak alakja: milyen szakaszai vannak egy névjegynek, és melyik szakasz milyen mezőket tartalmaz. Átalakíthatod őket úgy, hogy illeszkedjenek ahhoz, amit tárolni szeretnél.
+- **Javak és helyszínek.** Rögzíts egy kerékpárt, azt, hogy hol tartod, és hogy mikor javítottad meg utoljára.
+- **Tudástár.** Őrizz jegyzeteket és listákat, például recepteket vagy elolvasott könyveket. Lásd: @doc(knowledge.introduction).
 
-Minden, amit rögzítesz, egy széfben él, az életed egy-egy részének fenntartott rekeszben. A @doc(concepts.model) elmagyarázza, hogyan illeszkednek össze ezek az elemek.
+A széf az életed egyik részét elkülönítve tartja a másiktól. A névjegyeid, a javaid és a jegyzeteid egy széfhez tartoznak. Ugyanazokat a helyszíneket több széfben is használhatod. A @doc(concepts.model) elmagyarázza, hogyan illeszkednek össze ezek az elemek.
 
 ## Hol fut a Monica
 

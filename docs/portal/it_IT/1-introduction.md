@@ -4,18 +4,18 @@ title: Ti diamo il benvenuto nella guida di Monica
 description: Scopri cos’è Monica, cosa contiene e da dove iniziare, che tu usi monicahq.com o un’istanza tutta tua.
 slug: ti-diamo-il-benvenuto-nella-guida-di-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Ti diamo il benvenuto nella guida di Monica
 
-Monica ti aiuta a ricordare le persone della tua vita: chi sono, come sono collegate, cosa è successo loro e quando farti sentire.
+Monica è un database personale open source per la tua vita. Tieni traccia delle persone a cui tieni, delle cose che possiedi, dei luoghi che conosci e di ciò che impari lungo la strada.
 
 ## Cos’è Monica
 
-Monica è un gestore di relazioni personali open source. Pensala come un taccuino privato sulle persone che ti circondano. Non è un social network: le persone di cui scrivi non vengono mai avvisate e nessun altro può aprire il tuo account.
+Pensa a Monica come a un taccuino privato in cui puoi collegare le voci tra loro. Registra una volta sola una cena con Rachel Green e la ritrovi sia nel tuo diario sia nella pagina di Rachel. Se aggiungi Rachel come contatto, lei non riceve alcun avviso.
 
-Poniamo che tu voglia ricordare che il compleanno di Rachel Green è il 5 maggio e che lei è amica di Ross Geller. Registri entrambe le cose una volta sola. Monica le conserva nella pagina di Rachel e ti ricorda il suo compleanno ogni anno.
+Puoi usare Monica senza nient’altro. Se scegli di collegare un assistente IA, in seguito potrai revocarne l’accesso.
 
 ## Cosa contiene Monica
 
@@ -24,8 +24,10 @@ Poniamo che tu voglia ricordare che il compleanno di Rachel Green è il 5 maggio
 - **Attività.** Cose che sono successe a qualcuno, come un trasloco, un nuovo lavoro o un matrimonio, nell’ordine in cui sono avvenute.
 - **Promemoria.** Date di cui Monica ti avvisa, una volta sola o ogni anno.
 - **Modelli.** La forma di ogni pagina: quali sezioni ha un contatto e quali campi contiene ogni sezione. Puoi modificarli in base a ciò che vuoi conservare.
+- **Beni e luoghi.** Registra una bicicletta, dove la tieni e quando l’hai riparata l’ultima volta.
+- **Conoscenze.** Conserva note e liste, come ricette o libri che hai letto. Vedi @doc(knowledge.introduction).
 
-Tutto ciò che registri si trova in una cassaforte, un compartimento che puoi dedicare a una parte della tua vita. @doc(concepts.model) spiega come questi elementi si incastrano.
+Una cassaforte tiene una parte della tua vita separata dalle altre. I tuoi contatti, i tuoi beni e le tue note appartengono a una cassaforte. Puoi usare gli stessi luoghi in più casseforti. @doc(concepts.model) spiega come questi elementi si incastrano.
 
 ## Dove funziona Monica
 

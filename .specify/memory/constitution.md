@@ -406,8 +406,9 @@ an amendment.
 
 ## Governance
 
-`docs/STRATEGY.md` defines why Monica exists and what belongs in it, `spec/` defines what the product
-does, and this file defines how it is built. Where `spec/` or this file conflicts with the strategy,
+[Monica's strategy](../../docs/STRATEGY.md) defines why Monica exists and what belongs in it.
+The [product specification](../../spec/spec.md) defines what the product does. This file defines
+how it is built. Where `spec/` or this file conflicts with the strategy,
 the strategy wins, and the pull request that discovers the conflict MUST correct the other document.
 The strategy itself changes only by a deliberate decision of the maintainers.
 

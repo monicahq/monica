@@ -8,7 +8,7 @@
 <h1 align="center">Monica</h1>
 
 <p align="center">
-  <em>Your personal CRM and database. The OG.</em>
+  <em>Monica is your open-source personal database for life.</em>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/github/stars/monicahq/monica?style=flat-square&color=111111&label=stars" alt="Stars">
   <img src="https://img.shields.io/github/v/release/monicahq/monica?style=flat-square&color=111111&label=release" alt="Release">
   <img src="https://img.shields.io/docker/pulls/library/monica?style=flat-square&color=111111&label=docker%20pulls" alt="Docker pulls">
-  <img src="https://img.shields.io/badge/works%20with-any%20agent-blue" alt="Works with 20 agents">
+  <img src="https://img.shields.io/badge/MCP-supported-blue" alt="Supports MCP">
   <img src="https://img.shields.io/badge/LICENSE-AGPL-blue" alt="AGPL license">
 </p>
 
@@ -32,29 +32,19 @@
 
 ## Introduction
 
-Monica is an open-source web application that enables you to document your life, the people you care about, the things you own, and whatever else. Imagine a CRM—a commonly used tool by sales teams in the corporate world, but for your friends and family, and life.
+Monica is an open-source personal database for documenting your life. It helps you remember the people you care about, the things you own, the experiences you live, and the knowledge you accumulate, while keeping you in control of your information.
 
-Monica is a single user application. It runs as a hosted service, and you can host it yourself for
-free, with no limit.
+Monica started as a personal CRM. Remembering the people you care about is still at its heart. Write down a dinner with a friend once and you can find it in your journal and on their page. Keep the recipe in a note, too, so you can make it again next year.
 
-### Who is it for?
+### Is Monica for you?
 
-This project is for people who want to document their lives and those who have difficulty remembering details about the lives of people they care about.
+You can start with one birthday you keep forgetting, a list of books you lend to friends or the repair history of your bike. You don't need to design a database or connect an AI assistant.
 
-We’ve also had a lot of positive reviews from people with Asperger syndrome, Alzheimer’s disease, and introverts who use our app every day.
+Each account belongs to one person. Adding a friend doesn't invite them to a social network. A reminder can tell you when to call, and you decide what to say.
 
-### Who is it not for?
+### Where to start
 
-We've had many criticisms over the years about this tool. "Do you really need a tool for that?" or "It's sad that we need this kind of tools in our lives".
-
-Monica is **clearly** not for everybody. We hope you don't need it. But some people do (see above). I know I do.
-
-### What Monica isn't
-
-- Monica is not a social network and it never will be. It’s not meant to be social. It’s designed to be the opposite: it’s for your eyes only.
-- Monica is not a smart assistant. It won’t guess what you want to do. It’s actually pretty dumb: it will only send you emails for the things you asked to be reminded of.
-- Monica does not have built-in AI with integrations like ChatGPT. But we do play very very nice with AI agents.
-- Monica is not a tool that will scan your data and do nasty things with it. It’s your data, your server, do whatever you want with it. You’re in control of your data. We really don't want to own your data.
+Use [the hosted service](https://my.monicahq.com) or run Monica on your own server for free. The [user guide](https://my.monicahq.com/docs) covers both options.
 
 ## Main features
 
@@ -65,6 +55,7 @@ Monica is **clearly** not for everybody. We hope you don't need it. But some peo
 - **Relationships and groups** describe how the people you know are connected.
 - **Reminders** bring back the dates that matter, by email or through another notification channel.
 - **Possessions and locations** track the things you own and the places in your life.
+- **Knowledge** keeps your notes and lists in folders.
 - **A JSON API and an MCP server** let your own scripts and AI assistants work with your data.
 
 ## Documentation
@@ -77,10 +68,7 @@ A running instance serves its own documentation:
 | `/docs/api` | The reference of the JSON API |
 | `/docs/mcp` | The tools the MCP server offers to AI assistants |
 
-The guide is written in `docs/portal`, the API reference in `resources/docs/api`, and the
-specification of each feature in `specs`.
-
-You can find all the online document in https://my.monicahq.com/docs.
+The [documentation index](docs/README.md) connects the user guide, product specification and engineering rules.
 
 ## Contribute
 
@@ -98,34 +86,9 @@ Here are some of the things you can do to help.
 
 - [The developer setup guide](docs/DEVELOPER_SETUP.md) gives every command to run to get Monica working on your machine, and to check a change before you send it.
 
-## Principles, vision, goals and strategy
+## Product strategy
 
-### Vision
-
-Monica’s vision is to **help document their lives**.
-
-### Principles
-
-Monica has a few principles.
-
-- It should help improve relationships.
-- It should be simple to use, simple to contribute to, simple to understand, extremely simple to maintain.
-- It is not a social network and never will be.
-- It is not and never will be ad-supported.
-- Users are not and never will be tracked.
-- It should be transparent.
-- It should be open-source.
-- It should do one thing (documenting your life) extremely well, and nothing more.
-- It should be well documented.
-
-### Goals
-
-We want to provide a platform that is:
-
-- **really easy to use**: we value simplicity over anything else.
-- **open-source**: we believe everyone should be able to contribute to this tool, and see for themselves that nothing nasty is done behind the scenes that would go against the best interests of the users. We also want to leverage the community to build attractive features and do things that would not be possible otherwise.
-- **easy to contribute to**: we want to keep the codebase as simple as possible. This has two big advantages: anyone can contribute, and it’s easily maintainable on the long run.
-- **available everywhere**: Monica should be able to run on any desktop OS or mobile phone easily. This will be made possible by making sure the tool is easily installable by anyone who wants to either contribute or host the platform themselves.
+We want what you record today to remain useful decades from now, even if you change tools. Before proposing a feature, read [Monica's strategy](docs/STRATEGY.md) for the problems we want to solve and [where we draw the line](docs/STRATEGY.md#where-we-draw-the-line).
 
 ### Why Open Source?
 

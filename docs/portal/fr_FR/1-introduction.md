@@ -4,18 +4,18 @@ title: Bienvenue dans le guide de Monica
 description: Découvrez ce qu’est Monica, ce qu’elle contient et par où commencer, que vous utilisiez monicahq.com ou votre propre instance.
 slug: bienvenue-dans-le-guide-de-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Bienvenue dans le guide de Monica
 
-Monica vous aide à vous souvenir des personnes de votre vie : qui elles sont, comment elles sont liées entre elles, ce qui leur est arrivé, et quand reprendre contact.
+Monica est une base de données personnelle open source pour votre vie. Gardez la trace des personnes auxquelles vous tenez, des choses que vous possédez, des lieux que vous connaissez et de ce que vous apprenez en chemin.
 
 ## Ce qu’est Monica
 
-Monica est un gestionnaire de relations personnelles open source. Voyez-la comme un carnet privé sur les personnes qui vous entourent. Ce n’est pas un réseau social : les personnes sur lesquelles vous écrivez n’en sont jamais informées, et personne d’autre ne peut ouvrir votre compte.
+Voyez Monica comme un carnet privé où vous pouvez relier les entrées entre elles. Enregistrez une seule fois un dîner avec Rachel Green et retrouvez-le à la fois dans votre journal et sur la page de Rachel. Ajouter Rachel comme contact ne la prévient pas.
 
-Imaginons que vous vouliez vous rappeler que l’anniversaire de Rachel Green tombe le 5 mai, et qu’elle est amie avec Ross Geller. Vous enregistrez les deux une seule fois. Monica les garde sur la page de Rachel et vous rappelle son anniversaire chaque année.
+Vous pouvez utiliser Monica sans rien d’autre. Si vous choisissez de connecter un assistant d’IA, vous pourrez révoquer son accès plus tard.
 
 ## Ce que contient Monica
 
@@ -24,8 +24,10 @@ Imaginons que vous vouliez vous rappeler que l’anniversaire de Rachel Green to
 - **Événements de vie.** Ce qui est arrivé à quelqu’un, comme un déménagement, un nouvel emploi ou un mariage, dans l’ordre où cela s’est passé.
 - **Rappels.** Des dates dont Monica vous prévient, une fois ou chaque année.
 - **Modèles.** La forme de chaque page : les sections d’un contact, et les champs de chaque section. Vous pouvez les modifier pour qu’ils correspondent à ce que vous voulez garder.
+- **Biens et emplacements.** Enregistrez un vélo, l’endroit où vous le rangez et la dernière fois que vous l’avez réparé.
+- **Connaissances.** Gardez des notes et des listes, comme des recettes ou les livres que vous avez lus. Consultez @doc(knowledge.introduction).
 
-Tout ce que vous enregistrez se trouve dans un coffre, un compartiment que vous pouvez réserver à une partie de votre vie. @doc(concepts.model) explique comment ces éléments s’articulent.
+Un coffre sépare une partie de votre vie d’une autre. Vos contacts, vos biens et vos notes appartiennent à un coffre. Vous pouvez utiliser les mêmes emplacements dans plusieurs coffres. @doc(concepts.model) explique comment ces éléments s’articulent.
 
 ## Où fonctionne Monica
 

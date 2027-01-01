@@ -4,18 +4,18 @@ title: Velkommen til Monica-guiden
 description: Lær, hvad Monica er, hvad den rummer, og hvor du skal starte, uanset om du bruger monicahq.com eller en instans af din egen.
 slug: velkommen-til-monica-guiden
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Velkommen til Monica-guiden
 
-Monica hjælper dig med at huske menneskerne i dit liv: hvem de er, hvordan de hænger sammen, hvad der er sket med dem, og hvornår du skal tage kontakt.
+Monica er en open source personlig database for dit liv. Hold styr på de mennesker, du holder af, de ting, du ejer, de steder, du kender, og det, du lærer undervejs.
 
 ## Hvad Monica er
 
-Monica er en open source personlig relationsmanager. Tænk på den som en privat notesbog om menneskerne omkring dig. Den er ikke et socialt netværk: de mennesker, du skriver om, får aldrig besked, og ingen andre kan åbne din konto.
+Tænk på Monica som en privat notesbog, hvor du kan forbinde indlæg. Registrer en middag med Rachel Green én gang, og find den både i din dagbog og på Rachels side. At tilføje Rachel som kontakt giver hende ikke besked.
 
-Sig, at du vil huske, at Rachel Greens fødselsdag er den 5. maj, og at hun er Ross Gellers veninde. Du registrerer begge dele én gang. Monica gemmer dem på Rachels side og minder dig om hendes fødselsdag hvert år.
+Du kan bruge Monica for sig selv. Hvis du vælger at forbinde en AI-assistent, kan du tilbagekalde dens adgang senere.
 
 ## Hvad Monica rummer
 
@@ -24,8 +24,10 @@ Sig, at du vil huske, at Rachel Greens fødselsdag er den 5. maj, og at hun er R
 - **Aktiviteter.** Ting, der er sket for nogen, for eksempel en flytning, et nyt job eller et bryllup, i den rækkefølge, de skete.
 - **Påmindelser.** Datoer, Monica fortæller dig om, én gang eller hvert år.
 - **Skabeloner.** Formen på hver side: hvilke afsnit en kontakt har, og hvilke felter hvert afsnit rummer. Du kan ændre dem, så de passer til det, du vil gemme.
+- **Ejendele og placeringer.** Registrer en cykel, hvor du har den stående, og hvornår du sidst reparerede den.
+- **Viden.** Gem noter og lister, for eksempel opskrifter eller bøger, du har læst. Se @doc(knowledge.introduction).
 
-Alt, du registrerer, ligger i en boks, et rum, du kan holde til én del af dit liv. @doc(concepts.model) forklarer, hvordan disse dele passer sammen.
+En boks holder én del af dit liv adskilt fra en anden. Dine kontakter, ejendele og noter hører til i en boks. Du kan bruge de samme placeringer på tværs af bokse. @doc(concepts.model) forklarer, hvordan disse dele passer sammen.
 
 ## Hvor Monica kører
 

@@ -1,12 +1,12 @@
 # Monica: product specification
 
-> This document describes what the product does and why, without going into the technical side. It reads from the most general to the most detailed: the first sections are enough to understand the intent, the ones that follow specify each feature.
+> The [product strategy](../docs/STRATEGY.md) defines why Monica exists. This specification describes the intended behaviour of the product. See the [user guide](https://my.monicahq.com/docs) for what is available today.
 
 ---
 
 ## 1. In one sentence
 
-Monica is an open source tool for **documenting your life and the lives of the people around you**, and one where **anybody can redefine the structure** so that it matches their own way of keeping track of people.
+Monica is an open source personal database where you can connect people, experiences, possessions, places and knowledge, and choose what to remember about each.
 
 ---
 
@@ -14,29 +14,19 @@ Monica is an open source tool for **documenting your life and the lives of the p
 
 ### 2.1. A tool that presumes nothing
 
-The first two versions of Monica started from an assumption: that you can guess in advance what people want to record about the people close to them (birthday, partner, children, last call, and so on). That assumption is false. Everybody keeps track of different things, and nobody uses more than a third of what is offered to them.
+Somebody recording a birthday can start with the fields Monica provides. Somebody who also wants to remember a friend's favourite recipes can add a field. Nobody has to design a structure before making their first entry. People can share the structures they design without sharing their personal records.
 
-Monica changes stance. Rather than aiming for simplicity through constraint, it aims for **total personalisation**:
+### 2.2. Record once, find it in context
 
-- a minimal skeleton is supplied by default, so the tool is usable from the first minute;
-- on top of that skeleton, everybody builds their own data structures;
-- those structures can be **shared with other users**, which saves everybody from reinventing the same blocks on their own.
+The directory (sections 4 to 8) and journal (section 9) offer two views of the same experience. Record a lunch with a friend once and it appears both on that day and in the friend's history.
 
-The consequence: Monica does not try to be right about what should be recorded. It tries never to be an obstacle to what somebody wants to record.
+Other records stand on their own. A bicycle can have a location, a repair history and a loan to a contact. A recipe can live in a Knowledge note without a contact or date. Section 3.2 defines the stable concepts behind these records.
 
-### 2.2. Two faces of the same product
-
-Monica has two ways in, and they are not separable.
-
-**The first is the directory.** Records about people (and about whatever you want to track around them), with their relations, their important dates, everything you do not want to forget. That is the subject of sections 4 to 8.
-
-**The second is the journal.** What I do, day after day. That is the subject of section 9.
-
-The link between the two is the heart of the product: **documenting your day documents the people who appear in it.** Noting a lunch with somebody fills in both my journal for the day and that person's history. Neither face asks you to enter the same thing twice, and that is precisely what makes the daily effort sustainable.
+People can use Monica directly or grant access to tools they choose (section 3.6). Disconnecting an assistant leaves their records in Monica.
 
 ---
 
-## 3. The principles that guide every decision
+## 3. Rules that apply across the product
 
 ### 3.1. Nothing changes under anybody's feet
 

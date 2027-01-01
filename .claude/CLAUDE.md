@@ -6,7 +6,7 @@
 
 ## Product strategy
 
-`docs/STRATEGY.md` defines why Monica exists and what belongs in it. Read it before you propose or specify a feature, or write marketing content or documentation, and say so when a request conflicts with it. Change it only when I ask.
+Read the [product strategy](../docs/STRATEGY.md) before assessing a feature or writing product copy. Use the [repository guide](../AGENTS.md) to find the applicable specification and engineering rules. Flag conflicts before proceeding. Change the strategy only on an explicit request from a maintainer.
 
 ## When to keep going and when to stop
 
@@ -20,6 +20,8 @@
 You never deploy and never reason about a deployment: no question, limit, risk, recommendation or note about the order a migration and the code go live, two releases side by side or maintenance mode, in a spec, a plan, a pull request or a report, and never under **Blocked on me**. The only deployment step a change states is a command a rule names, such as `pennant:purge` in `.claude/rules/flags.md`.
 
 ## Which rules win
+
+For implementation conventions within the [constitution](../.specify/memory/constitution.md), use this order:
 
 1. What I ask you in the conversation.
 2. The existing code, in the files next to the one you are editing.
