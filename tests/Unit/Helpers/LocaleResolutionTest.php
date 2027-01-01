@@ -152,6 +152,8 @@ final class LocaleResolutionTest extends TestCase
             'peru, which reads latin american spanish' => ['es-PE', 'es_419'],
             'spanish speakers in the united states' => ['es-US', 'es_419'],
             'a refused language is not announced' => ['es-MX;q=0,fr', 'fr_FR'],
+            'indonesian, named' => ['id-ID', 'id_ID'],
+            'indonesian with no region' => ['id', 'id_ID'],
             'american english, reaching the one english shipped' => ['en-US', 'en'],
             'a language not shipped' => ['kl-GL', null],
             'a bare language not shipped' => ['kl', null],

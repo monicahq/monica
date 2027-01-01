@@ -38,6 +38,7 @@ final class NameFilingTest extends TestCase
             'hi_IN' => ['hi_IN', [['गुप्ता', 'राहुल', null], ['जोशी', 'अनीता', null], ['पटेल', 'विकास', null], ['मेहता', 'कविता', null], ['शर्मा', 'दीपक', null]], ['राहुल', 'अनीता', 'विकास', 'कविता', 'दीपक']],
             'hu_HU' => ['hu_HU', [['Balogh', 'Zoltán', null], ['Horváth', 'Péter', null], ['Kovács', 'László', null], ['Nagy', 'Erzsébet', null], ['Tóth', 'Anna', null]], ['Zoltán', 'Péter', 'László', 'Erzsébet', 'Anna']],
             'is_IS' => ['is_IS', [['Stefánsson', 'Jón', null], ['Guðmundsdóttir', 'Björk', null], ['Jónsdóttir', 'Anna', null], ['Árnadóttir', 'Sigríður', null], ['Þórsson', 'Kristján', null]], ['Anna', 'Björk', 'Jón', 'Kristján', 'Sigríður']],
+            'id_ID' => ['id_ID', [['Hidayat', 'Rina', null], ['Nugroho', 'Siti', null], ['Pratama', 'Budi', null], ['Santoso', 'Dewi', null], ['Wibowo', 'Agus', null]], ['Agus', 'Budi', 'Dewi', 'Rina', 'Siti']],
             'it_IT' => ['it_IT', [['Bianchi', 'Sofia', null], ['Colombo', 'Marco', null], ['Esposito', 'Luca', null], ['Rossi', 'Giulia', null], ['Russo', 'Alessandro', null]], ['Sofia', 'Marco', 'Luca', 'Giulia', 'Alessandro']],
             'ja_JP' => ['ja_JP', [['あおき', 'はると', null], ['いとう', 'なおき', null], ['かとう', 'たろう', null], ['さとう', 'けんじ', null], ['たなか', 'あい', null]], ['はると', 'なおき', 'たろう', 'けんじ', 'あい']],
             'ko_KR' => ['ko_KR', [['강', '하늘', null], ['김', '유진', null], ['박', '서연', null], ['이', '민준', null], ['최', '가은', null]], ['하늘', '유진', '서연', '민준', '가은']],
