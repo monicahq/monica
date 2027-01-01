@@ -62,6 +62,7 @@ final class NameFilingTest extends TestCase
             'th_TH' => ['th_TH', [['วงศ์สวัสดิ์', 'กมล', null], ['บุญมา', 'ชาย', null], ['ทองดี', 'ธนา', null], ['จันทร์', 'พร', null], ['กิตติ', 'สมชาย', null]], ['สมชาย', 'พร', 'ธนา', 'ชาย', 'กมล']],
             'tr_TR' => ['tr_TR', [['Demir', 'Zeynep', null], ['Irmak', 'Mehmet', null], ['İnce', 'Can', null], ['Kaya', 'Ayşe', null], ['Yılmaz', 'Emre', null]], ['Zeynep', 'Mehmet', 'Can', 'Ayşe', 'Emre']],
             'uk_UA' => ['uk_UA', [['Ґудзь', 'Оксана', null], ['Гнатюк', 'Тарас', null], ['Іваненко', 'Андрій', null], ['Єфименко', 'Соломія', null], ['Їжакевич', 'Богдан', null]], ['Тарас', 'Оксана', 'Соломія', 'Андрій', 'Богдан']],
+            'ur_PK' => ['ur_PK', [['گیلانی', 'زینب', null], ['احمد', 'عائشہ', null], ['قریشی', 'حمزہ', null], ['بٹ', 'بلال', null], ['چوہدری', 'فاطمہ', null]], ['عائشہ', 'بلال', 'فاطمہ', 'حمزہ', 'زینب']],
             'uz_UZ' => ['uz_UZ', [['Aliyev', 'Zarina', null], ['Karimov', 'Rustam', null], ['Nazarov', 'Malika', null], ['Rahimov', 'Dilshod', null], ['Yusupov', 'Bekzod', null]], ['Zarina', 'Rustam', 'Malika', 'Dilshod', 'Bekzod']],
             'vi_VN' => ['vi_VN', [['Trần', 'Bình', 'Thị'], ['Nguyễn', 'An', 'Văn'], ['Nguyễn', 'Chi', 'Thị'], ['Lê', 'Dũng', 'Văn'], ['Phạm', 'Hoa', 'Thị']], ['An', 'Bình', 'Chi', 'Dũng', 'Hoa']],
             'zh_CN' => ['zh_CN', [['白', '伟', null], ['陈', '涛', null], ['李', '娜', null], ['王', '芳', null], ['张', '安', null]], ['伟', '涛', '娜', '芳', '安']],

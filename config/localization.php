@@ -523,6 +523,16 @@ return [
                 'forbidden_words' => ['ти', 'тебе', 'тобі', 'тобою', 'твій', 'твоя', 'твоє', 'твої', 'твого', 'твоєї', 'твоєму', 'твоїх', 'твою', 'твоїм', 'твоїми', 'твоєю'],
             ],
         ],
+        'ur_PK' => [
+            'label' => 'اردو',
+            'region' => 'پاکستان',
+            'currency' => 'pkr',
+            /* Slashes, since a browser shows the parts of a date written with hyphens in reverse after Urdu letters. */
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'direction' => 'rtl',
+            'flag' => 'radial-gradient(circle at 70% 36%, #fff 0 7%, transparent 7%), radial-gradient(circle at 67% 42%, #01411c 0 24%, transparent 24%), radial-gradient(circle at 62% 50%, #fff 0 29%, transparent 29%), linear-gradient(to right, #fff 0 25%, #01411c 25%)',
+        ],
         'uz_UZ' => [
             'label' => 'Oʻzbekcha',
             'region' => 'Oʻzbekiston',
