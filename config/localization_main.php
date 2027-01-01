@@ -34,6 +34,7 @@ return [
         'fa' => 'fa_IR',
         'fi' => 'fi_FI',
         'fil' => 'fil_PH',
+        'gu' => 'gu_IN',
         'ga' => 'ga_IE',
         'he' => 'he_IL',
         'hi' => 'hi_IN',

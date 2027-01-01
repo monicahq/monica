@@ -272,6 +272,14 @@ return [
             'number_format' => 'comma_dot',
             'flag' => 'linear-gradient(to right, #169b62 0 33%, #fff 33% 66%, #ff883e 66%)',
         ],
+        'gu_IN' => [
+            'label' => 'ગુજરાતી',
+            'region' => 'ભારત',
+            'currency' => 'inr',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+        ],
         'he_IL' => [
             'label' => 'עברית',
             'region' => 'ישראל',
