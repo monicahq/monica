@@ -33,7 +33,7 @@ class TaskReminderController extends Controller
         $task = $this->task($request, $vault, $task);
 
         $reminders = $task->reminders()
-            ->with(['vault', 'field', 'fieldValue', 'remindable', 'recipients'])
+            ->with(['vault', 'field', 'fieldValue', 'remindable', 'recipients', 'taskAssignees'])
             ->orderBy('id')
             ->paginate($this->perPage($request));
 
@@ -140,7 +140,7 @@ class TaskReminderController extends Controller
     {
         return $task->reminders()
             ->where('uuid', $uuid)
-            ->with(['vault', 'field', 'fieldValue', 'remindable', 'recipients'])
+            ->with(['vault', 'field', 'fieldValue', 'remindable', 'recipients', 'taskAssignees'])
             ->firstOrFail();
     }
 }

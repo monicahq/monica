@@ -17,6 +17,7 @@ use App\Models\Group;
 use App\Models\Reminder;
 use App\Models\Task;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Override;
@@ -58,8 +59,10 @@ class ReminderResource extends JsonResource
                     'id' => $record->uuid,
                     'name' => $record->name,
                 ] : null,
-                'recipients' => $record instanceof Task ? $this->peopleNamed() : [],
+                'recipients' => $record instanceof Task ? $this->people($this->recipients) : [],
                 'notifies_assignees' => $this->notifies_assignees,
+                'requires_action' => $this->requires_action_from !== null,
+                'task_assignees' => $this->people($this->taskAssignees),
                 'cadence' => $this->cadence->value,
                 'interval' => $this->frequency_interval,
                 'time' => mb_substr($this->time_of_day, 0, 5),
@@ -80,10 +83,13 @@ class ReminderResource extends JsonResource
         ];
     }
 
-    /** @return list<array{id: string, name: string}> */
-    private function peopleNamed(): array
+    /**
+     * @param  Collection<int, User>  $people
+     * @return list<array{id: string, name: string}>
+     */
+    private function people(Collection $people): array
     {
-        return $this->recipients
+        return $people
             ->filter(fn (User $person): bool => app(VaultPeople::class)->includes($this->vault, $person))
             ->map(fn (User $person): array => ['id' => (string) $person->id, 'name' => $person->name])
             ->values()

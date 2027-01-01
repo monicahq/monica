@@ -232,11 +232,12 @@ class Vault extends Model
      * overdue ones included, and how many tasks are pending. The month is the one the given person
      * is living in.
      *
-     * The web card and the API both read the card through here, so the two cannot disagree.
+     * The web card and the API both read the card through here. They differ on one point: a screen
+     * counts the tasks created from a sensitive date, which a key without the scope is never told of.
      *
      * @param  Builder<$this>  $query
      */
-    public function scopeWithCardValues(Builder $query, User $user): void
+    public function scopeWithCardValues(Builder $query, User $user, bool $onAScreen = false): void
     {
         $endOfMonth = CarbonImmutable::now($user->timezone)->endOfMonth();
 
@@ -251,7 +252,7 @@ class Vault extends Model
                     ->selectRaw('count(*)')
                     ->whereColumn('tasks.vault_id', 'vaults.id')
                     ->where('status', TaskStatusEnum::Pending)
-                    ->readableBy($user),
+                    ->unless($onAScreen, fn (Builder $task): Builder => $task->readableBy($user)),
             ]);
     }
 

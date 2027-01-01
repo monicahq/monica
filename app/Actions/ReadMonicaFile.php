@@ -62,12 +62,12 @@ class ReadMonicaFile
 
     private const array REMINDER_KEYS = [
         'created_at', 'record', 'name', 'source', 'value', 'starts_on', 'cadence', 'frequency_interval', 'time_of_day',
-        'timezone', 'is_active', 'inactive_reason',
+        'timezone', 'is_active', 'inactive_reason', 'requires_action', 'task_assignees', 'task_days',
     ];
 
     private const array TASK_KEYS = [
         'created_at', 'updated_at', 'description', 'status', 'due_date', 'created_by', 'completed_by', 'completed_at',
-        'cancelled_by', 'cancelled_at', 'is_sensitive', 'assignees',
+        'cancelled_by', 'cancelled_at', 'is_sensitive', 'assignees', 'generated_from',
     ];
 
     private const array TASK_LINK_KEYS = ['kind', 'record', 'created_by', 'created_at'];

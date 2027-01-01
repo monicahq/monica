@@ -807,6 +807,24 @@ trait MirrorsAnApiCapability
         return $this->found($reminder);
     }
 
+    /** A reminder of the vault, whatever it is about, as long as the presented key may read it. */
+    protected function vaultReminder(Request $request, Vault $vault, string $uuid): Reminder
+    {
+        $reminder = Str::isUuid($uuid)
+            ? Reminder::query()
+                ->where('vault_id', $vault->id)
+                ->where('uuid', $uuid)
+                ->unless($this->reachesSensitiveFields($request), fn (Builder $query): Builder => $query->withoutSensitiveValues())
+                ->first()
+            : null;
+
+        if ($reminder === null) {
+            throw $this->doesNotExist(__('That reminder does not exist.'));
+        }
+
+        return $this->found($reminder);
+    }
+
     protected function groupReminder(Group $group, string $uuid): Reminder
     {
         if (! Str::isUuid($uuid)) {

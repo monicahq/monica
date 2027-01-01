@@ -118,17 +118,17 @@ description: "Task list for tasks"
 
 **Independent Test**: `php artisan test --filter='TaskGeneration|GenerateTask'` passes; three months of a monthly reminder with every channel off give exactly three tasks.
 
-- [ ] T064 [US4] Create data-model.md `task_generations` and `reminder_task_assignees`, add `reminders.requires_action_from` and `tasks.is_sensitive`, with `TaskGeneration` and its factory, in database/migrations/, app/Models/ and database/factories/
-- [ ] T065 [P] [US4] Test and create `SetReminderTaskGeneration`: off by default, refused on a task's reminder, past dates ignored once switched on, assignees checked, in app/Actions/SetReminderTaskGeneration.php and tests/Unit/Actions/SetReminderTaskGenerationTest.php
-- [ ] T066 [P] [US4] Test `GenerateTaskFromReminder`: name, day, link, no creator, people without access left out, a second call the same day harmless, a deleted task not recreated, sensitivity marked, in tests/Unit/Actions/GenerateTaskFromReminderTest.php
-- [ ] T067 [US4] Create `GenerateTaskFromReminder`, recording the day before the task in one transaction, in app/Actions/GenerateTaskFromReminder.php
-- [ ] T068 [US4] Test and create `GenerateTasksFromReminders`: a date answered early or never notified still generates, a cancelled one or a deleted vault does not, a late run keeps the original day, one failure does not stop the others (research R5), in app/Jobs/GenerateTasksFromReminders.php, routes/console.php and tests/Unit/Jobs/GenerateTasksFromRemindersTest.php
-- [ ] T069 [US4] Test and hide sensitive tasks from every list, address, count, relationship and filter without access, also once their reminder is deleted (research R6), in app/Models/Task.php, app/Models/Vault.php, app/Http/Controllers/Api/Tasks/ and tests/Feature/Mcp/McpSensitiveFieldsTest.php
-- [ ] T070 [US4] Test and create `ReminderTaskGenerationController` and its route, and add `generated_from`, `requires_action`, `task_assignees` and the `reminder` filter, in app/Http/Controllers/Api/, app/Http/Resources/, app/Helpers/TaskFilters.php, routes/api.php and their tests
-- [ ] T071 [US4] Create and register `set-reminder-task-generation` in app/Mcp/Tools/SetReminderTaskGeneration.php, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
-- [ ] T072 [P] [US4] Test that saving a contact, group or entity reminder on the web keeps the setting in tests/Feature/Controllers/App/Vaults/
-- [ ] T073 [US4] Remove the person from the assignees of future tasks in app/Actions/RemovePersonFromVaultTasks.php and its test
-- [ ] T074 [US4] Carry the setting, its assignees, the days generated and each task's origin both ways, and prove that an import the same day adds no task, in app/Actions/WriteAccountExport.php, ReadMonicaFile.php, WritesMonicaItems.php and tests/Unit/Actions/AccountTransferRoundTripTest.php
+- [X] T064 [US4] Create data-model.md `task_generations` and `reminder_task_assignees`, add `reminders.requires_action_from` and `tasks.is_sensitive`, with `TaskGeneration` and its factory, in database/migrations/, app/Models/ and database/factories/
+- [X] T065 [P] [US4] Test and create `SetReminderTaskGeneration`: off by default, refused on a task's reminder, past dates ignored once switched on, assignees checked, in app/Actions/SetReminderTaskGeneration.php and tests/Unit/Actions/SetReminderTaskGenerationTest.php
+- [X] T066 [P] [US4] Test `GenerateTaskFromReminder`: name, day, link, no creator, people without access left out, a second call the same day harmless, a deleted task not recreated, sensitivity marked, in tests/Unit/Actions/GenerateTaskFromReminderTest.php
+- [X] T067 [US4] Create `GenerateTaskFromReminder`, recording the day before the task in one transaction, in app/Actions/GenerateTaskFromReminder.php
+- [X] T068 [US4] Test and create `GenerateTasksFromReminders`: a date answered early or never notified still generates, a cancelled one or a deleted vault does not, a late run keeps the original day, one failure does not stop the others (research R5), in app/Jobs/GenerateTasksFromReminders.php, routes/console.php and tests/Unit/Jobs/GenerateTasksFromRemindersTest.php
+- [X] T069 [US4] Test and hide sensitive tasks from every list, address, count, relationship and filter without access, also once their reminder is deleted (research R6), in app/Models/Task.php, app/Models/Vault.php, app/Http/Controllers/Api/Tasks/ and tests/Feature/Mcp/McpSensitiveFieldsTest.php
+- [X] T070 [US4] Test and create `ReminderTaskGenerationController` and its route, and add `generated_from`, `requires_action`, `task_assignees` and the `reminder` filter, in app/Http/Controllers/Api/, app/Http/Resources/, app/Helpers/TaskFilters.php, routes/api.php and their tests
+- [X] T071 [US4] Create and register `set-reminder-task-generation` in app/Mcp/Tools/SetReminderTaskGeneration.php, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
+- [X] T072 [P] [US4] Test that saving a contact, group or entity reminder on the web keeps the setting in tests/Feature/Controllers/App/Vaults/
+- [X] T073 [US4] Remove the person from the assignees of future tasks in app/Actions/RemovePersonFromVaultTasks.php and its test
+- [X] T074 [US4] Carry the setting, its assignees, the days generated and each task's origin both ways, and prove that an import the same day adds no task, in app/Actions/WriteAccountExport.php, ReadMonicaFile.php, WritesMonicaItems.php and tests/Unit/Actions/AccountTransferRoundTripTest.php
 
 ## Phase 10: Polish
 

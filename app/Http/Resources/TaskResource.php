@@ -60,6 +60,13 @@ class TaskResource extends JsonResource
                     ])
                     ->values()
                     ->all(),
+                'generated_from' => $this->generation === null ? null : [
+                    'reminder' => [
+                        'id' => $this->generation->reminder->uuid,
+                        'name' => $this->generation->reminder->name,
+                    ],
+                    'date' => $this->generation->local_date->toDateString(),
+                ],
                 'created_by' => $this->person($this->createdBy),
                 'completed_by' => $this->person($this->completedBy),
                 'cancelled_by' => $this->person($this->cancelledBy),

@@ -13,6 +13,8 @@ use App\Models\IntegrationCall;
 use App\Models\Notification;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
+use App\Models\TaskGeneration;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -28,6 +30,8 @@ class EraseReminders
 
     public function execute(): void
     {
+        $this->keepTheirTasksHidden();
+
         IntegrationCall::query()
             ->where('subject_type', new Reminder()->getMorphClass())
             ->whereIn('subject_id', $this->reminders->clone()->select('id'))
@@ -40,5 +44,17 @@ class EraseReminders
             ->delete();
 
         $this->reminders->clone()->forceDelete();
+    }
+
+    private function keepTheirTasksHidden(): void
+    {
+        $tasks = TaskGeneration::query()
+            ->whereIn('reminder_id', $this->reminders->clone()->readingASensitiveField()->select('id'))
+            ->whereNotNull('task_id')
+            ->pluck('task_id');
+
+        if ($tasks->isNotEmpty()) {
+            Task::query()->whereIn('id', $tasks)->toBase()->update(['is_sensitive' => true]);
+        }
     }
 }

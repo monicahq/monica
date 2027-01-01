@@ -13,6 +13,7 @@ use App\Actions\RemovePersonFromVaultTasks;
 use App\Enums\UserActionEnum;
 use App\Helpers\VaultPeople;
 use App\Jobs\LogUserAction;
+use App\Models\Contact;
 use App\Models\Notification;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
@@ -61,6 +62,31 @@ final class RemovePersonFromVaultTasksTest extends TestCase
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::TaskPersonRemoval
                 && $job->parameters === ['name' => $bob->name, 'vault' => $vault->name],
         );
+    }
+
+    #[Test]
+    public function they_are_no_longer_named_on_the_tasks_reminders_will_create(): void
+    {
+        Queue::fake();
+
+        $phyllis = User::factory()->create();
+        $bob = User::factory()->create();
+        $asking = function (Vault $vault) use ($phyllis, $bob): Reminder {
+            $contact = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id]);
+            $reminder = Reminder::factory()->manual($contact, '2027-02-10')->create(['requires_action_from' => now()]);
+            $reminder->taskAssignees()->attach([$phyllis->id, $bob->id]);
+
+            return $reminder;
+        };
+        $vault = Vault::factory()->create(['account_id' => $phyllis->account_id]);
+        $here = $asking($vault);
+        $elsewhere = $asking(Vault::factory()->create(['account_id' => $phyllis->account_id]));
+
+        new RemovePersonFromVaultTasks(user: $phyllis, vault: $vault, person: $bob)->execute();
+
+        $this->assertSame([$phyllis->id], $here->taskAssignees()->pluck('users.id')->all());
+        $this->assertNotNull($here->refresh()->requires_action_from);
+        $this->assertSame(2, $elsewhere->taskAssignees()->count());
     }
 
     #[Test]

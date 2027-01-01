@@ -174,6 +174,7 @@ use App\Http\Controllers\Api\RelationshipTypeActivationController;
 use App\Http\Controllers\Api\RelationshipTypeController;
 use App\Http\Controllers\Api\RelationshipTypePositionController;
 use App\Http\Controllers\Api\ReminderOccurrenceAnswerController;
+use App\Http\Controllers\Api\ReminderTaskGenerationController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SmartListContactController;
 use App\Http\Controllers\Api\SmartListController;
@@ -639,6 +640,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contact-summaries', [ContactSummaryController::class, 'index'])->name('contactSummaries');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/reminder-occurrences', [VaultReminderOccurrenceController::class, 'index'])->name('reminderOccurrences');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/reminders', [VaultReminderController::class, 'index'])->name('reminders');
+        Route::put('vaults/{vault}/reminders/{reminder}/task-generation', [ReminderTaskGenerationController::class, 'update'])->where('reminder', '[0-9a-fA-F-]{36}')->name('reminders.taskGeneration.update');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/search', [SearchController::class, 'index'])->name('search');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/me', [ContactMeController::class, 'show'])->name('contacts.me');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}', [ContactController::class, 'show'])->name('contacts.show');

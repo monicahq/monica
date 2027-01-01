@@ -25,6 +25,7 @@ use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
 use App\Actions\SetFieldValue;
+use App\Actions\SetReminderTaskGeneration;
 use App\Actions\StartAccountImport;
 use App\Actions\WriteAccountExport;
 use App\Enums\AccountImportReasonEnum;
@@ -41,6 +42,7 @@ use App\Helpers\CalendarDate;
 use App\Helpers\DeathDate;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
+use App\Jobs\GenerateTasksFromReminders;
 use App\Jobs\SeedLifeEventCategories;
 use App\Jobs\SeedRelationshipTypes;
 use App\Models\AccountExport;
@@ -65,6 +67,7 @@ use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\Task;
 use App\Models\TaskAssignment;
+use App\Models\TaskGeneration;
 use App\Models\TaskLink;
 use App\Models\TaskRelationship;
 use App\Models\User;
@@ -467,6 +470,66 @@ final class AccountTransferRoundTripTest extends TestCase
         $this->assertSame([$import->user_id], $copy->reminders()->sole()->recipients()->pluck('users.id')->all());
     }
 
+    #[Test]
+    public function it_brings_what_reminders_create_and_adds_no_task_the_same_day(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-03-01 06:00:00'));
+        $contact = Contact::query()->where('vault_id', $this->dunderMifflin->id)->where('is_me', false)->orderBy('id')->firstOrFail();
+        $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
+
+        foreach ([[$contact, 'Call them'], [$committee, 'Order the cake'], [$committee, 'Order the cake']] as [$record, $name]) {
+            $reminder = new CreateManualReminder(
+                user: $this->michael,
+                record: $record,
+                name: $name,
+                startsOn: '2027-03-01',
+                cadence: ReminderCadenceEnum::Monthly,
+                timeOfDay: '09:00',
+                timezone: 'UTC',
+            )->execute();
+            new SetReminderTaskGeneration(user: $this->michael, reminder: $reminder, requiresAction: true, assignees: $record instanceof Group ? [$this->michael->id] : [])->execute();
+        }
+
+        $this->travelTo(CarbonImmutable::parse('2027-03-01 09:00:00'));
+        new GenerateTasksFromReminders()->handle();
+        Task::query()->where('title', 'Call them')->sole()->delete();
+        Reminder::query()->where('vault_id', $this->dunderMifflin->id)->update(['time_of_day' => '18:00:00']);
+
+        $import = $this->importedByPam();
+
+        $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
+        $this->assertCount(2, $this->described($this->dunderMifflin)['tasks']);
+        $this->assertSame($this->described($this->dunderMifflin), $this->described(Vault::query()->findOrFail($import->vault_id)));
+        $this->assertSame(2, TaskGeneration::query()->whereHas('task', fn ($query) => $query->where('vault_id', $import->vault_id))->distinct()->count('reminder_id'));
+
+        $this->travelTo(CarbonImmutable::parse('2027-03-01 18:05:00'));
+        new GenerateTasksFromReminders()->handle();
+        $this->assertSame(2, Task::query()->where('vault_id', $import->vault_id)->count());
+
+        $this->travelTo(CarbonImmutable::parse('2027-04-01 18:05:00'));
+        new GenerateTasksFromReminders()->handle();
+        $this->assertSame(5, Task::query()->where('vault_id', $import->vault_id)->count());
+    }
+
+    #[Test]
+    public function it_says_when_the_reminder_a_task_comes_from_stays_behind(): void
+    {
+        $contact = Contact::query()->where('vault_id', $this->dunderMifflin->id)->where('is_me', false)->orderBy('id')->firstOrFail();
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $this->dunderMifflin->account_id]);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $contact->id, 'field_id' => $field->id]);
+        $reminder = Reminder::factory()->create(['field_value_id' => $value->id]);
+        TaskGeneration::factory()->create(['reminder_id' => $reminder->id]);
+        $reminder->delete();
+        $value->delete();
+
+        $import = $this->importedByPam();
+
+        $copy = Task::query()->where('vault_id', $import->vault_id)->sole();
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $import->items()->where('kind', 'task')->sole()->reason);
+        $this->assertNull($copy->generation);
+        $this->assertTrue($copy->is_sensitive);
+    }
+
     private function remindOnceInNewYork(Contact|Group $record, string $startsOn): void
     {
         new CreateManualReminder(
@@ -639,6 +702,7 @@ final class AccountTransferRoundTripTest extends TestCase
                     $this->isOwnerOf($vault, $task->cancelled_by_user_id),
                     $task->cancelled_at?->format('Y-m-d H:i:s'),
                     $task->is_sensitive,
+                    [$task->generation?->reminder->name, $task->generation?->local_date->format('Y-m-d')],
                     $task->created_at->format('Y-m-d H:i:s'),
                     $task->updated_at?->format('Y-m-d H:i:s'),
                     $task->assignments->map(fn (TaskAssignment $assignment): array => [
@@ -683,6 +747,9 @@ final class AccountTransferRoundTripTest extends TestCase
                     $reminder->starts_on?->format('Y-m-d'),
                     $reminder->fieldValue?->field_key,
                     $reminder->is_active,
+                    $reminder->requires_action_from !== null,
+                    $reminder->taskAssignees->map(fn (User $person): ?bool => $this->isOwnerOf($vault, $person->id))->all(),
+                    $reminder->taskGenerations->map(fn (TaskGeneration $generation): string => $generation->local_date->format('Y-m-d'))->all(),
                 ])
                 ->sort()
                 ->values()

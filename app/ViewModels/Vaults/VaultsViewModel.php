@@ -49,7 +49,7 @@ class VaultsViewModel
     {
         $vaults = Vault::query()
             ->where('account_id', $this->user->account_id)
-            ->withCardValues($this->user)
+            ->withCardValues($this->user, onAScreen: true)
             ->orderedByRecentVisit()
             ->get();
 

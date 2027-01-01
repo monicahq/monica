@@ -56,6 +56,7 @@ use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\Task;
+use App\Models\TaskGeneration;
 use App\Models\TaskLink;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -577,6 +578,8 @@ trait WritesMonicaItems
                 inactiveReason: $inactiveReason,
             )->execute();
 
+            $this->writeTheTasksAskedBy($this->record, $this->item->payload ?? []);
+
             return;
         }
 
@@ -606,6 +609,79 @@ trait WritesMonicaItems
             allowPastStart: $cadence->recurs() || $inactiveReason !== null,
             inactiveReason: $inactiveReason,
         )->execute();
+
+        $this->writeTheTasksAskedBy($this->record, $this->item->payload ?? []);
+    }
+
+    /**
+     * Whether an exported reminder creates tasks, for whom, and the days it already did, so none of
+     * them is done again.
+     *
+     * @param  array<array-key, mixed>  $exported
+     */
+    private function writeTheTasksAskedBy(Reminder $reminder, array $exported): void
+    {
+        $people = collect((array) ($exported['task_assignees'] ?? []));
+
+        if (($exported['requires_action'] ?? false) === true) {
+            new SetReminderTaskGeneration(
+                user: $this->user,
+                reminder: $reminder,
+                requiresAction: true,
+                assignees: $people->contains('owner') ? [$this->user->id] : [],
+            )->execute();
+        }
+
+        $days = collect((array) ($exported['task_days'] ?? []))
+            ->map(fn (mixed $day): ?string => $this->exportedDate($day)?->toDateString())
+            ->filter()
+            ->unique();
+
+        foreach ($days->chunk(500) as $chunk) {
+            TaskGeneration::query()->insertOrIgnore($chunk->map(fn (string $day): array => [
+                'reminder_id' => $reminder->id,
+                'local_date' => $day,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ])->values()->all());
+        }
+
+        if ($people->contains(fn (mixed $person): bool => $person !== 'owner')) {
+            $this->valuesNotWritten++;
+            $this->reason = AccountImportReasonEnum::PartlyWritten;
+        }
+    }
+
+    /**
+     * The reminder and day an exported task was created for. A reminder about a group is not an item
+     * of its own: the item of its group kept which one it became.
+     */
+    private function writeTheOriginOf(Task $task): void
+    {
+        $origin = $this->payload('generated_from');
+
+        if (! is_array($origin)) {
+            return;
+        }
+
+        $source = is_string($origin['reminder'] ?? null) ? $origin['reminder'] : '';
+        $day = $this->exportedDate($origin['date'] ?? null)?->toDateString();
+        $reminderId = ($origin['group'] ?? null) === null
+            ? $this->recordIdOf('reminder', $source)
+            : AccountImportItem::query()
+                ->where('account_import_id', $this->import->id)
+                ->where('kind', 'group')
+                ->where('source_uuid', $origin['group'])
+                ->first()
+                ?->payload['reminder_ids'][$source] ?? null;
+
+        if ($reminderId === null || $day === null) {
+            $this->valuesNotWritten++;
+
+            return;
+        }
+
+        TaskGeneration::query()->updateOrCreate(['reminder_id' => $reminderId, 'local_date' => $day], ['task_id' => $task->id]);
     }
 
     private function writeAMonicaRelationship(): void
@@ -761,7 +837,7 @@ trait WritesMonicaItems
             $startsOn = CarbonImmutable::parse((string) ($reminder['starts_on'] ?? 'now'))->startOfDay();
 
             try {
-                new CreateManualReminder(
+                $written = new CreateManualReminder(
                     user: $this->user,
                     record: $group,
                     name: $this->shortText($reminder['name'] ?? null) ?? __('Reminder'),
@@ -774,6 +850,14 @@ trait WritesMonicaItems
                 )->execute();
             } catch (ReminderIsNotValid) {
                 $this->valuesNotWritten++;
+
+                continue;
+            }
+
+            $this->writeTheTasksAskedBy($written, $reminder);
+
+            if (is_string($reminder['uuid'] ?? null)) {
+                $this->keptPayload = ['reminder_ids' => [...($this->keptPayload['reminder_ids'] ?? []), $reminder['uuid'] => $written->id]];
             }
         }
     }
@@ -824,6 +908,8 @@ trait WritesMonicaItems
                 'created_at' => $this->exportedDate($mine['assigned_at'] ?? null) ?? $createdAt,
             ]);
         }
+
+        $this->writeTheOriginOf($task);
 
         $this->record = $task;
 

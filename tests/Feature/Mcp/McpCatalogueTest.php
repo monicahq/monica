@@ -232,6 +232,7 @@ final class McpCatalogueTest extends TestCase
             'unlink-task' => [false, true, false],
             'create-task-reminder' => [false, true, true],
             'answer-task-reminder-occurrence' => [false, true, false],
+            'set-reminder-task-generation' => [false, true, false],
         ];
 
         foreach ($this->registeredTools() as $class) {

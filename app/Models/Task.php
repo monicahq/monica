@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Override;
 
@@ -66,6 +67,7 @@ use Override;
  * @property-read Collection<int, TaskRelationship> $outgoingRelationships
  * @property-read Collection<int, TaskRelationship> $incomingRelationships
  * @property-read Collection<int, Reminder> $reminders
+ * @property-read TaskGeneration|null $generation
  */
 #[RouteKey('uuid')]
 #[Fillable([
@@ -226,6 +228,16 @@ class Task extends Model
     }
 
     /**
+     * Get the day of a reminder the task was created for, when a reminder created it.
+     *
+     * @return HasOne<TaskGeneration, $this>
+     */
+    public function generation(): HasOne
+    {
+        return $this->hasOne(TaskGeneration::class);
+    }
+
+    /**
      * Get the tasks that come before this one.
      *
      * @return BelongsToMany<Task, $this>
@@ -248,7 +260,21 @@ class Task extends Model
             return;
         }
 
-        $query->where($query->qualifyColumn('is_sensitive'), false);
+        $query->whereNot(fn (Builder $task): Builder => $task->sensitive());
+    }
+
+    /**
+     * Scope the query to the tasks created from a sensitive date. The mark left when one was created
+     * keeps it hidden once its reminder is gone, and the reminder itself is asked because its field may
+     * have become sensitive since.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeSensitive(Builder $query): void
+    {
+        $query->where(fn (Builder $task): Builder => $task
+            ->where($task->qualifyColumn('is_sensitive'), true)
+            ->orWhereHas('generation.reminder', fn (Builder $reminder): Builder => $reminder->readingASensitiveField()));
     }
 
     /**
@@ -280,6 +306,7 @@ class Task extends Model
             'completedBy',
             'cancelledBy',
             'links.linkable' => TaskLink::namedRecords(...),
+            'generation.reminder',
             'outgoingRelationships' => fn (HasMany $relationships): HasMany => $relationships
                 ->whereHas('relatedTask', fn (Builder $task): Builder => $task->readableBy($reader))
                 ->with('relatedTask:id,uuid,title,status'),

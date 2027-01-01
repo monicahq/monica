@@ -94,6 +94,7 @@ use Override;
  * @property CarbonImmutable|null $deactivated_at
  * @property int|null $created_by_user_id
  * @property bool $notifies_assignees
+ * @property CarbonImmutable|null $requires_action_from
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
@@ -107,6 +108,8 @@ use Override;
  * @property-read User|null $createdBy
  * @property-read Collection<int, ReminderOccurrence> $occurrences
  * @property-read Collection<int, User> $recipients
+ * @property-read Collection<int, User> $taskAssignees
+ * @property-read Collection<int, TaskGeneration> $taskGenerations
  */
 #[RouteKey('uuid')]
 #[Fillable([
@@ -131,6 +134,7 @@ use Override;
     'deactivated_at',
     'created_by_user_id',
     'notifies_assignees',
+    'requires_action_from',
 ])]
 class Reminder extends Model
 {
@@ -192,6 +196,7 @@ class Reminder extends Model
             'inactive_reason' => ReminderInactiveReasonEnum::class,
             'deactivated_at' => 'datetime',
             'notifies_assignees' => 'boolean',
+            'requires_action_from' => 'immutable_datetime',
         ];
     }
 
@@ -285,6 +290,28 @@ class Reminder extends Model
     }
 
     /**
+     * Get the people every task the reminder creates is assigned to.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function taskAssignees(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'reminder_task_assignees')
+            ->withTimestamps()
+            ->orderBy('reminder_task_assignees.id');
+    }
+
+    /**
+     * Get the days for which the reminder created a task.
+     *
+     * @return HasMany<TaskGeneration, $this>
+     */
+    public function taskGenerations(): HasMany
+    {
+        return $this->hasMany(TaskGeneration::class);
+    }
+
+    /**
      * Who the reminder reaches right now, each person once. About a task, it is the people it names
      * and, when it says so, the current assignees, as long as they have access to the vault. About
      * anything else, it is the person of the account.
@@ -328,17 +355,29 @@ class Reminder extends Model
      *
      * A rule about a task somebody may not read names that task, so it is left out as well.
      *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithoutSensitiveValues(Builder $query): void
+    {
+        $query
+            ->whereNot(fn (Builder $rule): Builder => $rule->readingASensitiveField())
+            ->whereNot(fn (Builder $rule): Builder => $rule
+                ->where('remindable_type', new Task()->getMorphClass())
+                ->whereIn('remindable_id', Task::query()->sensitive()->select('id')));
+    }
+
+    /**
+     * Scope the query to the rules that read a sensitive field.
+     *
      * The field of the value is asked as well as the field of the rule, because a rule in the trash is
      * left on the old field when its record moves to another version of the template.
      *
      * @param  Builder<$this>  $query
      */
-    public function scopeWithoutSensitiveValues(Builder $query): void
+    public function scopeReadingASensitiveField(Builder $query): void
     {
-        $query->whereDoesntHave('field', fn (Builder $field): Builder => $field->withSensitiveValues())
-            ->whereDoesntHave('fieldValue.field', fn (Builder $field): Builder => $field->withSensitiveValues())
-            ->whereNot(fn (Builder $rule): Builder => $rule
-                ->where('remindable_type', new Task()->getMorphClass())
-                ->whereIn('remindable_id', Task::query()->where('is_sensitive', true)->select('id')));
+        $query->where(fn (Builder $rule): Builder => $rule
+            ->whereHas('field', fn (Builder $field): Builder => $field->withSensitiveValues())
+            ->orWhereHas('fieldValue.field', fn (Builder $field): Builder => $field->withSensitiveValues()));
     }
 }

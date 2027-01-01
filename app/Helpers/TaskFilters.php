@@ -14,6 +14,7 @@ use App\Enums\TaskStatusEnum;
 use App\Models\Account;
 use App\Models\Contact;
 use App\Models\KnowledgeNote;
+use App\Models\Reminder;
 use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
@@ -68,6 +69,7 @@ class TaskFilters
             'due_after' => $day,
             'completed_before' => $day,
             'completed_after' => $day,
+            'reminder' => ['nullable', 'uuid'],
             'related_to' => ['nullable', 'uuid'],
             'search' => ['nullable', 'string', 'max:255'],
             'sort' => ['nullable', Rule::in([...self::SORTS, ...array_map(fn (string $sort): string => "-{$sort}", self::SORTS)])],
@@ -149,6 +151,17 @@ class TaskFilters
 
         if ($uuid = $this->given('note')) {
             $this->linkedTo($query, TaskLinkKindEnum::Note, KnowledgeNote::query()->where('vault_id', $this->vault->id)->where('uuid', $uuid)->firstOrFail()->id);
+        }
+
+        if ($uuid = $this->given('reminder')) {
+            $reminderId = Reminder::withTrashed()
+                ->where('vault_id', $this->vault->id)
+                ->unless($this->reader->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
+                ->where('uuid', $uuid)
+                ->firstOrFail()
+                ->id;
+
+            $query->whereHas('generation', fn (Builder $generation): Builder => $generation->where('reminder_id', $reminderId));
         }
 
         if ($uuid = $this->given('related_to')) {

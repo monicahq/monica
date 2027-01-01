@@ -11,6 +11,7 @@ use App\Jobs\DeliverDueNotifications;
 use App\Jobs\DetectDuplicateContacts;
 use App\Jobs\ExtendRecurringDateOccurrences;
 use App\Jobs\GenerateDueReminderOccurrences;
+use App\Jobs\GenerateTasksFromReminders;
 use App\Jobs\PurgeAbandonedAccountImports;
 use App\Jobs\PurgeDeletedVaults;
 use App\Jobs\PurgeExpiredAccountExports;
@@ -58,6 +59,8 @@ Schedule::job(new GenerateDueReminderOccurrences, 'low')->dailyAt('02:30')->sent
 Schedule::job(new ExtendRecurringDateOccurrences, 'low')->dailyAt('02:40')->sentryMonitor();
 
 Schedule::job(new DeliverDueNotifications, 'high')->everyFiveMinutes()->sentryMonitor();
+
+Schedule::job(new GenerateTasksFromReminders, 'high')->everyFiveMinutes()->sentryMonitor();
 
 Schedule::job(new SendNotificationDigests, 'low')->hourly()->sentryMonitor();
 Schedule::job(new SendKeepInTouchDigests, 'low')->hourly()->sentryMonitor();

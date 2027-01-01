@@ -34,6 +34,7 @@ use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\Task;
 use App\Models\TaskAssignment;
+use App\Models\TaskGeneration;
 use App\Models\TaskLink;
 use App\Models\TaskRelationship;
 use App\Models\Template;
@@ -41,6 +42,7 @@ use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Generator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
@@ -402,7 +404,7 @@ class WriteAccountExport
     {
         $groups = Group::query()
             ->where('vault_id', $vault->id)
-            ->with(['members', 'notes', 'files.file', 'lifeEvents:id,group_id', 'reminders' => fn ($query) => $query->where('source', ReminderSourceEnum::Manual)])
+            ->with(['members', 'notes', 'files.file', 'lifeEvents:id,group_id', 'reminders' => fn ($query) => $query->where('source', ReminderSourceEnum::Manual)->with(['taskAssignees', 'taskGenerations'])])
             ->lazyById(self::CHUNK);
 
         foreach ($groups as $group) {
@@ -446,6 +448,7 @@ class WriteAccountExport
                     ->all(),
                 'reminders' => $group->reminders
                     ->map(fn (Reminder $reminder): array => [
+                        'uuid' => $reminder->uuid,
                         'name' => $reminder->name,
                         'starts_on' => $reminder->starts_on?->format('Y-m-d'),
                         'cadence' => $reminder->cadence->value,
@@ -453,6 +456,7 @@ class WriteAccountExport
                         'time_of_day' => $reminder->time_of_day,
                         'timezone' => $reminder->timezone,
                         'is_active' => $reminder->is_active,
+                        ...$this->tasksAskedBy($reminder),
                     ])
                     ->values()
                     ->all(),
@@ -502,7 +506,7 @@ class WriteAccountExport
     /** @return Generator<int, array<string, mixed>> */
     private function reminders(Vault $vault): Generator
     {
-        $reminders = Reminder::query()->where('vault_id', $vault->id)->with('fieldValue.row')->lazyById(self::CHUNK);
+        $reminders = Reminder::query()->where('vault_id', $vault->id)->with(['fieldValue.row', 'taskAssignees', 'taskGenerations'])->lazyById(self::CHUNK);
 
         foreach ($reminders as $reminder) {
             $record = $this->recordUuid($reminder->remindable_type, $reminder->remindable_id);
@@ -531,8 +535,19 @@ class WriteAccountExport
                 'timezone' => $reminder->timezone,
                 'is_active' => $reminder->is_active,
                 'inactive_reason' => $reminder->inactive_reason?->value,
+                ...$this->tasksAskedBy($reminder),
             ];
         }
+    }
+
+    /** @return array{requires_action: bool, task_assignees: list<string|null>, task_days: list<string>} */
+    private function tasksAskedBy(Reminder $reminder): array
+    {
+        return [
+            'requires_action' => $reminder->requires_action_from !== null,
+            'task_assignees' => array_values($reminder->taskAssignees->map(fn (User $person): ?string => $this->personReference($person->id))->all()),
+            'task_days' => array_values($reminder->taskGenerations->map(fn (TaskGeneration $generation): string => $generation->local_date->format('Y-m-d'))->sort()->all()),
+        ];
     }
 
     /** @return Generator<int, array<string, mixed>> */
@@ -540,7 +555,9 @@ class WriteAccountExport
     {
         $tasks = Task::query()
             ->where('vault_id', $vault->id)
-            ->with(['assignments', 'links.linkable' => TaskLink::namedRecords(...), 'reminders.recipients'])
+            ->with(['assignments', 'links.linkable' => TaskLink::namedRecords(...), 'reminders.recipients', 'generation.reminder.remindable'])
+            ->withExists(['generation as reads_a_sensitive_field' => fn (Builder $generation): Builder => $generation
+                ->whereIn('reminder_id', Reminder::withTrashed()->readingASensitiveField()->select('id'))])
             ->lazyById(self::CHUNK);
 
         foreach ($tasks as $task) {
@@ -557,7 +574,12 @@ class WriteAccountExport
                 'completed_at' => $task->completed_at?->toIso8601ZuluString(),
                 'cancelled_by' => $this->personReference($task->cancelled_by_user_id),
                 'cancelled_at' => $task->cancelled_at?->toIso8601ZuluString(),
-                'is_sensitive' => $task->is_sensitive,
+                'is_sensitive' => $task->is_sensitive || (bool) $task->getAttribute('reads_a_sensitive_field'),
+                'generated_from' => $task->generation === null ? null : [
+                    'reminder' => $task->generation->reminder->uuid,
+                    'group' => $task->generation->reminder->remindable instanceof Group ? $task->generation->reminder->remindable->uuid : null,
+                    'date' => $task->generation->local_date->format('Y-m-d'),
+                ],
                 'assignees' => $task->assignments
                     ->map(fn (TaskAssignment $assignment): array => [
                         'person' => $this->personReference($assignment->user_id),

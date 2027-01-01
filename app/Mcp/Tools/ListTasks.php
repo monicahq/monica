@@ -65,6 +65,7 @@ class ListTasks extends Tool
             'due_after' => $schema->string()->description('YYYY-MM-DD.'),
             'completed_before' => $schema->string()->description('YYYY-MM-DD.'),
             'completed_after' => $schema->string()->description('YYYY-MM-DD.'),
+            'reminder' => $schema->string()->description('Created by this reminder.'),
             'related_to' => $schema->string()->description('A task id.'),
             'search' => $schema->string()->description('Words of the title or description.'),
             'sort' => $schema->string()->enum([...TaskFilters::SORTS, ...array_map(fn (string $sort): string => "-{$sort}", TaskFilters::SORTS)])->description('- reverses.'),

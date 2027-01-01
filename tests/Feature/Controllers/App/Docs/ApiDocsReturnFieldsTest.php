@@ -2319,6 +2319,14 @@ final class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminder-occurrences/{$occurrence->uuid}/answer", ['answer' => 'remembered']);
             }),
 
+            'reminder-task-generation-update' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+                $reminder = Reminder::factory()->manual($contact, now()->addWeek()->toDateString())->create();
+
+                return $this->json('PUT', "/api/v1/vaults/{$vault->slug}/reminders/{$reminder->uuid}/task-generation", ['requires_action' => true, 'assignees' => [$user->id]]);
+            }),
+
             'possession-tags-show' => $this->asSomebody(function (User $user): TestResponse {
                 $tag = PossessionTag::factory()->create(['account_id' => $user->account_id, 'name' => 'Insured']);
 

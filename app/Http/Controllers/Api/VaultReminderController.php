@@ -55,7 +55,7 @@ class VaultReminderController extends Controller
             ->where('vault_id', $vault->id)
             ->whereIn('remindable_type', $about)
             ->unless($request->user()->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
-            ->with(['vault', 'field', 'fieldValue', 'remindable', 'recipients'])
+            ->with(['vault', 'field', 'fieldValue', 'remindable', 'recipients', 'taskAssignees'])
             ->orderBy('id')
             ->paginate($perPage);
 

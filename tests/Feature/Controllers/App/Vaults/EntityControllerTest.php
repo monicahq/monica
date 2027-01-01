@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -392,6 +392,40 @@ final class EntityControllerTest extends TestCase
             'field_id' => $bornOn->id,
             'frequency_interval' => 2,
         ]);
+    }
+
+    #[Test]
+    public function it_keeps_the_tasks_a_reminder_asks_for_when_the_record_is_saved_even_once_its_date_was_cleared(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $type] = $this->vaultWithType();
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text, 'born_on' => FieldTypeEnum::RecurringDate]]);
+        $entity = $this->goat($user, $vault, $type, $version, 'Goat');
+        $bornOn = $version->inputFields()->firstOrFail(fn (Field $field): bool => $field->key === 'born_on');
+        $save = function (string $date, string $repeat) use ($user, $vault, $type, $entity, $bornOn): void {
+            $this->actingAs($user)->put(route('entities.update', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]), [
+                'name' => 'Mose Junior',
+                'fields' => [$bornOn->id => $date],
+                'reminders' => $date === '' ? [] : [$bornOn->id => ['on' => '1', 'repeat' => $repeat, 'time' => '09:00', 'timezone' => 'UTC']],
+            ])->assertSessionHasNoErrors();
+        };
+        $save('2019-05-12', 'yearly:1');
+        $reminder = $entity->reminders()->sole();
+        $reminder->update(['requires_action_from' => now()]);
+        $reminder->taskAssignees()->attach($user);
+
+        $save('2019-06-12', 'yearly:2');
+
+        $this->assertSame(2, $entity->reminders()->sole()->frequency_interval);
+        $this->assertNotNull($entity->reminders()->sole()->requires_action_from);
+
+        $save('', '');
+        $save('2019-05-12', 'yearly:1');
+
+        $again = $entity->reminders()->where('is_active', true)->sole();
+        $this->assertNotNull($again->requires_action_from);
+        $this->assertSame([$user->id], $again->taskAssignees()->pluck('users.id')->all());
     }
 
     #[Test]

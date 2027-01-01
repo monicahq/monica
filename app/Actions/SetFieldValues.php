@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -349,12 +349,21 @@ class SetFieldValues
             new DestroyReminder(user: $this->user, reminder: $rule)->execute();
         }
 
-        $this->makeTheRule($field, $value);
+        $made = $this->makeTheRule($field, $value);
+
+        if ($rule?->requires_action_from !== null) {
+            new SetReminderTaskGeneration(
+                user: $this->user,
+                reminder: $made,
+                requiresAction: true,
+                assignees: array_values($rule->taskAssignees()->pluck('users.id')->all()),
+            )->execute();
+        }
     }
 
-    private function makeTheRule(Field $field, FieldValue $value): void
+    private function makeTheRule(Field $field, FieldValue $value): Reminder
     {
-        new CreateReminder(
+        return new CreateReminder(
             user: $this->user,
             fieldValue: $value,
             cadence: $this->cadenceFor($field),

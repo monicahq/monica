@@ -23,8 +23,8 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Take somebody off every task of a vault they no longer have access to, and off the reminders about
- * them, the notifications not sent yet included. The tasks stay, with what the history says they did,
+ * Take somebody off every task of a vault they no longer have access to, off the tasks its reminders
+ * will create, and off the reminders about tasks, the notifications not sent yet included. The tasks stay, with what the history says they did,
  * and nobody is put in their place.
  */
 class RemovePersonFromVaultTasks
@@ -59,6 +59,11 @@ class RemovePersonFromVaultTasks
         TaskAssignment::query()
             ->where('user_id', $this->person->id)
             ->whereHas('task', fn (Builder $task): Builder => $task->where('vault_id', $this->vault->id))
+            ->delete();
+
+        DB::table('reminder_task_assignees')
+            ->where('user_id', $this->person->id)
+            ->whereIn('reminder_id', Reminder::withTrashed()->where('vault_id', $this->vault->id)->select('id'))
             ->delete();
     }
 

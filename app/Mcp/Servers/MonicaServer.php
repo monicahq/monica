@@ -281,6 +281,7 @@ use App\Mcp\Tools\SetRelationshipCategoryActivation;
 use App\Mcp\Tools\SetRelationshipCategoryPosition;
 use App\Mcp\Tools\SetRelationshipTypeActivation;
 use App\Mcp\Tools\SetRelationshipTypePosition;
+use App\Mcp\Tools\SetReminderTaskGeneration;
 use App\Mcp\Tools\SetSmartListPosition;
 use App\Mcp\Tools\SetSmartListView;
 use App\Mcp\Tools\SetTaskAssignees;
@@ -632,6 +633,7 @@ class MonicaServer extends Server
         UpdateTaskReminder::class,
         DeleteTaskReminder::class,
         AnswerTaskReminderOccurrence::class,
+        SetReminderTaskGeneration::class,
         ListPossessionTags::class,
         GetPossessionTag::class,
         CreatePossessionTag::class,
