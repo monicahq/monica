@@ -41,6 +41,7 @@ return [
         'ja' => 'ja_JP',
         'ko' => 'ko_KR',
         'lt' => 'lt_LT',
+        'ms' => 'ms_MY',
         'nb' => 'nb_NO',
         'nl' => 'nl_NL',
         'pl' => 'pl_PL',
