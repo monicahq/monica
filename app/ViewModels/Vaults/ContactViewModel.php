@@ -235,11 +235,15 @@ class ContactViewModel
 
     public function undoableMerge(): ?ContactMerge
     {
-        return once(fn (): ?ContactMerge => ContactMerge::query()
-            ->where('kept_contact_id', $this->contact->id)
-            ->whereNull('undone_at')
-            ->latest('id')
-            ->first());
+        return once(function (): ?ContactMerge {
+            $latest = ContactMerge::query()
+                ->where('kept_contact_id', $this->contact->id)
+                ->whereNull('undone_at')
+                ->latest('id')
+                ->first();
+
+            return $latest?->mergedContact === null ? null : $latest;
+        });
     }
 
     public function undoMergeUrl(): ?string
