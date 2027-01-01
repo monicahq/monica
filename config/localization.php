@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -122,12 +122,32 @@ return [
             'number_format' => 'dot_comma',
             'flag' => 'linear-gradient(to bottom, #0d5eaf 0 11.11%, #fff 11.11% 22.22%, #0d5eaf 22.22% 33.33%, #fff 33.33% 44.44%, #0d5eaf 44.44% 55.55%, #fff 55.55% 66.66%, #0d5eaf 66.66% 77.77%, #fff 77.77% 88.88%, #0d5eaf 88.88%), linear-gradient(to right, #0d5eaf 0 40%, transparent 40%) 0 0 / 100% 55.55% no-repeat, linear-gradient(to bottom, transparent 11.11%, #fff 11.11% 22.22%, transparent 22.22% 33.33%, #fff 33.33% 44.44%, transparent 44.44%) 0 0 / 40% 55.55% no-repeat, linear-gradient(to right, transparent 16%, #fff 16% 24%, transparent 24%) 0 0 / 40% 55.55% no-repeat',
         ],
+        'es_419' => [
+            'label' => 'Español',
+            'region' => 'Latinoamérica',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            /* The countries CLDR files under Latin America (419), whose browsers announce their own. */
+            'answers_languages' => ['es_AR', 'es_BO', 'es_BR', 'es_BZ', 'es_CL', 'es_CO', 'es_CR', 'es_CU', 'es_DO', 'es_EC', 'es_GT', 'es_HN', 'es_JP', 'es_MX', 'es_NI', 'es_PA', 'es_PE', 'es_PR', 'es_PY', 'es_SV', 'es_US', 'es_UY', 'es_VE'],
+            /* A region has no flag of its own: a plain globe, so that no one country stands for the others. */
+            'flag' => 'linear-gradient(#fff, #fff) 50% 50% / 34% 8% no-repeat, radial-gradient(circle at 50% 50%, transparent 0 26%, #fff 26% 36%, transparent 36%), #0f766e',
+            'typography' => [
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+            'name_filing' => [
+                'skipped_particles' => ['de la', 'de las', 'de los', 'del', 'de'],
+            ],
+        ],
         'es_ES' => [
             'label' => 'Español',
             'region' => 'España',
             'currency' => 'eur',
             'date_format' => 'd/m/Y',
             'number_format' => 'dot_comma',
+            'answers_bare_language' => true,
             'flag' => 'linear-gradient(to bottom, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%)',
             'typography' => [
                 'quotes' => [

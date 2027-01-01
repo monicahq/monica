@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -29,6 +29,7 @@ final class NameFilingTest extends TestCase
             'da_DK' => ['da_DK', [['Andersen', 'Søren', null], ['Christensen', 'Mette', null], ['Hansen', 'Lars', null], ['Jensen', 'Freja', null], ['Nielsen', 'Anders', null]], ['Søren', 'Mette', 'Lars', 'Freja', 'Anders']],
             'de_DE' => ['de_DE', [['Becker', 'Ursula', null], ['Fischer', 'Stefan', null], ['Müller', 'Klaus', null], ['Schmidt', 'Heike', null], ['Weber', 'Anke', null]], ['Ursula', 'Stefan', 'Klaus', 'Heike', 'Anke']],
             'el_GR' => ['el_GR', [['Αλεξίου', 'Σοφία', null], ['Βλάχος', 'Νίκος', null], ['Γεωργίου', 'Μαρία', null], ['Δημητρίου', 'Ελένη', null], ['Παπαδόπουλος', 'Γιώργος', null]], ['Σοφία', 'Νίκος', 'Μαρία', 'Ελένη', 'Γιώργος']],
+            'es_419' => ['es_419', [['Álvarez', 'Ximena', null], ['de la Cruz', 'Mateo', null], ['Gutiérrez', 'Valentina', null], ['Nuñez', 'Santiago', null], ['Ñáñez', 'Camila', null]], ['Ximena', 'Mateo', 'Valentina', 'Santiago', 'Camila']],
             'es_ES' => ['es_ES', [['García', 'Sofía', null], ['López', 'Pablo', null], ['Martínez', 'Lucía', null], ['Rodríguez', 'Javier', null], ['Sánchez', 'Carmen', null]], ['Sofía', 'Pablo', 'Lucía', 'Javier', 'Carmen']],
             'fi_FI' => ['fi_FI', [['Heikkinen', 'Ville', null], ['Korhonen', 'Sanna', null], ['Mäkinen', 'Pekka', null], ['Nieminen', 'Liisa', null], ['Virtanen', 'Aino', null]], ['Ville', 'Sanna', 'Pekka', 'Liisa', 'Aino']],
             'fil_PH' => ['fil_PH', [['Bautista', 'Rosa', null], ['Cruz', 'Miguel', null], ['Mendoza', 'Jose', null], ['Reyes', 'Carlo', null], ['Santos', 'Andrea', null]], ['Rosa', 'Miguel', 'Jose', 'Carlo', 'Andrea']],
