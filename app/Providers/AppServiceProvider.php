@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -18,6 +18,7 @@ use App\Helpers\InstanceAdministrators;
 use App\Helpers\InstanceSettings;
 use App\Helpers\LocaleCollation;
 use App\Helpers\MaterializedDatabaseEngine;
+use App\Helpers\RegionalMessageSelector;
 use App\Http\Responses\PasskeyConfirmationResponse;
 use App\Http\Responses\PasskeyDeletedResponse;
 use App\Http\Responses\PasskeyLoginResponse;
@@ -57,6 +58,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Translation\Translator;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Cashier\Cashier;
 use Laravel\Head\Enums\OgType;
@@ -102,11 +104,21 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->configurePasskeys();
+        $this->configurePluralRules();
 
         $this->app->scoped(CountryCodes::class);
         $this->app->scoped(InstanceAdministrators::class);
 
         Passport::$deviceCodeGrantEnabled = false;
+    }
+
+    private function configurePluralRules(): void
+    {
+        $this->app->extend('translator', function (Translator $translator): Translator {
+            $translator->setSelector(new RegionalMessageSelector);
+
+            return $translator;
+        });
     }
 
     /**

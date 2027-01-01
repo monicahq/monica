@@ -101,6 +101,14 @@ final class PortalCatalogueTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_a_latin_american_reader_the_spanish_guide(): void
+    {
+        app()->setLocale('es_419');
+
+        $this->assertSame('es_ES', PortalCatalogue::localeForReader());
+    }
+
+    #[Test]
     public function it_knows_nothing_of_a_language_without_a_folder(): void
     {
         $catalogue = new PortalCatalogue(locale: 'xx');

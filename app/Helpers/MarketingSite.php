@@ -22,6 +22,7 @@ class MarketingSite
         'fr_CA' => 'fr',
         'fr_FR' => 'fr',
         'de_DE' => 'de',
+        'es_419' => 'es',
         'es_ES' => 'es',
         'pt_BR' => 'pt',
         'pt_PT' => 'pt',

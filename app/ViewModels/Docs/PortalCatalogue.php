@@ -15,13 +15,18 @@ use Symfony\Component\Finder\Finder;
 
 class PortalCatalogue
 {
-    /** @var list<PortalPage>|null */
-    private ?array $pages = null;
-
-    /** @var array<string, string> */
+    /**
+     * Readers of a locale without a guide of its own who read the guide of another one.
+     *
+     * @var array<string, string>
+     */
     private const array GUIDE_LOCALES = [
+        'es_419' => 'es_ES',
         'fr_CA' => 'fr_FR',
     ];
+
+    /** @var list<PortalPage>|null */
+    private ?array $pages = null;
 
     public function __construct(
         public readonly string $locale,

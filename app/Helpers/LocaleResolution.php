@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
+use Locale;
+use Symfony\Component\HttpFoundation\AcceptHeader;
 
 class LocaleResolution
 {
@@ -65,7 +67,7 @@ class LocaleResolution
 
     public static function fromAnnouncedLanguage(Request $request): ?string
     {
-        foreach ($request->getLanguages() as $announced) {
+        foreach (self::announcedLocales($request) as $announced) {
             $match = self::shipped($announced) ?? self::shippedForLanguageOf($announced);
 
             if ($match !== null) {
@@ -79,6 +81,27 @@ class LocaleResolution
     public static function fromApplication(): string
     {
         return (string) config('app.locale');
+    }
+
+    /**
+     * Read instead of `Request::getLanguages()`, which drops a numeric region and so reads es-419,
+     * the Spanish of Latin America, as plain es.
+     *
+     * @return list<string>
+     */
+    private static function announcedLocales(Request $request): array
+    {
+        $announced = [];
+
+        foreach (AcceptHeader::fromString($request->headers->get('Accept-Language'))->all() as $item) {
+            if ($item->getQuality() <= 0) {
+                continue;
+            }
+
+            $announced[] = (string) Locale::canonicalize($item->getValue());
+        }
+
+        return $announced;
     }
 
     private static function shipped(mixed $locale): ?string
