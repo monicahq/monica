@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -35,6 +35,7 @@ final class NameFilingTest extends TestCase
             'fr_FR' => ['fr_FR', [['Bernard', 'Théo', null], ['Dubois', 'Sophie', null], ['Lefèvre', 'Nicolas', null], ['Martin', 'Élodie', null], ['Petit', 'Camille', null]], ['Théo', 'Sophie', 'Nicolas', 'Élodie', 'Camille']],
             'ga_IE' => ['ga_IE', [['Breathnach', 'Siobhán', null], ['Céitinn', 'Pádraig', null], ['Daltún', 'Niamh', null], ['Nuinseann', 'Ciarán', null], ['Seoighe', 'Aoife', null]], ['Siobhán', 'Pádraig', 'Niamh', 'Ciarán', 'Aoife']],
             'hi_IN' => ['hi_IN', [['गुप्ता', 'राहुल', null], ['जोशी', 'अनीता', null], ['पटेल', 'विकास', null], ['मेहता', 'कविता', null], ['शर्मा', 'दीपक', null]], ['राहुल', 'अनीता', 'विकास', 'कविता', 'दीपक']],
+            'he_IL' => ['he_IL', [['אברהם', 'תמר', null], ['ביטון', 'יוסף', null], ['כהן', 'נועה', null], ['לוי', 'איתי', null], ['מזרחי', 'מיכל', null]], ['תמר', 'יוסף', 'נועה', 'איתי', 'מיכל']],
             'hu_HU' => ['hu_HU', [['Balogh', 'Zoltán', null], ['Horváth', 'Péter', null], ['Kovács', 'László', null], ['Nagy', 'Erzsébet', null], ['Tóth', 'Anna', null]], ['Zoltán', 'Péter', 'László', 'Erzsébet', 'Anna']],
             'is_IS' => ['is_IS', [['Stefánsson', 'Jón', null], ['Guðmundsdóttir', 'Björk', null], ['Jónsdóttir', 'Anna', null], ['Árnadóttir', 'Sigríður', null], ['Þórsson', 'Kristján', null]], ['Anna', 'Björk', 'Jón', 'Kristján', 'Sigríður']],
             'it_IT' => ['it_IT', [['Bianchi', 'Sofia', null], ['Colombo', 'Marco', null], ['Esposito', 'Luca', null], ['Rossi', 'Giulia', null], ['Russo', 'Alessandro', null]], ['Sofia', 'Marco', 'Luca', 'Giulia', 'Alessandro']],

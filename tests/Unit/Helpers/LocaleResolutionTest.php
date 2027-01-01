@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -140,6 +140,8 @@ final class LocaleResolutionTest extends TestCase
             'the traditional script, with a region' => ['zh-Hant-TW', 'zh_TW'],
             'hong kong, which reads traditional chinese' => ['zh-HK', 'zh_TW'],
             'macau, which reads traditional chinese' => ['zh-MO', 'zh_TW'],
+            'hebrew, named' => ['he-IL', 'he_IL'],
+            'hebrew with no region' => ['he', 'he_IL'],
             'american english, reaching the one english shipped' => ['en-US', 'en'],
             'a language not shipped' => ['kl-GL', null],
             'a bare language not shipped' => ['kl', null],
