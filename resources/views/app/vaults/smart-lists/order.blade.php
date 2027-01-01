@@ -21,20 +21,21 @@
     <div x-data="sortableRows" data-sortable>
       @forelse ($smartLists as $smartList)
         @php($action = route('smartLists.position.update', [$vault, $smartList]))
+        @php($moved = session('moved') === $smartList->uuid)
         <x-sortable-row :row-id="$smartList->id" :action="$action" target="_top">
           <a href="{{ route('smartLists.show', [$vault, $smartList]) }}" data-turbo="true" class="flex-1 text-sm font-semibold text-ink focus-ring">{{ $smartList->name }}</a>
 
           @if (! $loop->first)
             <x-form method="put" :action="$action">
               <input type="hidden" name="position" value="{{ $loop->iteration - 1 }}" />
-              <x-icon-button type="submit" icon="chevron-up" :label="__('Move :name up', ['name' => $smartList->name])" />
+              <x-icon-button type="submit" icon="chevron-up" :label="__('Move :name up', ['name' => $smartList->name])" :autofocus="$moved && (session('direction') === 'up' || $loop->last)" />
             </x-form>
           @endif
 
           @if (! $loop->last)
             <x-form method="put" :action="$action">
               <input type="hidden" name="position" value="{{ $loop->iteration + 1 }}" />
-              <x-icon-button type="submit" icon="chevron-down" :label="__('Move :name down', ['name' => $smartList->name])" />
+              <x-icon-button type="submit" icon="chevron-down" :label="__('Move :name down', ['name' => $smartList->name])" :autofocus="$moved && (session('direction') === 'down' || $loop->first)" />
             </x-form>
           @endif
         </x-sortable-row>

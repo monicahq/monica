@@ -52,7 +52,7 @@ class PossessionController extends Controller
             ->where('vault_id', $vault->id)
             ->with($isCompact
                 ? ['vault', 'possessionType', 'location', 'valuations']
-                : ['vault', 'possessionType.groups.fields', 'possessionType.standaloneFields', 'location', 'values', 'transactions', 'tags', 'valuations']);
+                : ['vault', 'possessionType.groups.fields', 'possessionType.standaloneFields', 'location', 'values', 'transactions', 'tags', 'valuations', 'photos']);
 
         if (isset($validated['type'])) {
             $query->whereRelation('possessionType', 'uuid', $validated['type']);

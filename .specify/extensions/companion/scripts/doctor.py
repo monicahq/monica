@@ -77,8 +77,9 @@ def read_text(path) -> str:
 def run_git(root, args: list) -> tuple:
     """(returncode, stdout) for one git call; a git that cannot run reads as non-zero."""
     try:
-        p = subprocess.run(["git", "-C", str(root), *args],
-                           capture_output=True, text=True, timeout=30)
+        # Without quotePath git wraps a non-ASCII path in quotes, and it stops looking like a spec file.
+        p = subprocess.run(["git", "-C", str(root), "-c", "core.quotePath=false", *args],
+                           capture_output=True, encoding="utf-8", errors="replace", timeout=30)
         return p.returncode, p.stdout
     except (OSError, subprocess.SubprocessError):
         return 1, ""
@@ -428,4 +429,7 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    from spec_context import utf8_streams
+
+    utf8_streams()
     sys.exit(main())

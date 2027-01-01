@@ -12,6 +12,8 @@ namespace Tests\Unit\ViewModels\Vaults;
 use App\Actions\SearchRecords;
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\LifeEvent;
@@ -138,5 +140,56 @@ final class SearchViewModelTest extends TestCase
         $this->assertSame('14/03/2026', $row['date']);
         $this->assertStringContainsString('Jan Levinson', $row['matchedLabel']);
         $this->assertSame(route('contacts.show', ['vault' => $vault, 'contact' => $jan]), $row['url']);
+    }
+
+    #[Test]
+    public function it_shows_the_entities_found_without_a_query_per_entity(): void
+    {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('A full-text index sees only committed rows, and RefreshDatabase never commits.');
+        }
+
+        config(['scout.driver' => 'database']);
+        $user = User::factory()->create();
+        $type = EntityType::factory()->create(['account_id' => $user->account_id]);
+
+        $queriesFor = function (int $entities) use ($user, $type): int {
+            $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+            $farms = Entity::factory()->count($entities)->create(['vault_id' => $vault->id, 'entity_type_id' => $type->id, 'name' => 'Schrute Farms']);
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $rows = new SearchViewModel(user: $user, vault: $vault, query: 'farms')->groups()[0]['rows'];
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            $this->assertCount($entities, $rows);
+            $this->assertEqualsCanonicalizing(
+                $farms->map(fn (Entity $farm): string => route('entities.show', ['vault' => $vault, 'entityType' => $type, 'entity' => $farm]))->all(),
+                array_column($rows, 'url'),
+            );
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(1), $queriesFor(20));
+    }
+
+    #[Test]
+    public function it_links_an_entity_to_its_own_page(): void
+    {
+        $this->useSearchEngine();
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $companies = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $farm = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $companies->id, 'name' => 'Schrute Farms']);
+        $this->waitForSearchEngine();
+
+        $row = new SearchViewModel(user: $user, vault: $vault, query: 'schrute')->groups()[0]['rows'][0];
+
+        $this->assertSame('Schrute Farms', $row['name']);
+        $this->assertSame(route('entities.show', ['vault' => $vault, 'entityType' => $companies, 'entity' => $farm]), $row['url']);
     }
 }

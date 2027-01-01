@@ -60,6 +60,12 @@ final class RelationshipFormTest extends TestCase
         $this->form()->assertSee('aria-live="polite"', escape: false);
     }
 
+    #[Test]
+    public function it_announces_the_people_found_as_the_search_narrows(): void
+    {
+        $this->form()->assertSee('id="relationship-candidates" x-merge="update" aria-live="polite"', escape: false);
+    }
+
     /** @return array<string, mixed> */
     private function payload(string $html): array
     {

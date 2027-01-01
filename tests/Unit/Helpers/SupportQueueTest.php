@@ -24,7 +24,7 @@ final class SupportQueueTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_starts_on_the_requests_to_handle_oldest_first(): void
+    public function it_starts_on_the_requests_to_handle_newest_first(): void
     {
         SupportRequest::factory()->toHandle()->create(['subject' => 'Reminders not received', 'created_at' => now()->subHours(3)]);
         SupportRequest::factory()->toHandle()->create(['subject' => 'vCard import stops at 50', 'created_at' => now()->subDays(8)]);
@@ -32,8 +32,34 @@ final class SupportQueueTest extends TestCase
 
         $queue = new SupportQueue(view: 'Scranton');
 
-        $this->assertEquals(['vCard import stops at 50', 'Reminders not received'], $queue->query()->pluck('subject')->all());
+        $this->assertEquals(['Reminders not received', 'vCard import stops at 50'], $queue->query()->pluck('subject')->all());
         $this->assertEquals(['to_handle' => 2, 'waiting_on_user' => 1, 'solved' => 0, 'all' => 3], $queue->counts());
+    }
+
+    #[Test]
+    public function it_lists_every_view_by_opening_date_newest_first(): void
+    {
+        SupportRequest::factory()->waitingOnUser()->create(['subject' => 'Sort people by last contacted', 'created_at' => now()->subDays(2), 'last_activity_at' => now()->subDays(2)]);
+        SupportRequest::factory()->waitingOnUser()->create(['subject' => 'Dundie award reminders', 'created_at' => now()->subDays(9), 'last_activity_at' => now()]);
+        SupportRequest::factory()->solved()->create(['subject' => 'October invoice', 'created_at' => now()->subDays(5)]);
+        SupportRequest::factory()->solved()->create(['subject' => 'Pretzel day calendar', 'created_at' => now()->subHour()]);
+
+        $subjects = fn (string $view): array => new SupportQueue(view: $view)->query()->pluck('subject')->all();
+
+        $this->assertEquals(['Sort people by last contacted', 'Dundie award reminders'], $subjects('waiting_on_user'));
+        $this->assertEquals(['Pretzel day calendar', 'October invoice'], $subjects('solved'));
+        $this->assertEquals(['Pretzel day calendar', 'Sort people by last contacted', 'October invoice', 'Dundie award reminders'], $subjects('all'));
+    }
+
+    #[Test]
+    public function it_lists_requests_opened_at_the_same_moment_last_recorded_first_across_pages(): void
+    {
+        $requests = SupportRequest::factory()->count(3)->toHandle()->create(['created_at' => now()->subDay()]);
+
+        $queue = new SupportQueue;
+
+        $this->assertEquals([$requests[2]->id, $requests[1]->id], $queue->query()->paginate(perPage: 2, page: 1)->pluck('id')->all());
+        $this->assertEquals([$requests[0]->id], $queue->query()->paginate(perPage: 2, page: 2)->pluck('id')->all());
     }
 
     #[Test]
@@ -71,7 +97,7 @@ final class SupportQueueTest extends TestCase
         SupportRequest::factory()->toHandle()->create(['subject' => 'vCard import stops at 50']);
         SupportReplyDraft::factory()->create(['support_request_id' => $drafted->id]);
 
-        $this->assertEquals([true, false], new SupportQueue()->query()->pluck('reply_draft_exists')->map(fn (mixed $exists): bool => (bool) $exists)->all());
+        $this->assertEquals([false, true], new SupportQueue()->query()->pluck('reply_draft_exists')->map(fn (mixed $exists): bool => (bool) $exists)->all());
     }
 
     #[Test]

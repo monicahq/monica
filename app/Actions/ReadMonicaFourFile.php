@@ -126,7 +126,7 @@ class ReadMonicaFourFile
         } catch (JsonMachineException $exception) {
             Log::warning('An import file could not be read.', ['import' => $this->import->id, 'exception' => $exception->getMessage()]);
 
-            throw new ImportFileIsNotReadable(__('This file is not complete. Export it again from Monica 4 and upload the new file.'));
+            throw new ImportFileIsNotReadable(__('This file is not complete. Export it again from Monica 4 and upload the new file.'), previous: $exception);
         }
 
         if (! $this->versionRead) {

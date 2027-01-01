@@ -7,29 +7,30 @@ description: Actions are what the user does within an application. Use when work
 
 ## Rules
 
-- You MUST read the other actions in the project for reference, and follow the same structure and conventions.
-- You MUST put all business logic in an action, and nowhere else.
-- You MUST log what the user did whenever an action does something on behalf of a user.
-- You MUST use Eloquent in an action, unless it is genuinely not possible.
-- You MUST wrap critical pieces of code in a transaction, and the action MUST throw an exception when it fails.
+- Read the other actions in the project for reference, and follow the same structure and conventions.
+- Put all business logic in an action, and nowhere else.
+- Log what the user did whenever an action does something on behalf of a user.
+- Use Eloquent in an action, unless it is genuinely not possible.
+- Wrap critical pieces of code in a transaction, and throw an exception when it fails.
 
 ## Structure
 
-- You MUST write one action per class, with a single public `execute()` method that returns the affected model, or `void` when there is none.
-- You MUST pass inputs through the constructor using promoted `readonly` properties (`User`, then the `Vault`/model, then the data).
-- `execute()` MUST only orchestrate small private steps in order: `sanitize()`, `validate()`, the work (`create()`/`update()`/`destroy()`), then `log()`.
-- You MUST sanitize strings with `TextSanitizer`.
-- You MUST throw `ModelNotFoundException` from `validate()` when a record the action was handed
-  belongs to another account. An account carries no role, so nothing else is a permission check in an
-  Action; the administrator capacity is guarded by the `administrator` middleware, not here. A broken
-  domain rule (a draft version, a template that describes something else) is an
-  `InvalidArgumentException` or a dedicated exception, not a `ModelNotFoundException`.
-- You MUST dispatch `LogUserAction`, along with any other loggers. The job puts itself on the `low` queue, so do not chain `onQueue()` to it.
+- Write one action per class, with a single public `execute()` method that returns the affected model, or `void` when there is none.
+- Pass inputs through the constructor using promoted `readonly` properties (`User`, then the `Vault`/model, then the data).
+- `execute()` only orchestrates small private steps in order: `sanitize()`, `validate()`, the work (`create()`/`update()`/`destroy()`), then `log()`.
+- Sanitize strings with `TextSanitizer`.
+- Throw `ModelNotFoundException` from `validate()` when a record the action was handed belongs to
+  another account. An account carries no role, and the administrator capacity is guarded by the
+  `administrator` middleware, not here. A rule a screen also needs is asked through its policy, with
+  `$this->user->authorize()`, as `.claude/rules/policies.md` says. Any other broken domain rule (a
+  draft version, a template that describes something else) is an `InvalidArgumentException` or a
+  dedicated exception, not a `ModelNotFoundException`.
+- Dispatch `LogUserAction`, along with any other loggers. The job puts itself on the `low` queue, so do not chain `onQueue()` to it.
 
 ## Action naming conventions
 
-- Action names MUST represent what a user wants to do, or what the system needs to do.
-- The verb SHOULD follow the appropriate RESTful method name when possible, like `CreateXX`, `UpdateXX` or `DestroyXX`.
+- Action names represent what a user wants to do, or what the system needs to do.
+- The verb follows the appropriate RESTful method name when possible, like `CreateXX`, `UpdateXX` or `DestroyXX`.
 
 ## Also
 

@@ -258,7 +258,7 @@ return [
             'label' => 'List requests',
             'method' => 'GET',
             'path' => '/admin/support-requests',
-            'description' => 'List the support requests of every account, the oldest first. The thread, the account facts and the status changes are left out of a list. Read one request to get them.',
+            'description' => 'List the support requests of every account, the newest first. The thread, the account facts and the status changes are left out of a list. Read one request to get them.',
             'body' => [$administrationNote],
             'rateLimit' => $rateLimit,
             'queryParams' => [
