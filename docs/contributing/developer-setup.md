@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
@@ -146,7 +146,8 @@ While you work, you will more often run one check at a time:
 | Command | What it does |
 | --- | --- |
 | `php artisan test --compact tests/Unit/Helpers/DurationTest.php` | Runs one test file |
-| `composer lint` | Corrects the code style |
+| `composer lint` | Corrects the code style, and the licence year of the files you changed |
+| `composer licence:year` | Corrects only the licence year of the files you changed and have not committed |
 | `composer types:check` | Runs the static analysis |
 | `composer rector` | Applies the Rector rules, e.g. makes test classes final |
 | `php artisan monica:localize --check` | Reports the translations that are out of date, and writes nothing |

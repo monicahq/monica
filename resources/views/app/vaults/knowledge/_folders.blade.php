@@ -47,7 +47,7 @@
 
       <x-modal.form :title="__('New folder')" :confirm="__('Add the folder')" method="post" :action="$tree->newFolderUrl()">
         <x-slot:trigger>
-          <button type="button" role="menuitem" @click="open = true; menuOpen = false" class="{{ $item }} text-ink">
+          <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); open = true" class="{{ $item }} text-ink">
             <x-icon name="folder" :size="15" />
             {{ __('New folder') }}
           </button>
@@ -151,7 +151,7 @@
             @if ($folder['canDelete'])
               <x-modal.form :title="$folder['deleteTitle']" :confirm="__('Delete the folder')" method="delete" :action="$folder['destroyUrl']">
                 <x-slot:trigger>
-                  <button type="button" role="menuitem" @click="open = true; menuOpen = false" class="{{ $item }} text-error">
+                  <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); open = true" class="{{ $item }} text-error">
                     {{ __('Delete folder') }}
                   </button>
                 </x-slot:trigger>
