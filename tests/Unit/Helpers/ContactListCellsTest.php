@@ -151,6 +151,19 @@ final class ContactListCellsTest extends TestCase
     }
 
     #[Test]
+    public function it_dates_when_a_contact_was_added_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'America/New_York']);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->templateVersion($user, 'Basic contact');
+        $pam = $this->contact($vault, $version, 'Pam', ['created_at' => '2026-03-06 02:30:00']);
+
+        $cells = $this->cells($user, $vault, [ContactListColumnSourceEnum::Added], [$pam]);
+
+        $this->assertSame([['Mar 5, 2026']], $cells->for($pam));
+    }
+
+    #[Test]
     public function it_reads_the_choices_of_every_person_on_the_page_in_one_query(): void
     {
         $user = User::factory()->create();
