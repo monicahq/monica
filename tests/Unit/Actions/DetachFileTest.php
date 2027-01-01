@@ -71,7 +71,7 @@ final class DetachFileTest extends TestCase
         new DetachFile(user: $user, file: $file)->execute();
 
         $this->assertEquals(0, $file->fresh()->reference_count);
-        $this->assertNotNull($file->fresh()->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $file->fresh()->orphaned_at);
     }
 
     #[Test]
