@@ -72,7 +72,7 @@ description: "Task list for tasks"
 - [X] T035 [US5] Test and read blocked from the direct prerequisites in the list query, add `blocked` and `related_to`, in app/Models/Task.php, app/Helpers/TaskFilters.php and their tests
 - [X] T036 [US5] Test and create `TaskRelationshipController` and `TaskRelationshipResource` (type seen from the task asked), with their routes, in app/Http/Controllers/Api/Tasks/, app/Http/Resources/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
 - [X] T037 [US5] Create and register the three relationship tools in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
-- [ ] T038 [US5] Check research R4 with two real connections closing one loop 100 times on MySQL and PostgreSQL, from a throwaway script outside the repository; report the result in the pull request
+- [X] T038 [US5] Check research R4 with two real connections closing one loop 100 times on MySQL and PostgreSQL, from a throwaway script outside the repository; report the result in the pull request
 
 ## Phase 6: User Story 7, ready for shared vaults (P3)
 
@@ -132,11 +132,11 @@ description: "Task list for tasks"
 
 ## Phase 10: Polish
 
-- [ ] T075 [P] Complete the API pages (filters, refusals, the changed reminder fields) and write the API changelog with the api-docs-writer skill in resources/docs/api/49-tasks.php, resources/docs/api/20-reminders.php and resources/docs/api-changelog/
-- [ ] T076 [P] Write the guide page (what a task is, no screen yet, what an export leaves out), the glossary entry, and in the reminder pages that the date and the task it creates are closed separately, with the writer skill, in docs/portal/en/
-- [ ] T077 [P] Write the What's new entry with the changelog skill in changelog/
-- [ ] T078 [P] Assert the same number of queries for 1 and 50 tasks in tests/Feature/Controllers/Api/Tasks/TaskControllerTest.php, and time a filtered page of 10,000 tasks once (SC-002)
-- [ ] T079 Run the generation 100 times in parallel on MySQL and PostgreSQL from a throwaway script (SC-003) and report the result in the pull request
+- [X] T075 [P] Complete the API pages (filters, refusals, the changed reminder fields) and write the API changelog with the api-docs-writer skill in resources/docs/api/49-tasks.php, resources/docs/api/20-reminders.php and resources/docs/api-changelog/
+- [X] T076 [P] Write the guide page (what a task is, no screen yet, what an export leaves out), the glossary entry, and in the reminder pages that the date and the task it creates are closed separately, with the writer skill, in docs/portal/en/
+- [X] T077 [P] Write the What's new entry with the changelog skill in changelog/
+- [X] T078 [P] Assert the same number of queries for 1 and 50 tasks in tests/Feature/Controllers/Api/Tasks/TaskControllerTest.php, and time a filtered page of 10,000 tasks once (SC-002)
+- [X] T079 Run the generation 100 times in parallel on MySQL and PostgreSQL from a throwaway script (SC-003) and report the result in the pull request
 - [ ] T080 Inspect the vault's reminder screens holding a task's reminder (upcoming, sent, history, detail, trash) with the take-screenshot skill, and attach them to the pull request
 - [ ] T081 Translate every new string and page with the translations skill in lang/*.json and docs/portal/
 - [ ] T082 Run the definition-of-done skill over the branch, then rewrite the title and description of the pull request for the whole feature
