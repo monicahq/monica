@@ -340,6 +340,22 @@ return [
                 'phonetic_scripts' => ['Hira', 'Kana'],
             ],
         ],
+        'kk_KZ' => [
+            'label' => 'Қазақша',
+            'region' => 'Қазақстан',
+            'currency' => 'kzt',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            /* The eagle under the sun would read as a smudge at 20 by 14 pixels, so the sun and the ornament band stand for the flag. */
+            'flag' => 'linear-gradient(#fec50c, #fec50c) 8% 0 / 8% 100% no-repeat, radial-gradient(circle at 55% 50%, #fec50c 0 24%, transparent 24%), #00afca',
+            'typography' => [
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                ],
+                'forbidden_words' => ['сен', 'сені', 'сенің', 'саған', 'сенде', 'сенен', 'сенімен'],
+            ],
+        ],
         'ko_KR' => [
             'label' => '한국어',
             'region' => '대한민국',
