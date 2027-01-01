@@ -1,6 +1,6 @@
 {{-- The card that asks before the people selected on the contact list are deleted. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -13,8 +13,6 @@
       :title="$viewModel->title()"
       :confirm="$viewModel->confirm()"
       :action="$viewModel->action()"
-      x-data="{ sending: false }"
-      @submit="if (sending) { $event.preventDefault() } sending = true"
     >
       <x-slot:trigger>
         <span x-init="open = true"></span>

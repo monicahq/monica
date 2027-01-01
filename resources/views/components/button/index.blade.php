@@ -1,6 +1,6 @@
 {{-- The primary button: near black, one per region. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -23,7 +23,7 @@
 @php
   $base = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border '
     .'font-sans font-medium whitespace-nowrap no-underline '
-    .'transition duration-(--duration-fast) ease-out '
+    .'transition duration-(--duration-fast) ease-out working-state '
     .'disabled:pointer-events-none disabled:cursor-default disabled:shadow-none '
     .'aria-disabled:pointer-events-none aria-disabled:cursor-default aria-disabled:shadow-none aria-disabled:focus-visible:opacity-100 '
     .($dimWhenDisabled ? 'disabled:opacity-50 aria-disabled:opacity-50' : '');

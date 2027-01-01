@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -401,6 +401,12 @@
     }
 }
 
+@keyframes working {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
 ::selection {
     background: var(--hover);
     color: var(--ink);
@@ -452,5 +458,32 @@
 
     &[aria-busy] {
         @apply opacity-60;
+    }
+}
+
+/* The label keeps its place under the spinner, so the button keeps its width and its name. */
+@utility working-state {
+    &[aria-busy='true'] {
+        position: relative;
+        opacity: 1;
+        pointer-events: none;
+        -webkit-text-fill-color: transparent;
+
+        > * {
+            opacity: 0;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 14px;
+            height: 14px;
+            margin: auto;
+            border: 2px solid currentColor;
+            border-top-color: transparent;
+            border-radius: 9999px;
+            animation: working 700ms linear infinite;
+        }
     }
 }
