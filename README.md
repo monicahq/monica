@@ -78,6 +78,7 @@ Here are some of the things you can do to help.
 
 ### Contribute as a developer
 
+- [The contributing guide](CONTRIBUTING.md) explains how to report a problem, suggest a feature and send a change.
 - [The developer setup guide](docs/contributing/developer-setup.md) gives every command to run to get Monica working on your machine, and to check a change before you send it.
 
 ## Product strategy
