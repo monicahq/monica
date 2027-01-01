@@ -58,6 +58,7 @@ return [
             'currency' => 'gbp',
             'date_format' => 'd/m/Y',
             'number_format' => 'comma_dot',
+            'answers_bare_language' => true,
             'flag' => 'linear-gradient(to bottom, transparent 40%, #C8102E 40% 60%, transparent 60%), linear-gradient(to right, transparent 38%, #C8102E 38% 62%, transparent 62%), linear-gradient(to bottom, transparent 30%, #fff 30% 70%, transparent 70%), linear-gradient(to right, transparent 28%, #fff 28% 72%, transparent 72%), linear-gradient(to bottom right, transparent 44%, #fff 44% 56%, transparent 56%), linear-gradient(to bottom left, transparent 44%, #fff 44% 56%, transparent 56%), #012169',
             'typography' => [
                 'apostrophe' => "\u{2019}",
@@ -136,6 +137,21 @@ return [
             'date_format' => 'd/m/Y',
             'number_format' => 'dot_comma',
             'flag' => 'linear-gradient(to bottom, #0d5eaf 0 11.11%, #fff 11.11% 22.22%, #0d5eaf 22.22% 33.33%, #fff 33.33% 44.44%, #0d5eaf 44.44% 55.55%, #fff 55.55% 66.66%, #0d5eaf 66.66% 77.77%, #fff 77.77% 88.88%, #0d5eaf 88.88%), linear-gradient(to right, #0d5eaf 0 40%, transparent 40%) 0 0 / 100% 55.55% no-repeat, linear-gradient(to bottom, transparent 11.11%, #fff 11.11% 22.22%, transparent 22.22% 33.33%, #fff 33.33% 44.44%, transparent 44.44%) 0 0 / 40% 55.55% no-repeat, linear-gradient(to right, transparent 16%, #fff 16% 24%, transparent 24%) 0 0 / 40% 55.55% no-repeat',
+        ],
+        'en_US' => [
+            'label' => 'English',
+            'region' => 'United States',
+            'currency' => 'usd',
+            'date_format' => 'm/d/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'linear-gradient(#3c3b6e, #3c3b6e) top left / 40% 53.85% no-repeat, linear-gradient(to bottom, #b22234 0 7.69%, #fff 7.69% 15.38%, #b22234 15.38% 23.08%, #fff 23.08% 30.77%, #b22234 30.77% 38.46%, #fff 38.46% 46.15%, #b22234 46.15% 53.85%, #fff 53.85% 61.54%, #b22234 61.54% 69.23%, #fff 69.23% 76.92%, #b22234 76.92% 84.62%, #fff 84.62% 92.31%, #b22234 92.31%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
         ],
         'es_419' => [
             'label' => 'Español',
