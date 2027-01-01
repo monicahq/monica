@@ -47,6 +47,7 @@ return [
         'ms' => 'ms_MY',
         'nb' => 'nb_NO',
         'nl' => 'nl_NL',
+        'pa' => 'pa_IN',
         'pl' => 'pl_PL',
         'pt' => 'pt_PT',
         'ro' => 'ro_RO',

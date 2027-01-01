@@ -392,6 +392,17 @@ return [
                 'skipped_particles' => ['af', 'aan', 'bij', 'de', 'den', 'der', 'het', "'t", "\u{2019}t", 'in', 'onder', 'op', 'over', "'s", "\u{2019}s", 'te', 'ten', 'ter', 'tot', 'uit', 'uijt', 'van', 'voor'],
             ],
         ],
+        'pa_IN' => [
+            'label' => 'ਪੰਜਾਬੀ',
+            'region' => 'ਭਾਰਤ',
+            'currency' => 'inr',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+            'name_filing' => [
+                'skipped_particles' => ['ਸਿੰਘ', 'ਕੌਰ', 'Singh', 'Kaur'],
+            ],
+        ],
         'pl_PL' => [
             'label' => 'Polski',
             'region' => 'Polska',
