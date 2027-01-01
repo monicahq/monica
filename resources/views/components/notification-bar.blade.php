@@ -59,7 +59,7 @@
 
         <button
           type="button"
-          @click="confirming = true; $nextTick(() => $refs.confirm.focus())"
+          @click="confirming = true; $nextTick(() => requestAnimationFrame(() => $refs.confirm.focus()))"
           x-show="! confirming"
           class="ms-auto cursor-pointer rounded-md px-1.5 py-1 text-xs text-muted transition-colors duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink focus-ring"
         >

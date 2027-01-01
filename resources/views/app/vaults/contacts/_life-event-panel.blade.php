@@ -245,7 +245,7 @@
               </button>
             </div>
 
-            <div x-show="adding" x-cloak x-on:keydown.escape.stop="adding = false; $nextTick(() => $refs.addPersonButton.focus())" class="flex max-w-90 flex-col gap-1.5">
+            <div x-show="adding" x-cloak x-on:keydown.escape.stop="adding = false; $nextTick(() => requestAnimationFrame(() => $refs.addPersonButton.focus()))" class="flex max-w-90 flex-col gap-1.5">
               <div class="flex gap-2">
                 <x-input
                   type="search"
