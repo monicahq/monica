@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -46,6 +46,7 @@ final class VaultControllerTest extends TestCase
                 'last_visited_at',
                 'faces',
                 'upcoming_reminder_count',
+                'open_task_count',
                 'shows_people',
                 'shows_things',
                 'shows_knowledge',

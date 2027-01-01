@@ -23,13 +23,13 @@ description: "Task list for tasks"
 
 ## Phase 2: Foundational
 
-- [ ] T006 [P] Create `TaskStatusEnum`, `TaskRelationshipTypeEnum` and `TaskLinkKindEnum` (data-model.md Enums, research R1), with a test of the kinds an account has when groups are off, in app/Enums/ and tests/Unit/Enums/TaskLinkKindEnumTest.php
-- [ ] T007 Create the tables of data-model.md `tasks` (every column but `tasks.is_sensitive`), `task_assignments`, `task_links` and `task_relationships`, one migration each, with the migrations skill in database/migrations/
-- [ ] T008 Create `Task`, `TaskAssignment`, `TaskLink`, `TaskRelationship` and their factories with the models skill; `Task` gives its title as `name` (research R12), in app/Models/ and database/factories/
-- [ ] T009 [P] Test and create `VaultPeople`: the people with access to a vault, and whether one has it (research R2), in app/Helpers/VaultPeople.php and tests/Unit/Helpers/VaultPeopleTest.php
-- [ ] T010 [P] Add the task cases of research R9, naming no task, in app/Enums/UserActionEnum.php
-- [ ] T011 [P] Test and return no label for a task, and keep the `task`, `link` and `related_task` identifiers, in app/Mcp/Servers/RecordedCallTool.php, app/Helpers/IntegrationPayload.php and tests/Feature/Mcp/IntegrationCallRecordingTest.php
-- [ ] T012 [P] Restore `ORDINARY_LIST_CAP` to 201,000 and add the `task` lookup in tests/Feature/Mcp/McpToolListSizeTest.php and app/Mcp/Tools/MirrorsAnApiCapability.php
+- [X] T006 [P] Create `TaskStatusEnum`, `TaskRelationshipTypeEnum` and `TaskLinkKindEnum` (data-model.md Enums, research R1), with a test of the kinds an account has when groups are off, in app/Enums/ and tests/Unit/Enums/TaskLinkKindEnumTest.php
+- [X] T007 Create the tables of data-model.md `tasks` (every column but `tasks.is_sensitive`), `task_assignments`, `task_links` and `task_relationships`, one migration each, with the migrations skill in database/migrations/
+- [X] T008 Create `Task`, `TaskAssignment`, `TaskLink`, `TaskRelationship` and their factories with the models skill; `Task` gives its title as `name` (research R12), in app/Models/ and database/factories/
+- [X] T009 [P] Test and create `VaultPeople`: the people with access to a vault, and whether one has it (research R2), in app/Helpers/VaultPeople.php and tests/Unit/Helpers/VaultPeopleTest.php
+- [X] T010 [P] Add the task cases of research R9, naming no task, in app/Enums/UserActionEnum.php
+- [X] T011 [P] Test and return no label for a task, and keep the `task`, `link` and `related_task` identifiers, in app/Mcp/Servers/RecordedCallTool.php, app/Helpers/IntegrationPayload.php and tests/Feature/Mcp/IntegrationCallRecordingTest.php
+- [X] T012 [P] Restore `ORDINARY_LIST_CAP` to 201,000 and add the `task` lookup in tests/Feature/Mcp/McpToolListSizeTest.php and app/Mcp/Tools/MirrorsAnApiCapability.php
 
 **Checkpoint**: the schema exists and no log can hold a title.
 
@@ -37,53 +37,53 @@ description: "Task list for tasks"
 
 **Independent Test**: `php artisan test --filter='CreateTask|UpdateTask|CompleteTask|CancelTask|ReopenTask|DestroyTask|Api.Tasks.Task'` passes; a task is created, listed, completed and reopened through the API, then through an assistant, with the same answers.
 
-- [ ] T013 [P] [US1] Test `CreateTask`: data-model.md `tasks.title`, `tasks.description` (at most `KnowledgeNote::MAX_BODY_LENGTH`) and `tasks.due_date`, a past day accepted, author assigned by default, nobody with an empty list, nothing written when one assignee is refused, in tests/Unit/Actions/CreateTaskTest.php
-- [ ] T014 [US1] Create `CreateTask`, leaving links to T026, in app/Actions/CreateTask.php
-- [ ] T015 [P] [US1] Test every cell of data-model.md Status against `tasks.status`, `tasks.completed_at`, `tasks.completed_by_user_id`, `tasks.cancelled_at` and `tasks.cancelled_by_user_id`, and that no life event is created, in tests/Unit/Actions/CompleteTaskTest.php, CancelTaskTest.php and ReopenTaskTest.php
-- [ ] T016 [US1] Create `CompleteTask`, `CancelTask` and `ReopenTask`, each an update conditioned on the current status, in app/Actions/
-- [ ] T017 [P] [US1] Test and create `UpdateTask` (title, description and due day only) and `DestroyTask` (permanent, linked records and related tasks kept) in app/Actions/ and tests/Unit/Actions/
-- [ ] T018 [P] [US1] Test overdue on both sides of midnight in the reader's time zone, and the person hidden once without access, in tests/Unit/Models/TaskTest.php, and add both in app/Models/Task.php
-- [ ] T019 [P] [US1] Test and create `TaskFilters` for the status, overdue, people, day, search and sort parameters of contracts/api.md, undated last and id as tie break, in app/Helpers/TaskFilters.php and tests/Unit/Helpers/TaskFiltersTest.php
-- [ ] T020 [US1] Create `TaskResource` (contracts/api.md Task) in app/Http/Resources/TaskResource.php
-- [ ] T021 [US1] Test and create `TaskController`, `TaskCompletionController`, `TaskCancellationController` and `TaskReopeningController`, with their routes, in app/Http/Controllers/Api/Tasks/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
-- [ ] T022 [US1] Create and register the list, get, create, update, delete, complete, cancel and reopen tools of contracts/api.md in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
-- [ ] T023 [P] [US1] Test and count the vault's pending tasks in `withCardValues()`, in app/Models/Vault.php, app/ViewModels/Vaults/VaultsViewModel.php (replacing the constant zero), app/Http/Resources/VaultResource.php and their tests
+- [X] T013 [P] [US1] Test `CreateTask`: data-model.md `tasks.title`, `tasks.description` (at most `KnowledgeNote::MAX_BODY_LENGTH`) and `tasks.due_date`, a past day accepted, author assigned by default, nobody with an empty list, nothing written when one assignee is refused, in tests/Unit/Actions/CreateTaskTest.php
+- [X] T014 [US1] Create `CreateTask`, leaving links to T026, in app/Actions/CreateTask.php
+- [X] T015 [P] [US1] Test every cell of data-model.md Status against `tasks.status`, `tasks.completed_at`, `tasks.completed_by_user_id`, `tasks.cancelled_at` and `tasks.cancelled_by_user_id`, and that no life event is created, in tests/Unit/Actions/CompleteTaskTest.php, CancelTaskTest.php and ReopenTaskTest.php
+- [X] T016 [US1] Create `CompleteTask`, `CancelTask` and `ReopenTask`, each an update conditioned on the current status, in app/Actions/
+- [X] T017 [P] [US1] Test and create `UpdateTask` (title, description and due day only) and `DestroyTask` (permanent, linked records and related tasks kept) in app/Actions/ and tests/Unit/Actions/
+- [X] T018 [P] [US1] Test overdue on both sides of midnight in the reader's time zone, and the person hidden once without access, in tests/Unit/Models/TaskTest.php, and add both in app/Models/Task.php
+- [X] T019 [P] [US1] Test and create `TaskFilters` for the status, overdue, people, day, search and sort parameters of contracts/api.md, undated last and id as tie break, in app/Helpers/TaskFilters.php and tests/Unit/Helpers/TaskFiltersTest.php
+- [X] T020 [US1] Create `TaskResource` (contracts/api.md Task) in app/Http/Resources/TaskResource.php
+- [X] T021 [US1] Test and create `TaskController`, `TaskCompletionController`, `TaskCancellationController` and `TaskReopeningController`, with their routes, in app/Http/Controllers/Api/Tasks/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
+- [X] T022 [US1] Create and register the list, get, create, update, delete, complete, cancel and reopen tools of contracts/api.md in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
+- [X] T023 [P] [US1] Test and count the vault's pending tasks in `withCardValues()`, in app/Models/Vault.php, app/ViewModels/Vaults/VaultsViewModel.php (replacing the constant zero), app/Http/Resources/VaultResource.php and their tests
 
 ## Phase 4: User Story 2, attach a task to what it concerns (P1)
 
 **Independent Test**: `php artisan test --filter='LinkTask|UnlinkTask|TaskLink|MergeContacts|UndoContactMerge|PurgeOrphanedTaskLinks'` passes; one task linked to a record of each kind is found from each.
 
-- [ ] T024 [P] [US2] Test `LinkTaskToRecord` and `UnlinkTaskFromRecord`: each kind accepted, another vault, a trashed record, an unknown kind and a duplicate refused, groups refused when off, data-model.md `task_links.linkable_type` holding the morph class, in tests/Unit/Actions/LinkTaskToRecordTest.php and UnlinkTaskFromRecordTest.php
-- [ ] T025 [US2] Create both actions in app/Actions/LinkTaskToRecord.php and app/Actions/UnlinkTaskFromRecord.php
-- [ ] T026 [US2] Accept links at creation, all or nothing, in app/Actions/CreateTask.php and tests/Unit/Actions/CreateTaskTest.php
-- [ ] T027 [US2] Show only links whose record is present and available, loading every kind without one query per task, in app/Models/Task.php, app/Http/Resources/TaskLinkResource.php and TaskResource.php; test a trashed then restored contact in tests/Unit/Models/TaskTest.php
-- [ ] T028 [P] [US2] Add `link_type`, `link_id`, `contact` and `note` in app/Helpers/TaskFilters.php and tests/Unit/Helpers/TaskFiltersTest.php
-- [ ] T029 [US2] Test and create `TaskLinkController` and `TaskLinkKindController`, with their routes, in app/Http/Controllers/Api/Tasks/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
-- [ ] T030 [US2] Create and register `link-task` and `unlink-task` in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
-- [ ] T031 [P] [US2] Test and move links with a merge, dropping duplicates, and put them back when undone, through two new ledger kinds, in app/Actions/MergeContacts.php, app/Actions/UndoContactMerge.php and their tests
-- [ ] T032 [P] [US2] Test and create the daily `PurgeOrphanedTaskLinks` (a trashed record keeps its link; a possession deleted with its type and a note deleted with its folder lose theirs) in app/Jobs/PurgeOrphanedTaskLinks.php, routes/console.php and tests/Unit/Jobs/PurgeOrphanedTaskLinksTest.php
+- [X] T024 [P] [US2] Test `LinkTaskToRecord` and `UnlinkTaskFromRecord`: each kind accepted, another vault, a trashed record, an unknown kind and a duplicate refused, groups refused when off, data-model.md `task_links.linkable_type` holding the morph class, in tests/Unit/Actions/LinkTaskToRecordTest.php and UnlinkTaskFromRecordTest.php
+- [X] T025 [US2] Create both actions in app/Actions/LinkTaskToRecord.php and app/Actions/UnlinkTaskFromRecord.php
+- [X] T026 [US2] Accept links at creation, all or nothing, in app/Actions/CreateTask.php and tests/Unit/Actions/CreateTaskTest.php
+- [X] T027 [US2] Show only links whose record is present and available, loading every kind without one query per task, in app/Models/Task.php, app/Http/Resources/TaskLinkResource.php and TaskResource.php; test a trashed then restored contact in tests/Unit/Models/TaskTest.php
+- [X] T028 [P] [US2] Add `link_type`, `link_id`, `contact` and `note` in app/Helpers/TaskFilters.php and tests/Unit/Helpers/TaskFiltersTest.php
+- [X] T029 [US2] Test and create `TaskLinkController` and `TaskLinkKindController`, with their routes, in app/Http/Controllers/Api/Tasks/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
+- [X] T030 [US2] Create and register `link-task` and `unlink-task` in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
+- [X] T031 [P] [US2] Test and move links with a merge, dropping duplicates, and put them back when undone, through two new ledger kinds, in app/Actions/MergeContacts.php, app/Actions/UndoContactMerge.php and their tests
+- [X] T032 [P] [US2] Test and create the daily `PurgeOrphanedTaskLinks` (a trashed record keeps its link; a possession deleted with its type and a note deleted with its folder lose theirs) in app/Jobs/PurgeOrphanedTaskLinks.php, routes/console.php and tests/Unit/Jobs/PurgeOrphanedTaskLinksTest.php
 
 ## Phase 5: User Story 5, say what comes first (P2)
 
 **Independent Test**: `php artisan test --filter='TaskRelationship'` passes; a chain of three tasks completed in order reads blocked as the spec says at each step.
 
-- [ ] T033 [P] [US5] Test `CreateTaskRelationship` and `DestroyTaskRelationship`: `blocked_by` stored as `blocks`, data-model.md `task_relationships.type` and the order of `task_relationships.task_id`, repetition harmless, itself and another vault refused, direct and indirect loops refused with nothing left behind, `relates_to` never a loop, in tests/Unit/Actions/CreateTaskRelationshipTest.php and DestroyTaskRelationshipTest.php
-- [ ] T034 [US5] Create both actions, locking the vault, inserting, then walking (research R4), in app/Actions/CreateTaskRelationship.php and app/Actions/DestroyTaskRelationship.php
-- [ ] T035 [US5] Test and read blocked from the direct prerequisites in the list query, add `blocked` and `related_to`, in app/Models/Task.php, app/Helpers/TaskFilters.php and their tests
-- [ ] T036 [US5] Test and create `TaskRelationshipController` and `TaskRelationshipResource` (type seen from the task asked), with their routes, in app/Http/Controllers/Api/Tasks/, app/Http/Resources/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
-- [ ] T037 [US5] Create and register the three relationship tools in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
+- [X] T033 [P] [US5] Test `CreateTaskRelationship` and `DestroyTaskRelationship`: `blocked_by` stored as `blocks`, data-model.md `task_relationships.type` and the order of `task_relationships.task_id`, repetition harmless, itself and another vault refused, direct and indirect loops refused with nothing left behind, `relates_to` never a loop, in tests/Unit/Actions/CreateTaskRelationshipTest.php and DestroyTaskRelationshipTest.php
+- [X] T034 [US5] Create both actions, locking the vault, inserting, then walking (research R4), in app/Actions/CreateTaskRelationship.php and app/Actions/DestroyTaskRelationship.php
+- [X] T035 [US5] Test and read blocked from the direct prerequisites in the list query, add `blocked` and `related_to`, in app/Models/Task.php, app/Helpers/TaskFilters.php and their tests
+- [X] T036 [US5] Test and create `TaskRelationshipController` and `TaskRelationshipResource` (type seen from the task asked), with their routes, in app/Http/Controllers/Api/Tasks/, app/Http/Resources/, routes/api.php and tests/Feature/Controllers/Api/Tasks/
+- [X] T037 [US5] Create and register the three relationship tools in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
 - [ ] T038 [US5] Check research R4 with two real connections closing one loop 100 times on MySQL and PostgreSQL, from a throwaway script outside the repository; report the result in the pull request
 
 ## Phase 6: User Story 7, ready for shared vaults (P3)
 
 **Independent Test**: `php artisan test --filter='AssignTask|UnassignTask|SetTaskAssignees|RemovePersonFromVaultTasks|TaskAssignee'` passes, two eligible people being simulated by a test double of `VaultPeople`.
 
-- [ ] T039 [P] [US7] Test `AssignTask`, `UnassignTask` and `SetTaskAssignees`: any status, repetition harmless, data-model.md `task_assignments.assigned_by_user_id` kept, all refused when one is, in tests/Unit/Actions/
-- [ ] T040 [US7] Create the three actions in app/Actions/
-- [ ] T041 [US7] Test and create `TaskAssigneeController` with its four routes, in app/Http/Controllers/Api/Tasks/TaskAssigneeController.php, routes/api.php and tests/Feature/Controllers/Api/Tasks/TaskAssigneeControllerTest.php
-- [ ] T042 [US7] Create and register `assign-task`, `unassign-task` and `set-task-assignees` in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
-- [ ] T043 [US7] Test and create `RemovePersonFromVaultTasks`: closed tasks included, tasks, history and other vaults untouched, nobody reassigned, in app/Actions/RemovePersonFromVaultTasks.php and tests/Unit/Actions/RemovePersonFromVaultTasksTest.php
-- [ ] T044 [P] [US7] Test that deleting a person keeps a surviving task and empties the history columns of data-model.md `tasks.created_by_user_id`, `task_links.created_by_user_id` and `task_relationships.created_by_user_id`, in tests/Unit/Models/TaskTest.php
+- [X] T039 [P] [US7] Test `AssignTask`, `UnassignTask` and `SetTaskAssignees`: any status, repetition harmless, data-model.md `task_assignments.assigned_by_user_id` kept, all refused when one is, in tests/Unit/Actions/
+- [X] T040 [US7] Create the three actions in app/Actions/
+- [X] T041 [US7] Test and create `TaskAssigneeController` with its four routes, in app/Http/Controllers/Api/Tasks/TaskAssigneeController.php, routes/api.php and tests/Feature/Controllers/Api/Tasks/TaskAssigneeControllerTest.php
+- [X] T042 [US7] Create and register `assign-task`, `unassign-task` and `set-task-assignees` in app/Mcp/Tools/, app/Mcp/Servers/MonicaServer.php and tests/Feature/Mcp/McpCatalogueTest.php
+- [X] T043 [US7] Test and create `RemovePersonFromVaultTasks`: closed tasks included, tasks, history and other vaults untouched, nobody reassigned, in app/Actions/RemovePersonFromVaultTasks.php and tests/Unit/Actions/RemovePersonFromVaultTasksTest.php
+- [X] T044 [P] [US7] Test that deleting a person keeps a surviving task and empties the history columns of data-model.md `tasks.created_by_user_id`, `task_links.created_by_user_id` and `task_relationships.created_by_user_id`, in tests/Unit/Models/TaskTest.php
 
 ## Phase 7: User Story 6, take tasks along (P2)
 

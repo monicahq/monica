@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -50,6 +50,7 @@ $vault = [
             ],
         ],
         'upcoming_reminder_count' => 2,
+        'open_task_count' => 3,
         'shows_people' => true,
         'shows_things' => true,
         'shows_knowledge' => false,
@@ -82,6 +83,7 @@ $otherVault = [
             ],
         ],
         'upcoming_reminder_count' => 0,
+        'open_task_count' => 0,
         'shows_people' => true,
         'shows_things' => true,
         'shows_knowledge' => true,
@@ -139,6 +141,7 @@ $vaultAttributes = [
     ['name' => 'faces[].name', 'type' => 'string', 'description' => 'The name the contact is shown under, in the order the contact is set to read in.'],
     ['name' => 'faces[].avatar_url', 'type' => 'string', 'description' => 'Where the small picture of the contact is served to your key, or null when the contact has no picture and is drawn as initials. See Get the picture of a contact.'],
     ['name' => 'upcoming_reminder_count', 'type' => 'integer', 'description' => 'How many reminders of the vault still wait on an answer up to the last day of the current month, the overdue ones included. The month is the one your own timezone is in. A reminder switched off, or a date already answered, is not counted.'],
+    ['name' => 'open_task_count', 'type' => 'integer', 'description' => 'How many tasks of the vault are pending, overdue or not. Completed and cancelled ones are not counted.'],
     ['name' => 'shows_people', 'type' => 'boolean', 'description' => 'Whether the screens of the vault show People: its contacts, entities and groups, in the sidebar and in search. True for every new vault. It changes only what the application draws: every endpoint here answers the same either way.'],
     ['name' => 'shows_things', 'type' => 'boolean', 'description' => 'Whether the sidebar of the vault shows Things, its possessions. True for every new vault. It changes only what the application draws.'],
     ['name' => 'shows_knowledge', 'type' => 'boolean', 'description' => 'Whether the sidebar of the vault shows Knowledge, its notes and lists. True for every new vault. It changes only what the application draws.'],

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -18,6 +18,7 @@ use App\Helpers\IntegrationPayload;
 use App\Helpers\Measurement;
 use App\Mcp\Tools\ResolveContact;
 use App\Models\IntegrationCall;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use Generator;
@@ -239,6 +240,11 @@ class RecordedCallTool implements Errable, Method
 
     private function label(Model $record): ?string
     {
+        // A task says what somebody intends to do, which an audit trail has no business keeping.
+        if ($record instanceof Task) {
+            return null;
+        }
+
         foreach (['name', 'label', 'title', 'subject'] as $attribute) {
             $value = $record->getAttribute($attribute);
 

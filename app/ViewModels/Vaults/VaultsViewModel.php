@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -65,7 +65,7 @@ class VaultsViewModel
                 'visitLine' => $this->visitLine($vault),
                 'faces' => $this->faces($vault),
                 'moreFaces' => $this->moreFaces($vault),
-                'openTaskCount' => $this->openTaskCount(),
+                'openTaskCount' => (int) $vault->open_task_count,
                 'dateCount' => $this->dateCount($vault),
                 'isDefault' => $vault->is_default,
                 'url' => route('vaults.show', $vault),
@@ -104,15 +104,6 @@ class VaultsViewModel
         }
 
         return trans_choice('[0,*]and :count more', $remaining);
-    }
-
-    /**
-     * Always none, because nothing in the application writes a task down yet. The cell stays on the
-     * card so the two counts read as a pair, and it tells the truth the day tasks arrive.
-     */
-    private function openTaskCount(): int
-    {
-        return 0;
     }
 
     /**

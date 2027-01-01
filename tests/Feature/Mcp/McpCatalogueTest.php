@@ -224,6 +224,12 @@ final class McpCatalogueTest extends TestCase
             'add-support-note' => [false, false, false],
             'change-support-request-status' => [false, true, false],
             'solve-support-request' => [false, true, false],
+            'list-tasks' => [true, false, false],
+            'create-task' => [false, false, false],
+            'complete-task' => [false, true, false],
+            'assign-task' => [false, false, false],
+            'set-task-assignees' => [false, true, false],
+            'unlink-task' => [false, true, false],
         ];
 
         foreach ($this->registeredTools() as $class) {

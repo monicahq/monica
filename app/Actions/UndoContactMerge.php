@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -27,6 +27,8 @@ use App\Models\PossessionLoan;
 use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
+use App\Models\Task;
+use App\Models\TaskLink;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -128,6 +130,8 @@ class UndoContactMerge
             'share_link_moved' => $this->giveTheShareLinkBack($entry),
             'membership_moved' => $this->giveTheMembershipBack($entry),
             'loan_moved' => $this->giveTheLoanBack($entry),
+            'task_link_moved' => TaskLink::query()->whereKey($entry['id'])->update(['linkable_id' => $this->absorbed->id]),
+            'task_link_dropped' => $this->linkTheTaskAgain($entry),
             'relationship_moved' => $this->giveTheRelationshipBack($entry),
             'relationship_dropped' => Relationship::query()->onlyTrashed()->whereKey($entry['id'])->first()?->restoreFromTheTrash(),
             'participation_moved' => LifeEventParticipant::query()->whereKey($entry['id'])->update(['participant_id' => $this->absorbed->id]),
@@ -275,6 +279,17 @@ class UndoContactMerge
         PossessionLoan::query()
             ->whereKey($entry['id'])
             ->update(['contact_id' => $this->absorbed->id]);
+    }
+
+    /** @param array<string, mixed> $entry */
+    private function linkTheTaskAgain(array $entry): void
+    {
+        Task::query()->find($entry['task_id'])?->links()->firstOrCreate([
+            'linkable_type' => $this->absorbed->getMorphClass(),
+            'linkable_id' => $this->absorbed->id,
+        ], [
+            'created_by_user_id' => User::query()->whereKey($entry['created_by_user_id'])->value('id'),
+        ]);
     }
 
     /** @param array<string, mixed> $entry */

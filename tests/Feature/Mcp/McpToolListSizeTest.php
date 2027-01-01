@@ -25,7 +25,7 @@ final class McpToolListSizeTest extends TestCase
 
     private const int FULL_LIST_CAP = 230_000;
 
-    private const int ORDINARY_LIST_CAP = 187_000;
+    private const int ORDINARY_LIST_CAP = 201_000;
 
     private const int TOOL_CAP = 4_000;
 

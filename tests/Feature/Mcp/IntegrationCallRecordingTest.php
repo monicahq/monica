@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -23,6 +23,7 @@ use App\Models\Field;
 use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\Log;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
@@ -252,6 +253,23 @@ final class IntegrationCallRecordingTest extends TestCase
         $this->assertSame(['vault' => $this->vault->uuid], json_decode((string) $call->parameters, true));
         $this->assertFalse($call->parameters_truncated);
         $this->assertNull($call->response);
+    }
+
+    #[Test]
+    public function it_keeps_the_ids_of_a_call_about_a_task_and_never_its_title(): void
+    {
+        $tasks = Task::factory()->count(2)->create(['vault_id' => $this->vault->id, 'title' => 'Hide the stapler in jelly']);
+        $arguments = ['vault' => $this->vault->uuid, 'task' => $tasks[0]->uuid, 'type' => 'blocks', 'related_task' => $tasks[1]->uuid];
+
+        $this->callTool('create-task-relationship', $arguments)->assertOk()->assertJsonPath('result.isError', false);
+
+        $call = IntegrationCall::query()->sole();
+
+        $this->assertSame($tasks[0]->id, $call->subject_id);
+        $this->assertNull($call->subject_label);
+        $this->assertSame($arguments['task'], json_decode((string) $call->parameters, true)['task']);
+        $this->assertSame($arguments['related_task'], json_decode((string) $call->parameters, true)['related_task']);
+        $this->assertStringNotContainsString('stapler', $call->toJson());
     }
 
     #[Test]

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -66,6 +66,7 @@ use App\Models\StructureVersionSection;
 use App\Models\SupportIssueLink;
 use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
+use App\Models\Task;
 use App\Models\Template;
 use App\Models\TemplateChange;
 use App\Models\Testimonial;
@@ -625,6 +626,17 @@ trait MirrorsAnApiCapability
         }
 
         return $this->found($item);
+    }
+
+    protected function task(Request $request, Vault $vault, string $address): Task
+    {
+        $task = Str::isUuid($address) ? Task::query()->where('vault_id', $vault->id)->readableBy($this->user($request))->where('uuid', $address)->first() : null;
+
+        if ($task === null) {
+            throw $this->doesNotExist(__('That task does not exist.'));
+        }
+
+        return $this->found($task);
     }
 
     protected function relationshipType(Request $request, string $address): RelationshipType

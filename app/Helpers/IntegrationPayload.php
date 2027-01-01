@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -35,6 +35,7 @@ class IntegrationPayload
         'relationship_category', 'relationship_category_id', 'entity', 'entity_type', 'entity_type_id',
         'reminder', 'occurrence', 'field', 'structure_version_id', 'transaction', 'transaction_id', 'stay',
         'valuation', 'loan', 'insurance_record', 'maintenance_record', 'log', 'email_sent', 'report', 'type_id',
+        'task', 'link', 'related_task',
     ];
 
     private const string IDENTIFIER_PATTERN = '/^(\d{1,20}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25})$/';
