@@ -77,6 +77,27 @@ final class RemoveSectionFromStructureVersionTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_section_another_request_removed_first(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $sectionVersion = SectionVersion::factory()->published()->used(3)->create(['account_id' => $user->account_id]);
+        $row = StructureVersionSection::factory()->create([
+            'account_id' => $user->account_id,
+            'section_version_id' => $sectionVersion->id,
+        ]);
+        new RemoveSectionFromStructureVersion(user: $user, row: StructureVersionSection::query()->findOrFail($row->id))->execute();
+
+        try {
+            new RemoveSectionFromStructureVersion(user: $user, row: $row)->execute();
+            $this->fail('A section was removed twice.');
+        } catch (ModelNotFoundException) {
+            $this->assertEquals(2, $sectionVersion->fresh()->usage_count);
+        }
+    }
+
+    #[Test]
     public function it_never_takes_the_count_below_zero(): void
     {
         Queue::fake();
