@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace Tests\Unit\Translation;
 
 use App\Helpers\AvailableLocales;
-use Illuminate\Translation\MessageSelector;
+use Illuminate\Support\Facades\Lang;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -25,13 +25,16 @@ final class CountedPhraseTest extends TestCase
         'de_DE' => 2,
         'el_GR' => 2,
         'en' => 2,
+        'es_419' => 2,
         'es_ES' => 2,
         'fi_FI' => 2,
         'fil_PH' => 2,
+        'fr_CA' => 2,
         'fr_FR' => 2,
         'ga_IE' => 3,
         'hi_IN' => 2,
         'hu_HU' => 2,
+        'id_ID' => 1,
         'is_IS' => 2,
         'it_IT' => 2,
         'ja_JP' => 1,
@@ -57,7 +60,7 @@ final class CountedPhraseTest extends TestCase
     #[Test]
     public function it_asks_each_shipped_language_for_the_number_of_wordings_that_language_needs(): void
     {
-        $selector = new MessageSelector;
+        $selector = Lang::getSelector();
 
         $needed = function (string $locale) use ($selector): int {
             $highest = 0;
@@ -105,6 +108,17 @@ final class CountedPhraseTest extends TestCase
                 }
             }
         }
+    }
+
+    #[Test]
+    public function it_says_the_plural_in_latin_american_spanish(): void
+    {
+        $this->app->setLocale('es_419');
+
+        $this->assertSame('0 personas', trans_choice(':count person|:count people', 0));
+        $this->assertSame('1 persona', trans_choice(':count person|:count people', 1));
+        $this->assertSame('2 personas', trans_choice(':count person|:count people', 2));
+        $this->assertSame('1000 personas', trans_choice(':count person|:count people', 1000));
     }
 
     #[Test]
