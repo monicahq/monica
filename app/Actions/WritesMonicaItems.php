@@ -393,7 +393,7 @@ trait WritesMonicaItems
 
     private function writeTheValuesAndAvatarOf(Contact $contact): void
     {
-        $this->writeTheValues($contact, (array) $this->payload('values', []));
+        $this->updatingTheContactOnce($contact, fn () => $this->writeTheValues($contact, (array) $this->payload('values', [])));
         $this->putTheAvatar($contact, $this->fileOf($this->payload('avatar_file')));
 
         if ($this->valuesNotWritten > 0) {

@@ -162,10 +162,12 @@ trait WritesMonicaFourItems
     {
         $fields = $this->fieldsOf($contact);
 
-        $this->writeThePersonalDetails($contact, $fields, $properties);
-        $this->writeTheWaysToReachThem($contact, $fields);
-        $this->writeTheNotes($contact, $fields, $properties);
-        $this->writeTheFiles($contact, $fields, $properties);
+        $this->updatingTheContactOnce($contact, function () use ($contact, $fields, $properties): void {
+            $this->writeThePersonalDetails($contact, $fields, $properties);
+            $this->writeTheWaysToReachThem($contact, $fields);
+            $this->writeTheNotes($contact, $fields, $properties);
+            $this->writeTheFiles($contact, $fields, $properties);
+        });
 
         if ($this->valuesNotWritten > 0) {
             $this->reason = AccountImportReasonEnum::PartlyWritten;
