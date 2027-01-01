@@ -14,6 +14,7 @@ use App\Models\KnowledgeList;
 use App\Models\KnowledgeListColumn;
 use App\Models\KnowledgeListItem;
 use App\Models\LifeEventCategory;
+use App\Models\Possession;
 use App\Models\SmartList;
 use App\Models\User;
 use App\Models\Vault;
@@ -69,8 +70,20 @@ final class DialogOpenedFromMenuTest extends TestCase
         $this->assertDialogsReturnToTheirMenu(route('settings.lifeEventTypes.category', $category), ['Switch off', 'Delete this category']);
     }
 
+    #[Test]
+    public function it_focuses_the_menu_button_before_the_dialog_deleting_a_possession_opens(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $possession = Possession::factory()->create(['vault_id' => $vault->id]);
+
+        $this->actingAs($user);
+
+        $this->assertDialogsReturnToTheirMenu(route('possessions.show', [$vault, $possession]), ['Delete this possession'], 'trigger');
+    }
+
     /** @param array<int, string> $expected */
-    private function assertDialogsReturnToTheirMenu(string $url, array $expected): void
+    private function assertDialogsReturnToTheirMenu(string $url, array $expected, string $menuButton = 'menuTrigger'): void
     {
         $html = $this->get($url)->assertOk()->getContent();
         $openers = [];
@@ -85,7 +98,7 @@ final class DialogOpenedFromMenuTest extends TestCase
 
         foreach ($expected as $label) {
             $this->assertArrayHasKey($label, $openers);
-            $this->assertStringContainsString('$refs.menuTrigger.focus(); open = true', $openers[$label]);
+            $this->assertStringContainsString("\$refs.{$menuButton}.focus(); open = true", $openers[$label]);
         }
     }
 }
