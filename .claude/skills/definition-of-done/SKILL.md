@@ -51,11 +51,12 @@ Nothing reported. Fix the code, never the baseline unless the user asks.
 ## 6. Pint and licences
 
 ```bash
+composer licence:year
 vendor/bin/pint --dirty --format agent
 uvx reuse lint
 ```
 
-If Pint changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
+`composer licence:year` gives every uncommitted file the year written in `pint.json`; stage the files it names again. If Pint changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
 
 ## 7. Changelog
 

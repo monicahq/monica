@@ -13,6 +13,7 @@
 /.github export-ignore
 /.specify export-ignore
 /.vscode export-ignore
+/scripts export-ignore
 /tests export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
