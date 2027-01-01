@@ -1,15 +1,15 @@
 <!--
 Sync Impact Report
-Version change: 2.20.0 -> 2.21.0
-Rationale: a possession now holds up to ten photos, one of them main (specs/201-possession-photos).
-Photos are files attached to the possession, not a new fixed concept, but the Possession sentence of
-principle VII lists what a possession holds: materially expanded guidance, so MINOR.
+Version change: 2.21.0 -> 2.22.0
+Rationale: docs/STRATEGY.md now defines why Monica exists, and its data ownership pillar had no rule
+here. A new principle and a new order of authority between the documents: MINOR.
 
-Modified: VII. A Stable Core, Unlimited Personalisation (the Possession sentence).
-Added: none.
+Modified: Governance (the strategy comes before spec/ and this file).
+Added: XII. Personal Data Is Portable.
 Removed: none.
 
-Follow-up owed by the pull request that adopts this: spec/models/062 describes the photos.
+Follow-up owed: the account export leaves out possessions, knowledge and the account's locations, and
+specs/104-knowledge FR-012 keeps knowledge outside exports. Principle XII requires all three.
 -->
 # Monica Constitution
 
@@ -238,6 +238,20 @@ A cap MAY be exceeded, and the pull request MUST then say which one and why.
 Rationale: a specification nobody finishes reading governs nothing, and the duplicated passages are
 the ones that go stale first, so length costs accuracy as well as attention.
 
+### XII. Personal Data Is Portable
+
+Everything a person documents in Monica MUST be in the account export, in a documented and versioned
+format, and importing that file into another instance MUST restore it. A change that adds a kind of
+content MUST add it to the export and to the import in the same pull request. An export MUST NOT
+depend on a payment, and an account above a cap keeps the right to it.
+
+The export leaves out what is not documentation of a life: credentials, keys, connected services,
+share links, notification channels, billing, the changelog and record snapshots. Leaving out anything
+else is an amendment.
+
+Rationale: people stay because they love Monica, not because leaving is difficult. An export that
+misses one kind of content fails without warning, on the day somebody needs it.
+
 ## Product Invariants
 
 These are facts about the shape of the product. A change MUST NOT bend them, and reversing one is
@@ -392,12 +406,17 @@ an amendment.
 
 ## Governance
 
-This constitution supersedes other conventions and habits. Where it conflicts with a comment, a
-past pull request or an older document, this file wins. Where it conflicts with what the codebase
-demonstrably does, that is a defect in one of the two, and the pull request that discovers it MUST
-say which and fix it rather than leave both standing.
+`docs/STRATEGY.md` defines why Monica exists and what belongs in it, `spec/` defines what the product
+does, and this file defines how it is built. Where `spec/` or this file conflicts with the strategy,
+the strategy wins, and the pull request that discovers the conflict MUST correct the other document.
+The strategy itself changes only by a deliberate decision of the maintainers.
 
-`spec/` is the product's source of truth for what Monica is and what it does: `spec/spec.md` for the
+This constitution supersedes every other convention and habit. Where it conflicts with a comment, a
+past pull request or an older document other than the strategy, this file wins. Where it conflicts
+with what the codebase demonstrably does, that is a defect in one of the two, and the pull request
+that discovers it MUST say which and fix it rather than leave both standing.
+
+Within the strategy, `spec/` is the source of truth for what the product does: `spec/spec.md` for the
 product itself, and the numbered files in `spec/models/` for each object's rules. This file governs
 how the product is built and which of the spec's rules are non-negotiable. Where the two touch the
 same subject, the spec decides what the product does and this file decides how it is built, and
@@ -419,8 +438,8 @@ invalidates existing practice, MINOR for a new principle or materially expanded 
 clarifications and wording that change no obligation.
 
 Compliance is reviewed at pull request time. A reviewer MUST be able to point at the action, the
-test and the translations for the change under review, and to say which of the eleven principles the
+test and the translations for the change under review, and to say which of the twelve principles the
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 2.21.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2026-12-17
+**Version**: 2.22.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01

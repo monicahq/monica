@@ -1,6 +1,6 @@
 ---
 name: definition-of-done
-description: The checklist a change passes before every commit and pull request (tests, translations, PHPStan, Pint, licences, changelog, API, MCP, docs). Use also when asked whether a change is finished.
+description: The checklist a change passes before every commit and pull request (tests, translations, PHPStan, Pint, licences, changelog, API, MCP, account export, docs). Use also when asked whether a change is finished.
 ---
 
 # Definition of done
@@ -73,7 +73,11 @@ When step 8 added or changed an endpoint or field: `/docs/api` describes it and 
 
 When step 8 added an endpoint: its tool under `app/Mcp/Tools`, per `.claude/rules/mcp.md`. When it changed one: the tool's schema and description still match.
 
-## 11. Product docs and help bubble
+## 11. Account export and import
+
+Constitution principle XII: a new kind of content, or a new field on one, is written by `app/Actions/WriteAccountExport.php`, read back by `app/Actions/ReadMonicaFile.php` and `app/Actions/WritesMonicaItems.php`, and proven by a round trip in `tests/Unit/Actions/AccountTransferRoundTripTest.php`. Skip when what an account holds did not change, or when the principle leaves it out of the export.
+
+## 12. Product docs and help bubble
 
 A new or changed screen, form, setting or concept: the guide says so (`writer` skill) and the screen has its help bubble (`help-bubbles` skill).
 

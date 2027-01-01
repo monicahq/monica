@@ -4,6 +4,10 @@
 - Write plain prose, with no ornamental phrasing and few or no emojis.
 - Add quiet flags to noisy commands.
 
+## Product strategy
+
+`docs/STRATEGY.md` defines why Monica exists and what belongs in it. Read it before you propose or specify a feature, or write marketing content or documentation, and say so when a request conflicts with it. Change it only when I ask.
+
 ## When to keep going and when to stop
 
 - When a step does not need my input, keep going. Put status notes in the same message as your next action.
