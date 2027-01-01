@@ -1,6 +1,6 @@
 {{-- What the mark beside it means, said in full while the pointer rests on it. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -47,7 +47,7 @@
     x-show="shown"
     x-cloak
     x-transition.opacity
-    x-anchor.fixed.top.offset.6="$refs.trigger"
+    x-anchor.fixed.top.offset.6="shown && $refs.trigger"
     @if ($focusable || $describesControl) id="{{ $bubbleId }}" role="tooltip" @else aria-hidden="true" @endif
     class="z-70 w-max max-w-3xs rounded-md bg-primary px-2.5 py-1.5 text-xs text-balance text-on-primary shadow-pop"
   >{{ $text }}</span>

@@ -2,7 +2,7 @@
 id: 01MB20Z2S114CMASXBN53ETDYW
 title: Tooltips can now be read in full
 type: fix
-published_at: 2026-12-29T23:08:02Z
+published_at: 2027-01-01T16:30:09Z
 link: /settings/account/locations
 screenshot_1: The tooltip of the add button of a location, shown in full above the panel
 ---

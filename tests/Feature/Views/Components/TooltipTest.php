@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -71,7 +71,7 @@ final class TooltipTest extends TestCase
     {
         $this->render()
             ->assertSee('x-ref="trigger"', escape: false)
-            ->assertSee('x-anchor.fixed.top.offset.6="$refs.trigger"', escape: false);
+            ->assertSee('x-anchor.fixed.top.offset.6="shown && $refs.trigger"', escape: false);
     }
 
     private function render(): TestView
