@@ -99,7 +99,7 @@
     ":count hour|:count hours": ":count ura|:count uri|:count ure|:count ur",
     ":count in another currency left out|:count in other currencies left out": ":count v drugi valuti izpuščen|:count v drugih valutah izpuščena|:count v drugih valutah izpuščeni|:count v drugih valutah izpuščenih",
     ":count installation|:count installations": ":count namestitev|:count namestitvi|:count namestitve|:count namestitev",
-    ":count issue|:count issues": ":count številka|:count številki|:count številke|:count številk",
+    ":count issue|:count issues": ":count zadeva|:count zadevi|:count zadeve|:count zadev",
     ":count item came over.|:count items came over.": ":count element je bil prenesen.|:count elementa sta bila prenesena.|:count elementi so bili preneseni.|:count elementov je bilo prenesenih.",
     ":count item did not come over, and the report says why.|:count items did not come over, and the report says why.": ":count element ni bil prenesen in poročilo pove, zakaj.|:count elementa nista bila prenesena in poročilo pove, zakaj.|:count elementi niso bili preneseni in poročilo pove, zakaj.|:count elementov ni bilo prenesenih in poročilo pove, zakaj.",
     ":count item in the trash|:count items in the trash": ":count element v košu|:count elementa v košu|:count elementi v košu|:count elementov v košu",
