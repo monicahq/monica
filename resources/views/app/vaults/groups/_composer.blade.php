@@ -73,6 +73,7 @@
                     name="participants[]"
                     :value="$participant['id']"
                     :checked="$participant['isTicked']"
+                    :autofocus="$loop->first && $errors->has('participants')"
                     :aria-invalid="$errors->has('participants') ? 'true' : null"
                     :aria-describedby="$errors->has('participants') ? 'group-activity-participants-error' : null"
                   >{{ $participant['name'] }}@unless ($participant['isCurrent']) <span class="text-muted">· {{ __('Left') }}</span>@endunless</x-checkbox>
