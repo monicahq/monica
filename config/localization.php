@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -153,12 +153,36 @@ return [
             'number_format' => 'comma_dot',
             'flag' => 'radial-gradient(circle at 13% 50%, #fcd116 0 9%, transparent 9%), linear-gradient(to bottom right, #fff 0 40%, transparent 40%) 0 0 / 100% 50% no-repeat, linear-gradient(to top right, #fff 0 40%, transparent 40%) 0 100% / 100% 50% no-repeat, linear-gradient(to bottom, #0038a8 0 50%, #ce1126 50%)',
         ],
+        'fr_CA' => [
+            'label' => 'Français',
+            'region' => 'Canada',
+            'currency' => 'cad',
+            'date_format' => 'Y-m-d',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to right, #d80621 0 25%, transparent 25% 75%, #d80621 75%), radial-gradient(circle at 50% 50%, #d80621 0 17%, transparent 17%), #fff',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'space_before' => [
+                    ':' => "\u{00A0}",
+                ],
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                    'inner_space' => "\u{00A0}",
+                ],
+                'forbidden_words' => ['tu', 'toi', 'tes'],
+            ],
+            'name_filing' => [
+                'skipped_particles' => ['de', "d'", "d\u{2019}"],
+            ],
+        ],
         'fr_FR' => [
             'label' => 'Français',
             'region' => 'France',
             'currency' => 'eur',
             'date_format' => 'd/m/Y',
             'number_format' => 'space_comma',
+            'answers_bare_language' => true,
             'flag' => 'linear-gradient(to right, #002395 0 33%, #fff 33% 66%, #ed2939 66%)',
             'typography' => [
                 'apostrophe' => "\u{2019}",
