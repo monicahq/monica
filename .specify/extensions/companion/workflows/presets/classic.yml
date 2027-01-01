@@ -1,15 +1,48 @@
 # A shipped starting point. Pick it from the pipeline panel — "New workflow…",
 # then "Start from". Nothing here is final: everything it sets can be changed
 # afterwards, one node or one section at a time.
+#
+# `file:` with no sections hands each step the project's own Spec Kit template.
+# No size check, size budget or plan block: every change runs every step, and
+# nothing adds to the documents.
 preset: Classic spec-kit
-summary: Stock spec-kit's document shapes — prioritized P1/P2/P3 user stories, and the full Technical Context block in the plan.
+summary: Every change, small ones too, gets a spec, a plan and a task list with exactly the sections of Spec Kit's own templates. Companion only adds things around them, such as the run record and the checks on the code.
+size: larger
 
 commands:
   specify:
     template:
-      sections:
-        "User Scenarios & Testing": stories-classic
+      file: spec-template.md
+    nodes: [resolve-dir, draft-spec-classic, quality-checklist-classic, finalize-classic, handoff-classic]
+    phases:
+      - name: gather
+        nodes: [resolve-dir]
+      - name: author
+        nodes: [draft-spec-classic, quality-checklist-classic]
+      - name: wrap-up
+        nodes: [finalize-classic, handoff-classic]
+
   plan:
+    opening: "Produce an implementation plan in `plan.md` with every section of Spec Kit's plan template, then its research and design files."
     template:
-      sections:
-        "Technical Context": technical-context-classic
+      file: plan-template.md
+    nodes: [gather-context, plan-doc-classic, constitution-check-classic, side-files-classic, handoff]
+    phases:
+      - name: gather
+        nodes: [gather-context]
+      - name: author
+        nodes: [plan-doc-classic]
+      - name: check
+        nodes: [constitution-check-classic]
+      - name: wrap-up
+        nodes: [side-files-classic, handoff]
+
+  tasks:
+    template:
+      file: tasks-template.md
+    nodes: [tasks-doc-classic, handoff]
+    phases:
+      - name: author
+        nodes: [tasks-doc-classic]
+      - name: wrap-up
+        nodes: [handoff]

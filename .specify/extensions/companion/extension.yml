@@ -3,20 +3,23 @@ schema_version: "1.0"
 extension:
   id: companion
   name: "SpecKit Companion"
-  version: "0.31.0"
+  version: "0.45.0"
   description: "Records your spec-kit runs live: status, resume, and a health check for what actually happened."
   author: alfredoperez
   repository: https://github.com/alfredoperez/speckit-companion
   homepage: https://github.com/alfredoperez/speckit-companion/tree/main/apps/speckit-extension
   license: MIT
+  category: process
+  effect: read-write
 
 requires:
   # The floor is the highest minimum among the CLI features this extension uses:
-  #   workflow engine (run/resume, command/gate/switch steps): 0.9.5
+  #   workflow engine (run/resume, command and gate steps): 0.9.5
   #   `specify init --extension`: 0.15.2
   #   template stack and resolver: 0.16.2
   #   `capture`: 1.2.1
   #   top-level `defaults`: 1.2.5
+  # The workflow file asks for more by itself: 1.3.0, for `env:` on its shell steps.
   # `.dev0` keeps a dev build of that line installable; dev builds sort below the final.
   speckit_version: ">=1.2.5.dev0"
   tools:
@@ -28,6 +31,9 @@ provides:
     - name: speckit.companion.before-step
       file: commands/speckit.companion.before-step.md
       description: "Capture a spec-kit step's start into .spec-context.json for the Companion GUI"
+    - name: speckit.companion.after-step
+      file: commands/speckit.companion.after-step.md
+      description: "Record the finish of clarify, analyze or checklist in .spec-context.json for the Companion GUI"
     - name: speckit.companion.after-specify
       file: commands/speckit.companion.after-specify.md
       description: "Capture the current spec-kit step into .spec-context.json for the Companion GUI"
@@ -75,7 +81,7 @@ provides:
       description: "Companion tasks — user-story phased task list"
     - name: speckit.companion.implement
       file: commands/speckit.companion.implement.md
-      description: "Companion implement — execute tasks.md in dependency order, then converge"
+      description: "Companion implement — execute tasks.md in dependency order, then converge when the check found something"
     - name: speckit.companion.classify
       file: commands/speckit.companion.classify.md
       description: "Classify the change size (simple | normal | oversized) so the Companion workflow can right-size the pipeline"
@@ -136,6 +142,30 @@ hooks:
     command: speckit.companion.after-converge
     optional: false
     description: "Record the converge finish"
+  before_clarify:
+    command: speckit.companion.before-step
+    optional: false
+    description: "Record the clarify start"
+  after_clarify:
+    command: speckit.companion.after-step
+    optional: false
+    description: "Record the clarify finish"
+  before_analyze:
+    command: speckit.companion.before-step
+    optional: false
+    description: "Record the analyze start"
+  after_analyze:
+    command: speckit.companion.after-step
+    optional: false
+    description: "Record the analyze finish"
+  before_checklist:
+    command: speckit.companion.before-step
+    optional: false
+    description: "Record the checklist start"
+  after_checklist:
+    command: speckit.companion.after-step
+    optional: false
+    description: "Record the checklist finish"
   before_bug_assess:
     command: speckit.companion.before-bug
     optional: false
@@ -169,8 +199,6 @@ events:
     command: speckit.companion.on-stop
     timeout: 10
 
-# Catalog `category` (process) and `effect` (read-write) live only in the
-# community catalog entry — there is no field for them here.
 tags:
   - "vscode"
   - "progress"

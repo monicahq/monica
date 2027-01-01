@@ -80,7 +80,7 @@ class RestoreRelationship
                 ignoring: $this->relationship->id,
             );
         } catch (RelationshipIsAlreadyRecorded|RelationshipWouldLoopParentage $e) {
-            throw new CannotRestoreFromTheTrash($e->getMessage());
+            throw new CannotRestoreFromTheTrash($e->getMessage(), previous: $e);
         }
     }
 

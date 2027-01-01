@@ -37,8 +37,8 @@ HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 def _diff(root: Path) -> str:
     """The unified diff of every working change against HEAD, new files included, staging untouched."""
     def git(*args, env=None):
-        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
-                              check=True, timeout=20, env=env).stdout
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True,
+                              encoding="utf-8", errors="replace", check=True, timeout=20, env=env).stdout
 
     index = Path(git("rev-parse", "--git-path", "index").strip())
     index = index if index.is_absolute() else root / index

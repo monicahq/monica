@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 
 return [
-    'date' => '2026-12-29',
+    'date' => '2027-01-01',
     'entries' => [
         [
             'id' => 'life-event-end-date-on-writes',

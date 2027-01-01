@@ -3,7 +3,7 @@ id: 01MB0Y5JX4MQP9QBN206VTAN9G
 title: Life events can now last several days
 type: feature
 area: Contacts
-published_at: 2026-12-29T12:59:56Z
+published_at: 2027-01-01T10:16:49Z
 link: /vaults
 screenshot_1: The panel that records a trip from 19 to 22 December, with the end date and the four calendar days it covers
 ---

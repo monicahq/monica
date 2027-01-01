@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Actions\ChangeContactTemplate;
+use App\Actions\SetFieldValues;
 use App\Enums\DateFormatEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultFieldEnum;
@@ -595,6 +596,7 @@ class ContactViewModel
     private function blockFor(StructureVersionSection $row): array
     {
         $fields = $this->fieldsIn($row);
+        $isEditing = $this->editingSection !== null && $this->editingSection->is($row);
 
         return [
             'id' => $row->id,
@@ -603,7 +605,8 @@ class ContactViewModel
             'icon' => $this->glyphOf($row),
             'tint' => VaultColourEnum::tintFor($row->sectionVersion->section->colour),
             'fields' => $fields,
-            'isEditing' => $this->editingSection !== null && $this->editingSection->is($row),
+            'isEditing' => $isEditing,
+            'fingerprint' => $isEditing ? SetFieldValues::fingerprint($this->contact, $row) : null,
             'isEditable' => collect($fields)->contains(fn (array $field): bool => $field['isEditable']),
             'holdsAFile' => collect($fields)->contains(fn (array $field): bool => $this->asksForAFile($field['field'])),
             'editUrl' => route('contacts.sections.edit', [

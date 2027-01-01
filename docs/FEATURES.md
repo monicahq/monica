@@ -328,3 +328,4 @@ A chronological list of every feature and improvement shipped during development
 * Vaults/life events: Last in touch moves forward each day of a life event that lasts several days, and stops on its last day.
 * Vaults/life events: Added days to the units of the duration of a life event.
 * API and MCP: Added the end date to the creation and the update of a life event.
+* Admin/support: The support queue lists the newest requests first, in the admin space, the API and the MCP server.
