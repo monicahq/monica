@@ -460,6 +460,22 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, transparent 43%, #00205b 43% 57%, transparent 57%), linear-gradient(to right, transparent 33.5%, #00205b 33.5% 41.5%, transparent 41.5%), linear-gradient(to bottom, transparent 36%, #fff 36% 64%, transparent 64%), linear-gradient(to right, transparent 28%, #fff 28% 47%, transparent 47%), #ba0c2f',
         ],
+        'ne_NP' => [
+            'label' => 'नेपाली',
+            'region' => 'नेपाल',
+            'currency' => 'npr',
+            'date_format' => 'Y/m/d',
+            'number_format' => 'comma_dot',
+            'numbers' => 'latn',
+            'flag' => 'radial-gradient(circle at 40% 68%, #fff 0 12%, transparent 13%), radial-gradient(circle at 40% 30%, #fff 0 8%, transparent 9%), linear-gradient(#dc143c, #dc143c) 50% 50% / 84% 76% no-repeat, #003893',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'nl_NL' => [
             'label' => 'Nederlands',
             'region' => 'Nederland',
