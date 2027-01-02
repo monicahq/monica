@@ -23,7 +23,7 @@
 @php
   $base = 'inline-flex cursor-pointer items-center justify-center gap-2 border '
     .'font-sans font-medium no-underline '
-    .'transition duration-(--duration-fast) ease-out '
+    .'transition duration-(--duration-fast) ease-out active:pressed-overlay working-state '
     .'disabled:pointer-events-none disabled:cursor-default disabled:shadow-none '
     .'aria-disabled:pointer-events-none aria-disabled:cursor-default aria-disabled:shadow-none aria-disabled:focus-visible:opacity-100 '
     .($dimWhenDisabled ? 'disabled:opacity-50 aria-disabled:opacity-50' : '');

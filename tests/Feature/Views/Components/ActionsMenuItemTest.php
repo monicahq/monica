@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -34,5 +34,19 @@ final class ActionsMenuItemTest extends TestCase
 
         $this->blade('<x-actions-menu.item href="/somewhere" data-turbo="false">Rename</x-actions-menu.item>')
             ->assertDontSee('data-turbo="true"', escape: false);
+    }
+
+    #[Test]
+    public function it_is_a_button_when_it_leads_nowhere(): void
+    {
+        $this->blade('<x-actions-menu.item @click="open = true">Delete</x-actions-menu.item>')
+            ->assertSee('<button', escape: false)
+            ->assertSee('type="button"', escape: false)
+            ->assertSee('role="menuitem"', escape: false)
+            ->assertDontSee('href', escape: false);
+
+        $this->blade('<x-actions-menu.item type="submit">Sign out</x-actions-menu.item>')
+            ->assertSee('type="submit"', escape: false)
+            ->assertDontSee('type="button"', escape: false);
     }
 }

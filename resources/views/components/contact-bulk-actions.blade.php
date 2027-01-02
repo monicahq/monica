@@ -1,6 +1,6 @@
 {{-- What can be done to the people chosen on a list: change their category, delete them, undo a change. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -101,17 +101,17 @@
           <x-caption id="contact-category-move-to" class="block px-2.5 pt-2 pb-1.5">{{ __('Move to') }}</x-caption>
 
           @foreach ($menuCategories as $menuCategory)
-            <button type="button" role="menuitem" @click="menuOpen = false; changeCategory({{ $menuCategory['id'] }}, $el.form)" class="flex w-full cursor-pointer items-center gap-2.5 min-h-8 rounded-md px-2.5 text-start font-sans text-base text-ink transition-colors hover:bg-hover focus-ring-inset">
+            <x-actions-menu.item @click="menuOpen = false; changeCategory({{ $menuCategory['id'] }}, $el.form)">
               {{ $menuCategory['label'] }}
-            </button>
+            </x-actions-menu.item>
           @endforeach
         </div>
 
         <hr class="my-1 border-hairline" />
 
-        <button type="button" role="menuitem" @click="menuOpen = false; changeCategory(null, $el.form)" class="flex w-full cursor-pointer items-center gap-2.5 min-h-8 rounded-md px-2.5 text-start font-sans text-base text-muted transition-colors hover:bg-hover focus-ring-inset">
+        <x-actions-menu.item @click="menuOpen = false; changeCategory(null, $el.form)">
           {{ __('Remove category') }}
-        </button>
+        </x-actions-menu.item>
       </x-actions-menu>
     </x-form>
   @endif

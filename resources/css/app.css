@@ -391,13 +391,25 @@
         --duration-slow: 0ms;
         }
 
-    .animate-toast-in,
-    .animate-toast-out,
-    .animate-toast-tick,
-    .animate-toast-ring,
-    .animate-toast-timer,
-    .animate-toolbar-in {
-        animation: none;
+    /* A transition class without a duration ignores the variables above. */
+    *,
+    ::before,
+    ::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+.changing-theme,
+.changing-theme *,
+.changing-theme ::before,
+.changing-theme ::after {
+    transition: none !important;
+}
+
+@keyframes working {
+    to {
+        transform: rotate(1turn);
     }
 }
 
@@ -462,6 +474,38 @@
     @apply transition-opacity;
 
     &[aria-busy] {
-        @apply opacity-60;
+        @apply opacity-60 delay-150;
+    }
+}
+
+/* Written active:pressed-overlay. The text colour tints any background in both themes. */
+@utility pressed-overlay {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent) 0 0);
+}
+
+/* The label keeps its place under the spinner, so the button keeps its width and its name. */
+@utility working-state {
+    &[aria-busy='true'] {
+        position: relative;
+        opacity: 1;
+        pointer-events: none;
+        -webkit-text-fill-color: transparent;
+
+        > * {
+            opacity: 0;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 14px;
+            height: 14px;
+            margin: auto;
+            border: 2px solid currentColor;
+            border-top-color: transparent;
+            border-radius: 9999px;
+            animation: working 700ms linear infinite;
+        }
     }
 }

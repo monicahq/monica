@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+// SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -27,6 +27,7 @@ import dateWithoutYear from './date-without-year';
 import deceasedDialog from './deceased-dialog';
 import docsPageActions from './docs-page-actions';
 import fieldReminder from './field-reminder';
+import formSubmission from './form-submission';
 import headerMenu from './header-menu';
 import importContactPicker from './import-contact-picker';
 import knowledgeNoteEditor from './knowledge-note-editor';
@@ -287,7 +288,12 @@ Alpine.store('theme', {
 
     set(dark) {
         this.dark = dark;
-        document.documentElement.classList.toggle('dark', dark);
+
+        // Every colour changes in the same frame. Otherwise the controls fade while the page behind them has already changed.
+        const root = document.documentElement;
+        root.classList.add('changing-theme');
+        root.classList.toggle('dark', dark);
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('changing-theme')));
 
         try {
             localStorage.setItem('theme', dark ? 'dark' : 'light');
@@ -303,5 +309,6 @@ Alpine.store('theme', {
 // Started at once rather than on turbo:load, which only fires once every image has loaded. Alpine
 // watches the document, so it also sets up the body a Turbo visit swaps in.
 userDateInput();
+formSubmission();
 
 Alpine.start();

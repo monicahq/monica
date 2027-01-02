@@ -26,8 +26,36 @@
   <div x-sync x-merge="replace" id="notifications" class="pointer-events-auto flex w-full max-w-sm flex-col gap-3">
     @foreach ($toasts as $toast)
       <div
-        x-data="{ shown: true, leaving: false, dismiss() { this.leaving = true; setTimeout(() => this.shown = false, 200) } }"
-        x-init="setTimeout(() => dismiss(), 4500)"
+        x-data="{
+          shown: true,
+          leaving: false,
+          paused: true,
+          timer: null,
+          remaining: 4500,
+          startedAt: 0,
+          init() { this.resume() },
+          dismiss() {
+            clearTimeout(this.timer);
+            this.leaving = true;
+            setTimeout(() => this.shown = false, 200);
+          },
+          pause() {
+            if (this.paused) return;
+            clearTimeout(this.timer);
+            this.remaining -= Date.now() - this.startedAt;
+            this.paused = true;
+          },
+          resume() {
+            if (this.leaving || this.$root.matches(':hover') || this.$root.contains(document.activeElement)) return;
+            this.startedAt = Date.now();
+            this.timer = setTimeout(() => this.dismiss(), this.remaining);
+            this.paused = false;
+          },
+        }"
+        @pointerenter="if ($event.pointerType === 'mouse') pause()"
+        @pointerleave="if (paused) resume()"
+        @focusin="pause()"
+        @focusout="if (paused) resume()"
         x-show="shown"
         :class="leaving ? 'animate-toast-out' : 'animate-toast-in'"
         class="relative flex items-start gap-3 overflow-hidden rounded-lg border border-hairline bg-canvas p-3.5 shadow-pop"
@@ -60,7 +88,7 @@
           type="button"
           x-on:click="dismiss()"
           aria-label="{{ __('Dismiss') }}"
-          class="flex size-6 shrink-0 items-center justify-center rounded-md text-placeholder transition-colors hover:bg-hover hover:text-ink"
+          class="flex size-6 shrink-0 items-center justify-center rounded-md text-placeholder transition-colors hover:bg-hover hover:text-ink active:text-ink active:pressed-overlay focus-ring"
         >
           <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <line x1="3.6" y1="3.6" x2="12.4" y2="12.4"></line>
@@ -68,7 +96,7 @@
           </svg>
         </button>
 
-        <span x-show="! leaving" class="animate-toast-timer absolute inset-x-0 bottom-0 h-0.5 origin-left rtl:origin-right {{ $toast['bar'] }}" aria-hidden="true"></span>
+        <span x-show="! leaving" :class="paused && '[animation-play-state:paused]'" class="animate-toast-timer absolute inset-x-0 bottom-0 h-0.5 origin-left rtl:origin-right {{ $toast['bar'] }}" aria-hidden="true"></span>
       </div>
     @endforeach
   </div>

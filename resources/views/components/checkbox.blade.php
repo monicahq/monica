@@ -1,6 +1,6 @@
 {{-- A checkbox and the sentence that goes with it. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -35,7 +35,7 @@
 
     <span
       aria-hidden="true"
-      class="mt-px flex size-4 shrink-0 items-center justify-center rounded-xs border border-hairline-strong bg-input text-transparent transition-colors duration-(--duration-fast) peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:ring-[3px] peer-focus-visible:ring-focus-ring/45"
+      class="mt-px flex size-4 shrink-0 items-center justify-center rounded-xs border border-hairline-strong bg-input text-transparent transition-colors duration-(--duration-fast) peer-not-checked:peer-hover:border-muted-soft peer-active:pressed-overlay peer-[:active:not(:checked)]:bg-hover peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:ring-[3px] peer-focus-visible:ring-focus-ring/45"
     >
       <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M2.5 6.3 4.8 8.6 9.5 3.8"></path>

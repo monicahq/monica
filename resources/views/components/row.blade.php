@@ -1,6 +1,6 @@
 {{-- One line of a list: a coloured mark, a name, a sentence, and whatever belongs at the far end. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -37,7 +37,7 @@
       'flex w-full gap-3 border-b border-hairline px-4 py-3.5 text-start font-sans no-underline',
       $arrangement,
       'transition-colors duration-(--duration-fast) ease-out last:border-b-0',
-      'cursor-pointer hover:bg-hover focus-ring-inset' => (bool) $href,
+      'cursor-pointer hover:bg-hover active:pressed-overlay focus-ring-inset' => (bool) $href,
     ])
   }}
 >

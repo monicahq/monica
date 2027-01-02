@@ -1,6 +1,6 @@
 {{-- A button unfolding a searchable list in named groups, run by a picker built on searchable-list.js. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -57,11 +57,9 @@
     x-cloak
     x-anchor.fixed.bottom-start.offset.6="$refs.trigger"
     @if ($width === 'trigger') :style="open ? { width: `${$refs.trigger.offsetWidth}px` } : {}" @endif
-    x-transition:enter="transition ease-out duration-(--duration-fast)"
+    x-transition:enter="transition ease-out duration-(--duration-standard)"
     x-transition:enter-start="opacity-0"
-    x-transition:enter-end="opacity-100"
-    x-transition:leave="transition ease-in duration-(--duration-fast)"
-    x-transition:leave-start="opacity-100"
+    x-transition:leave="transition ease-out duration-(--duration-fast)"
     x-transition:leave-end="opacity-0"
     class="{{ $popupWidth }} z-30 flex flex-col rounded-lg border border-hairline bg-canvas shadow-pop"
   >

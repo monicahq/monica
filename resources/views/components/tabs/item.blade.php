@@ -1,6 +1,6 @@
 {{-- One tab in an <x-tabs> row or column. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -30,12 +30,12 @@
   $base = match ($orientation) {
       'vertical' => 'group flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 '
         .'text-start font-sans text-nav text-body no-underline '
-        .'transition duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink '
+        .'transition duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink active:pressed-overlay '
         .'focus-ring '
         .'aria-selected:bg-canvas aria-selected:font-medium aria-selected:text-ink aria-selected:shadow-nav-active',
       default => 'group flex h-9 flex-none cursor-pointer items-center gap-1.75 border-b-2 border-transparent px-2.5 '
         .'font-sans text-nav whitespace-nowrap text-muted no-underline '
-        .'transition-colors duration-(--duration-fast) ease-out hover:text-ink '
+        .'transition-colors duration-(--duration-fast) ease-out hover:text-ink active:text-ink active:pressed-overlay '
         .'focus-ring-inset '
         .'aria-selected:border-b-primary aria-selected:font-semibold aria-selected:text-ink',
   };

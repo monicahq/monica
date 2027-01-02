@@ -1,6 +1,6 @@
 {{-- A field picking one of the account's currencies by code and name. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -115,7 +115,10 @@
       x-ref="list"
       x-cloak
       x-show="open"
-      x-transition.opacity.duration.120ms
+      x-transition:enter="transition ease-out duration-(--duration-standard)"
+      x-transition:enter-start="opacity-0"
+      x-transition:leave="transition ease-out duration-(--duration-fast)"
+      x-transition:leave-end="opacity-0"
       role="listbox"
       tabindex="-1"
       @if ($label) aria-labelledby="{{ $id }}-label" @endif

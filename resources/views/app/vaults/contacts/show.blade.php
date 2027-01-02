@@ -1,6 +1,6 @@
 {{-- One person, and everything written down about them. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\ContactViewModel $viewModel --}}
@@ -80,9 +80,9 @@
             {{ __('Export as Markdown') }}
           </x-actions-menu.item>
 
-          <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); copyMarkdown()" class="flex w-full cursor-pointer items-center gap-2.5 min-h-8 rounded-md px-2.5 text-start font-sans text-base text-ink transition-colors hover:bg-hover focus-ring-inset">
+          <x-actions-menu.item @click="menuOpen = false; $refs.menuTrigger.focus(); copyMarkdown()">
             {{ __('Copy as Markdown') }}
-          </button>
+          </x-actions-menu.item>
 
           @if ($viewModel->vCardUrl() !== null)
             <x-actions-menu.item :href="$viewModel->vCardUrl()" download data-no-instant>
@@ -148,7 +148,7 @@
       'tree' => $viewModel->familyTree(),
     ])
   @elseif ($viewModel->onOverview())
-    <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div class="flex flex-col gap-5">
         @include('app.vaults.contacts._keep-in-touch', ['viewModel' => $viewModel])
 
