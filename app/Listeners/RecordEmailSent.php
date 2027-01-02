@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -17,6 +17,7 @@ use App\Models\User;
 use Illuminate\Mail\SentMessage;
 use Illuminate\Notifications\Events\NotificationSent;
 use Symfony\Component\Mime\Email;
+use Throwable;
 
 class RecordEmailSent
 {
@@ -48,14 +49,19 @@ class RecordEmailSent
 
         $body = $message->getHtmlBody();
 
-        new CreateEmailSent(
-            account: $event->notifiable->account,
-            user: $event->notifiable,
-            uuid: $message->getHeaders()->get('X-Resend-Email-ID')?->getBodyAsString(),
-            emailType: $event->notification->emailType()->value,
-            emailAddress: $event->notifiable->email,
-            subject: $message->getSubject() ?? '',
-            body: is_string($body) ? $body : '',
-        )->execute();
+        try {
+            new CreateEmailSent(
+                account: $event->notifiable->account,
+                user: $event->notifiable,
+                uuid: $message->getHeaders()->get('X-Resend-Email-ID')?->getBodyAsString(),
+                emailType: $event->notification->emailType()->value,
+                emailAddress: $event->notifiable->email,
+                subject: $message->getSubject() ?? '',
+                body: is_string($body) ? $body : '',
+            )->execute();
+        } catch (Throwable $e) {
+            // The email has already left, and a failure here would have it sent again.
+            report($e);
+        }
     }
 }

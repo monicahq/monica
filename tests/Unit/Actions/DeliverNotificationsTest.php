@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,6 +16,7 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Models\Account;
 use App\Models\Contact;
+use App\Models\EmailSent;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\Reminder;
@@ -28,6 +29,8 @@ use Database\Factories\NotificationFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\ChannelManager;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Pennant\Feature;
@@ -200,6 +203,21 @@ final class DeliverNotificationsTest extends TestCase
 
         NotificationFacade::assertSentToTimes($notification->user, ReminderDue::class, 1);
         $this->assertSame(1, $notification->refresh()->attempts);
+    }
+
+    #[Test]
+    public function it_sends_an_email_once_when_the_journal_cannot_be_written(): void
+    {
+        Exceptions::fake();
+        $notification = $this->notification()->email()->create();
+        EmailSent::creating(fn () => throw new RuntimeException('The journal could not be written.'));
+
+        $this->assertSame(1, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
+        $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification->fresh()]), asDigest: false)->execute());
+
+        $this->assertCount(1, Mail::mailer()->getSymfonyTransport()->messages());
+        $this->assertNotNull($notification->refresh()->sent_at);
+        $this->assertSame(0, $this->channelRow($notification, NotificationChannelEnum::Email)->consecutive_failures);
     }
 
     #[Test]
