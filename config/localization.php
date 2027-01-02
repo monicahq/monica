@@ -610,6 +610,21 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, transparent 40%, #fecc00 40% 60%, transparent 60%), linear-gradient(to right, transparent 31%, #fecc00 31% 44%, transparent 44%), #006aa7',
         ],
+        'sw_KE' => [
+            'label' => 'Kiswahili',
+            'region' => 'Kenya',
+            'currency' => 'kes',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(ellipse 12% 30% at 50% 50%, #b00 0 70%, #fff 72% 100%, transparent 102%), linear-gradient(to bottom, #000 0 30%, #fff 30% 35%, #b00 35% 65%, #fff 65% 70%, #060 70%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'ta_IN' => [
             'label' => 'தமிழ்',
             'region' => 'இந்தியா',

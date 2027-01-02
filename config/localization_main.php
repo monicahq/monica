@@ -63,6 +63,7 @@ return [
         'sl' => 'sl_SI',
         'sk' => 'sk_SK',
         'sv' => 'sv_SE',
+        'sw' => 'sw_KE',
         'ta' => 'ta_IN',
         'te' => 'te_IN',
         'th' => 'th_TH',
