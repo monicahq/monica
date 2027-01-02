@@ -522,6 +522,22 @@ return [
                 'files_under' => 'given',
             ],
         ],
+        'sq_AL' => [
+            'label' => 'Shqip',
+            'region' => 'Shqipëri',
+            'currency' => 'all',
+            'date_format' => 'j.n.Y',
+            'number_format' => 'space_comma',
+            /* A black double-headed eagle on red: two heads, spread wings, the body and the tail. */
+            'flag' => 'conic-gradient(from 285deg at 100% 100%, #000 0 14deg, transparent 0 20deg, #000 0 34deg, transparent 0 40deg, #000 0 54deg, transparent 0) 26% 38% / 27% 46% no-repeat, conic-gradient(from 21deg at 0 100%, #000 0 14deg, transparent 0 20deg, #000 0 34deg, transparent 0 40deg, #000 0 54deg, transparent 0) 74% 38% / 27% 46% no-repeat, radial-gradient(ellipse 7% 24% at 50% 52%, #000 99%, transparent), conic-gradient(from 155deg at 50% 0, #000 0 50deg, transparent 0) 50% 88% / 26% 30% no-repeat, radial-gradient(circle at 45% 24%, #000 0 6%, transparent 7%), radial-gradient(circle at 55% 24%, #000 0 6%, transparent 7%), linear-gradient(#000, #000) 39.5% 22% / 6% 4% no-repeat, linear-gradient(#000, #000) 60.5% 22% / 6% 4% no-repeat, #e41e20',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'sl_SI' => [
             'label' => 'Slovenščina',
             'region' => 'Slovenija',
