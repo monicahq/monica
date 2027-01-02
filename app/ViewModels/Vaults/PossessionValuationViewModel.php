@@ -124,7 +124,7 @@ class PossessionValuationViewModel
                         'meta' => __(':kind, :size', ['kind' => mb_strtoupper(pathinfo($file->original_name, PATHINFO_EXTENSION) ?: $file->mime_type), 'size' => Number::fileSize($file->size_in_bytes)]),
                         'url' => route('files.show', [$this->possession->vault, $file]),
                     ])->values()->all(),
-                    'stamp' => __('Added on :date', ['date' => $this->writeDate($valuation->created_at)]),
+                    'stamp' => __('Added on :date', ['date' => $this->writeDate($valuation->created_at->setTimezone($this->user->timezone))]),
                     'destroyUrl' => route('possessions.valuations.destroy', [$this->possession->vault, $this->possession, $valuation]),
                     'deleteTitle' => __('Delete the :type of :date?', ['type' => mb_strtolower(__($valuation->type->label())), 'date' => $this->writeDate($valuation->valued_on)]),
                     'deleteWarning' => $this->deleteWarning($valuation),

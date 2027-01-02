@@ -276,7 +276,7 @@ class PossessionViewModel
 
     public function addedLine(): string
     {
-        return __('Added on :date', ['date' => $this->writeDate($this->possession->created_at)]);
+        return __('Added on :date', ['date' => $this->writeDate($this->possession->created_at->setTimezone($this->user->timezone))]);
     }
 
     public function editedLine(): ?string
