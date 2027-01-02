@@ -27,15 +27,11 @@ class ChannelProofController extends Controller
             'destination' => ['nullable', 'string', 'max:255'],
         ]);
 
-        if (($validated['destination'] ?? null) !== null) {
-            $channel->destination = $validated['destination'];
-            $channel->save();
-        }
-
         try {
             new SendChannelProofCode(
                 user: $request->user(),
                 channel: $channel,
+                destination: $validated['destination'] ?? null,
             )->execute();
         } catch (ChannelIsNotValid|AuthorizationException $e) {
             return back()->withErrors(['proof' => $e->getMessage()]);

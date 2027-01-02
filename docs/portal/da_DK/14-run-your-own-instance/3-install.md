@@ -4,7 +4,7 @@ title: Installér Monica
 description: Installér en instans af Monica med Docker Compose fra det udgivne billede eller fra kildekoden på en server, du selv administrerer, og opret derefter den første konto.
 slug: installer-monica
 section: kor-din-egen-instans
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Installér Monica
@@ -196,6 +196,20 @@ For at køre en kommando fra Monica, for eksempel den, der udpeger en administra
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Hvis Monica ikke kan skrive til sit lager
+
+Monica kører som brugeren `www-data` inde i containeren. Billeder udgivet før 16. december 2026 brugte en anden bruger, og filerne i volumenet `storage` tilhører stadig den. Efter en opdatering fra sådan et billede genstarter containeren `app` igen og igen, og dens log siger, at Monica ikke kan skrive til sit lager.
+
+Giv filerne til den nye bruger, og start derefter Monica igen:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Det ændrer, hvem der ejer filerne, ikke hvad der står i dem. Gør det samme, når du har gendannet en sikkerhedskopi af volumenet, der er lavet med et ældre billede.
+
 ### Hold Monica indlæst med FrankenPHP
 
 Billedet `main-apache` starter Monica forfra ved hver forespørgsel. Projektet udgiver også `main-octane-frankenphp`, som starter Monica én gang, holder den i hukommelsen og besvarer hver forespørgsel derfra. Vælg det, hvis du vil skåne serveren for det gentagne arbejde. Bliv ved `main-apache`, hvis du ikke har nogen grund til at skifte: begge kører den samme Monica.
@@ -286,11 +300,11 @@ bun run build
 Kør de to halvdele af opsætningskommandoen i denne rækkefølge.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Den første opretter tabellerne. Den venter op til et minut på en database, der stadig starter, og opretter SQLite-filen, hvis der ikke er nogen. Den anden linker lagermappen, opretter de nøgler, der signerer AI-assistenters tokens, og kompilerer konfigurationen.
+Den første linker lagermappen, opretter de nøgler, der signerer AI-assistenters tokens, og kompilerer konfigurationen. Den anden opretter tabellerne og udfylder referencedataene, for eksempel kategorierne på markedspladsen. Begge venter op til et minut på en database, der stadig starter, og opretter SQLite-filen, hvis der ikke er nogen.
 :::
 
 :::step title="Giv filerne til webserveren"

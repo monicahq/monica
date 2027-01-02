@@ -54,7 +54,7 @@ specs/029-add-relationship-form/
 └── checklists/requirements.md
 ```
 
-`data-model.md` is **omitted**: [spec/models/026](../../spec/models/026-relationship-not-yet.md) already specifies the table field for field, its two indexes and its rules, and principle XI forbids saying it twice. `contracts/` is **omitted**: no interface is exposed by this feature.
+`data-model.md` is **omitted**: spec/models/026 already specifies the table field for field, its two indexes and its rules, and principle XI forbids saying it twice. `contracts/` is **omitted**: no interface is exposed by this feature.
 
 ### Source code
 

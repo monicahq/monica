@@ -4,7 +4,7 @@ title: Utwórz rodzaj profilu
 description: Utwórz rodzaj profilu dla rzeczy, które nie są osobami, takich jak rośliny czy firmy, obok wbudowanych Zwierząt.
 slug: rodzaj-profilu
 section: szablony-i-personalizacja
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Utwórz rodzaj profilu
@@ -47,7 +47,7 @@ Po zapisaniu profil pojawia się na swojej liście i otwiera się na własnej st
 
 - **Zmień kolejność.** Przeciągnij wiersz, aby zmienić kolejność, w jakiej rodzaje pojawiają się na pasku bocznym sejfu.
 - **Wyłącz.** Przy rodzaju wyłącz **Można tworzyć nowe rekordy tego typu**. Nikt nie może dodawać nowych, a istniejące profile zostają.
-- **Usuń.** Wybierz **Usuń**, a potem **Usuń typ**. Działa to tylko wtedy, gdy nie istnieje żaden profil tego rodzaju. W przeciwnym razie Monica mówi **Typ nadal zawiera rekordy i zostaje** i sugeruje zamiast tego wyłączenie.
+- **Usuń.** Wybierz **Usuń ten typ**, a potem **Usuń typ**. Działa to tylko wtedy, gdy nie istnieje żaden profil tego rodzaju. W przeciwnym razie Monica mówi **Typ nadal zawiera rekordy i zostaje** i sugeruje zamiast tego wyłączenie.
 
 ## Dalsze kroki
 

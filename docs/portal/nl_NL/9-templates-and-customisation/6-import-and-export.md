@@ -4,7 +4,7 @@ title: Een sjabloon delen als bestand
 description: Exporteer een sjabloon of één sectie als bestand en importeer het in een ander account of een andere instantie.
 slug: importeren-en-exporteren
 section: sjablonen-en-aanpassen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Een sjabloon delen als bestand
@@ -25,7 +25,7 @@ Alleen een sjabloon met een gepubliceerde versie kan worden geëxporteerd.
 
 ::::steps
 :::step title="Open het deelscherm"
-Open het sjabloon in je instellingen, open het menu van **Een nieuwe versie maken** en kies **Op de marktplaats delen**. Het scherm **Vrienden delen**, met de naam van je sjabloon, biedt twee manieren om te delen.
+Open het sjabloon in je instellingen, open het menu van **Een nieuwe versie maken** en kies **Op de marktplaats delen**, dat **Het sjabloon exporteren** heet wanneer de marktplaats niet open is voor je account. Het scherm **Vrienden delen**, met de naam van je sjabloon, biedt twee manieren om te delen.
 :::
 
 :::step title="Open het bestand"

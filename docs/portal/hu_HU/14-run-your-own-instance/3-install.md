@@ -4,7 +4,7 @@ title: A Monica telepítése
 description: Telepíts egy Monica-példányt Docker Compose-zal a közzétett képből, vagy a forráskódból egy általad kezelt szerveren, majd hozd létre az első fiókot.
 slug: a-monica-telepitese
 section: sajat-peldany-uzemeltetese
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # A Monica telepítése
@@ -196,6 +196,20 @@ Egy Monica-parancs futtatásához, például amelyik rendszergazdát nevez ki, a
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Ha a Monica nem tud írni a tárhelyére
+
+A Monica a konténeren belül `www-data` felhasználóként fut. A 2026. december 16. előtt közzétett képek másik felhasználót használtak, és a `storage` kötet fájljai még mindig azé. Ha ilyen képről frissítesz, az `app` konténer újra meg újra újraindul, és a naplója azt írja, hogy a Monica nem tud írni a tárhelyére.
+
+Add át a fájlokat az új felhasználónak, majd indítsd el újra a Monicát:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Ez a fájlok tulajdonosát változtatja meg, nem a tartalmukat. Tedd ugyanezt, miután visszaállítottad a kötet egy régebbi képpel készült biztonsági mentését.
+
 ### Tartsd betöltve a Monicát a FrankenPHP-vel
 
 A `main-apache` kép minden kéréshez újraindítja a Monicát. A projekt a `main-octane-frankenphp` képet is közzéteszi, amely egyszer indítja el a Monicát, a memóriában tartja, és onnan válaszol minden kérésre. Akkor válaszd, ha meg akarod spórolni a szervernek ezt az ismétlődő munkát. Maradj a `main-apache` mellett, ha nincs okod a váltásra: mindkettő ugyanazt a Monicát futtatja.
@@ -286,11 +300,11 @@ bun run build
 Futtasd a beállítási parancs két felét ebben a sorrendben.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Az első létrehozza a táblákat. Legfeljebb egy percet vár egy még induló adatbázisra, és létrehozza az SQLite-fájlt, ha nincs ilyen. A második összekapcsolja a tárhelymappát, létrehozza az MI-asszisztensek tokenjeit aláíró kulcsokat, és összeállítja a konfigurációt.
+Az első összekapcsolja a tárhelymappát, létrehozza az MI-asszisztensek tokenjeit aláíró kulcsokat, és összeállítja a konfigurációt. A második létrehozza a táblákat, és feltölti a referenciaadatokat, például a piactér kategóriáit. Mindkettő legfeljebb egy percet vár egy még induló adatbázisra, és létrehozza az SQLite-fájlt, ha nincs ilyen.
 :::
 
 :::step title="Add át a fájlokat a webkiszolgálónak"

@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Set a new password for somebody who followed a reset link.
+ * Set a new password for somebody who followed a reset link. While the address was never confirmed,
+ * everything else that reaches the account is revoked, since somebody else may have created it.
  */
 class ResetPassword
 {
@@ -60,6 +61,10 @@ class ResetPassword
 
     private function update(): void
     {
+        if (! $this->user->hasVerifiedEmail()) {
+            new RevokeUserCredentials(user: $this->user)->execute();
+        }
+
         new UpdateUserPassword(
             user: $this->user,
             password: $this->password,

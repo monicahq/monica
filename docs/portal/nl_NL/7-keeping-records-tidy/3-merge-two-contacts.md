@@ -4,26 +4,24 @@ title: Twee contacten samenvoegen
 description: Voeg twee records van één persoon samen tot één, kies wat je bewaart waar ze verschillen, en maak het samenvoegen zo nodig ongedaan.
 slug: twee-contacten-samenvoegen
 section: gegevens-op-orde-houden
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Twee contacten samenvoegen
 
-Wanneer één persoon twee records heeft, voeg ze dan samen. Eén record blijft bestaan en het andere wordt erin opgenomen: de antwoorden, de foto, de herinneringen en de deellinks komen mee. Er wordt niets weggegooid, en je kunt het samenvoegen ongedaan maken.
+Wanneer één persoon twee records heeft, voeg ze dan samen. Eén record blijft bestaan en het andere wordt erin opgenomen: de antwoorden, de foto, de herinneringen, de deellinks, de groepslidmaatschappen, de relaties en de activiteiten waaraan het deelneemt komen mee. Er wordt niets weggegooid, en je kunt het samenvoegen ongedaan maken.
 
 Stel dat je telefoon een tweede Phoebe Buffay heeft gesynchroniseerd, met haar werk-e-mailadres, naast de Phoebe die je met de hand hebt aangemaakt. Je houdt je eigen record en neemt het andere erin op.
 
 ## Kiezen welk record blijft
 
-Het record waarvan je de pagina als uitgangspunt neemt, is het record dat blijft. De naam, het adres en het sjabloon ervan blijven behouden. Begin dus bij het beste van de twee, meestal het record dat je zelf hebt ingevuld.
+Het record waarvan je de pagina als uitgangspunt neemt, is het record dat blijft. Het adres en het sjabloon ervan blijven behouden, en de naam ook, tenzij je waar de twee namen verschillen die van het andere record kiest. Begin dus bij het beste van de twee, meestal het record dat je zelf hebt ingevuld.
 
 Het contact dat jou voorstelt, mag blijven, maar kan nooit in een ander contact worden opgenomen.
 
-## Eerst relaties en activiteiten verplaatsen
+## Relaties en activiteiten
 
-Bij het samenvoegen komt alles mee wat op het andere record staat, maar niet de relaties ervan en niet de activiteiten waaraan het deelneemt. Die blijven bij het opgenomen record, buiten beeld.
-
-Open vóór het samenvoegen het tabblad **Relaties** van het record dat verdwijnt, voeg elk van zijn relaties opnieuw toe op het record dat blijft, en verwijder ze daarna van het record dat verdwijnt. Open voor de activiteiten elke activiteit vanuit het record dat verdwijnt en voeg de persoon die blijft toe onder **Wie was erbij**. @doc(relationships.edit) en @doc(life-events.record) laten zien hoe.
+Bij het samenvoegen worden ook de relaties van het andere record en de activiteiten waaraan het deelneemt naar het record dat blijft verplaatst. Een relatie die het record dat blijft al heeft, met dezelfde persoon en van dezelfde soort, blijft één keer bestaan. Een activiteit waaraan beide records deelnamen, vermeldt de persoon één keer.
 
 ## Ze samenvoegen
 

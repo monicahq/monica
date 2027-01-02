@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactAvatarControllerTest extends TestCase
+final class ContactAvatarControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -149,7 +149,7 @@ class ContactAvatarControllerTest extends TestCase
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
-        $limit = (string) ini_get('memory_limit');
+        $limit = ini_get('memory_limit');
 
         ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
 

@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReconcileReminderOccurrencesTest extends TestCase
+final class ReconcileReminderOccurrencesTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -55,6 +55,48 @@ class ReconcileReminderOccurrencesTest extends TestCase
             'generation_key' => '2:2027-05-12',
             'cancelled_at' => null,
         ]);
+    }
+
+    #[Test]
+    public function changing_only_the_time_zone_moves_the_deadlines_ahead(): void
+    {
+        Queue::fake();
+        [$user, $reminder] = $this->ruleWithDeadlines();
+        $before = ReminderOccurrence::query()->where('reminder_id', $reminder->id)->sole();
+
+        new UpdateReminder(
+            user: $user,
+            reminder: $reminder,
+            cadence: $reminder->cadence,
+            timeOfDay: $reminder->time_of_day,
+            timezone: 'America/New_York',
+        )->execute();
+
+        $this->assertSame(ReminderOccurrenceCancelledReasonEnum::RuleChanged, $before->refresh()->cancelled_reason);
+        $after = ReminderOccurrence::query()->where('reminder_id', $reminder->id)->whereNull('cancelled_at')->sole();
+        $this->assertSame('2027-05-12', $after->local_date->toDateString());
+        $this->assertEquals(6, $before->scheduled_for->diffInHours($after->scheduled_for));
+    }
+
+    #[Test]
+    public function changing_only_how_often_the_reminder_comes_back_moves_the_deadlines_ahead(): void
+    {
+        Queue::fake();
+        [$user, $reminder] = $this->ruleWithDeadlines();
+        $before = ReminderOccurrence::query()->where('reminder_id', $reminder->id)->sole();
+        $plannedFrom = $reminder->generate_from;
+
+        new UpdateReminder(
+            user: $user,
+            reminder: $reminder,
+            cadence: $reminder->cadence,
+            timeOfDay: $reminder->time_of_day,
+            frequencyInterval: 3,
+        )->execute();
+
+        $this->assertSame(ReminderOccurrenceCancelledReasonEnum::RuleChanged, $before->refresh()->cancelled_reason);
+        $this->assertSame(2, $reminder->refresh()->schedule_revision);
+        $this->assertTrue($reminder->generate_from->greaterThan($plannedFrom));
     }
 
     #[Test]

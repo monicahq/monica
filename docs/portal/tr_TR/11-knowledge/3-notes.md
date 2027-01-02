@@ -4,7 +4,7 @@ title: Not yazın
 description: Bir klasöre serbest metin yazın; başlıklar, madde işaretleri ve okurken işaretleyebileceğiniz görevlerle.
 slug: not-yazin
 section: bilgi
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Not yazın
@@ -58,6 +58,14 @@ Bir notu okurken, bir görevi tamamlandı olarak işaretlemek için kutusunu iş
 - **MD olarak indir**, onu notun adını taşıyan bir `.md` dosyası olarak kaydeder.
 
 Menü, notta biraz metin olduğunda görünür.
+
+## Bir notu PDF olarak dışa aktarın
+
+Bir notu Monica kullanmayan birine vermek ya da yazdırmak için PDF kullanın. **Markdown** menüsünün yanındaki **PDF olarak dışa aktar**’a tıklayın. Tarayıcınız yazdırma penceresini açar: orada PDF olarak kaydetmeyi seçin ya da bir yazıcı belirleyin.
+
+PDF, başlığı ve biçimlendirilmiş metni içerir; çevresindeki klasörler ve düğmeler yer almaz. Sayfanın boyutu ve tarayıcınızın sayfa kenarlarına eklediği tarih ya da adres de aynı pencereden ayarlanır.
+
+Düğme, notta biraz metin olduğunda görünür.
 
 ## Bir notu düzenleyin ya da silin
 

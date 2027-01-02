@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the life events of a group, newest first. Sensitive field values are never given. Change or delete one with update-life-event or delete-life-event.')]
+#[Description('List the life events of a group, newest first. Sensitive values need the sensitive fields scope. Change or delete one with update-life-event or delete-life-event.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

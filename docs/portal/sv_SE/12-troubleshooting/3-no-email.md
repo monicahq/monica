@@ -4,7 +4,7 @@ title: Jag får inga e-postmeddelanden
 description: Kontrollera skräppostmappen, adressen och loggen Skickade e-postmeddelanden för att ta reda på varför ett e-postmeddelande om inloggning, lösenord eller påminnelse inte kom fram.
 slug: jag-far-inga-e-postmeddelanden
 section: felsokning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Jag får inga e-postmeddelanden
@@ -31,7 +31,7 @@ Om du kan logga in öppnar du dina inställningar, väljer **Loggar** och tittar
 
 När inga e-postmeddelanden skickas alls kontrollerar du det här, i ordning:
 
-1. **En kökörare körs och betjänar kön `high`.** Varje e-postmeddelande Monica skickar väntar i kön `high`, utom testmeddelandet för en aviseringskanal. Utan en kökörare som bearbetar den kön skickas ingenting.
+1. **En kökörare körs och betjänar köerna `high` och `low`.** Varje e-postmeddelande Monica skickar väntar i kön `high`, utom testmeddelandet för en aviseringskanal, som skickas direkt, och den dagliga sammanfattningen och e-postmeddelandet **Håll kontakten**, som skickas från kön `low`. Utan en kökörare som bearbetar de köerna skickas ingenting.
 2. **En e-posttjänst är konfigurerad.** Kontrollera instansens e-postinställningar, i miljön eller på administratörens konfigurationsskärm.
 3. **E-postsändaren skriver inte till loggen.** Med `log`-sändaren skrivs e-postmeddelanden till programloggen i stället för att skickas. Det är användbart på en utvecklingsdator, och aldrig vad du vill ha i drift.
 

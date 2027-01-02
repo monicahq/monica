@@ -4,7 +4,7 @@ title: Cruthaigh do chuntas
 description: Cláraigh le paseochair nó le pasfhocal, deimhnigh do sheoladh ríomhphoist, agus oscail an chéad taisceadán a ullmhaíonn Monica duit.
 slug: cruthaigh-do-chuntas
 section: tosaigh-anseo
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Cruthaigh do chuntas
@@ -21,10 +21,10 @@ Téigh chuig monicahq.com, nó chuig seoladh an ásc a úsáideann tú má rithe
 
 ## Roghnaigh conas a shíneoidh tú isteach
 
-Tugann Monica dhá bhealach chun síniú isteach, agus tosaíonn an fhoirm leis an gcéad cheann.
+Tugann Monica dhá bhealach chun síniú isteach, agus tosaíonn an fhoirm le pasfhocal.
 
-- **Paseochair.** Díghlasálann do ghléas í le do mhéarloirg, le d’aghaidh nó le PIN do ghléis. Níl aon rud le cuimhneamh ná le clóscríobh. Teastaíonn ceangal slán ó phaseochair: má deir an fhoirm **Teastaíonn ceangal slán ó phaseochracha**, ní thosaíonn an seoladh le `https`, agus cruthaítear an cuntas le pasfhocal ina ionad.
-- **Pasfhocal.** 8 gcarachtar ar a laghad.
+- **Paseochair.** Díghlasálann do ghléas í le do mhéarloirg, le d’aghaidh nó le PIN do ghléis. Níl aon rud le cuimhneamh ná le clóscríobh. Teastaíonn ceangal slán ó phaseochair: mura dtosaíonn an seoladh le `https`, ní thairgeann an fhoirm ach pasfhocal.
+- **Pasfhocal.** Deir an fhoirm faoi na réimsí pasfhocail cad atá ag teastáil. Ar monicahq.com, is é sin 12 charachtar ar a laghad le litreacha móra agus beaga, uimhir agus siombail, agus diúltaíonn Monica do phasfhocal a bhfuil aithne air ó sceitheadh sonraí.
 
 Is féidir leat an bealach eile a chur leis níos déanaí, ó **Socruithe**, faoi **Slándáil agus rochtain**.
 
@@ -41,8 +41,8 @@ Líon isteach **Céadainm**, **Sloinne** agus **Seoladh ríomhphoist**. Diúlta�
 ::screenshot{label="Foirm Cruthaigh do chuntas, réidh le haghaidh paseochair" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Roghnaigh pasfhocal, más mian leat ceann"
-Chun pasfhocal a úsáid in ionad paseochair, roghnaigh **Roghanna eile**, ansin líon isteach **Pasfhocal** agus **Deimhnigh an pasfhocal**. Chun dul ar ais chuig paseochair, roghnaigh **Úsáid paseochair ina ionad**.
+:::step title="Roghnaigh pasfhocal nó paseochair"
+Líon isteach **Pasfhocal** agus **Deimhnigh an pasfhocal**. Chun paseochair a úsáid in ionad pasfhocail, roghnaigh **Úsáid paseochair ina ionad**. Chun dul ar ais chuig pasfhocal, roghnaigh **Socraigh pasfhocal ina ionad**.
 :::
 
 :::step title="Aontaigh leis na coinníollacha"
@@ -50,7 +50,7 @@ Cuir tic sa bhosca a deir go n-aontaíonn tú leis na coinníollacha úsáide ag
 :::
 
 :::step title="Cruthaigh an cuntas"
-Roghnaigh **Cruthaigh paseochair**, nó **An chéad chéim eile: bailíochtaigh do sheoladh ríomhphoist** má roghnaigh tú pasfhocal.
+Roghnaigh **An chéad chéim eile: bailíochtaigh do sheoladh ríomhphoist**, nó **Cruthaigh paseochair** má roghnaigh tú paseochair.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Tagann tú ar **Do thaisceadáin**. Tá taisceadán amháin cruthaithe ag Monica
 Oscail **Pearsanta**. Tá a phainéal folamh go fóill, agus is mar a bhíonn súil leis: níl aon duine ann go fóill.
 
 :::note
-Díreach tar éis duit clárú, ullmhaíonn Monica do theimpléid agus do liostaí sa chúlra. Má deir an fhoirm do dhuine nua, sa chéad nóiméad, nach bhfuil aon teimpléad ag an taisceadán as a dtosaíonn teagmhálaithe nua, fan nóiméad agus oscail í arís.
+Díreach tar éis duit clárú, ullmhaíonn Monica do theimpléid eile, do chineálacha gaoil agus do chineálacha gníomhaíochta sa chúlra. Má deir foirm, sa chéad nóiméad, nach bhfuil aon rud le roghnú go fóill, fan nóiméad agus oscail í arís.
 :::
 
 ## Cláraigh le seirbhís eile

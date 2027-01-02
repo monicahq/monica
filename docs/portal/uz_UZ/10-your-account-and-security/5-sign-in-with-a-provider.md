@@ -4,7 +4,7 @@ title: GitHub, Google, Apple, Microsoft yoki Facebook bilan kirish
 description: Kirish uchun GitHub, Google, Apple, Microsoft yoki Facebook hisobidan foydalaning va ulardan birini mavjud hisobingizga ulang.
 slug: provayder-bilan-kirish
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub, Google, Apple, Microsoft yoki Facebook bilan kirish
@@ -43,7 +43,7 @@ Soʻrasa, xizmatga kiring va Monica’ga ruxsat bering. Monica’ga qaytasiz, u 
 :::
 ::::
 
-Hisobingizni bir vaqtda faqat bitta xizmatga ulash mumkin. Almashtirish uchun avval hozirgisini uzing.
+Hisobingizni bir nechta xizmatga ulash mumkin, har birini bir martadan. Ulash kirish usulini qoʻshadi va hech birini olib tashlamaydi.
 
 ## Xizmatni uzish
 

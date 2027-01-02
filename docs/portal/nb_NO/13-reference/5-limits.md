@@ -4,7 +4,7 @@ title: Grenser og standardverdier
 description: Slå opp alle tall Monica arbeider med, for eksempel passordlengde, levetid på lenker og lagring, og hvem som kan endre hvert av dem.
 slug: grenser
 section: referanse
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Grenser og standardverdier
@@ -15,8 +15,8 @@ Alle tall Monica arbeider med. **Hvem kan endre det** sier om det er det samme o
 
 | Hva | Standard | Hvem kan endre det |
 | --- | --- | --- |
-| Passordlengde | Minst 8 tegn | Fast |
-| Husk meg | 30 dager | Administrator |
+| Passord | Minst 12 tegn, med store og små bokstaver, et tall og et symbol, og ikke et som er kjent fra en datalekkasje. Minst 8 tegn på en instans som ikke kjører i produksjon | Fast |
+| Husk meg | 400 dager | Administrator |
 | Innloggingslenke | Virker én gang, i 5 minutter | Administrator, som også kan slå lenker av |
 | Lenke for å velge et nytt passord | Virker i 60 minutter, én ny lenke i minuttet | Fast |
 | Lenke for å bekrefte e-postadressen din | Virker i 60 minutter | Fast |
@@ -42,7 +42,7 @@ En instans noen driver på sin egen server, har ingen av disse grensene.
 | --- | --- | --- |
 | Én fil | Opptil 10 MB | Administrator |
 | Et bilde av en person, eller av deg selv | JPEG, PNG eller WebP, opptil 5 MB | Fast |
-| Et bilde lagt til i et bildefelt | Beholdes slik det ble lastet opp. En administrator kan få det skalert ned til en bestemt størrelse og lagret som WebP | Administrator |
+| Et bilde lagt til i et bildefelt | Beholdes slik det ble lastet opp. Det kan skaleres ned til en bestemt størrelse og lagres som WebP | Konfigurasjon av instansen |
 | En fil løsrevet fra posten sin | Beholdes i 30 dager før den fjernes | Administrator |
 
 ## Påminnelser og varsler
@@ -62,17 +62,17 @@ En instans noen driver på sin egen server, har ingen av disse grensene.
 | Hva | Standard | Hvem kan endre det |
 | --- | --- | --- |
 | Når en delingslenke slutter å virke | Om 7 dager, om 30 dager, om 3 måneder, eller aldri | Fast |
-| Besøk på en delingslenke | Oppbevares for alltid | Administrator |
+| Besøk på en delingslenke | Oppbevares for alltid | Konfigurasjon av instansen |
 
 ## Skript, telefoner og assistenter
 
 | Hva | Standard | Hvem kan endre det |
 | --- | --- | --- |
 | Forespørsler til API-et og telefonsynkronisering | 60 i minuttet per person, delt | Fast |
-| Forespørsler fra KI-assistenter | 60 i minuttet per person på monicahq.com, ingen på en instans som noen andre driver | Fast |
+| Forespørsler fra KI-assistenter | 60 i minuttet for hver API-nøkkel eller tilkoblede assistent på monicahq.com, ingen på en instans som noen andre driver | Konfigurasjon av instansen |
 | Elementer per side i API-et | 25, og høyst 100 | Administrator |
 | API-nøkler | Utløper aldri | Fast |
 
 ## Språk
 
-Monica finnes på 31 språk. Se @doc(account.preferences).
+Monica finnes på 33 språk. Se @doc(account.preferences).

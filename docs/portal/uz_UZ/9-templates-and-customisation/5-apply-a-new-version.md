@@ -4,7 +4,7 @@ title: Kontaktni yangi shablon versiyasiga koʻchirish
 description: Kontakt sahifasi yangi boʻlimlar va maydonlarni koʻrsatishini xohlasangiz, uni shablonning yangiroq versiyasiga koʻchiring.
 slug: kontaktni-yangi-shablon-versiyasiga-kochirish
 section: shablonlar-va-moslashtirish
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kontaktni yangi shablon versiyasiga koʻchirish
@@ -31,7 +31,7 @@ Monica **Rachel Green endi 2 versiyada.** deydi va yozilgan hech narsaga tegilma
 
 Kontaktni oʻz versiyasida qoldirish uchun hech narsa qilmang. Yangi versiyani qoʻllamaguningizcha banner turaveradi.
 
-Har bir kontakt alohida koʻchadi. Veb-da shablonning hamma kontaktlarini birdaniga koʻchirishning yoʻli yoʻq.
+Har bir kontakt oʻz sahifasidan alohida koʻchadi. Eskiroq versiyada qolgan barcha kontaktlarni birdaniga koʻchirish uchun roʻyxat statistikasida **v2 ga yangilash…** dan foydalaning, buni @doc(templates.change-many) tushuntiradi.
 
 ## Yozgan narsangizga nima boʻladi
 
@@ -55,7 +55,7 @@ Qaytish uchun **Qaytarish** ni yoki joriysini saqlash uchun **2 versiyada qolish
 :::
 ::::
 
-Faqat xuddi shu shablonning eʻlon qilingan versiyasiga qaytish mumkin. Koʻchirish boshqalari kabi versiyalar tarixida yoziladi.
+Faqat eʻlon qilingan versiyaga qaytish mumkin, shu shablonniki yoki kontakt avval ishlatgan va hamon yoqilgan boshqa shablonniki. Koʻchirish boshqalari kabi versiyalar tarixida yoziladi.
 
 Tarix ostida bir qatorda boshqa versiyalar ostida yozilgan nechta qiymat yashirilgani aytiladi, **Ishlatilmagan javoblar** ga havola bilan.
 

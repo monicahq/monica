@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateControllerTest extends TestCase
+final class TemplateControllerTest extends TestCase
 {
     use RefreshDatabase;
 

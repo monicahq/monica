@@ -4,7 +4,7 @@ title: Įdiekite Monica
 description: Įdiekite Monica egzempliorių su Docker Compose iš paskelbto vaizdo arba iš šaltinio kodo jūsų valdomame serveryje, tada sukurkite pirmąją paskyrą.
 slug: idiekite-monica
 section: paleiskite-savo-egzemplioriu
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Įdiekite Monica
@@ -196,6 +196,20 @@ Norėdami paleisti Monica komandą, pavyzdžiui, tą, kuri paskiria administrato
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Jei Monica negali rašyti į savo saugyklą
+
+Konteineryje Monica veikia kaip naudotojas `www-data`. Iki 2026 m. gruodžio 16 d. paskelbti vaizdai naudojo kitą naudotoją, ir tomo `storage` failai vis dar priklauso jam. Atnaujinus iš tokio vaizdo, konteineris `app` vis paleidžiamas iš naujo, o jo žurnale rašoma, kad Monica negali rašyti į savo saugyklą.
+
+Priskirkite failus naujajam naudotojui, tada vėl paleiskite Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Tai pakeičia failų savininką, o ne jų turinį. Tą patį padarykite ir atkūrę tomo atsarginę kopiją, sukurtą su ankstesniu vaizdu.
+
 ### Palaikykite Monica įkeltą su FrankenPHP
 
 Vaizdas `main-apache` Monica paleidžia iš naujo kiekvienai užklausai. Projektas taip pat skelbia `main-octane-frankenphp`, kuris Monica paleidžia vieną kartą, laiko atmintyje ir iš ten atsako į kiekvieną užklausą. Rinkitės jį, jei norite sutaupyti serveriui to pasikartojančio darbo. Jei neturite priežasties keisti, likite prie `main-apache`: abu vykdo tą pačią Monica.
@@ -286,11 +300,11 @@ bun run build
 Paleiskite dvi sąrankos komandos dalis šia tvarka.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Pirmoji sukuria lenteles. Ji iki minutės laukia duomenų bazės, kuri dar paleidžiama, ir sukuria SQLite failą, jei jo nėra. Antroji susieja saugyklos aplanką, sukuria raktus, pasirašančius DI asistentų atpažinimo ženklus, ir sukompiliuoja konfigūraciją.
+Pirmoji susieja saugyklos aplanką, sukuria raktus, pasirašančius DI asistentų atpažinimo ženklus, ir sukompiliuoja konfigūraciją. Antroji sukuria lenteles ir užpildo informacinius duomenis, pavyzdžiui, prekyvietės kategorijas. Abi iki minutės laukia duomenų bazės, kuri dar paleidžiama, ir sukuria SQLite failą, jei jo nėra.
 :::
 
 :::step title="Atiduokite failus žiniatinklio serveriui"

@@ -4,7 +4,7 @@ title: Ibahagi ang template bilang file
 description: Mag-export ng template o isang seksyon bilang file at i-import ito sa ibang account o instance.
 slug: ibahagi-ang-template-bilang-file
 section: mga-template-at-pag-personalize
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ibahagi ang template bilang file
@@ -25,7 +25,7 @@ Ang template lang na may nailabas na bersyon ang maaaring i-export.
 
 ::::steps
 :::step title="Buksan ang screen ng pagbabahagi"
-Buksan ang template sa mga setting mo, buksan ang menu ng **Gumawa ng bagong bersyon**, at piliin ang **Ibahagi sa marketplace**. Ang screen na **Ibahagi ang Mga kaibigan**, na may pangalan ng template mo, ay nag-aalok ng dalawang paraan ng pagbabahagi.
+Buksan ang template sa mga setting mo, buksan ang menu ng **Gumawa ng bagong bersyon**, at piliin ang **Ibahagi sa marketplace**, na nagiging **I-export ang template** kapag hindi bukas ang marketplace sa account mo. Ang screen na **Ibahagi ang Mga kaibigan**, na may pangalan ng template mo, ay nag-aalok ng dalawang paraan ng pagbabahagi.
 :::
 
 :::step title="Buksan ang file"

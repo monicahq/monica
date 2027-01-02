@@ -4,7 +4,7 @@ title: A cosa serve lo spazio di amministrazione
 description: Capisci cosa può fare un amministratore nello spazio di amministrazione, cosa contiene ogni area, cosa resta fuori portata e come ogni azione viene registrata.
 slug: spazio-di-amministrazione
 section: gestisci-la-tua-istanza
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # A cosa serve lo spazio di amministrazione
@@ -31,6 +31,7 @@ Le altre aree sono raggruppate in base a ciò che vi fai.
 
 - **Revisione del mercato**: i modelli che le persone hanno proposto al @doc(marketplace.overview, "mercato"), che tu approvi o rifiuti. Vedi @doc(admin.moderation).
 - **Segnalazioni degli agenti**: i problemi che gli agenti IA hanno incontrato lavorando nell’account di qualcuno, ciascuno con ciò che era stato chiesto e la correzione che l’agente suggerisce.
+- **Lista d’attesa**: gli indirizzi che i visitatori hanno lasciato per attendere un account mentre la registrazione è chiusa. Ammetterne uno invia a quella persona un’email con un link per creare il suo account.
 
 **Persone** contiene chi c’è sull’istanza:
 

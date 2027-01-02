@@ -15,7 +15,7 @@ use Sabre\VObject\Reader;
 use Tests\Fixtures\Http\Dav\ExposedCardDavPlugin;
 use Tests\TestCase;
 
-class CardDavPluginTest extends TestCase
+final class CardDavPluginTest extends TestCase
 {
     private const string CARD = "BEGIN:VCARD\r\nVERSION:4.0\r\nUID:minji\r\n"
         ."N;ALTID=1;PROP-ID=a;LANGUAGE=ko;SCRIPT=Hang:김;민지;;;\r\n"

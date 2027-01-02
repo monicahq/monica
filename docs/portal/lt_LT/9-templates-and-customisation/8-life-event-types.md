@@ -4,7 +4,7 @@ title: Pridėkite savo veiklų tipų
 description: Pridėkite reikalingų veiklų tipų, pavyzdžiui, Padėkos dienos vakarienę, su piktograma, spalva ir kategorija.
 slug: pridekite-savo-veiklu-tipu
 section: sablonai-ir-pritaikymas
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Pridėkite savo veiklų tipų
@@ -27,7 +27,7 @@ Pasirinkite ženklą, piktogramą ir spalvą, kuriuos jis rodo laiko juostoje. L
 :::
 
 :::step title="Pridėkite jo laukus"
-Skiltyje **Laukai** pridėkite tai, ko norite būti klausiami kaskart, pavyzdžiui, `Kas šeimininkavo`, su **Trumpas tekstas** kaip **Priimamo atsakymo rūšis**, arba `Atneštas patiekalas`, su **Išskleidžiamasis sąrašas**. Pasirinkimui pridėkite jo formuluotes skiltyje **Siūlomi pasirinkimai**. Pažymėkite **Būtina**, kai laukas visada turi būti užpildytas. Kai jų daug, sugrupuokite laukus per **Pridėti grupę**.
+Skiltyje **Laukai** pridėkite tai, ko norite būti klausiami kaskart, pavyzdžiui, `Kas šeimininkavo`, su **Trumpas tekstas** kaip **Priimamo atsakymo rūšis**, arba `Atneštas patiekalas`, su **Išskleidžiamasis sąrašas**. Pasirinkimui pridėkite jo formuluotes skiltyje **Siūlomi pasirinkimai**. Pažymėkite **Būtina**, kai laukas visada turi būti užpildytas. Kai jų daug, sugrupuokite laukus per **Pridėti bloką**.
 :::
 
 :::step title="Pridėkite"

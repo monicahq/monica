@@ -4,7 +4,7 @@ title: Adicionar uma pessoa
 description: Anote alguém num cofre como contacto completo ou parcial, para ter uma página onde guardar o que sabe sobre essa pessoa.
 slug: adicionar-uma-pessoa
 section: pessoas
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Adicionar uma pessoa
@@ -25,7 +25,7 @@ Na barra lateral do cofre, escolha **Pessoas** e depois **Adicionar alguém**. O
 :::
 
 :::step title="Indicar o nome"
-Escreva `Mike` em **Nome próprio** e `Hannigan` em **Apelido**. Só o nome próprio é obrigatório.
+Escreva `Mike` em **Nome próprio** e `Hannigan` em **Apelido**. Basta uma parte do nome, por isso pode deixar qualquer uma delas vazia.
 
 ::screenshot{label="O formulário Novo contacto, com a secção Nome, os interruptores Favorito e Contacto parcial e o botão Criar o contacto" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ O Monica diz **Mike Hannigan está anotado** e abre a página dele. A página es
 
 ## Escolher como o nome se lê
 
-**Ordem do nome** decide se o Monica escreve primeiro o nome próprio ou o apelido, e ordena a pessoa nas suas listas dessa forma. Com **Seguir a minha preferência**, o nome próprio vem primeiro. Escolha **Apelido primeiro** para alguém cujo nome se escreve assim, por exemplo em japonês ou em húngaro. Por baixo do campo, **Escrito como** mostra o nome exatamente como o Monica o vai escrever.
+**Lê-se** decide se o Monica escreve primeiro o nome próprio ou o apelido, e ordena a pessoa nas suas listas dessa forma. Com **Seguir a minha preferência**, o nome próprio vem primeiro. Escolha **Apelido primeiro** para alguém cujo nome se escreve assim, por exemplo em japonês ou em húngaro.
 
 ## Marcar um favorito
 
@@ -73,7 +73,7 @@ Um modelo decide que separadores e secções tem a página de um contacto. Cada 
 
 ## Se o formulário recusar
 
-- **O cofre não tem modelo.** O formulário diz **Este cofre não tem modelo de onde partir para um contacto novo**. Logo a seguir ao registo, o Monica ainda está a preparar os seus modelos: aguarde um momento e abra o formulário de novo. Se não for o caso, dê ao cofre um modelo predefinido nas definições dele.
+- **O cofre não tem modelo.** O formulário diz **Este cofre não tem modelo de onde partir para um contacto novo**. Dê ao cofre um modelo predefinido nas definições dele.
 - **Atingiu o plano gratuito.** No monicahq.com, o plano gratuito comporta um número definido de contactos em todos os seus cofres. Quando o atinge, o formulário di-lo e **Criar o contacto** fica indisponível. O acesso completo retira o limite. Os contactos parciais não contam para ele.
 
 ## Depois de guardar

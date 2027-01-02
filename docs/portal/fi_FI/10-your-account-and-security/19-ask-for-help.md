@@ -4,7 +4,7 @@ title: Pyydä apua
 description: Kirjoita Monicaasi ylläpitäville ihmisille sovelluksen sisältä, seuraa heidän vastaustaan ja sulje pyyntö, kun se on ratkaistu.
 slug: pyyda-apua
 section: tilisi-ja-turvallisuus
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Kun jokin on rikki, sekavaa tai puuttuu, voit kirjoittaa Monicaasi ylläpitäville ihmisille poistumatta siitä. Isännöidyssä versiossa se olemme me. Instanssissa, jota joku ylläpitää sinulle, se on sen ylläpitäjä.
 
-Avaa kuvasi alla oleva valikko ja valitse **Ohje ja tuki**. Jos kohtaa ei ole, kukaan ei vielä ylläpidä tätä instanssia, joten ei ole ketään, kelle kirjoittaa.
+Avaa kuvasi alla oleva valikko ja valitse **Ohje ja tuki**. Jos kohtaa ei ole, tämän instanssin ylläpitäjä ei ole ottanut tukea käyttöön, tai kukaan ei vielä ylläpidä sitä, joten ei ole ketään, kelle kirjoittaa.
 
 ## Lähetä pyyntö
 

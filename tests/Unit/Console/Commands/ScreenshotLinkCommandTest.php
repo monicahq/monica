@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Artisan;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ScreenshotLinkCommandTest extends TestCase
+final class ScreenshotLinkCommandTest extends TestCase
 {
     use RefreshDatabase;
 

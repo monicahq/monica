@@ -26,6 +26,7 @@ use App\Models\AccountImport;
 use App\Models\Contact;
 use App\Models\ContactMerge;
 use App\Models\ContactNameRepresentation;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
@@ -58,7 +59,7 @@ use PDOException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MergeContactsTest extends TestCase
+final class MergeContactsTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -111,6 +112,41 @@ class MergeContactsTest extends TestCase
         new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
 
         $this->assertSoftDeleted($james);
+    }
+
+    #[Test]
+    public function it_refuses_a_contact_another_request_absorbed_first(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jim->vault->update(['contact_count' => 3]);
+
+        new MergeContacts(user: $user, kept: Contact::query()->findOrFail($jim->id), absorbed: Contact::query()->findOrFail($james->id))->execute();
+
+        $this->assertThrows(
+            fn () => new MergeContacts(user: $user, kept: $james, absorbed: $jim)->execute(),
+            ModelNotFoundException::class,
+        );
+
+        $this->assertNotSoftDeleted($jim);
+        $this->assertDatabaseCount('contact_merges', 1);
+        $this->assertSame(2, $jim->vault->fresh()->contact_count);
+    }
+
+    #[Test]
+    public function it_takes_the_absorbed_contact_out_of_the_vault_count(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jim->vault->update(['contact_count' => 2]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertSame(1, $jim->vault->fresh()->contact_count);
     }
 
     #[Test]
@@ -323,6 +359,51 @@ class MergeContactsTest extends TestCase
         new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
 
         $this->assertEquals($file->id, $jim->refresh()->avatar_file_id);
+    }
+
+    #[Test]
+    public function it_takes_the_keep_in_touch_rhythm_of_the_absorbed_contact_when_the_survivor_has_none(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $rhythm = ContactRhythm::factory()->everyDays(14)->create(['contact_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $rhythm->id, 'contact_id' => $jim->id]);
+    }
+
+    #[Test]
+    public function it_keeps_the_keep_in_touch_rhythm_of_the_survivor(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $mine = ContactRhythm::factory()->everyDays(30)->create(['contact_id' => $jim->id]);
+        $theirs = ContactRhythm::factory()->everyDays(14)->create(['contact_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $mine->id, 'contact_id' => $jim->id, 'interval_count' => 30]);
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $theirs->id, 'contact_id' => $james->id]);
+    }
+
+    #[Test]
+    public function it_does_not_start_keeping_in_touch_with_the_user(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jim->update(['is_me' => true]);
+        $rhythm = ContactRhythm::factory()->create(['contact_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $rhythm->id, 'contact_id' => $james->id]);
     }
 
     #[Test]
@@ -764,6 +845,43 @@ class MergeContactsTest extends TestCase
         $this->assertContains(['kind' => 'relationship_dropped', 'id' => $twin->id], $merge->ledger);
         $this->assertContains(['kind' => 'relationship_dropped', 'id' => $between->id], $merge->ledger);
         $this->assertSoftDeleted('relationships', ['id' => $twin->id, 'deleted_with_type' => ContactMerge::class, 'deleted_with_id' => $merge->id]);
+    }
+
+    #[Test]
+    public function it_moves_a_current_relationship_when_the_survivor_only_has_an_ended_one_of_the_same_type(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $pam = Contact::factory()->create(['account_id' => $jim->account_id, 'vault_id' => $jim->vault_id, 'first_name' => 'Pam']);
+        $colleague = RelationshipType::factory()->create(['account_id' => $user->account_id, 'is_symmetric' => true]);
+        $ended = Relationship::factory()->ended()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $jim->id, 'contact_b_id' => $pam->id]);
+        $current = Relationship::factory()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $james->id]);
+
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertNotSoftDeleted($ended);
+        $this->assertDatabaseHas('relationships', ['id' => $current->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $jim->id, 'deleted_at' => null]);
+        $this->assertContains(['kind' => 'relationship_moved', 'id' => $current->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $james->id], $merge->ledger);
+    }
+
+    #[Test]
+    public function it_moves_an_ended_relationship_when_the_survivor_has_a_current_one_of_the_same_type(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $pam = Contact::factory()->create(['account_id' => $jim->account_id, 'vault_id' => $jim->vault_id, 'first_name' => 'Pam']);
+        $colleague = RelationshipType::factory()->create(['account_id' => $user->account_id, 'is_symmetric' => true]);
+        $current = Relationship::factory()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $jim->id, 'contact_b_id' => $pam->id]);
+        $ended = Relationship::factory()->ended()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertNotSoftDeleted($current);
+        $this->assertDatabaseHas('relationships', ['id' => $ended->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $jim->id, 'deleted_at' => null]);
     }
 
     #[Test]

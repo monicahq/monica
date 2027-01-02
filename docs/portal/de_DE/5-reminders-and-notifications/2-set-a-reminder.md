@@ -4,7 +4,7 @@ title: Eine Erinnerung einrichten
 description: Bitten Sie Monica, Sie an einem Tag und zu einer Uhrzeit Ihrer Wahl auf eine Person hinzuweisen, einmalig oder nach einem Wiederholungsplan.
 slug: erinnerung-einrichten
 section: erinnerungen-und-benachrichtigungen
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Eine Erinnerung einrichten
@@ -31,7 +31,7 @@ Für das vollständige Formular wählen Sie unten im Bereich **Alle Erinnerungen
 :::
 
 :::step title="Sagen, worum es geht"
-Tippen Sie unter **Was sie sagen soll** `Ask Joey how the audition went` ein. Das ist der Text der Benachrichtigung, die Sie erhalten.
+Tippen Sie unter **Was sie sagen soll** (im kurzen Formular **Woran sollen wir Sie erinnern?**) `Ask Joey how the audition went` ein. Das ist der Text der Benachrichtigung, die Sie erhalten.
 
 ::screenshot{label="Das Formular „Erinnerung hinzufügen“ mit „Was sie sagen soll“, Datum, Lokale Uhrzeit, Wie oft und Zeitzone" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Wählen Sie unter **Datum** den ersten Tag, an dem Sie Bescheid bekommen möchte
 :::
 
 :::step title="Wählen, wie oft"
-Wählen Sie unter **Wie oft** **Einmal und nicht mehr**, **Jede Woche**, **Jeden Monat** oder **Jedes Jahr**. Bei einer wiederkehrenden Erinnerung legt **Alle** den Abstand fest: **Jeden Monat** mit `3` sagt Ihnen alle drei Monate Bescheid.
+Wählen Sie unter **Wie oft** (im kurzen Formular **Wiederholung**) **Einmal und nicht mehr**, **Jede Woche**, **Jeden Monat** oder **Jedes Jahr**. Bei einer wiederkehrenden Erinnerung legt **Alle** den Abstand fest: **Jeden Monat** mit `3` sagt Ihnen alle drei Monate Bescheid.
 :::
 
 :::step title="Die Uhrzeit wählen"
-Wählen Sie unter **Lokale Uhrzeit** die Stunde, zu der Sie davon hören möchten. Voreingestellt sind 9:00 Uhr. Wählen Sie im kurzen Formular **Ändern** neben **Benachrichtigungszeit**, um die Uhrzeit und die Zeitzone zu sehen.
+Wählen Sie unter **Lokale Uhrzeit** die Stunde, zu der Sie davon hören möchten. Voreingestellt sind 9:00 Uhr. Wählen Sie im kurzen Formular **Ändern** neben **Benachrichtigungszeit**, um die **Uhrzeit** und die Zeitzone zu sehen.
 :::
 
 :::step title="Hinzufügen"
@@ -68,7 +68,7 @@ Wählen Sie unter **Zeitzone** eine andere Zone, wenn der Tag zu einem anderen O
 Eine Erinnerung, die aus einem Datumsfeld erstellt wurde, hat kein eigenes Datum zum Bearbeiten. Ändern Sie stattdessen das Datum im Abschnitt des Kontakts, oder nehmen Sie das Häkchen bei **An dieses Datum erinnern** weg, um sie zu beenden.
 
 :::warning
-Das Löschen einer Erinnerung lässt sich nicht rückgängig machen. Es wird nichts mehr gesendet, und Termine, die noch auf eine Antwort warten, entfallen. Antworten, die Sie schon gegeben haben, bleiben erhalten.
+Das Löschen einer Erinnerung beendet sie. Es wird nichts mehr gesendet, und Termine, die noch auf eine Antwort warten, entfallen. Antworten, die Sie schon gegeben haben, bleiben erhalten. Die Erinnerung wartet 30 Tage im Papierkorb des Tresors, wo sie wiederhergestellt werden kann.
 :::
 
 Um sie zu löschen, öffnen Sie das Menü der Erinnerung und wählen **Löschen**, dann **Erinnerung löschen**.

@@ -13,11 +13,12 @@ use App\Enums\NotificationChannelEnum;
 use App\Models\Account;
 use App\Models\Notification;
 use App\Models\User;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NotificationBarTest extends TestCase
+final class NotificationBarTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -43,6 +44,26 @@ class NotificationBarTest extends TestCase
         $response->assertSee(route('notifications.index'));
         $response->assertSee('id="notification-list"', escape: false);
         $response->assertDontSee('Birthday, Michael Scott');
+    }
+
+    #[Test]
+    public function it_stays_open_and_moves_focus_when_asking_to_mark_every_one_as_read(): void
+    {
+        $user = $this->signedIn();
+        $this->notification($user, 'Birthday, Michael Scott', now());
+
+        $document = HTMLDocument::createFromString($this->get(route('settings.index'))->getContent(), LIBXML_NOERROR);
+        $panel = $document->getElementById('notification-bar-panel');
+
+        $closesOutside = $panel->closest('[\@click\.outside]');
+        $trigger = $document->querySelector('[aria-controls="notification-bar-panel"]');
+        $ask = $panel->querySelector('button[type="button"]');
+        $confirm = $panel->querySelector('form button[type="submit"]');
+
+        $this->assertTrue($closesOutside?->contains($trigger));
+        $this->assertFalse($trigger->hasAttribute('@click.outside'));
+        $this->assertSame('confirm', $confirm->getAttribute('x-ref'));
+        $this->assertStringContainsString('$refs.confirm.focus()', $ask->getAttribute('@click'));
     }
 
     private function signedIn(): User

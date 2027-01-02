@@ -4,7 +4,7 @@ title: Um Hilfe bitten
 description: Schreiben Sie aus der Anwendung heraus den Menschen, die Ihr Monica betreiben, verfolgen Sie ihre Antwort und schließen Sie die Anfrage, sobald sie gelöst ist.
 slug: um-hilfe-bitten
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Wenn etwas kaputt, verwirrend oder nicht vorhanden ist, können Sie den Menschen, die Ihr Monica betreiben, schreiben, ohne es zu verlassen. Bei der gehosteten Version sind das wir. Bei einer Instanz, die jemand für Sie betreibt, ist es die Person, die sie verwaltet.
 
-Öffnen Sie das Menü unter Ihrem Bild und wählen Sie **Hilfe und Support**. Wenn der Eintrag fehlt, verwaltet diese Instanz noch niemand, es gibt also niemanden, dem Sie schreiben könnten.
+Öffnen Sie das Menü unter Ihrem Bild und wählen Sie **Hilfe und Support**. Wenn der Eintrag fehlt, hat die Person, die diese Instanz betreibt, den Support nicht eingeschaltet, oder diese Instanz verwaltet noch niemand, es gibt also niemanden, dem Sie schreiben könnten.
 
 ## Eine Anfrage senden
 

@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Submit the user\'s testimonial (one per user). After admin review it can be published on monicahq.com, only with consent. No photo.')]
+#[Description("Submit the user's testimonial (one per user). After admin review it can be published on monicahq.com, only with consent. No photo.")]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(true)]

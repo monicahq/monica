@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List a contact\'s reminder dates with the user\'s answer: remembered, forgotten or none.')]
+#[Description("List a contact's reminder dates with the user's answer: remembered, forgotten or none.")]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

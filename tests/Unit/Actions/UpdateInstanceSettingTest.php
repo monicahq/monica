@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateInstanceSettingTest extends TestCase
+final class UpdateInstanceSettingTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -248,7 +248,7 @@ class UpdateInstanceSettingTest extends TestCase
 
         Queue::assertPushed(
             LogAdministratorAction::class,
-            fn (LogAdministratorAction $job): bool => $job->administrator === null
+            fn (LogAdministratorAction $job): bool => ! $job->administrator instanceof User
                 && $job->action === AdministratorActionEnum::InstanceSettingUpdated,
         );
     }

@@ -4,7 +4,7 @@ title: A reminder did not arrive
 description: Work through the checks in order, from the reminder’s date and time zone to your channels, to find why it did not arrive.
 slug: reminder-not-received
 section: troubleshooting
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # A reminder did not arrive
@@ -13,7 +13,7 @@ Go through these checks in order. Each one says where to look. @doc(reminders.ho
 
 ## 1. Is the reminder there, and active?
 
-Open the contact’s page, then **All of … reminders** at the bottom of the **Reminders** panel. Open the reminder.
+Open the contact’s page, then **All of …’s reminders** at the bottom of the **Reminders** panel. Open the reminder.
 
 - **Its page says it is stopped**, for example **Nothing is sent while the record is deleted** or **This reminder has no date to follow**. Its contact was deleted, or the date it read was cleared or taken off the template. @doc(reminders.answer) lists each case and what to do.
 - **The date is not listed yet.** Monica plans the dates of the coming months each night. A reminder you just added for a day far ahead may not show its date yet.

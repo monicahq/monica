@@ -29,7 +29,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactCategoryControllerTest extends TestCase
+final class ContactCategoryControllerTest extends TestCase
 {
     use RefreshDatabase;
 

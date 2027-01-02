@@ -4,7 +4,7 @@ title: Créer votre compte
 description: Créez un compte avec une clé d’accès ou un mot de passe, confirmez votre adresse e-mail et ouvrez le premier coffre que Monica prépare pour vous.
 slug: creer-votre-compte
 section: pour-commencer
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Créer votre compte
@@ -21,10 +21,10 @@ Rendez-vous sur monicahq.com, ou à l’adresse de l’instance que vous utilise
 
 ## Choisir comment vous vous connecterez
 
-Monica propose deux façons de se connecter, et le formulaire commence par la première.
+Monica propose deux façons de se connecter, et le formulaire commence par un mot de passe.
 
-- **Une clé d’accès.** Votre appareil la déverrouille avec votre empreinte, votre visage ou le code PIN de l’appareil. Il n’y a rien à retenir et rien à saisir. Une clé d’accès exige une connexion sécurisée : si le formulaire affiche **Les clés d’accès exigent une connexion sécurisée**, l’adresse ne commence pas par `https`, et le compte est créé avec un mot de passe à la place.
-- **Un mot de passe.** Au moins 8 caractères.
+- **Une clé d’accès.** Votre appareil la déverrouille avec votre empreinte, votre visage ou le code PIN de l’appareil. Il n’y a rien à retenir et rien à saisir. Une clé d’accès exige une connexion sécurisée : si l’adresse ne commence pas par `https`, le formulaire propose seulement un mot de passe.
+- **Un mot de passe.** Le formulaire indique ce qu’il faut sous les champs du mot de passe. Sur monicahq.com, il faut au moins 12 caractères avec des majuscules et des minuscules, un chiffre et un symbole, et Monica refuse un mot de passe connu à la suite d’une fuite de données.
 
 Vous pourrez ajouter l’autre façon plus tard, depuis **Paramètres**, sous **Sécurité et accès**.
 
@@ -41,8 +41,8 @@ Remplissez **Prénom**, **Nom** et **Adresse e-mail**. Monica refuse les adresse
 ::screenshot{label="Le formulaire Créer votre compte, prêt pour une clé d’accès" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Choisir un mot de passe, si vous le souhaitez"
-Pour utiliser un mot de passe plutôt qu’une clé d’accès, choisissez **Autres options**, puis remplissez **Mot de passe** et **Confirmer le mot de passe**. Pour revenir à une clé d’accès, choisissez **Utiliser une clé d’accès**.
+:::step title="Choisir un mot de passe ou une clé d’accès"
+Remplissez **Mot de passe** et **Confirmer le mot de passe**. Pour utiliser une clé d’accès plutôt qu’un mot de passe, choisissez **Utiliser une clé d’accès**. Pour revenir à un mot de passe, choisissez **Définir un mot de passe**.
 :::
 
 :::step title="Accepter les conditions"
@@ -50,7 +50,7 @@ Cochez la case indiquant que vous acceptez les conditions d’utilisation et la 
 :::
 
 :::step title="Créer le compte"
-Choisissez **Créer une clé d’accès**, ou **Étape suivante : validez votre adresse e-mail** si vous avez choisi un mot de passe.
+Choisissez **Étape suivante : validez votre adresse e-mail**, ou **Créer une clé d’accès** si vous avez choisi une clé d’accès.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Vous arrivez sur **Vos coffres**. Monica a déjà créé un coffre pour vous, no
 Ouvrez **Personnel**. Son tableau de bord est vide pour l’instant, ce qui est normal : personne n’y figure encore.
 
 :::note
-Juste après votre inscription, Monica prépare vos modèles et vos listes en arrière-plan. Si, durant la première minute, le formulaire d’une nouvelle personne indique que le coffre n’a aucun modèle pour démarrer un nouveau contact, patientez un instant et rouvrez-le.
+Juste après votre inscription, Monica prépare en arrière-plan vos autres modèles, vos types de relation et vos types d’événement de vie. Si, durant la première minute, un formulaire indique qu’il n’y a encore rien à choisir, patientez un instant et rouvrez-le.
 :::
 
 ## Créer un compte avec un autre service

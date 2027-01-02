@@ -4,7 +4,7 @@ title: Mag-sign in gamit ang GitHub, Google, Apple, Microsoft o Facebook
 description: Gumamit ng GitHub, Google, Apple, Microsoft o Facebook account para mag-sign in, at ikonekta ang isa sa account na mayroon ka na.
 slug: mag-sign-in-gamit-ang-github-google-apple-microsoft-o-facebook
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mag-sign in gamit ang GitHub, Google, Apple, Microsoft o Facebook
@@ -43,7 +43,7 @@ Mag-sign in sa serbisyo kung hihilingin, at payagan ang Monica. Babalik ka sa Mo
 :::
 ::::
 
-Maikokonekta ang account mo sa isang serbisyo lang sa isang pagkakataon. Para lumipat, i-disconnect muna ang kasalukuyan.
+Maikokonekta ang account mo sa ilang serbisyo, tig-isang beses ang bawat isa. Ang pagkonekta ng isa ay nagdaragdag ng paraan ng pagpasok at walang inaalis.
 
 ## Mag-disconnect ng serbisyo
 

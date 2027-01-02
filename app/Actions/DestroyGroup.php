@@ -59,6 +59,8 @@ class DestroyGroup
             $this->group->reminders()->get()->each(fn (Reminder $reminder) => $reminder->deleteWith($this->group));
         });
 
+        $this->group->resendTheLifeEventsRecordedOnIt();
+
         LogUserAction::dispatch(
             account: $this->user->account,
             user: $this->user,

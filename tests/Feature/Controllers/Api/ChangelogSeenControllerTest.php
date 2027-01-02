@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogSeenControllerTest extends TestCase
+final class ChangelogSeenControllerTest extends TestCase
 {
     use RefreshDatabase;
 

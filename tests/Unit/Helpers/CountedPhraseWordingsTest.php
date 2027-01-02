@@ -13,7 +13,7 @@ use App\Helpers\CountedPhraseWordings;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CountedPhraseWordingsTest extends TestCase
+final class CountedPhraseWordingsTest extends TestCase
 {
     #[Test]
     public function it_gives_english_the_two_wordings_english_needs(): void

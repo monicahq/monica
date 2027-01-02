@@ -22,7 +22,7 @@ use PragmaRX\Google2FA\Google2FA;
  */
 class ConfirmTwoFactorAuthentication
 {
-    private string $code;
+    private readonly string $code;
 
     private bool $turnsTwoFactorOn = false;
 

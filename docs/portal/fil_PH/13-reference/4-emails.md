@@ -4,7 +4,7 @@ title: Mga email na ipinapadala ng Monica
 description: Hanapin ang bawat email na maaaring ipadala sa iyo ng Monica ayon sa paksa nito, kailan ito ipinapadala, at aling pahina ang nagpapaliwanag kung ano ang gagawin.
 slug: mga-email-na-ipinapadala-ng-monica
 section: sanggunian
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # Mga email na ipinapadala ng Monica
@@ -18,6 +18,7 @@ Nakalista ang bawat isa sa **Mga email na naipadala** kapag naipadala na, sa mga
 | Paksa | Ipinapadala kapag | Basahin sunod |
 | --- | --- | --- |
 | Kumpirmahin ang email address mo | Nag-sign up ka, o binago mo ang email address mo | @doc(start.create-account) |
+| Maligayang pagdating sa Monica! | Ilang minuto matapos mong gawin ang account mo | @doc(start.create-account) |
 | Ang link mo para mag-sign in sa Monica | Humingi ka ng link sa pag-sign in | @doc(signin.magic-link) |
 | Pumili ng bagong password para sa Monica | Humingi ka ng link para pumili ng bagong password | @doc(signin.forgot-password) |
 | Kumpirmahin na ikaw nga ito sa Monica | Humingi ka ng link para kumpirmahin ang pagbabago sa mga setting ng seguridad mo | @doc(security.password) |
@@ -28,6 +29,8 @@ Nakalista ang bawat isa sa **Mga email na naipadala** kapag naipadala na, sa mga
 | Isang pag-sign in mula sa bagong lugar sa Monica account mo | May nag-sign in mula sa internet address na iba sa huli | @doc(security.suspicious-activity) |
 | May naidagdag na passkey sa Monica account mo | May idinagdag na passkey | @doc(security.passkeys) |
 | May naalis na passkey sa Monica account mo | May inalis na passkey | @doc(security.passkeys) |
+| May naidagdag na security key sa Monica account mo | May idinagdag na security key para sa two-factor authentication | @doc(security.two-factor) |
+| May naalis na security key sa Monica account mo | May inalis na security key | @doc(security.two-factor) |
 | Naitakda ang password sa Monica account mo | May itinakdang password sa account na wala nito | @doc(security.password) |
 | Nabago ang password mo sa Monica | Binago ang password, o ni-reset mula sa isang link | @doc(security.password) |
 | Naalis ang password mo sa Monica | Inalis ang password | @doc(security.password) |
@@ -49,8 +52,31 @@ Ang pagsubok ng ibang channel, at ang code na nagpapatunay ng numero ng telepono
 
 | Paksa | Ipinapadala kapag |
 | --- | --- |
-| May buong access na ang Monica account mo | Nagsimula ang subscription, natuloy ang isang pagbili, o ibinigay sa iyo ang buong access |
+| Salamat sa pagsuporta sa Monica! | Nagsimula ang subscription, o natuloy ang isang pagbili |
+| May buong access na ang Monica account mo | Bumalik ang buong access matapos kanselahin ang refund o manalo sa dispute |
 | Bumalik sa libreng plano ang Monica account mo | Natapos ang subscription, paulit-ulit na pumalya ang bayad, o naibalik o kinuwestiyon ang isang bayad. Walang binubura |
+
+## Mga export at import
+
+| Paksa | Ipinapadala kapag | Basahin sunod |
+| --- | --- | --- |
+| Handa na ang iyong export | Maaari nang i-download ang export na hiningi mo sa ilalim ng **I-export** sa mga setting mo | |
+| Nabigo ang iyong export | Hindi nabuo ang export na hiningi mo | |
+| Tapos na ang iyong import | Tapos na ang import sa account mo | @doc(import.monica-classic) |
+| Binawi ang iyong import | Huminto ang isang import bago matapos, at inalis ang naisulat nito | @doc(import.monica-classic) |
+
+## Suporta, mga testimonial at Ano ang Bago
+
+| Paksa | Ipinapadala kapag | Basahin sunod |
+| --- | --- | --- |
+| Natanggap namin ang iyong kahilingan MON-482913 | Nagpadala ka ng kahilingan sa suporta. Nag-iiba ang numero | @doc(account.support) |
+| Sagot sa iyong kahilingan MON-482913 | May sumagot sa kahilingan mo sa suporta. Nag-iiba ang numero | @doc(account.support) |
+| Naaprubahan ang iyong testimonial | Inaprubahan ng administrador ang testimonial mo | |
+| Hindi naaprubahan ang iyong testimonial | Hindi inaprubahan ng administrador ang testimonial mo, kasama ang dahilan | |
+| Sagot sa iyong komento sa Ano ang Bago | Sinagot ng administrador ang pribadong komento mong iniwan sa **Ano ang Bago** | |
+| Maaari ka nang gumawa ng account sa Monica | Iniwan mo ang address mo sa waiting list, at pinapasok ka ng administrador | |
+
+Kung ikaw ang nangangasiwa sa instance, nag-e-email din sa iyo ang Monica kapag may dumating na kahilingan sa suporta o mensahe rito, kapag may testimonial na naghihintay ng review, at kapag kailangang alisin sa website ang nailathalang testimonial.
 
 ## Ang marketplace
 

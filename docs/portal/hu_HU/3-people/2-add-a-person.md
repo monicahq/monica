@@ -4,7 +4,7 @@ title: Személy hozzáadása
 description: Írj fel valakit egy széfbe teljes vagy hiányos névjegyként, hogy legyen egy oldala, ahol megtartod, amit tudsz róla.
 slug: szemely-hozzaadasa
 section: emberek
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Személy hozzáadása
@@ -25,7 +25,7 @@ A széf oldalsávjában válaszd az **Emberek** pontot, majd a **Valaki hozzáad
 :::
 
 :::step title="Add meg a nevet"
-Írd be a `Mike` nevet a **Keresztnév**, a `Hannigan` nevet a **Vezetéknév** mezőbe. Csak a keresztnév kötelező.
+Írd be a `Mike` nevet a **Keresztnév**, a `Hannigan` nevet a **Vezetéknév** mezőbe. A név egy része is elég, ezért bármelyiket üresen hagyhatod.
 
 ::screenshot{label="Az Új névjegy űrlap a Név szakasszal, a Kedvenc és a Hiányos névjegy kapcsolóval, és a Névjegy létrehozása gombbal" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ A Monica azt írja: **Mike Hannigan fel van jegyezve**, és megnyitja az oldalá
 
 ## Válaszd ki, hogyan olvasódik a név
 
-A **Névsorrend** dönti el, hogy a Monica a keresztnevet vagy a vezetéknevet írja előbb, és eszerint rendezi a személyt a listáidban. Ha az **A saját beállításod követése** értéken marad, a keresztnév áll elöl. Válaszd a **Vezetéknév elöl** lehetőséget annak, akinek a nevét így írják, például japánul vagy magyarul. A mező alatt az **Így írjuk** pontosan úgy mutatja a nevet, ahogyan a Monica írni fogja.
+Az **Így olvasható** dönti el, hogy a Monica a keresztnevet vagy a vezetéknevet írja előbb, és eszerint rendezi a személyt a listáidban. Ha az **A beállításom követése** értéken marad, a keresztnév áll elöl. Válaszd a **Vezetéknév elöl** lehetőséget annak, akinek a nevét így írják, például japánul vagy magyarul.
 
 ## Jelölj meg egy kedvencet
 
@@ -73,7 +73,7 @@ A sablon dönti el, milyen füleket és szakaszokat tartalmaz a névjegy oldala.
 
 ## Ha az űrlap elutasítja
 
-- **A széfnek nincs sablonja.** Az űrlap azt írja: **Ennek a széfnek nincs sablonja, amelyből az új névjegyek indulnának**. Közvetlenül a regisztráció után a Monica még előkészíti a sablonjaidat: várj egy kicsit, és nyisd meg újra az űrlapot. Ha ez nem segít, adj a széfnek alapértelmezett sablont a beállításaiban.
+- **A széfnek nincs sablonja.** Az űrlap azt írja: **Ennek a széfnek nincs sablonja, amelyből az új névjegyek indulnának**. Adj a széfnek alapértelmezett sablont a beállításaiban.
 - **Elérted az ingyenes csomag korlátját.** A monicahq.com oldalon az ingyenes csomag meghatározott számú névjegyet tartalmaz az összes széfed között. Ha elérted, az űrlap ezt közli, és a **Névjegy létrehozása** gomb nem használható. A teljes hozzáférés megszünteti a korlátot. A hiányos névjegyek nem számítanak bele.
 
 ## Mentés után

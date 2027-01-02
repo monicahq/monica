@@ -4,7 +4,7 @@ title: Naujo slaptažodžio pasirinkimas, kai jį pamiršote
 description: Paprašykite el. pašto nuorodos, kuri leidžia pasirinkti naują slaptažodį, ir sužinokite, kiek laiko nuoroda galioja ir ką Monica daro toliau.
 slug: pamirsote-slaptazodi
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Naujo slaptažodžio pasirinkimas, kai jį pamiršote
@@ -25,7 +25,7 @@ Jei adresas turi paskyrą, Monica parašo, kad nuoroda jau pakeliui. Atidarykite
 :::
 
 :::step title="Pasirinkite naują slaptažodį"
-Įrašykite jį lauke **Naujas slaptažodis** ir dar kartą lauke **Patvirtinkite slaptažodį**. Jis turi būti bent 8 simbolių. Pasirinkite **Pakeisti slaptažodį**.
+Įrašykite jį lauke **Naujas slaptažodis** ir dar kartą lauke **Patvirtinkite slaptažodį**. Jis turi būti bent 12 simbolių, su didžiosiomis ir mažosiomis raidėmis, skaitmeniu ir simboliu, ir negali būti žinomas iš duomenų nutekėjimų. Pasirinkite **Pakeisti slaptažodį**.
 :::
 
 :::step title="Prisijunkite"
@@ -39,7 +39,7 @@ Tada Monica atsiunčia laišką su tema **Jūsų Monica slaptažodis pakeistas**
 
 - **Pranešimas visiems vienodas.** Monica patvirtina, kad nuoroda pakeliui, nesvarbu, ar adresas turi paskyrą, todėl niekas negali šio ekrano naudoti išsiaiškinti, kas užsiregistravęs.
 - **Viena nuoroda per minutę.** Paprašius iškart dar kartą, nieko naujo nesiunčiama. Palaukite minutę.
-- **Sena nuoroda nustoja veikti.** Jei matote **Ši nuoroda nebeveikia. Paprašykite kitos.**, praėjo valanda arba jau ją panaudojote.
-- **Kituose įrenginiuose lieka prisijungta.** Pakeitus slaptažodį, kituose įrenginiuose neatjungiama.
+- **Sena nuoroda nustoja veikti.** Kai praeina valanda arba kai ją panaudojate, Monica nuorodą atmeta. Paprašykite kitos.
+- **Kitur būsite atjungti.** Pakeitus slaptažodį, atjungiama visose kitose naršyklėse, kuriose buvote prisijungę. Prijungtos programėlės ir API raktai toliau veikia.
 
 Jei laiškas neatėjo, pažiūrėkite šlamšto aplanke ir paprašykite dar kartą.

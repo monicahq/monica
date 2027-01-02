@@ -4,7 +4,7 @@ title: Tvarkykite sąrašus
 description: Laikykite lentelę su jūsų pasirinktais stulpeliais tam, prie ko nuolat pridedate ir ką norite palyginti iš pirmo žvilgsnio.
 slug: tvarkykite-sarasus
 section: zinios
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Tvarkykite sąrašus
@@ -35,7 +35,7 @@ Spustelėkite **Redaguoti stulpelius**, kad pakeistumėte sąrašo formą:
 - Stulpelio meniu pasirinkite **Pašalinti**, kad jį pašalintumėte.
 
 :::warning
-Pašalinus stulpelį, visam laikui ištrinama tai, ką kiekvienas elementas turi tame stulpelyje.
+Pašalinus stulpelį, visam laikui ištrinama tai, ką kiekvienas elementas turi tame stulpelyje. Elementas, kuris jokiame kitame stulpelyje nieko neturi, ištrinamas kartu su juo.
 :::
 
 Sąrašas visada pasilieka bent vieną stulpelį, todėl paskutinio pašalinti negalima.

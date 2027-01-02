@@ -68,7 +68,7 @@ En **Mensaje de texto**, escriba su número en **Número de teléfono**, con su 
 :::
 
 :::step title="Pida un código"
-Elija **Envíame un código**. Monica envía por mensaje de texto un código de seis dígitos al número.
+Elija **Envíeme un código**. Monica envía por mensaje de texto un código de seis dígitos al número.
 :::
 
 :::step title="Escriba el código de vuelta"

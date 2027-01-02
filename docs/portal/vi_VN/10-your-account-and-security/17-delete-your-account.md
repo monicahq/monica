@@ -4,7 +4,7 @@ title: Xóa tài khoản của bạn
 description: Biết việc xóa tài khoản sẽ xóa vĩnh viễn những gì, nên giữ lại gì trước, và các bước để xóa nó.
 slug: xoa-tai-khoan-cua-ban
 section: tai-khoan-va-bao-mat
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Xóa tài khoản của bạn
@@ -15,7 +15,7 @@ Xóa tài khoản sẽ xóa mọi thứ trong đó: mọi kho, mọi người tr
 
 ## Trước khi xóa
 
-- **Hãy giữ lại những gì bạn muốn.** Monica chưa xuất được cả một tài khoản. Bạn có thể lưu từng liên hệ một, như @doc(export.vcard) hướng dẫn, hoặc đồng bộ chúng với điện thoại trước, bằng [CardDAV](/docs/carddav).
+- **Hãy giữ lại những gì bạn muốn.** Trong phần thiết lập của bạn, chọn **Xuất**, rồi **Chuẩn bị bản xuất**, để tải về một tệp chứa mọi kho bạn chọn. Bạn cũng có thể lưu từng liên hệ một, như @doc(export.vcard) hướng dẫn, hoặc đồng bộ chúng với điện thoại trước, bằng [CardDAV](/docs/carddav).
 - **Gói đăng ký sẽ dừng.** Trên monicahq.com, một gói đăng ký đang chạy sẽ dừng ngay khi tài khoản mất. Màn hình cho biết điều gì xảy ra với những ngày đã trả tiền.
 
 ## Xóa nó

@@ -171,7 +171,7 @@ trait SearchesRecords
     {
         $models->load([
             'account.userIncludingDeleted',
-            'fieldValues.field',
+            'fieldValues.field.parent',
             'fieldValues.valueListItem',
             'fieldValues.file',
             'fieldValues.relatedContact',
@@ -220,7 +220,7 @@ trait SearchesRecords
                     continue;
                 }
 
-                $values[] = ['label' => $value->field->label, 'text' => $text, 'sensitive' => $value->field->is_sensitive];
+                $values[] = ['label' => $value->field->label, 'text' => $text, 'sensitive' => $value->field->holdsSensitiveValues()];
             }
 
             return $values;

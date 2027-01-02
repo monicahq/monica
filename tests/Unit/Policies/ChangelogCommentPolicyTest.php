@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogCommentPolicyTest extends TestCase
+final class ChangelogCommentPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

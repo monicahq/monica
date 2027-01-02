@@ -4,7 +4,7 @@ title: Ändra instansinställningar från administratörsytan
 description: Ändra en inställning på din instans från administratörsytan, återställ den till driftsättningens värde, läs varningarna och registrera Telegram-boten.
 slug: andra-instansinstallningar
 section: kora-din-egen-instans
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Ändra instansinställningar från administratörsytan
@@ -78,6 +78,7 @@ Några ändringar tar något ifrån någon. För dem visar det första klicket p
 | --- | --- |
 | Att stänga av inloggningslänkar | Länkar som redan skickats via e-post slutar fungera, och den som har en behöver ett annat sätt att komma in. |
 | Att öppna registreringen | Vem som helst som når instansen kan skapa ett konto tills du stänger den igen. |
+| Att stänga av omdömen | Ingen kan längre dela eller ändra ett omdöme. |
 | Att spara aviseringar i färre månader | Äldre aviseringar tas bort vid nästa städning, för gott. |
 | Att spara obundna filer i färre dagar | Filer som lossades för längre sedan kan tas bort, och att återställa en post får dem inte längre tillbaka. |
 | Att byta Telegram-botens token eller hemlighet | Telegram slutar nå instansen tills du registrerar boten igen. |

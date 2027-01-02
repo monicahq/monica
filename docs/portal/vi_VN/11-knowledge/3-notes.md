@@ -4,7 +4,7 @@ title: Viết ghi chú
 description: Viết văn bản tự do trong một thư mục, với tiêu đề, gạch đầu dòng và các việc có thể đánh dấu khi đọc.
 slug: viet-ghi-chu
 section: kien-thuc
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Viết ghi chú
@@ -58,6 +58,14 @@ Menu **Markdown** bên cạnh **Sửa** làm việc với văn bản của ghi c
 - **Tải xuống dưới dạng MD** lưu nó thành một tệp `.md` đặt theo tên ghi chú.
 
 Menu xuất hiện khi ghi chú đã có chút văn bản.
+
+## Xuất một ghi chú dưới dạng PDF
+
+Dùng PDF để đưa một ghi chú cho người không dùng Monica, hoặc để in nó. Bấm **Xuất dưới dạng PDF** bên cạnh menu **Markdown**. Trình duyệt mở cửa sổ in của nó: chọn lưu dưới dạng PDF ở đó, hoặc chọn một máy in.
+
+Tệp PDF gồm tiêu đề và văn bản đã định dạng, không kèm các thư mục và nút xung quanh. Khổ trang, cùng ngày hoặc địa chỉ mà trình duyệt thêm ở mép trang, được thiết lập trong cùng cửa sổ đó.
+
+Nút này xuất hiện khi ghi chú đã có chút văn bản.
 
 ## Sửa hoặc xóa một ghi chú
 

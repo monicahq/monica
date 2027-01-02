@@ -4,7 +4,7 @@ title: Parolanızı değiştirin, belirleyin veya kaldırın
 description: Parolanızı biliyorsanız değiştirin, hesabınızın parolası yoksa bir tane belirleyin ya da kaldırıp diğer oturum açma yollarına güvenin.
 slug: parolaniz
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Parolanızı değiştirin, belirleyin veya kaldırın
@@ -23,7 +23,7 @@ Onu **Geçerli parola** alanına yazın.
 :::
 
 :::step title="Yenisini girin"
-Onu **Yeni parola** alanına, sonra **Yeni parolayı doğrulayın** alanına yazın. En az 8 karakter olmalıdır.
+Onu **Yeni parola** alanına, sonra **Yeni parolayı doğrulayın** alanına yazın. En az 12 karakter olmalı; büyük ve küçük harf, bir rakam ve bir sembol içermeli ve bir veri sızıntısından bilinen bir parola olmamalıdır.
 :::
 
 :::step title="Kaydedin"
@@ -33,13 +33,13 @@ Onu **Yeni parola** alanına, sonra **Yeni parolayı doğrulayın** alanına yaz
 
 Monica şunu söyler: **Parolanız değiştirildi.** Oturumunuz açık kalır ve bir dahaki sefere yazacağınız parola yenisidir. Monica size **Monica parolanız değiştirildi** konulu bir e-posta gönderir. Formun altındaki **Son değişiklik** bilgisi parolanızı en son ne zaman değiştirdiğinizi söyler.
 
-Parolanızı değiştirmek diğer cihazlarınızdaki oturumlarınızı kapatmaz.
+Parolanızı değiştirmek, oturum açtığınız diğer tüm tarayıcılardaki oturumlarınızı kapatır. Bağlı uygulamalar ve API anahtarları çalışmaya devam eder.
 
 Geçerli parolayı unuttuysanız bunun yerine @doc(signin.forgot-password) sayfasını izleyin.
 
 ## Parola belirleyin
 
-Bir dış hizmetle ya da bir geçiş anahtarıyla oluşturulan hesabın parolası yoktur. **Parola** satırı o zaman **Ayarlanmadı** der, açıldığında ise **Bu hesabın parolası yok.** der. Bir tane eklemek için onu **Yeni parola** ve **Yeni parolayı doğrulayın** alanlarına, en az 8 karakter olacak şekilde yazın ve **Bir parola belirledi** düğmesini seçin.
+Bir dış hizmetle ya da bir geçiş anahtarıyla oluşturulan hesabın parolası yoktur. **Parola** satırı o zaman **Ayarlanmadı** der, açıldığında ise **Bu hesabın parolası yok.** der. Bir tane eklemek için onu **Yeni parola** ve **Yeni parolayı doğrulayın** alanlarına, aynı kurallara uyarak yazın ve **Bir parola belirledi** düğmesini seçin.
 
 Monica şunu söyler: **Parolanız belirlendi.** ve size **Monica hesabınızda bir parola belirlendi** konulu bir e-posta gönderir.
 

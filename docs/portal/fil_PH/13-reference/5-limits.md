@@ -4,7 +4,7 @@ title: Mga limitasyon at default
 description: Tingnan ang bawat numerong ginagamit ng Monica, gaya ng haba ng password, tagal ng mga link at storage, at kung sino ang makakapagbago ng bawat isa.
 slug: mga-limitasyon-at-default
 section: sanggunian
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Mga limitasyon at default
@@ -15,8 +15,8 @@ Bawat numerong ginagamit ng Monica. Sinasabi ng **Sino ang makakapagbago nito** 
 
 | Ano | Default | Sino ang makakapagbago nito |
 | --- | --- | --- |
-| Haba ng password | Hindi bababa sa 8 character | Nakapirmi |
-| Tandaan ako | 30 araw | Administrador |
+| Password | Hindi bababa sa 12 character, na may malalaking at maliliit na titik, isang numero at isang simbolo, at hindi kilala mula sa isang data leak. Hindi bababa sa 8 character sa instance na hindi tumatakbo sa production | Nakapirmi |
+| Tandaan ako | 400 araw | Administrador |
 | Link sa pag-sign in | Isang beses lang gumagana, sa loob ng 5 minuto | Administrador, na maaari ring magpatay ng mga link |
 | Link para pumili ng bagong password | Gumagana sa loob ng 60 minuto, isang bagong link bawat minuto | Nakapirmi |
 | Link para kumpirmahin ang email address mo | Gumagana sa loob ng 60 minuto | Nakapirmi |
@@ -42,7 +42,7 @@ Walang alinman sa mga limitasyong ito ang instance na pinapatakbo ng isang tao s
 | --- | --- | --- |
 | Isang file | Hanggang 10 MB | Administrador |
 | Larawan ng isang tao, o ng sarili mo | JPEG, PNG o WebP, hanggang 5 MB | Nakapirmi |
-| Larawang idinagdag sa field na imahe | Pinananatili gaya ng na-upload. Maaaring ipaliit ito ng administrador sa itinakdang laki at i-save bilang WebP | Administrador |
+| Larawang idinagdag sa field na imahe | Pinananatili gaya ng na-upload. Maaari itong ipaliit sa itinakdang laki at i-save bilang WebP | Configuration ng instance |
 | File na inihiwalay sa record nito | Itinatago sa loob ng 30 araw bago alisin | Administrador |
 
 ## Mga paalala at abiso
@@ -62,17 +62,17 @@ Walang alinman sa mga limitasyong ito ang instance na pinapatakbo ng isang tao s
 | Ano | Default | Sino ang makakapagbago nito |
 | --- | --- | --- |
 | Kapag huminto sa paggana ang sharing link | Sa loob ng 7 araw, sa loob ng 30 araw, sa loob ng 3 buwan, o hindi kailanman | Nakapirmi |
-| Mga pagbisita sa sharing link | Itinatago nang tuluyan | Administrador |
+| Mga pagbisita sa sharing link | Itinatago nang tuluyan | Configuration ng instance |
 
 ## Mga script, telepono at assistant
 
 | Ano | Default | Sino ang makakapagbago nito |
 | --- | --- | --- |
 | Mga kahilingan sa API at phone sync | 60 bawat minuto bawat tao, pinagsasaluhan | Nakapirmi |
-| Mga kahilingan ng AI assistant | 60 bawat minuto bawat tao sa monicahq.com, wala sa instance na pinapatakbo ng iba | Nakapirmi |
+| Mga kahilingan ng AI assistant | 60 bawat minuto para sa bawat API key o nakakonektang assistant sa monicahq.com, wala sa instance na pinapatakbo ng iba | Configuration ng instance |
 | Mga item bawat pahina sa API | 25, at hindi hihigit sa 100 | Administrador |
 | Mga API key | Hindi kailanman nag-e-expire | Nakapirmi |
 
 ## Mga wika
 
-Available ang Monica sa 31 wika. Tingnan ang @doc(account.preferences).
+Available ang Monica sa 33 wika. Tingnan ang @doc(account.preferences).

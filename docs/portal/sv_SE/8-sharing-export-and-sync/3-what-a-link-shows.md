@@ -4,7 +4,7 @@ title: Vad en delningslänk visar
 description: Se exakt vad en person med en delningslänk kan läsa om en kontakt och vad de aldrig ser.
 slug: vad-en-delningslank-visar
 section: delning-export-och-synkronisering
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Vad en delningslänk visar
@@ -20,6 +20,7 @@ Allt som en person med en delningslänk kan se, och allt de aldrig ser. @doc(sha
 | Ett avsnitt på kontaktens sida | Om du inte avmarkerar det. Varje avsnitt är förbockat från början |
 | En flik där alla avsnitt är dolda | Aldrig. Den visas inte som en tom flik |
 | Fält som är märkta som känsliga | Bara när du slår på **Fält du märkt som känsliga**. Avstängt som standard, även inom ett avsnitt du delade |
+| Namnen på de grupper de är med i i dag | Bara när du slår på **Deras grupper**, där formuläret erbjuder det. Avstängt som standard. De andra personerna i de grupperna visas aldrig |
 | Ditt namn, som den som delade | Alltid, med orden **Delat med dig av** |
 | Länkens slutdatum | Alltid, när länken har ett |
 

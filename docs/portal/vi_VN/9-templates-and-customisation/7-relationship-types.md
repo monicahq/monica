@@ -4,7 +4,7 @@ title: Thêm các loại quan hệ của riêng bạn
 description: Thêm các loại quan hệ của riêng bạn, chẳng hạn Cha mẹ đỡ đầu, và xếp chúng vào một danh mục.
 slug: loai-quan-he
 section: mau-va-tuy-chinh
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Thêm các loại quan hệ của riêng bạn
@@ -52,7 +52,7 @@ Chiều của một loại được cố định khi đã có quan hệ dùng n�
 ## Thôi đưa một loại ra, hoặc xóa nó
 
 - **Thôi đưa nó ra.** Trên loại đó, tắt **Đưa loại này ra cho quan hệ mới**. Nó rời khỏi biểu mẫu quan hệ, và mọi thứ đã viết bằng nó vẫn đọc như cũ.
-- **Xóa nó.** Chọn **Xóa**, rồi **Xóa loại**. Cách này chỉ dùng được cho một loại bạn đã thêm mà không quan hệ nào dùng. Monica từ chối các loại khác: **Loại này đi kèm tài khoản của bạn và ở lại.**, hoặc **Có quan hệ được ghi bằng loại này, nên nó ở lại.**
+- **Xóa nó.** Chọn **Xóa loại này**, rồi **Xóa loại**. Cách này chỉ dùng được cho một loại bạn đã thêm mà không quan hệ nào dùng. Monica từ chối các loại khác: **Loại này đi kèm tài khoản của bạn và ở lại.**, hoặc **Có quan hệ được ghi bằng loại này, nên nó ở lại.**
 
 ## Danh mục
 

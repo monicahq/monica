@@ -4,7 +4,7 @@ title: Haltu lista
 description: Haltu töflu með dálkum að eigin vali, fyrir það sem þú bætir sífellt við og vilt bera saman í fljótu bragði.
 slug: haltu-lista
 section: thekking
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Haltu lista
@@ -35,7 +35,7 @@ Smelltu á **Breyta dálkum** til að breyta lögun listans:
 - Veldu **Fjarlægja** í valmynd dálks til að fjarlægja hann.
 
 :::warning
-Að fjarlægja dálk eyðir því sem hver liður geymir í þeim dálki, fyrir fullt og allt.
+Að fjarlægja dálk eyðir því sem hver liður geymir í þeim dálki, fyrir fullt og allt. Liður sem geymir ekkert í neinum öðrum dálki eyðist með honum.
 :::
 
 Listi heldur alltaf að minnsta kosti einum dálki, svo síðasta dálkinn er ekki hægt að fjarlægja.

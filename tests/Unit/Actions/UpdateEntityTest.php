@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateEntityTest extends TestCase
+final class UpdateEntityTest extends TestCase
 {
     use RefreshDatabase;
 

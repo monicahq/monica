@@ -15,7 +15,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MeFullAccessOfferControllerTest extends TestCase
+final class MeFullAccessOfferControllerTest extends TestCase
 {
     use RefreshDatabase;
 

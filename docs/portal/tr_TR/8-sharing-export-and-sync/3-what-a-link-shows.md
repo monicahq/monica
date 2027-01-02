@@ -4,7 +4,7 @@ title: Bir paylaşım bağlantısı neyi gösterir
 description: Paylaşım bağlantısını elinde tutan kişinin bir kişi hakkında tam olarak neleri okuyabildiğini ve hangilerini asla görmediğini öğrenin.
 slug: bir-paylasim-baglantisi-neyi-gosterir
 section: paylasma-disa-aktarma-ve-esitleme
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Bir paylaşım bağlantısı neyi gösterir
@@ -20,6 +20,7 @@ Paylaşım bağlantısını elinde tutan bir kişinin görebildiği her şey ve 
 | Kişi sayfasının bir bölümü | İşaretini kaldırmadığınız sürece. Her bölüm işaretli başlar |
 | Tüm bölümleri gizli olan bir sekme | Asla. Boş sekme olarak görünmez |
 | Hassas olarak işaretlenmiş alanlar | Yalnızca **Hassas olarak işaretlediğiniz alanlar**’ı açarsanız. Paylaştığınız bir bölümün içinde bile varsayılan olarak kapalıdır |
+| Şu anda içinde bulundukları grupların adları | Yalnızca form sunuyorsa ve **Grupları**’nı açarsanız. Varsayılan olarak kapalıdır. Bu gruplardaki diğer kişiler asla gösterilmez |
 | Paylaşan kişi olarak sizin adınız | Her zaman, adınızın yanında **tarafından sizinle paylaşıldı** sözleriyle birlikte |
 | Bağlantının bitiş tarihi | Bağlantının bir bitiş tarihi varsa her zaman |
 

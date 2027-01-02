@@ -4,7 +4,7 @@ title: Mallien markkinapaikka
 description: Selaa ihmisten tekemien mallien ja osioiden julkista luetteloa ja katso, mitä sillä ei vielä voi tehdä.
 slug: markkinapaikka
 section: mallit-ja-mukauttaminen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Mallien markkinapaikka
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Markkinapaikka on julkinen luettelo malleista ja osioista, joita ihmiset ovat tehneet itselleen: profiili koiralle, malli terapeutin asiakkaille, osio yhtyeen yhteystiedoille. Ajatus on yksinkertainen: joku on yleensä jo tehnyt sen, mitä tarvitset.
 
 ## Mitä voit tehdä nyt
+
+:::note
+Markkinapaikkaa rakennetaan vielä, joten se otetaan käyttöön tili kerrallaan. Kunnes se on käytössä tililläsi, **Markkinapaikka** puuttuu näyttöjen yläreunasta, ja vierailija ilman tiliä näkee sen vasta, kun se on käytössä kaikilla tileillä.
+:::
 
 Voit selata luetteloa. Valitse **Markkinapaikka** minkä tahansa näytön yläreunasta tai avaa se ilman tiliä. Hae nimellä ja rajaa listaa lajin (**Mallit** tai **Osiot**), luokan ja kielen mukaan, järjestettynä kohdan **Äskettäin päivitetyt**, **Äskettäin julkaistut**, **Asennetuimmat** tai **Nimi** mukaan.
 

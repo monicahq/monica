@@ -4,7 +4,7 @@ title: Crie o seu próprio modelo de contacto
 description: Copie o Contacto básico, acrescente uma secção Como nos conhecemos, publique o seu modelo e adicione um amigo com ele, passo a passo.
 slug: crie-o-seu-proprio-modelo-de-contacto
 section: modelos-e-personalizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Crie o seu próprio modelo de contacto
@@ -91,7 +91,7 @@ No seu cofre **Pessoal**, escolha **Pessoas** e depois **Adicionar alguém**.
 :::
 
 :::step title="Escolher o modelo"
-Em **De onde parte este contacto**, escolha **Amigos** em **Modelo**. A lista aparece porque a sua conta passa a ter mais de um modelo de contacto.
+Em **De onde parte este contacto**, escolha **Amigos** em **Modelo**. A lista traz todos os modelos de contacto publicados que a sua conta oferece.
 :::
 
 :::step title="Introduzir o nome"
@@ -109,8 +109,8 @@ Copiou um modelo, alterou-o como rascunho, publicou-o e deu a um novo contacto a
 
 Se um passo não corresponder ao que vê:
 
-- **Não há lista Modelo no formulário de novo contacto.** Só aparece quando tem mais de um modelo de contacto publicado. Verifique se publicou **Amigos** no Passo 3.
-- **Adicionar um campo é recusado.** O construtor está a mostrar uma versão publicada. Escolha **Criar uma nova versão** para começar primeiro um rascunho.
+- **Amigos não está na lista Modelo.** A lista traz apenas modelos publicados. Verifique se publicou **Amigos** no Passo 3.
+- **Não há Adicionar um campo.** O construtor está a mostrar uma versão publicada. Escolha **Criar uma nova versão** para começar primeiro um rascunho.
 
 ## Passos seguintes
 

@@ -4,7 +4,7 @@ title: Een nieuw wachtwoord kiezen als je het vergeten bent
 description: Vraag een link per e-mail aan waarmee je een nieuw wachtwoord kiest, en lees hoe lang de link geldig is en wat Monica daarna doet.
 slug: wachtwoord-vergeten
 section: je-account-en-beveiliging
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Een nieuw wachtwoord kiezen als je het vergeten bent
@@ -25,7 +25,7 @@ Monica zegt dat er een link onderweg is als het adres een account heeft. Open de
 :::
 
 :::step title="Kies het nieuwe wachtwoord"
-Typ het in **Nieuw wachtwoord** en nogmaals in **Bevestig het wachtwoord**. Het moet minstens 8 tekens hebben. Kies **Mijn wachtwoord wijzigen**.
+Typ het in **Nieuw wachtwoord** en nogmaals in **Bevestig het wachtwoord**. Het moet minstens 12 tekens hebben, met hoofdletters en kleine letters, een cijfer en een symbool, en mag geen wachtwoord zijn dat bekend is uit een datalek. Kies **Mijn wachtwoord wijzigen**.
 :::
 
 :::step title="Meld je aan"
@@ -39,7 +39,7 @@ Monica mailt je daarna met het onderwerp **Je Monica-wachtwoord is gewijzigd**, 
 
 - **Het bericht is voor iedereen hetzelfde.** Monica bevestigt dat er een link onderweg is, of het adres nu een account heeft of niet, zodat niemand dit scherm kan gebruiken om uit te zoeken wie geregistreerd is.
 - **Eén link per minuut.** Meteen opnieuw aanvragen verstuurt niets nieuws. Wacht een minuut.
-- **Een oude link werkt niet meer.** Zie je **Die link werkt niet meer. Vraag een nieuwe aan.**, dan is het uur verstreken of heb je de link al gebruikt.
-- **Je blijft elders aangemeld.** Als je je wachtwoord wijzigt, word je op je andere apparaten niet afgemeld.
+- **Een oude link werkt niet meer.** Zodra het uur is verstreken of je de link hebt gebruikt, weigert Monica hem. Vraag een nieuwe aan.
+- **Je wordt elders afgemeld.** Als je je wachtwoord wijzigt, word je afgemeld in elke andere browser waarin je was aangemeld. Verbonden apps en API-sleutels blijven werken.
 
 Komt er geen e-mail aan, kijk dan in je spammap en vraag het daarna opnieuw aan.

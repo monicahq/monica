@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -33,7 +33,7 @@ use Override;
  *
  * The `changes` column reads `['field' => ['before' => x, 'after' => y]]`. A
  * field the user marked sensitive records that it changed and not what to,
- * until the specification settles how those values may be kept.
+ * because how those values may be kept is not settled.
  *
  * Careful with that column from inside this class: Eloquent keeps its own
  * protected `$changes` for dirty tracking, so `$this->changes` is not the

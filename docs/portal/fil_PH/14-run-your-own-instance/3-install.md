@@ -4,7 +4,7 @@ title: I-install ang Monica
 description: Mag-install ng instance ng Monica gamit ang Docker Compose mula sa nailabas na image, o mula sa mga source sa server na ikaw ang namamahala, saka gawin ang unang account.
 slug: i-install-ang-monica
 section: patakbuhin-ang-sarili-mong-instance
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # I-install ang Monica
@@ -196,6 +196,20 @@ Para magpatakbo ng command ng Monica, gaya ng nagtatalaga ng administrator, pata
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Kung hindi makasulat ang Monica sa storage nito
+
+Tumatakbo ang Monica bilang user na `www-data` sa loob ng container. Ibang user ang ginamit ng mga image na inilathala bago ang Disyembre 16, 2026, at pag-aari pa rin ng user na iyon ang mga file sa volume na `storage`. Pagkatapos mag-update mula sa ganoong image, paulit-ulit na nagre-restart ang container na `app`, at sinasabi ng log nito na hindi makasulat ang Monica sa storage nito.
+
+Ilipat ang mga file sa bagong user, saka simulan muli ang Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Binabago nito kung sino ang may-ari ng mga file, hindi ang laman ng mga ito. Gawin din ito pagkatapos mong i-restore ang backup ng volume na ginawa gamit ang mas lumang image.
+
 ### Panatilihing naka-load ang Monica gamit ang FrankenPHP
 
 Sinisimulan muli ng image na `main-apache` ang Monica sa bawat kahilingan. Inilalathala rin ng proyekto ang `main-octane-frankenphp`, na isang beses lang sinisimulan ang Monica, pinananatili ito sa memory at doon sinasagot ang bawat kahilingan. Piliin ito kung gusto mong iwasan ng server ang paulit-ulit na gawaing iyon. Manatili sa `main-apache` kung wala kang dahilan para magpalit: iisang Monica ang pinapatakbo ng dalawa.
@@ -286,11 +300,11 @@ bun run build
 Patakbuhin ang dalawang kalahati ng setup command, sa ayos na ito.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Ginagawa ng una ang mga table. Naghihintay ito nang hanggang isang minuto para sa database na nagsisimula pa lang, at ginagawa nito ang SQLite file kapag wala pa. Iniuugnay ng pangalawa ang storage folder, ginagawa ang mga key na pumipirma sa mga token ng mga AI assistant, at kino-compile ang configuration.
+Iniuugnay ng una ang storage folder, ginagawa ang mga key na pumipirma sa mga token ng mga AI assistant, at kino-compile ang configuration. Ginagawa ng pangalawa ang mga table at pinupunan ang reference data, tulad ng mga kategorya ng marketplace. Naghihintay ang dalawa nang hanggang isang minuto para sa database na nagsisimula pa lang, at ginagawa nila ang SQLite file kapag wala pa.
 :::
 
 :::step title="Ibigay ang mga file sa web server"

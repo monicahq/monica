@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreviewListEntryTest extends TestCase
+final class PreviewListEntryTest extends TestCase
 {
     use RefreshDatabase;
 

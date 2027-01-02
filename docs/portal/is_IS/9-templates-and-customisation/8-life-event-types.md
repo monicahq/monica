@@ -4,7 +4,7 @@ title: Bættu við þínum eigin athafnategundum
 description: Bættu við athafnategundunum sem þú þarft, svo sem þakkargjörðarkvöldverði, með táknmynd, lit og flokki.
 slug: baettu-vid-thinum-eigin-athafnategundum
 section: snidmat-og-sersnid
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Bættu við þínum eigin athafnategundum
@@ -27,7 +27,7 @@ Veldu merki, táknmyndina og litinn sem hún sýnir á tímalínunni. Skrifaðu 
 :::
 
 :::step title="Bættu við reitum hennar"
-Bættu við því sem þú vilt láta spyrja um í hvert skipti undir **Reitir**, svo sem `Hver var gestgjafi`, með **Stuttur texti** sem **Tegund svars sem hann tekur**, eða `Réttur sem þú komst með`, með **Fellilisti**. Fyrir val skaltu bæta við orðalagi þess undir **Valkostir í boði**. Hakaðu við **Skylda** þegar reitur á alltaf að vera fylltur út. Flokkaðu reiti með **Bæta við hópi** þegar þeir eru margir.
+Bættu við því sem þú vilt láta spyrja um í hvert skipti undir **Reitir**, svo sem `Hver var gestgjafi`, með **Stuttur texti** sem **Tegund svars sem hann tekur**, eða `Réttur sem þú komst með`, með **Fellilisti**. Fyrir val skaltu bæta við orðalagi þess undir **Valkostir í boði**. Hakaðu við **Skylda** þegar reitur á alltaf að vera fylltur út. Flokkaðu reiti með **Bæta við blokk** þegar þeir eru margir.
 :::
 
 :::step title="Bættu henni við"

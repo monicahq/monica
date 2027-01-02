@@ -4,7 +4,7 @@ title: Flytt en kontakt til en ny malversjon
 description: Flytt en kontakt til en nyere malversjon når du vil at siden deres skal vise de nye seksjonene og feltene.
 slug: flytt-en-kontakt-til-en-ny-malversjon
 section: maler-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Flytt en kontakt til en ny malversjon
@@ -31,7 +31,7 @@ Monica sier **Rachel Green er på versjon 2 nå**, og at ingenting som var skrev
 
 For å la en kontakt bli på sin versjon gjør du ingenting. Banneret blir stående til du bruker den nye versjonen.
 
-Hver kontakt flyttes for seg. Det finnes ingen måte å flytte alle kontaktene på en mal på en gang fra nettet.
+Hver kontakt flyttes for seg fra siden sin. For å flytte alle kontakter som fortsatt er på en eldre versjon på en gang, bruker du **Oppdater til v2…** i statistikken til listen, slik @doc(templates.change-many) forklarer.
 
 ## Hva som skjer med det du skrev
 
@@ -55,7 +55,7 @@ Velg **Gå tilbake** for å gå tilbake, eller **Bli på versjon 2** for å beho
 :::
 ::::
 
-Du kan bare gå tilbake til en publisert versjon av samme mal. Flyttingen føres i versjonshistorikken, som alle andre.
+Du kan bare gå tilbake til en publisert versjon, av denne malen eller av en annen mal kontakten brukte før og som fortsatt er slått på. Flyttingen føres i versjonshistorikken, som alle andre.
 
 Under historikken sier en linje hvor mange verdier skrevet under andre versjoner som er skjult, med en lenke til **Ubrukte svar**.
 

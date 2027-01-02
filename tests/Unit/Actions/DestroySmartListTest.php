@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroySmartListTest extends TestCase
+final class DestroySmartListTest extends TestCase
 {
     use RefreshDatabase;
 

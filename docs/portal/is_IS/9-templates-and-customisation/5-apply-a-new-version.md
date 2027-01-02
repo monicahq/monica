@@ -4,7 +4,7 @@ title: Færðu tengilið á nýja útgáfu sniðmáts
 description: Færðu tengilið á nýrri útgáfu sniðmáts þegar þú vilt að síða hans sýni nýju hlutana og reitina.
 slug: faerdu-tengilid-a-nyja-utgafu-snidmats
 section: snidmat-og-sersnid
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Færðu tengilið á nýja útgáfu sniðmáts
@@ -31,7 +31,7 @@ Monica segir **Rachel Green er núna í útgáfu 2.** og að ekkert sem skráð 
 
 Til að láta tengilið vera á sinni útgáfu skaltu ekkert gera. Borðinn helst þar til þú beitir nýju útgáfunni.
 
-Hver tengiliður færist fyrir sig. Ekki er hægt að færa alla tengiliði sniðmáts í einu á vefnum.
+Hver tengiliður færist fyrir sig af síðu sinni. Til að færa alla tengiliði sem eru enn á eldri útgáfu í einu skaltu nota **Uppfæra í v2…** í tölfræði listans, eins og @doc(templates.change-many) útskýrir.
 
 ## Hvað verður um það sem þú skrifaðir
 
@@ -55,7 +55,7 @@ Veldu **Snúa aftur** til að fara til baka, eða **Vera áfram á útgáfu 2** 
 :::
 ::::
 
-Þú getur aðeins snúið aftur í birta útgáfu af sama sniðmáti. Færslan er skráð í útgáfusöguna, eins og hver önnur.
+Þú getur aðeins snúið aftur í birta útgáfu, af þessu sniðmáti eða af öðru sniðmáti sem tengiliðurinn notaði áður og er enn kveikt á. Færslan er skráð í útgáfusöguna, eins og hver önnur.
 
 Undir sögunni segir lína hversu mörg gildi sem skrifuð voru undir öðrum útgáfum eru falin, með tengli á **Ónotuð svör**.
 

@@ -4,7 +4,7 @@ title: Vaihda yhteystiedon malli
 description: Siirrä joku toiseen malliin, näe etukäteen, mitä kaikelle kirjoittamallesi hänestä tapahtuu, ja palaa takaisin, jos muutat mielesi.
 slug: vaihda-yhteystiedon-malli
 section: ihmiset
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Vaihda yhteystiedon malli
@@ -122,8 +122,7 @@ Skriptit ja tekoälyavustajat voivat tehdä saman, samoilla säännöillä, ja n
 
 ## Mitä et vielä voi tehdä
 
-- **Vaihtaa sellaisen asian mallia, joka ei ole henkilö**, kuten eläimen. Vain yhteystietojen mallia voi toistaiseksi vaihtaa.
-- **Vaihtaa monen ihmisen mallia kerralla.** Näytöllä vaihdat yhden henkilön kerrallaan.
+- **Vaihtaa yksittäisen profiilin mallia**, kuten yhden eläimen. Profiilit vaihtavat mallia kaikki yhdessä luettelonsa **Tilastot**-sivulta, kuten @doc(templates.change-many) kertoo.
 - **Valita mallia, joka on poistettu käytöstä.** Käytöstä poistettua mallia ei tarjota. Henkilö, joka jo käyttää sitä, pitää sen, kunnes siirrät hänet.
 
 ## Seuraavat vaiheet

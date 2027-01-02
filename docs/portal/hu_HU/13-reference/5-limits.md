@@ -4,7 +4,7 @@ title: Korlátok és alapértékek
 description: Nézd meg a Monica által használt összes számot, például a jelszó hosszát, a hivatkozások élettartamát és a tárhelyet, és hogy ki módosíthatja őket.
 slug: korlatok
 section: referencia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Korlátok és alapértékek
@@ -15,8 +15,8 @@ Minden szám, amellyel a Monica dolgozik. A **Ki módosíthatja** megmondja, hog
 
 | Mi | Alapérték | Ki módosíthatja |
 | --- | --- | --- |
-| A jelszó hossza | Legalább 8 karakter | Rögzített |
-| Emlékezz rám | 30 nap | Rendszergazda |
+| Jelszó | Legalább 12 karakter, kis- és nagybetűkkel, egy számmal és egy szimbólummal, és nem lehet olyan, amely ismert adatszivárgásból származik. Legalább 8 karakter egy olyan példányon, amely nem éles üzemben fut | Rögzített |
+| Emlékezz rám | 400 nap | Rendszergazda |
 | Bejelentkezési hivatkozás | Egyszer működik, 5 percig | Rendszergazda, aki ki is kapcsolhatja a hivatkozásokat |
 | Hivatkozás új jelszó választásához | 60 percig működik, percenként egy új hivatkozás | Rögzített |
 | Hivatkozás az e-mail-címed megerősítéséhez | 60 percig működik | Rögzített |
@@ -42,7 +42,7 @@ Azon a példányon, amelyet valaki a saját szerverén üzemeltet, ezek a korlá
 | --- | --- | --- |
 | Egy fájl | Legfeljebb 10 MB | Rendszergazda |
 | Egy személy vagy a saját fényképed | JPEG, PNG vagy WebP, legfeljebb 5 MB | Rögzített |
-| Egy képmezőhöz hozzáadott fénykép | Úgy marad, ahogy feltöltötték. A rendszergazda beállíthatja, hogy megadott méretre legyen kicsinyítve, és WebP-ként mentve | Rendszergazda |
+| Egy képmezőhöz hozzáadott fénykép | Úgy marad, ahogy feltöltötték. Megadott méretre kicsinyíthető, és WebP-ként menthető | A példány konfigurációja |
 | A rekordjától leválasztott fájl | 30 napig megmarad, mielőtt törlik | Rendszergazda |
 
 ## Emlékeztetők és értesítések
@@ -62,17 +62,17 @@ Azon a példányon, amelyet valaki a saját szerverén üzemeltet, ezek a korlá
 | Mi | Alapérték | Ki módosíthatja |
 | --- | --- | --- |
 | Mikor szűnik meg működni egy megosztási hivatkozás | 7 nap, 30 nap, 3 hónap múlva, vagy soha | Rögzített |
-| Egy megosztási hivatkozás látogatásai | Végleg megőrizve | Rendszergazda |
+| Egy megosztási hivatkozás látogatásai | Végleg megőrizve | A példány konfigurációja |
 
 ## Szkriptek, telefonok és asszisztensek
 
 | Mi | Alapérték | Ki módosíthatja |
 | --- | --- | --- |
 | API- és telefonszinkronizálási kérések | 60 percenként személyenként, közösen | Rögzített |
-| MI-asszisztens kérései | 60 percenként személyenként a monicahq.com oldalon, korlát nélkül egy másvalaki által üzemeltetett példányon | Rögzített |
+| MI-asszisztens kérései | 60 percenként minden API-kulcsra vagy csatlakoztatott asszisztensre a monicahq.com oldalon, korlát nélkül egy másvalaki által üzemeltetett példányon | A példány konfigurációja |
 | Elemek oldalanként az API-ban | 25, és legfeljebb 100 | Rendszergazda |
 | API-kulcsok | Soha nem járnak le | Rögzített |
 
 ## Nyelvek
 
-A Monica 31 nyelven érhető el. Lásd a @doc(account.preferences) oldalt.
+A Monica 33 nyelven érhető el. Lásd a @doc(account.preferences) oldalt.

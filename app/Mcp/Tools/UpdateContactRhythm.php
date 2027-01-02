@@ -20,9 +20,9 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a contact\'s rhythm; start day and snooze stay. Not found when none is set.')]
+#[Description("Change a contact's rhythm; start day and snooze stay. Not found when none is set.")]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
+#[IsDestructive]
 #[IsOpenWorld(false)]
 class UpdateContactRhythm extends Tool
 {

@@ -69,7 +69,7 @@
               @if ($column['canDelete'])
                 <x-modal.warning :title="$column['deleteTitle']" :confirm="__('Remove the column')" :action="$column['destroyUrl']">
                   <x-slot:trigger>
-                    <button type="button" role="menuitem" @click="open = true; menuOpen = false" class="{{ $item }} text-error">{{ __('Remove') }}</button>
+                    <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); open = true" class="{{ $item }} text-error">{{ __('Remove') }}</button>
                   </x-slot:trigger>
 
                   <p>{{ __('What every item holds in this column is deleted with it, and so is an item holding nothing in any other column. This cannot be undone.') }}</p>

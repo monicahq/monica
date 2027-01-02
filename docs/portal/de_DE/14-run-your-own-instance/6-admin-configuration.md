@@ -4,7 +4,7 @@ title: Instanzeinstellungen im Verwaltungsbereich ändern
 description: Ändern Sie eine Einstellung Ihrer Instanz im Verwaltungsbereich, setzen Sie sie auf den Wert der Bereitstellung zurück, lesen Sie die Warnungen und registrieren Sie den Telegram-Bot.
 slug: instanzeinstellungen-aendern
 section: eigene-instanz-betreiben
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Instanzeinstellungen im Verwaltungsbereich ändern
@@ -78,6 +78,7 @@ Einige Änderungen nehmen etwas weg. Bei ihnen zeigt der erste Klick auf **Speic
 | --- | --- |
 | Anmeldelinks ausschalten | Bereits per E-Mail gesendete Links funktionieren nicht mehr, und wer einen besitzt, braucht eine andere Möglichkeit, sich anzumelden. |
 | Die Registrierung öffnen | Jeder, der die Instanz erreicht, kann ein Konto erstellen, bis Sie sie wieder schließen. |
+| Erfahrungsberichte ausschalten | Niemand kann mehr einen Erfahrungsbericht teilen oder bearbeiten. |
 | Benachrichtigungen weniger Monate aufbewahren | Ältere Benachrichtigungen werden bei der nächsten Bereinigung endgültig entfernt. |
 | Nicht zugeordnete Dateien weniger Tage aufbewahren | Dateien, die vor längerer Zeit gelöst wurden, können entfernt werden, und das Wiederherstellen eines Eintrags bringt sie nicht mehr zurück. |
 | Das Token oder das Geheimnis des Telegram-Bots ersetzen | Telegram erreicht die Instanz nicht mehr, bis Sie den Bot erneut registrieren. |

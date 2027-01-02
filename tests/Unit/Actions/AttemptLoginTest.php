@@ -29,7 +29,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AttemptLoginTest extends TestCase
+final class AttemptLoginTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -340,7 +340,7 @@ class AttemptLoginTest extends TestCase
                 ip: '10.0.0.1',
             )->execute();
             $this->fail('A passwordless account should not be signed in with a password.');
-        } catch (ValidationException $exception) {
+        } catch (ValidationException) {
         }
 
         $this->assertGuest();

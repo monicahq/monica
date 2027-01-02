@@ -14,14 +14,14 @@ use Illuminate\Validation\Rules\Password;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordRequirementsTest extends TestCase
+final class PasswordRequirementsTest extends TestCase
 {
     #[Test]
     public function it_asks_for_eight_characters_when_the_instance_sets_no_rule(): void
     {
         Password::defaults(fn (): ?Password => null);
 
-        $this->assertEquals('minlength: 8;', PasswordRequirements::passwordRules());
+        $this->assertSame('minlength: 8;', PasswordRequirements::passwordRules());
     }
 
     #[Test]
@@ -34,7 +34,7 @@ class PasswordRequirementsTest extends TestCase
             ->symbols()
             ->uncompromised());
 
-        $this->assertEquals(
+        $this->assertSame(
             'minlength: 12; required: lower; required: upper; required: digit; required: special;',
             PasswordRequirements::passwordRules(),
         );
@@ -45,6 +45,6 @@ class PasswordRequirementsTest extends TestCase
     {
         Password::defaults(fn (): Password => Password::min(10)->letters());
 
-        $this->assertEquals('minlength: 10; required: lower, upper;', PasswordRequirements::passwordRules());
+        $this->assertSame('minlength: 10; required: lower, upper;', PasswordRequirements::passwordRules());
     }
 }

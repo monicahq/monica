@@ -4,7 +4,7 @@ title: Installera Monica
 description: Installera en instans av Monica med Docker Compose från den publicerade avbilden, eller från källkoden på en server som du hanterar, och skapa sedan det första kontot.
 slug: installera-monica
 section: kora-din-egen-instans
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Installera Monica
@@ -196,6 +196,20 @@ För att köra ett kommando i Monica, till exempel det som utser en administrat�
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Om Monica inte kan skriva till sin lagring
+
+Monica körs som användaren `www-data` inuti containern. Avbilder som publicerades före den 16 december 2026 använde en annan användare, och filerna i volymen `storage` tillhör fortfarande den. Efter en uppdatering från en sådan avbild startar containern `app` om gång på gång, och dess logg säger att Monica inte kan skriva till sin lagring.
+
+Ge filerna till den nya användaren och starta sedan Monica igen:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Detta ändrar vem som äger filerna, inte vad som står i dem. Gör samma sak när du har återställt en säkerhetskopia av volymen som gjordes med en äldre avbild.
+
 ### Håll Monica laddad med FrankenPHP
 
 Avbilden `main-apache` startar Monica på nytt för varje förfrågan. Projektet publicerar också `main-octane-frankenphp`, som startar Monica en gång, håller den i minnet och svarar på varje förfrågan därifrån. Välj den om du vill skona servern från det upprepade arbetet. Stanna kvar på `main-apache` om du inte har någon anledning att byta: båda kör samma Monica.
@@ -286,11 +300,11 @@ bun run build
 Kör de två halvorna av setup-kommandot, i den här ordningen.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Den första skapar tabellerna. Den väntar upp till en minut på en databas som fortfarande startar och skapar SQLite-filen när det inte finns någon. Den andra länkar lagringsmappen, skapar de nycklar som signerar AI-assistenternas token och kompilerar konfigurationen.
+Den första länkar lagringsmappen, skapar de nycklar som signerar AI-assistenternas token och kompilerar konfigurationen. Den andra skapar tabellerna och fyller i referensdatan, till exempel kategorierna på marknadsplatsen. Båda väntar upp till en minut på en databas som fortfarande startar och skapar SQLite-filen när det inte finns någon.
 :::
 
 :::step title="Ge filerna till webbservern"

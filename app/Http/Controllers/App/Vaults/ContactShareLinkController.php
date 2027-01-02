@@ -173,7 +173,8 @@ class ContactShareLinkController extends Controller
 
         return redirect()->route('contacts.shareLinks.index', ['vault' => $vault, 'contact' => $contact])
             ->with('status', __('The link is revoked.'))
-            ->with('status_description', __('The address stopped working. Its row stays on the list with the visits it had.'));
+            ->with('status_description', __('The address stopped working. Its row stays on the list with the visits it had.'))
+            ->with('revokedShareLink', $shareLink->uuid);
     }
 
     /** @return array<string, array<int, string>> */
@@ -212,7 +213,7 @@ class ContactShareLinkController extends Controller
     /** @return list<int> */
     private function includedSectionIds(Request $request, Contact $contact): array
     {
-        $ticked = array_map('intval', $request->input('sections', []));
+        $ticked = array_map(intval(...), $request->input('sections') ?? []);
         [$included, $excluded] = $contact->structureVersion->assembly
             ->partition(fn (StructureVersionSection $row): bool => in_array($row->id, $ticked, true));
 

@@ -4,7 +4,7 @@ title: Példánybeállítások módosítása a rendszergazdai területről
 description: Módosíts egy példánybeállítást a rendszergazdai területről, állítsd vissza a telepítés értékére, olvasd el a figyelmeztetéseket, és regisztráld a Telegram-botot.
 slug: peldanybeallitasok-modositasa
 section: sajat-peldany-uzemeltetese
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Példánybeállítások módosítása a rendszergazdai területről
@@ -78,6 +78,7 @@ Néhány módosítás elvesz valamit. Ezeknél a **Mentés** első kattintása f
 | --- | --- |
 | A bejelentkezési hivatkozások kikapcsolása | A már elküldött hivatkozások nem működnek tovább, és akinél van egy, annak másik módon kell bejutnia. |
 | A regisztráció megnyitása | Bárki, aki eléri a példányt, létrehozhat fiókot, amíg újra le nem zárod. |
+| A vélemények kikapcsolása | Senki sem oszthat meg vagy szerkeszthet többé véleményt. |
 | Az értesítések rövidebb ideig tartása | A régebbi értesítéseket a következő takarítás véglegesen eltávolítja. |
 | A csatolatlan fájlok kevesebb napig tartása | A régebben leválasztott fájlok eltávolíthatók, és egy rekord visszaállítása már nem hozza vissza őket. |
 | A Telegram-bot tokenjének vagy titkának cseréje | A Telegram addig nem éri el a példányt, amíg újra nem regisztrálod a botot. |

@@ -4,7 +4,7 @@ title: Importar um ficheiro vCard
 description: Traga os contactos de um ficheiro .vcf para um cofre, veja primeiro o que o ficheiro contém e escolha o que acontece às pessoas que o cofre já tem.
 slug: importar-um-ficheiro-vcard
 section: partilha-exportacao-e-sincronizacao
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importar um ficheiro vCard
@@ -18,7 +18,7 @@ Pode iniciar a importação em dois sítios:
 
 ## Antes de começar
 
-- **Uma forma de confirmar que é você.** Os ecrãs de importação pedem a sua palavra-passe, ou uma ligação enviada para o seu endereço de e-mail, antes de abrirem.
+- **Uma forma de confirmar que é você.** Quando escolhe **Ler este ficheiro**, o Monica pede-lhe que confirme que é você, com a sua palavra-passe, uma chave de acesso ou uma ligação enviada para o seu endereço de e-mail.
 - **Um cofre para os contactos, ou espaço para um novo.** O plano gratuito limita quantos contactos e cofres uma conta tem, como lista @doc(reference.limits). Se o ficheiro ultrapassar um limite, o Monica recusa-se a começar e diz qual.
 
 ## Importar o ficheiro para um cofre
@@ -82,7 +82,7 @@ Cada ficha do ficheiro ou é importada ou é listada, pelo que nenhuma desaparec
 
 ## Anular uma importação
 
-Enquanto a importação está a escrever, selecione **Parar a importação** para remover tudo o que escreveu. A sua conta fica como estava antes de começar.
+Enquanto a importação está a escrever, selecione **Parar a importação** e depois **Parar e anular** para remover tudo o que escreveu. A sua conta fica como estava antes de começar.
 
 ## Passos seguintes
 

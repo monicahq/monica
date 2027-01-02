@@ -19,7 +19,7 @@ requires an amendment, and FR-006 asked for a Me contact the API does not carry,
 
 `data-model.md` is omitted on Principle XI's own terms. The one column this adds, `client` on
 `personal_access_tokens`, is already described in
-[spec/models/006](../../spec/models/006-personal-access-token-in-progress.md).
+spec/models/006.
 
 ## Technical Context
 

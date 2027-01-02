@@ -4,7 +4,7 @@ title: Hozz létre profiltípust
 description: Hozz létre profiltípust olyan dolgokhoz, amelyek nem emberek, például növényekhez vagy cégekhez, a beépített Állatok mellett.
 slug: hozz-letre-profiltipust
 section: sablonok-es-testreszabas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Hozz létre profiltípust
@@ -47,7 +47,7 @@ A mentés után a profil megjelenik a listájában, és saját oldalon nyílik m
 
 - **Átrendezés.** Húzd a sort, hogy megváltoztasd a sorrendet, amelyben a típusok a széf oldalsávjában megjelennek.
 - **Kikapcsolás.** A típusnál kapcsold ki a **Létrehozhatók új rekordok ebből a típusból** beállítást. Senki sem vehet fel újakat, a meglévő profilok megmaradnak.
-- **Törlés.** Válaszd a **Törlés**, majd a **Típus törlése** gombot. Ez csak addig működik, amíg ilyen típusú profil nincs. Egyébként a Monica ezt mondja: **A típus még tartalmaz rekordokat, és megmarad.**, és inkább a kikapcsolást javasolja.
+- **Törlés.** Válaszd az **Ennek a típusnak a törlése**, majd a **Típus törlése** gombot. Ez csak addig működik, amíg ilyen típusú profil nincs. Egyébként a Monica ezt mondja: **A típus még tartalmaz rekordokat, és megmarad.**, és inkább a kikapcsolást javasolja.
 
 ## Következő lépések
 

@@ -20,7 +20,7 @@ use Laravel\Passport\Client;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class IntegrationConnectionTest extends TestCase
+final class IntegrationConnectionTest extends TestCase
 {
     use RefreshDatabase;
 

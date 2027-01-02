@@ -4,7 +4,7 @@ title: Znajdź osoby w sejfie
 description: Szukaj osób w sejfie po imieniu lub pseudonimie, filtruj listę, sortuj ją, wybieraj kolumny, które pokazuje, i działaj na kilku osobach naraz.
 slug: znajdz-osoby-w-sejfie
 section: osoby
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Znajdź osoby w sejfie
@@ -38,7 +38,7 @@ Wyszukiwanie działa wewnątrz wybranych filtrów. Aby znaleźć kontakt częśc
 
 ## Sortuj listę
 
-Wybierz nagłówek kolumny, aby sortować według niej: **Nazwa**, **Pseudonim**, **Ostatnia rozmowa** lub **Dodano**, gdy te kolumny są pokazane. Wybierz ten sam nagłówek ponownie, aby odwrócić kolejność. Nagłówek, według którego posortowano, jest oznaczony strzałką.
+Wybierz nagłówek kolumny, aby sortować według niej: **Nazwa**, **Pseudonim**, **Ostatnia rozmowa** lub **Data dodania**, gdy te kolumny są pokazane. Wybierz ten sam nagłówek ponownie, aby odwrócić kolejność. Nagłówek, według którego posortowano, jest oznaczony strzałką.
 
 Sortowanie według **Nazwa** zależy od języka, w którym czytasz Monicę. Większość języków układa osoby według nazwiska. Islandzki, syngaleski, tamilski i wietnamski układają je według imienia. Niderlandzki, niemiecki, francuski, hiszpański i portugalski układają nazwisko takie jak van Gogh lub de la Cruz pod pierwszym słowem, które nie jest drobnym słówkiem, takim jak van, de lub la. Japoński układa kogoś według wymowy jego imienia i nazwiska, gdy jest zapisana hiraganą lub katakaną. @doc(account.preferences) wyjaśnia, jak zmienić język.
 

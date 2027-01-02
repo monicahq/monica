@@ -4,7 +4,7 @@ title: Logga in med ditt lösenord
 description: Logga in med din e-postadress och ditt lösenord, välj om du vill stå kvar som inloggad och förstå vad Monica säger när det nekar.
 slug: logga-in-med-ditt-losenord
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Logga in med ditt lösenord
@@ -23,7 +23,7 @@ Skriv din **E-postadress** och ditt **Lösenord**.
 :::
 
 :::step title="Välj om du vill stå kvar som inloggad"
-Kryssa i **Kom ihåg mig i 30 dagar** på en dator som bara du använder. Skärmen visar hur många dagar din Monica låter dig stå kvar som inloggad. Låt rutan vara tom på en delad eller offentlig dator.
+**Kom ihåg mig i … dagar** är ikryssad från början. Den visar hur många dagar din Monica låter dig stå kvar som inloggad, 400 om inte den som driver den har valt ett annat antal. Låt den vara ikryssad på en dator som bara du använder, och kryssa ur den på en delad eller offentlig dator.
 :::
 
 :::step title="Fortsätt"

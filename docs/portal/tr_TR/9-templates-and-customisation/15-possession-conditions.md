@@ -4,7 +4,7 @@ title: Eşyalarınızın hangi durumda olduğunu belirtin
 description: Bir eşyanın bulunabileceği durumları, en iyiden en kötüye, her biri kendi rengiyle belirleyin.
 slug: esyalarinizin-hangi-durumda-oldugunu-belirtin
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Eşyalarınızın hangi durumda olduğunu belirtin
@@ -15,7 +15,7 @@ Ayarlarınızı açın ve **Eşyalar** altında **Eşya durumları** seçeneğin
 
 Hesabınız en iyiden en kötüye doğru altı durumla başlar: **Yeni**, **Yeni gibi**, **Kullanılmış**, **Yıpranmış**, **Hasarlı** ve **Bozuk**. Bunlar hesabınızı oluştururken kullandığınız dilde yazılmıştır ve hepsini değiştirebilir, taşıyabilir veya silebilirsiniz.
 
-Bir eşyaya durumunu vermek sonraki bir sürümde gelecek. Şimdilik yalnızca listeyi hazırlarsınız.
+Bir eşyanın henüz kendi durumu yoktur. Liste, bir @doc(customise.possession-maintenance, "bakım işinden") önceki ve sonraki durumu, ayrıca bir @doc(customise.possession-loans, "ödünç verme") sırasında eşyanın hangi durumda çıkıp hangi durumda döndüğünü kaydederken sunulur.
 
 ## Durum ekleyin
 

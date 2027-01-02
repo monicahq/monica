@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TabsTest extends TestCase
+final class TabsTest extends TestCase
 {
     #[Test]
     public function the_row_is_announced_as_a_list_of_tabs(): void

@@ -4,7 +4,7 @@ title: Lisää omia suhdetyyppejä
 description: Lisää omia suhdetyyppejä, kuten Kummi, ja sijoita ne luokkaan.
 slug: suhdetyypit
 section: mallit-ja-mukauttaminen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Lisää omia suhdetyyppejä
@@ -52,7 +52,7 @@ Tyypin suunta pysyy kiinteänä, kun suhteet käyttävät sitä, ja toimitetulla
 ## Lopeta tyypin tarjoaminen tai poista se
 
 - **Lopeta sen tarjoaminen.** Ota tyypin kohdalla pois päältä **Tarjoa tätä tyyppiä uusille suhteille**. Se poistuu suhdelomakkeesta, ja kaikki sillä jo kirjoitettu luetaan edelleen kuten ennenkin.
-- **Poista se.** Valitse **Poista** ja sitten **Poista tyyppi**. Tämä toimii vain tyypille, jonka olet lisännyt ja jota mikään suhde ei käytä. Monica kieltäytyy muiden kohdalla: **Tyyppi tuli tilisi mukana ja säilyy.** tai **Suhteita on kirjattu tällä tyypillä, joten se säilyy.**
+- **Poista se.** Valitse **Poista tämä tyyppi** ja sitten **Poista tyyppi**. Tämä toimii vain tyypille, jonka olet lisännyt ja jota mikään suhde ei käytä. Monica kieltäytyy muiden kohdalla: **Tyyppi tuli tilisi mukana ja säilyy.** tai **Suhteita on kirjattu tällä tyypillä, joten se säilyy.**
 
 ## Luokat
 

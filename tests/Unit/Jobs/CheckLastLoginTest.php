@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CheckLastLoginTest extends TestCase
+final class CheckLastLoginTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -30,11 +30,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * The rule. Section 10.1 takes the word "reminder" apart into four things that
- * behave differently, and this is the second of them: the source is where the
- * need comes from, the rule is the logic, the occurrence is one concrete
- * deadline and the notification is what reaches somebody. The rule is the only
- * one of the four somebody configures; the other three follow from it.
+ * The rule. The word "reminder" covers four things that behave differently, and
+ * this is the second of them: the source is where the need comes from, the rule
+ * is the logic, the occurrence is one concrete deadline and the notification is
+ * what reaches somebody. The rule is the only one of the four somebody
+ * configures; the other three follow from it.
  *
  * It comes from one of two sources. A manual rule is written by somebody about a
  * contact and carries its own first date in `starts_on`. A field rule hangs off
@@ -52,8 +52,8 @@ use Override;
  * reminder already set.
  *
  * Two axes, not one. `source` says where the date comes from and `cadence` says
- * how often the rule fires, because section 10.2 requires a date driven rule to
- * be free to fire once or to come round again.
+ * how often the rule fires, because a date driven rule must be free to fire once
+ * or to come round again.
  *
  * A rule that stops applying is deactivated and says why. There is no pause:
  * deleting is the only way somebody stops a rule, and it is a soft delete, so
@@ -231,8 +231,8 @@ class Reminder extends Model
     /**
      * Get the exact value the rule reads, which is null once somebody has
      * cleared it. Clearing a value destroys its row, and a rule that vanished
-     * with it would be the silent deletion section 3.3 forbids, so the pointer
-     * is let go of and the rule stays, quiet and saying why.
+     * with it would be a silent deletion, so the pointer is let go of and the
+     * rule stays, quiet and saying why.
      *
      * @return BelongsTo<FieldValue, $this>
      */
@@ -272,5 +272,20 @@ class Reminder extends Model
     public function scopeActive(Builder $query): void
     {
         $query->where('is_active', true);
+    }
+
+    /**
+     * Scope the query to the rules that read no sensitive value. A rule is named after its field and
+     * its next date is the value itself, so a rule reading a sensitive value says as much as the value.
+     *
+     * The field of the value is asked as well as the field of the rule, because a rule in the trash is
+     * left on the old field when its record moves to another version of the template.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithoutSensitiveValues(Builder $query): void
+    {
+        $query->whereDoesntHave('field', fn (Builder $field): Builder => $field->withSensitiveValues())
+            ->whereDoesntHave('fieldValue.field', fn (Builder $field): Builder => $field->withSensitiveValues());
     }
 }

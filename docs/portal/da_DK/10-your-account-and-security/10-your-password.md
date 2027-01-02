@@ -4,7 +4,7 @@ title: Skift, opret eller fjern din adgangskode
 description: Skift din adgangskode, når du kender den, opret en, hvis din konto ikke har nogen, eller fjern den og brug andre måder at logge ind på.
 slug: din-adgangskode
 section: din-konto-og-sikkerhed
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Skift, opret eller fjern din adgangskode
@@ -23,7 +23,7 @@ Skriv den i **Nuværende adgangskode**.
 :::
 
 :::step title="Skriv den nye"
-Skriv den i **Ny adgangskode** og igen i **Bekræft ny adgangskode**. Den skal være på mindst 8 tegn.
+Skriv den i **Ny adgangskode** og igen i **Bekræft ny adgangskode**. Den skal være på mindst 12 tegn, med store og små bogstaver, et tal og et symbol, og må ikke være en, der kendes fra et datalæk.
 :::
 
 :::step title="Gem"
@@ -33,13 +33,13 @@ Vælg **Gem**.
 
 Monica siger **Din adgangskode er ændret.** Du forbliver logget ind, og den nye adgangskode er den, du skriver næste gang. Monica sender dig en e-mail med emnet **Din Monica-adgangskode blev ændret**. **Sidst ændret** under formularen siger, hvornår du sidst skiftede den.
 
-Når du ændrer din adgangskode, bliver du ikke logget ud på dine andre enheder.
+Når du ændrer din adgangskode, bliver du logget ud i alle andre browsere, hvor du var logget ind. Forbundne apps og API-nøgler fortsætter med at virke.
 
 Hvis du har glemt den nuværende adgangskode, så følg i stedet @doc(signin.forgot-password).
 
 ## Opret en adgangskode
 
-En konto, der er oprettet med en ekstern tjeneste eller en adgangsnøgle, har ingen adgangskode. Linjen **Adgangskode** siger så **Ikke angivet**, og når den åbnes, **Denne konto har ingen adgangskode.** For at tilføje en, skriv den i **Ny adgangskode** og **Bekræft ny adgangskode**, mindst 8 tegn, og vælg **Opret en adgangskode**.
+En konto, der er oprettet med en ekstern tjeneste eller en adgangsnøgle, har ingen adgangskode. Linjen **Adgangskode** siger så **Ikke angivet**, og når den åbnes, **Denne konto har ingen adgangskode.** For at tilføje en, skriv den i **Ny adgangskode** og **Bekræft ny adgangskode**, efter de samme regler, og vælg **Opret en adgangskode**.
 
 Monica siger **Din adgangskode er oprettet.** og sender dig en e-mail med emnet **En adgangskode blev oprettet på din Monica-konto**.
 

@@ -4,7 +4,7 @@ title: Cosa mostra un link di condivisione
 description: Scopri esattamente cosa può leggere su un contatto chi ha un link di condivisione e cosa non vede mai.
 slug: cosa-mostra-un-link-di-condivisione
 section: condivisione-esportazione-e-sincronizzazione
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Cosa mostra un link di condivisione
@@ -20,6 +20,7 @@ Tutto ciò che può vedere chi ha un link di condivisione, e tutto ciò che non 
 | Una sezione della pagina del contatto | A meno che tu non tolga la spunta. Ogni sezione parte spuntata |
 | Una scheda le cui sezioni sono tutte nascoste | Mai. Non compare come scheda vuota |
 | Campi contrassegnati come sensibili | Solo quando attivi **Campi che hai contrassegnato come sensibili**. Disattivati per impostazione predefinita, anche dentro una sezione condivisa |
+| I nomi dei gruppi di cui fa parte oggi | Solo quando attivi **I loro gruppi**, dove il modulo lo offre. Disattivato per impostazione predefinita. Le altre persone di quei gruppi non vengono mai mostrate |
 | Il tuo nome, come persona che ha condiviso | Sempre, con le parole **Condiviso con te da** |
 | La data di fine del link | Sempre, quando il link ne ha una |
 

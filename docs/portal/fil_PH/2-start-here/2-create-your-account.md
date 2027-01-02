@@ -4,7 +4,7 @@ title: Gumawa ng account
 description: Mag-sign up gamit ang passkey o password, kumpirmahin ang email address mo, at buksan ang unang kaban na inihahanda ng Monica para sa iyo.
 slug: gumawa-ng-account
 section: simulan-dito
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Gumawa ng account
@@ -21,10 +21,10 @@ Pumunta sa monicahq.com, o sa address ng instance na ginagamit mo kung may nagpa
 
 ## Piliin kung paano ka magsa-sign in
 
-Dalawang paraan ng pag-sign in ang iniaalok ng Monica, at ang una ang nakikita sa form sa simula.
+Dalawang paraan ng pag-sign in ang iniaalok ng Monica, at password ang nakikita sa form sa simula.
 
-- **Isang passkey.** Ina-unlock ito ng device mo gamit ang fingerprint mo, ang mukha mo o ang PIN ng device mo. Wala kang kailangang tandaan at wala kang kailangang i-type. Kailangan ng passkey ng ligtas na koneksyon: kung sinasabi ng form na **Ang mga passkey ay nangangailangan ng ligtas na koneksyon**, hindi nagsisimula sa `https` ang address, at password ang gagamitin sa paggawa ng account.
-- **Isang password.** Hindi bababa sa 8 character.
+- **Isang passkey.** Ina-unlock ito ng device mo gamit ang fingerprint mo, ang mukha mo o ang PIN ng device mo. Wala kang kailangang tandaan at wala kang kailangang i-type. Kailangan ng passkey ng ligtas na koneksyon: kung hindi nagsisimula sa `https` ang address, password lang ang iniaalok ng form.
+- **Isang password.** Sinasabi ng form sa ilalim ng mga field ng password kung ano ang kailangan nito. Sa monicahq.com, iyon ay hindi bababa sa 12 character na may malalaking at maliliit na titik, isang numero at isang simbolo, at tinatanggihan ng Monica ang password na kilala mula sa isang data breach.
 
 Maaari mong idagdag ang isa pang paraan mamaya, mula sa **Mga setting**, sa ilalim ng **Seguridad at akseso**.
 
@@ -41,8 +41,8 @@ Punan ang **Pangalan**, **Apelyido** at **Email address**. Tinatanggihan ng Moni
 ::screenshot{label="Ang form na Gumawa ng account, handa para sa passkey" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Pumili ng password, kung gusto mo"
-Para gumamit ng password sa halip na passkey, piliin ang **Iba pang opsyon**, saka punan ang **Password** at **Kumpirmahin ang password**. Para bumalik sa passkey, piliin ang **Gumamit na lamang ng passkey**.
+:::step title="Pumili ng password o passkey"
+Punan ang **Password** at **Kumpirmahin ang password**. Para gumamit ng passkey sa halip na password, piliin ang **Gumamit na lamang ng passkey**. Para bumalik sa password, piliin ang **Magtakda na lamang ng password**.
 :::
 
 :::step title="Sumang-ayon sa mga tuntunin"
@@ -50,7 +50,7 @@ Lagyan ng tsek ang kahon na nagsasabing sumasang-ayon ka sa mga tuntunin ng pagg
 :::
 
 :::step title="Gawin ang account"
-Piliin ang **Gumawa ng passkey**, o ang **Susunod na hakbang: patunayan ang email address mo** kung password ang pinili mo.
+Piliin ang **Susunod na hakbang: patunayan ang email address mo**, o ang **Gumawa ng passkey** kung passkey ang pinili mo.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Mapupunta ka sa **Ang mga kaban mo**. May isa nang kabang ginawa ang Monica para
 Buksan ang **Personal**. Walang laman ang dashboard nito sa ngayon, at normal iyon: wala pang tao rito.
 
 :::note
-Pagkatapos mong mag-sign up, inihahanda ng Monica ang mga template at listahan mo sa background. Kung sa unang minuto ay sinasabi ng form para sa bagong tao na walang template ang kaban na masisimulan ng mga bagong contact, maghintay sandali at buksan ito muli.
+Pagkatapos mong mag-sign up, inihahanda ng Monica sa background ang iba mong template, ang mga uri ng relasyon at ang mga uri ng aktibidad. Kung sa unang minuto ay sinasabi ng isang form na wala pang mapipili, maghintay sandali at buksan ito muli.
 :::
 
 ## Mag-sign up gamit ang ibang serbisyo

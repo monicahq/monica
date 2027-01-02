@@ -4,7 +4,7 @@ title: Velg språk, formater og tidssone
 description: Angi språk, tids- og datoformater, tallskilletegn, tidssone og listen over hvelv Monica bruker for deg på alle enheter.
 slug: innstillinger
 section: kontoen-din-og-sikkerhet
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Velg språk, formater og tidssone
@@ -15,7 +15,7 @@ last_updated: 2026-12-17
 
 ## Språk og formater
 
-- **Språk** er språket Monica vises på. Monica finnes på 31 språk. Navnene på kontaktene dine sorteres også slik det språket sorterer dem.
+- **Språk** er språket Monica vises på. Monica finnes på 33 språk. Navnene på kontaktene dine sorteres også slik det språket sorterer dem.
 - **Tidsformat** er **24-timers**, som i 14:00, eller **12-timers**, som i 2:00 PM.
 - **Datoformat** bestemmer rekkefølgen på dag, måned og år. Listen viser hvert valg som en eksempeldato, for eksempel 21/09/2026. Det første følger den vanlige rekkefølgen i språket ditt.
 - **Tallformat** bestemmer skilletegnene i et tall. Listen viser hvert valg som et eksempel, for eksempel 1,234.56. Det første følger språket ditt.

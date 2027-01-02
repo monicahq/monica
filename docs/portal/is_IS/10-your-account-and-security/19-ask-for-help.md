@@ -4,7 +4,7 @@ title: Biddu um hjálp
 description: Skrifaðu til þeirra sem reka þína Monica innan úr forritinu, fylgstu með svarinu og lokaðu beiðninni þegar hún er leyst.
 slug: biddu-um-hjalp
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Þegar eitthvað er bilað, ruglingslegt eða vantar geturðu skrifað til þeirra sem reka þína Monicu án þess að yfirgefa hana. Í hýstu útgáfunni erum það við. Í uppsetningu sem einhver rekur fyrir þig er það sá sem stjórnar henni.
 
-Opnaðu valmyndina undir myndinni þinni og veldu **Hjálp og aðstoð**. Ef færslan er ekki þar stjórnar enginn þessari uppsetningu enn, svo enginn er til að skrifa til.
+Opnaðu valmyndina undir myndinni þinni og veldu **Hjálp og aðstoð**. Ef færslan er ekki þar hefur sá sem rekur þessa uppsetningu ekki kveikt á aðstoð, eða enginn stjórnar henni enn, svo enginn er til að skrifa til.
 
 ## Senda beiðni
 

@@ -16,7 +16,7 @@ use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PersianCalendarTest extends TestCase
+final class PersianCalendarTest extends TestCase
 {
     #[Test]
     public function it_starts_every_year_on_the_day_the_calendar_authority_publishes(): void

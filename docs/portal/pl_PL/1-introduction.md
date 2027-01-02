@@ -4,18 +4,20 @@ title: Witaj w przewodniku po Monice
 description: Dowiedz się, czym jest Monica, co przechowuje i od czego zacząć, niezależnie od tego, czy korzystasz z monicahq.com, czy z własnej instancji.
 slug: witaj-w-przewodniku-po-monice
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Witaj w przewodniku po Monice
 
-Monica pomaga ci pamiętać o ludziach w twoim życiu: kim są, jak są ze sobą powiązani, co im się przytrafiło i kiedy warto się odezwać.
+Monica to otwartoźródłowa osobista baza danych o twoim życiu. Zapisuj informacje o ludziach, na których ci zależy, rzeczach, które posiadasz, miejscach, które znasz, i o tym, czego uczysz się po drodze.
 
 ## Czym jest Monica
 
-Monica to otwartoźródłowy osobisty menedżer relacji. Pomyśl o niej jak o prywatnym notesie o ludziach wokół ciebie. To nie jest sieć społecznościowa: osoby, o których piszesz, nigdy się o tym nie dowiadują, a nikt inny nie może otworzyć twojego konta.
+Pomyśl o Monice jak o prywatnym notesie, w którym możesz łączyć wpisy. Zapisz raz kolację z Rachel Green, a znajdziesz ją zarówno na osi czasu swojego sejfu, jak i na stronie Rachel. Dodanie Rachel jako kontaktu nie powiadamia jej o tym.
 
-Powiedzmy, że chcesz zapamiętać, że urodziny Rachel Green przypadają 5 maja i że jest ona przyjaciółką Rossa Gellera. Zapisujesz oba fakty raz. Monica trzyma je na stronie Rachel i co roku przypomina ci o jej urodzinach.
+Twoje konto jest osobiste. Możesz @doc(sharing.create-link, "udostępnić kontakt przez link"). Każdy, kto ma dostęp do linku, może przeczytać to, co zdecydujesz się pokazać, ale nie może tego edytować. Monica nie oferuje jeszcze przestrzeni, w których kilka osób może wspólnie edytować wpisy.
+
+Z Monici możesz korzystać samodzielnie. Jeśli zdecydujesz się połączyć asystenta AI, możesz później unieważnić jego dostęp.
 
 ## Co przechowuje Monica
 
@@ -24,8 +26,10 @@ Powiedzmy, że chcesz zapamiętać, że urodziny Rachel Green przypadają 5 maja
 - **Aktywności.** Rzeczy, które się komuś przytrafiły, takie jak przeprowadzka, nowa praca czy ślub, w kolejności, w jakiej się wydarzyły.
 - **Przypomnienia.** Daty, o których Monica ci mówi, jednorazowo lub co roku.
 - **Szablony.** Kształt każdej strony: jakie sekcje ma kontakt i jakie pola zawiera każda sekcja. Możesz je zmienić tak, by pasowały do tego, co chcesz przechowywać.
+- **Mienie i lokalizacje.** Zapisz rower, miejsce, w którym go trzymasz, i datę ostatniej naprawy.
+- **Wiedza.** Przechowuj notatki i listy, na przykład przepisy lub przeczytane książki. Zobacz @doc(knowledge.introduction).
 
-Wszystko, co zapisujesz, trafia do sejfu, czyli przegródki, którą możesz przeznaczyć na jedną część swojego życia. @doc(concepts.model) wyjaśnia, jak te elementy do siebie pasują.
+Sejf oddziela jedną część twojego życia od innej. Twoje kontakty, mienie i notatki należą do sejfu. Tych samych lokalizacji możesz używać w różnych sejfach. @doc(concepts.model) wyjaśnia, jak te elementy do siebie pasują.
 
 ## Gdzie działa Monica
 

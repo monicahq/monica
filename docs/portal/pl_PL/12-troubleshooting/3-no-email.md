@@ -4,7 +4,7 @@ title: Nie dostaję e-maili
 description: Sprawdź folder ze spamem, swój adres i dziennik Wysłane e-maile, aby dowiedzieć się, dlaczego nie dotarł e-mail z logowaniem, hasłem lub przypomnieniem.
 slug: nie-dostaje-e-maili
 section: rozwiazywanie-problemow
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Nie dostaję e-maili
@@ -31,7 +31,7 @@ Jeśli możesz się zalogować, otwórz ustawienia, wybierz **Dzienniki** i spó
 
 Gdy żaden e-mail nie wychodzi, sprawdź to, po kolei:
 
-1. **Działa worker kolejki i obsługuje kolejkę `high`.** Każdy e-mail wysyłany przez Monicę czeka w kolejce `high`, z wyjątkiem wiadomości testowej kanału powiadomień. Bez workera przetwarzającego tę kolejkę nic nie jest wysyłane.
+1. **Działa worker kolejki i obsługuje kolejki `high` i `low`.** Każdy e-mail wysyłany przez Monicę czeka w kolejce `high`, z wyjątkiem wiadomości testowej kanału powiadomień, która wychodzi od razu, oraz dziennego podsumowania i e-maila „Utrzymywanie kontaktu”, które wychodzą z kolejki `low`. Bez workera przetwarzającego te kolejki nic nie jest wysyłane.
 2. **Skonfigurowano usługę poczty.** Sprawdź ustawienia poczty instancji, w środowisku albo na ekranie konfiguracji administratora.
 3. **Mailer nie zapisuje do dziennika.** Przy mailerze `log` e-maile są zapisywane w dzienniku aplikacji zamiast być wysyłane. To przydatne na maszynie deweloperskiej, ale w normalnym użyciu nigdy nie jest tym, czego chcesz.
 

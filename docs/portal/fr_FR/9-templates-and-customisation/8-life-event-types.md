@@ -4,7 +4,7 @@ title: Ajouter vos propres types d’événement de vie
 description: Ajoutez les types d’événement de vie dont vous avez besoin, comme un dîner de Noël, avec une icône, une couleur et une catégorie.
 slug: ajouter-vos-propres-types-d-evenement-de-vie
 section: modeles-et-personnalisation
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Ajouter vos propres types d’événement de vie
@@ -27,7 +27,7 @@ Choisissez une marque, l’icône et la couleur qu’il affiche sur la chronolog
 :::
 
 :::step title="Ajouter ses champs"
-Sous **Champs**, ajoutez ce que vous voulez qu’on vous demande à chaque fois, comme `Qui recevait`, avec **Texte court** comme **Type de réponse attendue**, ou `Plat apporté`, avec **Liste déroulante**. Pour un choix, ajoutez ses formulations sous **Choix proposés**. Cochez **Obligatoire** quand un champ doit toujours être rempli. Regroupez les champs avec **Ajouter un groupe** quand ils sont nombreux.
+Sous **Champs**, ajoutez ce que vous voulez qu’on vous demande à chaque fois, comme `Qui recevait`, avec **Texte court** comme **Type de réponse attendue**, ou `Plat apporté`, avec **Liste déroulante**. Pour un choix, ajoutez ses formulations sous **Choix proposés**. Cochez **Obligatoire** quand un champ doit toujours être rempli. Regroupez les champs avec **Ajouter un bloc** quand ils sont nombreux.
 :::
 
 :::step title="L’ajouter"

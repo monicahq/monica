@@ -4,7 +4,7 @@ title: Opprett en påminnelse
 description: Be Monica fortelle deg om en person på en dag og et klokkeslett du velger, én gang eller etter en gjentakende plan.
 slug: opprett-en-paminnelse
 section: paminnelser-og-varsler
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Opprett en påminnelse
@@ -31,7 +31,7 @@ For det fullstendige skjemaet velger du **Alle Joeys påminnelser** nederst i pa
 :::
 
 :::step title="Si hva den handler om"
-Under **Hva det burde stå** skriver du `Spør Joey hvordan auditionen gikk`. Dette er teksten i varselet du får.
+Under **Hva det burde stå** (**Hva skal vi minne deg om?** i det korte skjemaet) skriver du `Spør Joey hvordan auditionen gikk`. Dette er teksten i varselet du får.
 
 ::screenshot{label="Skjemaet Legg til en påminnelse, med Hva det burde stå, Dato, Lokal tid, Hvor ofte og Tidssone" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Under **Dato** velger du den første dagen du vil få beskjed. Den kan ikke ligg
 :::
 
 :::step title="Velg hvor ofte"
-Under **Hvor ofte** velger du **Én gang og ikke mer**, **Hver uke**, **Hver måned** eller **Hvert år**. For en gjentakende påminnelse setter **Med jevne mellomrom** avstanden: **Hver måned** med `3` gir beskjed hver tredje måned.
+Under **Hvor ofte** (**Gjenta** i det korte skjemaet) velger du **Én gang og ikke mer**, **Hver uke**, **Hver måned** eller **Hvert år**. For en gjentakende påminnelse setter **Med jevne mellomrom** avstanden: **Hver måned** med `3` gir beskjed hver tredje måned.
 :::
 
 :::step title="Velg klokkeslettet"
-Under **Lokal tid** velger du timen du vil høre om det. Standard er 9:00. I det korte skjemaet velger du **Endre** ved siden av **Varslingstidspunkt** for å se tidspunktet og tidssonen.
+Under **Lokal tid** velger du timen du vil høre om det. Standard er 9:00. I det korte skjemaet velger du **Endre** ved siden av **Varslingstidspunkt** for å se **Tid** og tidssonen.
 :::
 
 :::step title="Legg den til"
@@ -68,7 +68,7 @@ På kontaktens påminnelsesside åpner du menyen til påminnelsen og velger **En
 En påminnelse bygget fra et datofelt har ingen egen dato å endre. Endre datoen i kontaktens seksjon i stedet, eller fjern krysset for **Minn meg på denne datoen** for å stoppe den.
 
 :::warning
-Å slette en påminnelse kan ikke angres. Ingenting mer sendes, og datoer som fortsatt venter på svar, fjernes. Svarene du allerede har gitt, beholdes.
+Å slette en påminnelse stopper den. Ingenting mer sendes, og datoer som fortsatt venter på svar, fjernes. Svarene du allerede har gitt, beholdes. Påminnelsen venter i 30 dager i papirkurven til hvelvet, der den kan gjenopprettes.
 :::
 
 For å slette den åpner du menyen til påminnelsen og velger **Slett**, deretter **Slett påminnelsen**.

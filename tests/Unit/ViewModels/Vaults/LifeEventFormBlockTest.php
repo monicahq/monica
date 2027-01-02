@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventFormBlockTest extends TestCase
+final class LifeEventFormBlockTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -174,12 +174,12 @@ class LifeEventFormBlockTest extends TestCase
         $this->assertTrue($projection['userWasThere']);
         $this->assertEquals(['unit' => 'minutes', 'amount' => '90'], $projection['duration']);
 
-        $this->assertEquals('put', $block->method());
+        $this->assertSame('put', $block->method());
         $this->assertEquals('details', $projection['step']);
         $this->assertEquals('2026-08-30', $projection['date']);
         $this->assertEquals([['id' => $pam->id, 'name' => 'Pam Beesly']], $projection['people']);
         $this->assertEquals(['title', 'duration_in_minutes', "field-{$channel->id}"], $projection['openPieces']);
-        $this->assertEquals('Call about the move', $block->pieceValue('title'));
+        $this->assertSame('Call about the move', $block->pieceValue('title'));
         $this->assertEquals('Mobile', $block->fieldsOf($call)[0]['rawValue']?->value_string);
     }
 
@@ -229,7 +229,6 @@ class LifeEventFormBlockTest extends TestCase
 
         $this->assertTrue($block->choosesSubject());
         $this->assertEquals(route('vaults.lifeEvents.create', $vault), $block->action());
-        $this->assertEquals(route('vaults.lifeEvents.new', $vault), $projection['newUrl']);
         $this->assertEquals(route('vaults.lifeEventCandidates.index', $vault), $projection['candidatesUrl']);
         $this->assertNull($projection['subject']);
         $this->assertSame('pick', $projection['step']);

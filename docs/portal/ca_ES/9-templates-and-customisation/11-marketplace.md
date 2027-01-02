@@ -4,7 +4,7 @@ title: El mercat de plantilles
 description: Explora el catàleg públic de plantilles i seccions que ha fet la gent, i mira què encara no hi pots fer.
 slug: el-mercat-de-plantilles
 section: plantilles-i-personalitzacio
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # El mercat de plantilles
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 El mercat és un catàleg públic de plantilles i seccions que la gent ha fet per a si mateixa: un perfil per a un gos, una plantilla per als clients d’un terapeuta, una secció per als contactes d’un grup de música. La idea és senzilla: normalment algú ja ha fet el que tu necessites.
 
 ## Què pots fer ara
+
+:::note
+El mercat encara s’està construint, així que s’activa compte per compte. Fins que s’activi al teu, **Mercat** no apareix a dalt de les pantalles, i un visitant sense compte només el veu quan està activat per a tots els comptes.
+:::
 
 Pots explorar el catàleg. Tria **Mercat** a dalt de qualsevol pantalla, o obre’l sense compte. Cerca pel nom, i redueix la llista per tipus (**Plantilles** o **Seccions**), per categoria i per idioma, ordenada per **Actualitzat fa poc**, **Publicat fa poc**, **Els més instal·lats** o **Nom**.
 

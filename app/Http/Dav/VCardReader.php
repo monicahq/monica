@@ -22,7 +22,7 @@ use Sabre\VObject\Reader;
 
 class VCardReader
 {
-    private VCard $card;
+    private readonly VCard $card;
 
     public function __construct(string $card)
     {

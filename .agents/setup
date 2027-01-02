@@ -7,6 +7,7 @@
 # Prepares a fresh Debian machine to build, test and run Monica: PHP and its extensions, Composer,
 # the Composer and Bun dependencies, a local .env on SQLite, and the built assets the views need.
 # It may run again on a machine that already has them, so every step skips what is in place.
+# The Bun side needs no PHP, so it runs alongside the PHP side and prints its log when it ends.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -19,6 +20,22 @@ step() {
 done_in() {
   printf '    done in %ss\n' "$SECONDS"
 }
+
+bun_side() {
+  step 'Bun dependencies'
+  bun install --frozen-lockfile
+  done_in
+
+  # Tailwind scans the whole repository for class names, so any commit can change the CSS.
+  step 'Assets for @vite'
+  bun run build
+  done_in
+}
+
+started_at=$(date +%s)
+bun_log=$(mktemp)
+bun_side >"$bun_log" 2>&1 &
+bun_pid=$!
 
 step 'PHP 8.4 and the extensions composer.lock asks for'
 php_packages=(php8.4-cli php8.4-intl php8.4-mbstring php8.4-xml php8.4-sqlite3 php8.4-curl php8.4-bcmath php8.4-zip php8.4-gd)
@@ -43,16 +60,23 @@ composer --version --no-ansi
 done_in
 
 step 'Composer dependencies'
-# roave/security-advisories refuses a PHP release with a known flaw, and Debian can lag a release
-# or two behind; on a development machine the distribution's PHP is still the one to build with.
-if ! composer install --no-interaction --no-progress --prefer-dist; then
-  printf '    retrying without the PHP version check: %s is behind the security advisories\n' "$(php -r 'echo PHP_VERSION;')"
-  composer install --no-interaction --no-progress --prefer-dist --ignore-platform-req=php
+# Even with nothing to install, Composer rebuilds the optimized autoloader and rediscovers the
+# packages, which costs seconds on a machine that just woke. The autoloader is PSR-4 only, so a
+# class added since the last install still loads; only composer.json, composer.lock or PHP
+# itself changing calls for another install.
+composer_inputs=$(cat composer.json composer.lock <(php -r 'echo PHP_VERSION;') | sha256sum)
+composer_stamp=vendor/.setup-composer-inputs
+if [ -f vendor/autoload.php ] && [ "$(cat "$composer_stamp" 2>/dev/null)" = "$composer_inputs" ]; then
+  printf '    composer.json, composer.lock and PHP unchanged since the last install\n'
+else
+  # roave/security-advisories refuses a PHP release with a known flaw, and Debian can lag a release
+  # or two behind; on a development machine the distribution's PHP is still the one to build with.
+  if ! composer install --no-interaction --no-progress --prefer-dist; then
+    printf '    retrying without the PHP version check: %s is behind the security advisories\n' "$(php -r 'echo PHP_VERSION;')"
+    composer install --no-interaction --no-progress --prefer-dist --ignore-platform-req=php
+  fi
+  printf '%s' "$composer_inputs" >"$composer_stamp"
 fi
-done_in
-
-step 'Bun dependencies'
-bun install --frozen-lockfile
 done_in
 
 step 'Local environment on SQLite'
@@ -63,6 +87,12 @@ grep -q '^APP_KEY=base64:' .env || php artisan key:generate --no-interaction
 php artisan migrate --force --no-interaction
 done_in
 
-step 'Assets for @vite'
-bun run build
-done_in
+bun_status=0
+wait "$bun_pid" || bun_status=$?
+cat -- "$bun_log"
+rm -f -- "$bun_log"
+if ((bun_status)); then
+  exit "$bun_status"
+fi
+
+printf '\n==> Ready in %ss\n' "$(($(date +%s) - started_at))"

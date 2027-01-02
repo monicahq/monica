@@ -16,6 +16,7 @@ from datetime import datetime
 import re
 from pathlib import Path
 
+import companion_config
 from spec_context import (
     CANONICAL_STEPS,
     _git_branch,
@@ -45,9 +46,23 @@ def _coerce_value(raw: str):
 
 
 # `request` is write-once, so only `set_request` may write it.
-PROTECTED_SET_KEYS = frozenset({"history", "transitions", "status", "currentStep", "request", "hookRuns"})
+PROTECTED_SET_KEYS = frozenset({"history", "transitions", "status", "currentStep", "request", "hookRuns", "requirements_check", "workflow_name"})
 # Kept exactly as written: a ticket named "42" or "none" is still that ticket.
-TEXT_SET_KEYS = frozenset({"source", "extends", "supersedes"})
+TEXT_SET_KEYS = frozenset({"source", "extends", "supersedes", "parent"})
+
+
+def workflow_name(feature_dir: Path) -> str | None:
+    """The selected workflow, "This project" for an unnamed configuration, "Default" for none; None when unreadable."""
+    root = next((p for p in feature_dir.resolve().parents if (p / ".specify").is_dir()), None)
+    if root is None:
+        return None
+    config, warnings = companion_config.load_config(str(root / companion_config.CONFIG_REL))
+    if warnings:
+        return None
+    chosen = config.get("workflow")
+    if isinstance(chosen, str) and chosen.strip() not in ("", "shipped"):
+        return chosen.strip()
+    return "This project" if config and not chosen else "Default"
 
 
 def set_fields(feature_dir: Path, pairs: list[str]) -> Path | None:
@@ -71,6 +86,11 @@ def set_fields(feature_dir: Path, pairs: list[str]) -> Path | None:
             print(f"[companion] Refusing --set '{key}' — lifecycle keys are managed by the capture/mark-complete writers.", file=sys.stderr)
             continue
         ctx[key] = raw.strip() if key in TEXT_SET_KEYS else _coerce_value(raw.strip())
+    # Only while specify is open: a later step's `workflow=companion` must not rename the run.
+    if ctx.get("workflow") == "companion" and ctx.get("currentStep") == "specify":
+        name = workflow_name(feature_dir)
+        if name:
+            ctx["workflow_name"] = name
     atomic_write(target, ctx)
     return target
 
@@ -113,7 +133,7 @@ def _code_at(path: Path) -> dict:
     import tempfile
 
     def git(*args, env=None):
-        return subprocess.run(["git", "-C", str(path), *args], capture_output=True, text=True,
+        return subprocess.run(["git", "-C", str(path), *args], capture_output=True, encoding="utf-8",
                               check=True, timeout=20, env=env).stdout.strip()
 
     found: dict = {}
@@ -136,6 +156,12 @@ def _code_at(path: Path) -> dict:
     return found
 
 
+def _without_home(text: str) -> str:
+    """The record is committed, so the home folder and its owner's name stay out of it."""
+    home = str(Path.home())
+    return text if home == "/" else re.sub(r"(?<![\w.-])" + re.escape(home).replace(r"\\", r"[\\/]+") + r"(?![\w.-])", "~", text)
+
+
 def run_verification(what: str, command: str, timeout: int = 900, at: Path | None = None) -> dict:
     """Run a command and record what actually happened, rather than what anyone says did.
 
@@ -154,18 +180,23 @@ def run_verification(what: str, command: str, timeout: int = 900, at: Path | Non
     code_at = _code_at(at) if at is not None else {}
     started = time.monotonic()
     try:
-        proc = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=timeout)
-        code, out = proc.returncode, (proc.stdout or "") + (proc.stderr or "")
-    except subprocess.TimeoutExpired:
-        code, out = 124, f"timed out after {timeout}s"
+        # One stream in the order it was written, so the tail is the last thing that ran, not the last of stderr.
+        proc = subprocess.run(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              encoding="utf-8", errors="replace", timeout=timeout)
+        code, out = proc.returncode, proc.stdout or ""
+    except subprocess.TimeoutExpired as err:
+        # Bytes even with text=True, so decode what it printed before it hung.
+        partial = err.stdout.decode(errors="replace") if isinstance(err.stdout, bytes) else err.stdout or ""
+        code, out = 124, f"{partial}\ntimed out after {timeout}s"
     except Exception as err:  # noqa: BLE001
         code, out = 127, f"could not run: {err}"
     took = round(time.monotonic() - started, 1)
 
-    tail = [ln for ln in out.strip().splitlines() if ln.strip()][-3:]
+    # A failure keeps more lines: a test runner prints its reason above the closing totals.
+    tail = [ln for ln in _without_home(out).strip().splitlines() if ln.strip()][-3 if code == 0 else -8:]
     entry = {
         "what": what,
-        "command": command,
+        "command": _without_home(command),
         "source": "derived",
         "exitCode": code,
         "durationSeconds": took,
@@ -175,8 +206,23 @@ def run_verification(what: str, command: str, timeout: int = 900, at: Path | Non
     # a run that could not prove its work should say so where the reader looks.
     if code != 0:
         entry["warnings"] = [f"exited {code}"]
+        _show_failure(what, out)
     entry.update(code_at)
     return entry
+
+
+def _show_failure(what: str, out: str) -> None:
+    """Print why a check failed: without it the assistant runs the whole suite again to find out."""
+    import tempfile
+
+    where = ""
+    try:
+        with tempfile.NamedTemporaryFile("w", prefix="companion-check-", suffix=".log", delete=False, encoding="utf-8") as log:
+            log.write(out)
+        where = f", whole output in {log.name}"
+    except OSError:
+        pass  # nowhere to write: the last lines still print
+    print(f"[companion] {what!r} failed{where}. Its last lines:", *out.rstrip().splitlines()[-40:], sep="\n", file=sys.stderr)
 
 
 def append_verification_runs(feature_dir: Path, specs: list[str]) -> tuple[Path | None, list[str]]:
@@ -187,7 +233,10 @@ def append_verification_runs(feature_dir: Path, specs: list[str]) -> tuple[Path 
         if not sep or not command.strip():
             skipped.append(spec)
             continue
-        entries.append(json.dumps(run_verification(what.strip(), command.strip(), at=feature_dir)))
+        entry = run_verification(what.strip(), command.strip(), at=feature_dir)
+        # Exit stays 0 (the receipt is the record); the line is what stops a red check reading as a pass.
+        print(f"[companion] Verify run {entry['what']!r}: exit {entry['exitCode']}", file=sys.stderr)
+        entries.append(json.dumps(entry))
     target = append_capture_entries(feature_dir, "verified", "what", entries, replace=True) if entries else None
     if entries:
         import subprocess
@@ -212,14 +261,25 @@ def record_lowered_bar(feature_dir: Path) -> Path | None:
     kept = [c for c in prior if not (isinstance(c, dict) and c.get("source") == "scan")]
     if not found and len(kept) == len(prior):
         return None
+    # A closed hit stays closed when the lines above it change, so it is matched without its line number.
+    def place(c: dict) -> str:
+        return re.sub(r":\d+`", "`", str(c.get("note")))
+    solved = [c for c in prior if isinstance(c, dict) and c.get("source") == "scan" and c.get("resolved")]
+    for concern in found:
+        same = next((c for c in solved if place(c) == place(concern)), None)
+        if same:
+            solved.remove(same)
+            concern["resolved"] = same["resolved"]
     ctx["concerns"] = kept + found
     atomic_write(target, ctx)
     for concern in found:
-        print(f"[companion] {concern['note']}", file=sys.stderr)
+        if not concern.get("resolved"):
+            print(f"[companion] {concern['note']}", file=sys.stderr)
     return target
 
 
-PLAN_CHECK_WHAT = "plan blocks check out"
+PLAN_CHECK_WHAT = "The plan's diagrams and code references"
+OLD_PLAN_CHECK_WHAT = "plan blocks check out"
 
 
 PLAN_KINDS = (("calls", "blocks"), ("code", "code_blocks"), ("states", "state_blocks"), ("screens", "screens"))
@@ -261,6 +321,11 @@ def record_plan_report(feature_dir: Path, report: dict, started: float | None = 
         entry["warnings"] = ["exited 1"]
         print(f"[companion] Plan blocks: {errors} error(s). Run check_plan.py --feature-dir {shown} to see them.",
               file=sys.stderr)
+    checks = ctx.get("verified")
+    if isinstance(checks, list) and any(_entry_identity(v, "what") == OLD_PLAN_CHECK_WHAT for v in checks):
+        # Recorded under the old title: this result replaces it.
+        ctx["verified"] = [v for v in checks if _entry_identity(v, "what") != OLD_PLAN_CHECK_WHAT]
+        atomic_write(feature_dir / ".spec-context.json", ctx)
     path = append_capture_entries(feature_dir, "verified", "what", [json.dumps(entry)], replace=True)
     _set_plan_blocks(feature_dir, held)
     return path
@@ -301,7 +366,8 @@ def append_capture_entries(
     """De-duped additive append onto ctx[field] (decisions/verified/concerns).
 
     With `replace`, a new entry takes the place of an earlier one with the same
-    identity: a check that was run again reports its latest result.
+    identity: a check that was run again reports its latest result. So does a
+    concern recorded again after it was closed: it is open again.
 
     Preserves first-seen order, normalizes pre-existing duplicates, never
     touches lifecycle keys. Bare strings already
@@ -321,12 +387,40 @@ def append_capture_entries(
         ident = _entry_identity(item, identity_key)
         if ident is not None:
             if ident in seen:
+                held = merged[seen[ident]]
+                closed = isinstance(held, dict) and held.get("resolved")
                 if replace and index >= len(stored):
                     merged[seen[ident]] = item
+                elif closed and index >= len(stored):
+                    merged[seen[ident]] = {**{k: v for k, v in held.items() if k != "resolved"}, **item}
                 continue
             seen[ident] = len(merged)
         merged.append(item)
     ctx[field] = merged
+    atomic_write(target, ctx)
+    return target
+
+
+def resolve_concern(feature_dir: Path, note: str, how: str) -> Path:
+    """Close the open concern with this note, or the only one that starts with it, keeping how it was solved.
+
+    Raises ValueError when none or several match, so a mistyped note never reads as closed."""
+    note, how = note.strip(), how.strip()
+    if not note or not how:
+        raise ValueError("a concern closes with its note and how it was solved")
+    target = feature_dir / ".spec-context.json"
+    ctx = read_ctx(target)
+    stored = ctx.get("concerns") if isinstance(ctx.get("concerns"), list) else []
+    still_open = {i: _entry_identity(c, "note") or "" for i, c in enumerate(stored)
+                  if not (isinstance(c, dict) and c.get("resolved"))}
+    found = ([i for i, text in still_open.items() if text == note]
+             or [i for i, text in still_open.items() if text.startswith(note)])
+    if len(found) != 1:
+        raise ValueError(f"{len(found) or 'no'} open concern(s) match {note!r}. Open: "
+                         + ("; ".join(t for t in still_open.values() if t) or "none"))
+    held = stored[found[0]]
+    stored[found[0]] = {**(held if isinstance(held, dict) else {"note": held}),
+                        "resolved": {"how": how, "by": "ai", "at": _now_iso()}}
     atomic_write(target, ctx)
     return target
 
@@ -485,15 +579,18 @@ def append_hook_runs(feature_dir: Path, records: list[dict]) -> Path | None:
 #: an instruction to the step, never part of what the person asked for.
 ENGINE_STEP_MARKER = "(workflow engine step: run this step only, the engine runs the next one)"
 
+#: Words a run adds around the request: the specify or auto command before it, auto's flag line after it.
+RUN_WORDS = re.compile(r"\A\s*/speckit[.-]companion[.-](?:specify|auto)\s+|\s*^\s*unattended: true\s*\Z", re.M)
+
 
 def set_request(feature_dir: Path, text: str) -> tuple[Path | None, bool]:
     """Store the request the run started from, word for word, once.
 
-    Only outer blank space and the engine step marker are trimmed. A stored request
+    Only outer blank space and the words a run adds are trimmed. A stored request
     is never replaced, so the first entry point to record it wins and later steps
     cannot paraphrase it. Returns the record and whether this call wrote it; a blank
     request is (None, False)."""
-    request = text.replace(ENGINE_STEP_MARKER, "").strip()
+    request = RUN_WORDS.sub("", text.replace(ENGINE_STEP_MARKER, "")).strip()
     if not request:
         return None, False
     target = feature_dir / ".spec-context.json"
@@ -633,13 +730,24 @@ RISK_LOW_DEFAULT = ("**/*.md", "docs/**", "**/__tests__/**", "**/tests/**", "**/
 RISK_MANY_FILES = 20
 
 
+def _project_root_for(feature_dir: Path) -> Path:
+    """The nearest folder above the spec that holds `.specify`, inside its repository; the repository's top without one."""
+    top = _repo_root_for(feature_dir).resolve()
+    for folder in feature_dir.resolve().parents:
+        if (folder / ".specify").is_dir():
+            return folder
+        if folder == top:
+            break
+    return top
+
+
 def _changed_files(root: Path) -> list[str] | None:
-    """Files the change touches: the merge base with the default branch against the working tree,
-    plus untracked files, outside the spec folders. None when git cannot say."""
+    """Files under `root` the change touches: the merge base with the default branch against the working
+    tree, plus untracked files, outside the spec folders. None when git cannot say."""
     import subprocess
 
     def git(*args):
-        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, encoding="utf-8",
                               check=True, timeout=20).stdout
 
     bases = ["origin/main", "main", "origin/master", "master"]
@@ -655,8 +763,8 @@ def _changed_files(root: Path) -> list[str] | None:
         if not mb:
             continue
         try:
-            scope = ["--", ":(top)", ":(top,exclude)specs", ":(top,exclude).specify"]
-            names = git("diff", "--name-only", "--no-renames", "-z", mb, *scope).split("\0")
+            scope = ["--", ".", ":(exclude)specs", ":(exclude).specify"]
+            names = git("diff", "--relative", "--name-only", "--no-renames", "-z", mb, *scope).split("\0")
             names += git("ls-files", "-z", "--others", "--exclude-standard", *scope).split("\0")
         except Exception:  # noqa: BLE001
             return None
@@ -715,7 +823,7 @@ def glob_matches(pattern: str, path: str) -> bool:
 
 def compute_risk(feature_dir: Path) -> tuple[str, list[str]]:
     """The tier the change's files call for, and why."""
-    root = _repo_root_for(feature_dir)
+    root = _project_root_for(feature_dir)
     files = _changed_files(root)
     if files is None:
         return "normal", ["the change could not be read"]
@@ -909,6 +1017,31 @@ def apply_mutation_report(feature_dir: Path, path: Path) -> tuple[Path, dict]:
     return target, {**report, "weak": sorted(weak)}
 
 
+CHECK_RUNS = ("worker", "session", "skipped")
+
+
+def set_close_out(feature_dir: Path, check: dict | None, least_sure: str | None) -> Path | None:
+    """Store who checked the requirements and what the author is least sure about."""
+    fields = {}
+    if check:
+        fields["requirements_check"] = {"ran": check["ran"]}
+        if "found" in check:
+            fields["requirements_check"]["found"] = check["found"]
+        if "worker_left" in check:
+            fields["requirements_check"]["worker_left"] = check["worker_left"].strip() or "nothing"
+    if least_sure and least_sure.strip():
+        fields["least_sure"] = least_sure.strip()
+    if not fields:
+        return None
+    target = feature_dir / ".spec-context.json"
+    branch = _git_branch(_repo_root_for(feature_dir)) or "main"
+    ctx = read_ctx(target)
+    fill_required(ctx, feature_dir, branch)
+    ctx.update(fields)
+    atomic_write(target, ctx)
+    return target
+
+
 def set_classification(feature_dir: Path, raw: str) -> Path:
     """Store the size classification's inputs + verdict as one object."""
     obj = _parsed_classification(raw)
@@ -931,7 +1064,8 @@ def set_classification(feature_dir: Path, raw: str) -> Path:
 # --------------------------------------------------------------------------- #
 
 BATCH_KEYS = ("verified", "decisions", "amendments", "concerns", "expectations", "context",
-              "coverage", "step_summary", "last_action", "classification", "set")
+              "coverage", "step_summary", "last_action", "classification", "set",
+              "requirements_check", "least_sure")
 
 
 def _parsed_batch(raw: str) -> dict:
@@ -969,6 +1103,17 @@ def _parsed_batch(raw: str) -> dict:
             raise ValueError("--batch 'coverage' entries need a 'req' key")
     if "step_summary" in doc and not isinstance(doc["step_summary"], dict):
         raise ValueError("--batch 'step_summary' must be an object")
+    if "requirements_check" in doc:
+        check = doc["requirements_check"]
+        if not isinstance(check, dict) or check.get("ran") not in CHECK_RUNS:
+            raise ValueError(f"--batch 'requirements_check.ran' must be one of: {', '.join(CHECK_RUNS)}")
+        if not isinstance(check.get("worker_left", ""), str):
+            raise ValueError("--batch 'requirements_check.worker_left' must be text")
+        found = check.get("found", 0)
+        if type(found) is not int or found < 0:
+            raise ValueError("--batch 'requirements_check.found' must be a whole number")
+    if "least_sure" in doc and not isinstance(doc["least_sure"], str):
+        raise ValueError("--batch 'least_sure' must be text")
     return doc
 
 
@@ -1030,6 +1175,7 @@ def apply_batch(feature_dir: Path, raw: str, step: str) -> tuple:
     if isinstance(classification, dict) and classification:
         note(set_classification(feature_dir, json.dumps(classification, ensure_ascii=False)),
              "classification")
+    note(set_close_out(feature_dir, doc.get("requirements_check"), doc.get("least_sure")), "close-out")
     pairs = doc.get("set")
     if isinstance(pairs, dict) and pairs:
         note(set_fields(feature_dir, [f"{k}={v}" for k, v in pairs.items()

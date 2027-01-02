@@ -51,7 +51,7 @@ class CreateLifeEvent extends Tool
             'title' => $schema->string()->description('Title; defaults to the type name.'),
             'narrative' => $schema->string()->description('What happened.'),
             'location' => $schema->string()->description('Where it happened.'),
-            'duration_in_minutes' => $schema->integer()->description('Duration in minutes.'),
+            'duration_in_minutes' => $schema->integer(),
             'user_was_there' => $schema->boolean()->description('True adds the user’s own contact to the participants, false removes it (refused when recorded for that contact); left out, it follows the participants. Last in touch moves only when true and the type allows.'),
             'is_in_person' => $schema->boolean()->nullable()->description('Met the participants in person; left out, the type suggests it. Unspecified is not remote.'),
             'fields' => $schema->object()->description('Custom values keyed by field id from get-life-event-type-fields; a select field takes its choice id.'),

@@ -32,7 +32,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldValueRulesTest extends TestCase
+final class FieldValueRulesTest extends TestCase
 {
     use RefreshDatabase;
 

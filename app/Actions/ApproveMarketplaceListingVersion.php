@@ -75,7 +75,7 @@ class ApproveMarketplaceListingVersion
         $listing->rejection_reason = null;
         $listing->moderated_at = now();
         $listing->moderated_by = $this->administrator->name;
-        $listing->first_published_at = $listing->first_published_at ?? now();
+        $listing->first_published_at ??= now();
         $listing->save();
 
         if ($isFirst) {

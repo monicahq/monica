@@ -16,13 +16,14 @@ use App\Models\StructureVersion;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
+use App\ViewModels\Settings\Account\Templates\StructureVersionEntry;
 use App\ViewModels\Settings\Account\Templates\StructureVersionHistoryViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureVersionHistoryViewModelTest extends TestCase
+final class StructureVersionHistoryViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -45,7 +46,7 @@ class StructureVersionHistoryViewModelTest extends TestCase
 
         $entries = new StructureVersionHistoryViewModel(user: $user, template: $template)->entries();
 
-        $this->assertSame(['v3', 'v2', 'v1'], array_map(fn ($entry): string => $entry->label(), $entries));
+        $this->assertSame(['v3', 'v2', 'v1'], array_map(fn (StructureVersionEntry $entry): string => $entry->label(), $entries));
     }
 
     #[Test]
@@ -140,5 +141,17 @@ class StructureVersionHistoryViewModelTest extends TestCase
             'status' => VersionStatusEnum::Published,
             'published_at' => now(),
         ]);
+    }
+
+    #[Test]
+    public function it_dates_a_version_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'Asia/Tokyo']);
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        StructureVersion::factory()->published()->create(['structure_id' => $template->structure->id, 'published_at' => '2026-12-30 20:00:00']);
+
+        $entries = new StructureVersionHistoryViewModel(user: $user, template: $template)->entries();
+
+        $this->assertSame('Published December 31, 2026', $entries[0]->dateLine());
     }
 }

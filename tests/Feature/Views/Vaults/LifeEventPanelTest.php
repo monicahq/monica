@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventPanelTest extends TestCase
+final class LifeEventPanelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -93,6 +93,41 @@ class LifeEventPanelTest extends TestCase
         $response->assertSee('name="is_in_person"', escape: false);
         $response->assertSee('<output id="meeting-mode-note"', escape: false);
         $response->assertSee('aria-live="polite"', escape: false);
+    }
+
+    #[Test]
+    public function it_closes_the_search_for_people_on_escape_and_keeps_the_life_event(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSee('x-on:keydown.escape.stop="adding = false; $nextTick(() => $refs.addPersonButton.focus())"', escape: false);
+    }
+
+    #[Test]
+    public function it_leaves_the_page_through_links_rather_than_closing_inline_when_it_stands_alone(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSee('x-target="contact-timeline"', escape: false)
+            ->assertSee('x-on:keydown.escape="cancel($el)"', escape: false)
+            ->assertSee('x-on:click="cancel($el)"', escape: false);
+
+        $this->actingAs($user)
+            ->get(route('vaults.lifeEvents.new', $vault))
+            ->assertOk()
+            ->assertSee('x-data="lifeEventPanel(', escape: false)
+            ->assertSee('action="'.route('vaults.lifeEvents.create', $vault).'"', escape: false)
+            ->assertDontSee('x-target="contact-timeline"', escape: false)
+            ->assertDontSee('cancel($el)', escape: false);
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact} */

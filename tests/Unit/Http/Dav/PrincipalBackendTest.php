@@ -17,7 +17,7 @@ use Sabre\DAV\Exception\Forbidden;
 use Sabre\DAV\PropPatch;
 use Tests\TestCase;
 
-class PrincipalBackendTest extends TestCase
+final class PrincipalBackendTest extends TestCase
 {
     use RefreshDatabase;
 

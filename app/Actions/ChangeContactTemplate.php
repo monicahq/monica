@@ -30,6 +30,7 @@ class ChangeContactTemplate
         private readonly Contact $contact,
         private readonly Template $template,
         private readonly ?StructureVersion $structureVersion = null,
+        private readonly bool $reachesSensitiveFields = true,
     ) {}
 
     public function execute(): Contact
@@ -40,6 +41,7 @@ class ChangeContactTemplate
             user: $this->user,
             record: $this->contact,
             structureVersion: $this->structureVersion ?? $this->template->structure->publishedVersion,
+            reachesSensitiveFields: $this->reachesSensitiveFields,
         )->execute();
 
         return $moved->refresh();

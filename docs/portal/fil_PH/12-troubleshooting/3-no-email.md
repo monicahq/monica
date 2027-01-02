@@ -4,7 +4,7 @@ title: Hindi ako nakakatanggap ng mga email
 description: Tingnan ang spam folder, ang address mo at ang log na Mga email na naipadala para malaman kung bakit hindi dumating ang email ng sign in, password o paalala.
 slug: hindi-ako-nakakatanggap-ng-mga-email
 section: paglutas-ng-problema
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hindi ako nakakatanggap ng mga email
@@ -31,7 +31,7 @@ Kung makakapag-sign in ka, buksan ang mga setting mo, piliin ang **Mga log**, at
 
 Kapag walang email na lumalabas, suriin ang mga ito, ayon sa pagkakasunod-sunod:
 
-1. **May tumatakbong queue worker, at pinaglilingkuran nito ang queue na `high`.** Bawat email na ipinapadala ng Monica ay naghihintay sa queue na `high`, maliban sa test message ng notification channel. Kung walang worker na nagpoproseso ng queue na iyon, walang maipapadala.
+1. **May tumatakbong queue worker, at pinaglilingkuran nito ang mga queue na `high` at `low`.** Bawat email na ipinapadala ng Monica ay naghihintay sa queue na `high`, maliban sa test message ng notification channel, na agad lumalabas, at sa pang-araw-araw na buod at sa email ng Manatiling magkausap, na lumalabas mula sa queue na `low`. Kung walang worker na nagpoproseso ng mga queue na iyon, walang maipapadala.
 2. **May naka-configure na mail service.** Tingnan ang mga mail setting ng instance, sa environment o sa screen ng configuration ng administrator.
 3. **Hindi sumusulat sa log ang mailer.** Sa mailer na `log`, isinusulat ang mga email sa application log sa halip na ipadala. Kapaki-pakinabang iyon sa development machine, at hindi kailanman ang gusto mo sa aktwal na paggamit.
 

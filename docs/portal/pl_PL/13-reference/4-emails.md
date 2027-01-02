@@ -4,7 +4,7 @@ title: E-maile wysyłane przez Monicę
 description: Znajdź każdy e-mail, który Monica może ci wysłać, po jego temacie, kiedy jest wysyłany i która strona wyjaśnia, co z nim zrobić.
 slug: e-maile-wysylane-przez-monice
 section: informacje-referencyjne
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # E-maile wysyłane przez Monicę
@@ -18,6 +18,7 @@ Każdy z nich po wysłaniu pojawia się w części **Wysłane e-maile**, w twoic
 | Temat | Wysyłany, gdy | Czytaj dalej |
 | --- | --- | --- |
 | Potwierdź swój adres e-mail | Rejestrujesz się lub zmieniasz adres e-mail | @doc(start.create-account) |
+| Witamy w Monica! | Kilka minut po utworzeniu konta | @doc(start.create-account) |
 | Twój link do logowania do Monica | Prosisz o link do logowania | @doc(signin.magic-link) |
 | Wybierz nowe hasło do Monica | Prosisz o link do wybrania nowego hasła | @doc(signin.forgot-password) |
 | Potwierdź, że to ty, w Monica | Prosisz o link potwierdzający zmianę w ustawieniach bezpieczeństwa | @doc(security.password) |
@@ -28,6 +29,8 @@ Każdy z nich po wysłaniu pojawia się w części **Wysłane e-maile**, w twoic
 | Zalogowanie z nowego miejsca na twoim koncie Monica | Ktoś loguje się z adresu internetowego innego niż poprzedni | @doc(security.suspicious-activity) |
 | Do twojego konta Monica dodano klucz dostępu | Dodano klucz dostępu | @doc(security.passkeys) |
 | Z twojego konta Monica usunięto klucz dostępu | Usunięto klucz dostępu | @doc(security.passkeys) |
+| Do twojego konta Monica dodano klucz bezpieczeństwa | Dodano klucz bezpieczeństwa do uwierzytelniania dwuskładnikowego | @doc(security.two-factor) |
+| Z twojego konta Monica usunięto klucz bezpieczeństwa | Usunięto klucz bezpieczeństwa | @doc(security.two-factor) |
 | Na twoim koncie Monica ustawiono hasło | Hasło ustawiono na koncie, które go nie miało | @doc(security.password) |
 | Twoje hasło do Monica zostało zmienione | Hasło zmieniono lub zresetowano z linku | @doc(security.password) |
 | Twoje hasło do Monica zostało usunięte | Hasło usunięto | @doc(security.password) |
@@ -49,8 +52,31 @@ Test innego kanału oraz kod potwierdzający numer telefonu przychodzą tym kana
 
 | Temat | Wysyłany, gdy |
 | --- | --- |
-| Twoje konto Monica ma teraz pełny dostęp | Zaczyna się subskrypcja, przechodzi zakup albo przyznano ci pełny dostęp |
+| Dziękujemy za wsparcie Monica! | Zaczyna się subskrypcja albo przechodzi zakup |
+| Twoje konto Monica ma teraz pełny dostęp | Pełny dostęp wraca po wycofaniu zwrotu albo wygraniu sporu o płatność |
 | Twoje konto Monica wróciło do planu darmowego | Subskrypcja się kończy, płatność kilka razy zawodzi albo płatność jest zwracana lub kwestionowana. Nic nie jest usuwane |
+
+## Eksporty i importy
+
+| Temat | Wysyłany, gdy | Czytaj dalej |
+| --- | --- | --- |
+| Twój eksport jest gotowy | Eksport zamówiony w ustawieniach pod **Eksportuj** można pobrać | |
+| Twój eksport się nie powiódł | Eksportu, o który poproszono, nie udało się przygotować | |
+| Twój import się zakończył | Import do twojego konta jest gotowy | @doc(import.monica-classic) |
+| Twój import został cofnięty | Import zatrzymał się przed końcem, a to, co zdążył zapisać, zostało usunięte | @doc(import.monica-classic) |
+
+## Wsparcie, opinie i Co nowego
+
+| Temat | Wysyłany, gdy | Czytaj dalej |
+| --- | --- | --- |
+| Mamy Twoje zgłoszenie MON-482913 | Wysyłasz zgłoszenie do wsparcia. Numer bywa różny | @doc(account.support) |
+| Odpowiedź na Twoje zgłoszenie MON-482913 | Ktoś odpowiada na twoje zgłoszenie do wsparcia. Numer bywa różny | @doc(account.support) |
+| Twoja opinia została zatwierdzona | Administrator zatwierdza twoją opinię | |
+| Twoja opinia nie została zatwierdzona | Administrator nie zatwierdza twojej opinii, wraz z powodem | |
+| Odpowiedź na Twój komentarz w „Co nowego” | Administrator odpowiada na prywatny komentarz zostawiony w „Co nowego” | |
+| Możesz teraz utworzyć konto w Monica | Zostawiono twój adres na liście oczekujących, a administrator cię przyjął | |
+
+Jeśli administrujesz instancją, Monica wysyła ci też e-maila, gdy przychodzi zgłoszenie do wsparcia albo wiadomość w nim, gdy opinia czeka na przegląd i gdy opublikowaną opinię trzeba usunąć ze strony.
 
 ## Rynek
 

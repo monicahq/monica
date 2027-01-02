@@ -4,7 +4,7 @@ title: Profil turini yaratish
 description: Odam boʻlmagan narsalar uchun profil turini yarating, masalan oʻsimliklar yoki kompaniyalar, oʻrnatilgan Hayvonlar yoniga.
 slug: profil-turini-yaratish
 section: shablonlar-va-moslashtirish
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Profil turini yaratish
@@ -47,7 +47,7 @@ Saqlangandan keyin profil oʻz roʻyxatida paydo boʻladi va oʻz sahifasida och
 
 - **Tartibni oʻzgartirish.** Turlar seyf yon panelida qaysi tartibda paydo boʻlishini oʻzgartirish uchun qatorni torting.
 - **Oʻchirib qoʻyish.** Turda **Bu turdagi yangi yozuvlar yaratilishi mumkin** ni oʻchiring. Hech kim yangisini qoʻsha olmaydi, mavjud profillar esa qoladi.
-- **O’chirish.** **O’chirish** ni, keyin **Turni oʻchirish** ni tanlang. Bu faqat shu turdagi profil yoʻq paytda ishlaydi. Aks holda Monica **Turda hali yozuvlar bor va u qoladi.** deydi va buning oʻrniga oʻchirib qoʻyishni taklif qiladi.
+- **O’chirish.** **Bu turni oʻchirish** ni, keyin **Turni oʻchirish** ni tanlang. Bu faqat shu turdagi profil yoʻq paytda ishlaydi. Aks holda Monica **Turda hali yozuvlar bor va u qoladi.** deydi va buning oʻrniga oʻchirib qoʻyishni taklif qiladi.
 
 ## Keyingi qadamlar
 

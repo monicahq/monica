@@ -4,7 +4,7 @@ title: Nurodykite, kokios būklės yra jūsų daiktai
 description: Nustatykite būkles, kuriose gali būti turto objektas, nuo geriausios iki blogiausios, kiekvieną su sava spalva.
 slug: nurodykite-kokios-bukles-yra-jusu-daiktai
 section: sablonai-ir-pritaikymas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Nurodykite, kokios būklės yra jūsų daiktai
@@ -15,7 +15,7 @@ Atidarykite nustatymus ir skiltyje **Turtas** pasirinkite **Turto būklės**.
 
 Jūsų paskyroje iš pradžių yra šešios, nuo geriausios iki blogiausios: **Naujas**, **Kaip naujas**, **Naudotas**, **Nusidėvėjęs**, **Pažeistas** ir **Sugedęs**. Jos parašytos kalba, kuria kūrėte paskyrą, ir bet kurią galite pakeisti, perkelti ar ištrinti.
 
-Būklės priskyrimas turto objektui bus vėlesniame leidime. Kol kas paruošiate tik sąrašą.
+Turto objektas dar neturi savo būklės. Sąrašas siūlomas, kai užrašote būklę prieš @doc(customise.possession-maintenance, "priežiūros darbą") ir po jo, taip pat būklę, kuria @doc(customise.possession-loans, "paskolintas daiktas") išėjo ir grįžo.
 
 ## Pridėkite būklę
 

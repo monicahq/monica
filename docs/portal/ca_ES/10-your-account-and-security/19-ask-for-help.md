@@ -4,7 +4,7 @@ title: Demana ajuda
 description: Escriu a les persones que gestionen el teu Monica des de l’aplicació, segueix la seva resposta i tanca la sol·licitud quan estigui resolta.
 slug: demana-ajuda
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Quan alguna cosa no funciona, confon o falta, pots escriure a les persones que gestionen el teu Monica sense sortir-ne. A la versió allotjada, som nosaltres. En una instància que algú gestiona per a tu, és qui l’administra.
 
-Obre el menú sota la teva foto i tria **Ajuda i suport**. Si l’entrada no hi és, ningú no administra encara aquesta instància, així que no hi ha ningú a qui escriure.
+Obre el menú sota la teva foto i tria **Ajuda i suport**. Si l’entrada no hi és, qui gestiona aquesta instància no ha activat el suport, o encara no la gestiona ningú, així que no hi ha ningú a qui escriure.
 
 ## Envia una sol·licitud
 

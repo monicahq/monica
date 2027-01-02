@@ -4,7 +4,7 @@ title: Odam qoʻshish
 description: Kimnidir seyfga toʻliq yoki toʻliqsiz kontakt sifatida yozing, shunda u haqida bilganlaringizni saqlaydigan sahifangiz boʻladi.
 slug: odam-qoshish
 section: odamlar
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Odam qoʻshish
@@ -25,7 +25,7 @@ Seyfning yon panelida **Odamlar** ni tanlang, soʻng **Kimnidir qoʻshish** ni t
 :::
 
 :::step title="Ismni kiriting"
-**Ism** ga `Mike`, **Familiya** ga `Hannigan` ni yozing. Faqat ism majburiy.
+**Ism** ga `Mike`, **Familiya** ga `Hannigan` ni yozing. Ismning bir qismi yetarli, shuning uchun ulardan istalganini boʻsh qoldirishingiz mumkin.
 
 ::screenshot{label="Yangi kontakt shakli, Nom boʻlimi, Saralangan va Toʻliqsiz kontakt tugmalari hamda Kontaktni yaratish tugmasi bilan" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica **Mike Hannigan yozib olindi** deydi va uning sahifasini ochadi. Sahifa b
 
 ## Ism qanday oʻqilishini tanlang
 
-**Ism tartibi** Monica avval berilgan ismni yoki familiyani yozishini belgilaydi va odamni roʻyxatlaringizda shunga qarab tartiblaydi. **Oʻz moyilligingizga amal qilish** da qoldirilsa, avval berilgan ism keladi. Ismi shunday yoziladigan kishi uchun, masalan yapon yoki venger tilida, **Familiya oldin** ni tanlang. Maydon ostida **Shunday yoziladi** ismni Monica aynan qanday yozishini koʻrsatadi.
+**Qanday oʻqiladi** Monica avval berilgan ismni yoki familiyani yozishini belgilaydi va odamni roʻyxatlaringizda shunga qarab tartiblaydi. **Mening tanlovimga ergashish** da qoldirilsa, avval berilgan ism keladi. Ismi shunday yoziladigan kishi uchun, masalan yapon yoki venger tilida, **Familiya oldin** ni tanlang.
 
 ## Saralanganni belgilang
 
@@ -73,7 +73,7 @@ Shablon kontakt sahifasida qaysi yorliqlar va boʻlimlar boʻlishini belgilaydi.
 
 ## Shakl rad etsa
 
-- **Seyfda shablon yoʻq.** Shakl **Bu seyfda yangi kontaktlar boshlanadigan shablon yoʻq** deydi. Roʻyxatdan oʻtganingizdan soʻng Monica shablonlaringizni hali tayyorlayotgan boʻladi: biroz kuting va shaklni yana oching. Aks holda seyfning sozlamalarida unga standart shablon bering.
+- **Seyfda shablon yoʻq.** Shakl **Bu seyfda yangi kontaktlar boshlanadigan shablon yoʻq** deydi. Seyfning sozlamalarida unga standart shablon bering.
 - **Bepul tarif chegarasiga yetdingiz.** monicahq.com da bepul tarif barcha seyflaringiz boʻyicha belgilangan sondagi kontaktni saqlaydi. Unga yetganingizda shakl buni aytadi va **Kontaktni yaratish** bosilmaydigan boʻlib qoladi. Toʻliq kirish cheklovni olib tashlaydi. Toʻliqsiz kontaktlar unga hisoblanmaydi.
 
 ## Saqlaganingizdan soʻng

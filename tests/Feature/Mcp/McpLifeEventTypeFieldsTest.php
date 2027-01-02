@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class McpLifeEventTypeFieldsTest extends TestCase
+final class McpLifeEventTypeFieldsTest extends TestCase
 {
     use RefreshDatabase;
 

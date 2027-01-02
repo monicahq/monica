@@ -4,7 +4,7 @@ title: Opprett kontoen din
 description: Registrer deg med en passnøkkel eller et passord, bekreft e-postadressen din og åpne det første hvelvet Monica gjør klart for deg.
 slug: opprett-kontoen-din
 section: kom-i-gang
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Opprett kontoen din
@@ -21,10 +21,10 @@ Gå til monicahq.com, eller til adressen til instansen du bruker hvis noen drive
 
 ## Velg hvordan du vil logge inn
 
-Monica tilbyr to måter å logge inn på, og skjemaet starter med den første.
+Monica tilbyr to måter å logge inn på, og skjemaet starter med et passord.
 
-- **En passnøkkel.** Enheten din låser den opp med fingeravtrykket, ansiktet eller PIN-koden til enheten. Det er ingenting å huske og ingenting å skrive. En passnøkkel krever en sikker tilkobling: hvis skjemaet sier **Passnøkler krever en sikker tilkobling**, begynner ikke adressen med `https`, og kontoen opprettes med et passord i stedet.
-- **Et passord.** Minst 8 tegn.
+- **En passnøkkel.** Enheten din låser den opp med fingeravtrykket, ansiktet eller PIN-koden til enheten. Det er ingenting å huske og ingenting å skrive. En passnøkkel krever en sikker tilkobling: hvis adressen ikke begynner med `https`, tilbyr skjemaet bare et passord.
+- **Et passord.** Skjemaet sier under passordfeltene hva som kreves. På monicahq.com er det minst 12 tegn med store og små bokstaver, et tall og et symbol, og Monica avviser et passord som er kjent fra et datainnbrudd.
 
 Du kan legge til den andre måten senere, fra **Innstillinger**, under **Sikkerhet og tilgang**.
 
@@ -41,8 +41,8 @@ Fyll ut **Fornavn**, **Etternavn** og **E-postadresse**. Monica avviser adresser
 ::screenshot{label="Skjemaet Opprett kontoen din, klart for en passnøkkel" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Velg et passord, hvis du vil ha et"
-Hvis du vil bruke et passord i stedet for en passnøkkel, velg **Andre alternativer**, og fyll deretter ut **Passord** og **Bekreft passord**. For å gå tilbake til en passnøkkel, velg **Bruk en passnøkkel i stedet**.
+:::step title="Velg et passord eller en passnøkkel"
+Fyll ut **Passord** og **Bekreft passord**. Hvis du vil bruke en passnøkkel i stedet for et passord, velg **Bruk en passnøkkel i stedet**. For å gå tilbake til et passord, velg **Opprett et passord i stedet**.
 :::
 
 :::step title="Godta vilkårene"
@@ -50,7 +50,7 @@ Kryss av i boksen som sier at du godtar bruksvilkårene og personvernerklæringe
 :::
 
 :::step title="Opprett kontoen"
-Velg **Opprett en passnøkkel**, eller **Neste steg: bekreft e-postadressen din** hvis du valgte et passord.
+Velg **Neste steg: bekreft e-postadressen din**, eller **Opprett en passnøkkel** hvis du valgte en passnøkkel.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Du kommer til **Hvelvene dine**. Monica har allerede opprettet ett hvelv for deg
 Åpne **Privat**. Oversikten er tom foreløpig, og det er forventet: ingen er i det ennå.
 
 :::note
-Rett etter at du har registrert deg, gjør Monica klar malene og listene dine i bakgrunnen. Hvis skjemaet for en ny person i løpet av det første minuttet sier at hvelvet ikke har noen mal nye kontakter kan ta utgangspunkt i, vent litt og åpne det på nytt.
+Rett etter at du har registrert deg, gjør Monica klar de andre malene dine, relasjonstypene dine og aktivitetstypene dine i bakgrunnen. Hvis et skjema i løpet av det første minuttet sier at det ikke er noe å velge mellom ennå, vent litt og åpne det på nytt.
 :::
 
 ## Registrer deg med en annen tjeneste

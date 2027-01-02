@@ -4,7 +4,7 @@ title: How Monica is organised
 description: Understand how accounts, vaults, contacts, profiles and templates fit together and what belongs to what in Monica.
 slug: how-monica-is-organised
 section: start-here
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # How Monica is organised
@@ -21,9 +21,12 @@ Everything you record sits inside one account, like this:
   - **Vaults**, one or more. Monica starts you with **Personal**.
     - **Contacts**: the people you record, such as Rachel Green and Ross Geller.
     - **Profiles**: records of things that are not people, such as a pet.
-- **Templates**, which give every contact and every profile its tabs, sections and fields.
+    - **Possessions**: things you own, such as a bicycle, with their repair history.
+    - **Knowledge**: folders of notes and lists. See @doc(knowledge.introduction).
+  - **Locations**: places you can use across vaults, such as your garage.
+  - **Templates**, which give every contact and every profile its tabs, sections and fields.
 
-The sections below take each of these in turn.
+For example, two bicycles in different vaults can share the same garage. Each bicycle’s history stays in its own vault.
 
 ## Your account is yours alone
 
@@ -49,9 +52,9 @@ A **profile** is a record of something that is not a person, such as a pet. Moni
 
 The difference matters for relationships. Ross can be Rachel’s **friend**, because both are people. Relationships connect contacts only, so a profile never appears on a contact’s **Relationships** tab.
 
-## Templates shape every page
+## Templates shape contact and profile pages
 
-A template decides what a page holds: which tabs it has, which sections each tab shows, and which fields each section offers. Monica starts you with two, **Basic contact** for people and **Basic animal** for pets.
+A template decides what a page holds: which tabs it has, which sections each tab shows, and which fields each section offers. Every new vault uses **Basic contact** for people and **Basic animal** for pets. Monica also gives you **Essentials**, **Friends and family**, **Professional network** and **Full portrait** for people, and **Animal** for pets, to pick from instead.
 
 When you opened Rachel’s page in @doc(start.first-contact), its **General** and **Ways to connect** tabs came from **Basic contact**. The **Overview** and **Relationships** tabs are always there, whatever the template.
 
@@ -61,11 +64,11 @@ You can change a template, or build your own, to hold what matters to you. A cha
 
 Some ideas in Monica are fixed, because the rest of the product relies on them: the account, the vault, the contact, the relationship, the life event and the reminder. A contact, for example, always has a name made of its usual parts.
 
-Everything else is yours to shape through templates. A birthday or a gender is not built in: they are ordinary fields that **Basic contact** happens to supply, and you can remove them or add fields of your own.
+On a contact or profile, you choose the fields through templates. For example, **Basic contact** supplies birthday and gender fields. You can remove them or add fields of your own. For a possession, its type determines the fields. In a Knowledge list, you choose the columns.
 
 ## The contact that stands for you
 
-Monica has the idea of a contact that represents you, called the Me contact. No screen creates it yet, so you will not see it in your vault today.
+Every vault holds a contact that represents you, called the Me contact. Monica creates it with the vault, under your name, and its page is marked **You**. It does not count toward the free plan on monicahq.com.
 
 ## Next steps
 

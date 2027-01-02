@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EntityTypePositionControllerTest extends TestCase
+final class EntityTypePositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

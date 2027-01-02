@@ -4,7 +4,7 @@ title: Örnek ayarlarını yönetim alanından değiştirin
 description: Örneğinizin bir ayarını yönetim alanından değiştirin, dağıtımın değerine geri alın, uyarıları okuyun ve Telegram botunu kaydedin.
 slug: ornek-ayarlarini-degistirin
 section: kendi-orneginizi-calistirin
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Örnek ayarlarını yönetim alanından değiştirin
@@ -78,6 +78,7 @@ Birkaç değişiklik bir şeyi ortadan kaldırır. Bunlar için **Kaydet** öğe
 | --- | --- |
 | Oturum açma bağlantılarını kapatmak | Daha önce e-postayla gönderilen bağlantılar çalışmaz olur ve birine sahip olanların içeri girmek için başka bir yola ihtiyacı olur. |
 | Kaydı açmak | Örneğe ulaşan herkes, siz yeniden kapatana kadar hesap oluşturabilir. |
+| Yorumları kapatmak | Artık kimse bir yorumu paylaşamaz ya da düzenleyemez. |
 | Bildirimleri daha az ay saklamak | Daha eski bildirimler bir sonraki temizlikte kalıcı olarak kaldırılır. |
 | Bağlı olmayan dosyaları daha az gün saklamak | Daha önce ayrılmış dosyalar kaldırılabilir ve bir kaydı geri yüklemek artık onları geri getirmez. |
 | Telegram botu belirtecini veya gizli değerini değiştirmek | Botu yeniden kaydedene kadar Telegram örneğe ulaşmayı bırakır. |

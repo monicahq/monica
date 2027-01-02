@@ -4,26 +4,24 @@ title: Yhdistä kaksi yhteystietoa
 description: Yhdistä yhden ihmisen kaksi tietuetta yhdeksi, valitse mitä säilytetään, kun ne ovat eri mieltä, ja peru yhdistäminen tarvittaessa.
 slug: yhdista-kaksi-yhteystietoa
 section: tietojen-siistina-pitaminen
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Yhdistä kaksi yhteystietoa
 
-Kun yhdellä ihmisellä on kaksi tietuetta, yhdistä ne. Toinen tietue jää, ja toinen sulautetaan siihen: sen vastaukset, valokuva, muistutukset ja jakolinkit siirtyvät mukana. Mitään ei heitetä pois, ja yhdistämisen voi perua.
+Kun yhdellä ihmisellä on kaksi tietuetta, yhdistä ne. Toinen tietue jää, ja toinen sulautetaan siihen: sen vastaukset, valokuva, muistutukset, jakolinkit, ryhmäjäsenyydet, suhteet ja aktiviteetit, joihin se osallistuu, siirtyvät mukana. Mitään ei heitetä pois, ja yhdistämisen voi perua.
 
 Sanotaan, että puhelimesi synkronoi toisen Phoebe Buffayn työsähköposteineen käsin kirjoittamasi Phoeben viereen. Säilytät oman tietueesi ja tuot toisen sen sisään.
 
 ## Valitse, kumpi tietue jää
 
-Tietue, jonka sivulta aloitat, on se, joka jää. Sen nimi, osoite ja malli säilyvät. Aloita siis kahdesta paremmasta, yleensä siitä, jonka täytit itse.
+Tietue, jonka sivulta aloitat, on se, joka jää. Sen osoite ja malli säilyvät, samoin sen nimi, ellet valitse toisen nimeä kohdassa, jossa nimet eroavat. Aloita siis kahdesta paremmasta, yleensä siitä, jonka täytit itse.
 
 Sinua itseäsi esittävä yhteystieto voi jäädä, mutta sitä ei voi koskaan sulauttaa toiseen yhteystietoon.
 
-## Siirrä suhteet ja aktiviteetit ensin
+## Suhteet ja aktiviteetit
 
-Yhdistäminen tuo mukanaan sen, mikä on kirjoitettu toiseen tietueeseen, mutta ei sen suhteita eikä aktiviteetteja, joihin se osallistuu. Ne jäävät sulautetulle tietueelle näkymättömiin.
-
-Avaa ennen yhdistämistä poistuvan tietueen **Suhteet**-välilehti ja lisää jokainen sen suhde uudelleen jäävälle tietueelle, ja poista ne sitten poistuvalta. Aktiviteettien osalta avaa jokainen niistä poistuvalta tietueelta ja lisää jäävä henkilö kohtaan **Keitä oli paikalla**. @doc(relationships.edit) ja @doc(life-events.record) näyttävät, miten.
+Yhdistäminen siirtää myös toisen tietueen suhteet ja aktiviteetit, joihin se osallistuu, jäävälle tietueelle. Suhde, joka jäävällä tietueella on jo, saman henkilön kanssa ja samaa tyyppiä, säilytetään vain kerran. Aktiviteetti, johon molemmat tietueet osallistuivat, mainitsee henkilön vain kerran.
 
 ## Yhdistä ne
 

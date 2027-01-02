@@ -4,7 +4,7 @@ title: Bir kişiyi yeni bir şablon sürümüne taşıyın
 description: Sayfasının yeni bölümleri ve alanları göstermesini istediğinizde bir kişiyi şablonun daha yeni bir sürümüne taşıyın.
 slug: bir-kisiyi-yeni-bir-sablon-surumune-tasiyin
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bir kişiyi yeni bir şablon sürümüne taşıyın
@@ -31,7 +31,7 @@ Monica **Rachel Green artık 2 numaralı sürümde.** der ve yazılmış hiçbir
 
 Bir kişiyi kendi sürümünde bırakmak için hiçbir şey yapmayın. Yeni sürümü uygulayana kadar şerit kalır.
 
-Her kişi kendi başına taşınır. Web’den bir şablonun her kişisini bir kerede taşımanın bir yolu yoktur.
+Her kişi kendi sayfasından kendi başına taşınır. Hâlâ eski bir sürümde olan her kişiyi bir kerede taşımak için listenin istatistiklerinde **v2 sürümüne güncelle…** seçeneğini kullanın, bunu @doc(templates.change-many) açıklar.
 
 ## Yazdıklarınıza ne olur
 
@@ -55,7 +55,7 @@ Geri dönmek için **Geri dön**’ü, şimdiki sürümü korumak için **2 numa
 :::
 ::::
 
-Yalnızca aynı şablonun yayımlanmış bir sürümüne geri dönebilirsiniz. Taşıma da, diğer her değişiklik gibi, sürüm geçmişine kaydedilir.
+Yalnızca yayımlanmış bir sürüme geri dönebilirsiniz; bu, bu şablonun ya da kişinin daha önce kullandığı ve hâlâ açık olan başka bir şablonun sürümü olabilir. Taşıma da, diğer her değişiklik gibi, sürüm geçmişine kaydedilir.
 
 Geçmişin altındaki bir satır, başka sürümler altında yazılmış kaç değerin gizlendiğini söyler ve **Kullanılmayan yanıtlar**’a bir bağlantı verir.
 

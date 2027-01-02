@@ -4,7 +4,7 @@ title: Mire való a rendszergazdai terület
 description: Értsd meg, mit tehet egy rendszergazda a rendszergazdai területen, mit tartalmaz mindegyik terület, mi marad elérhetetlen, és hogyan kerül feljegyzésre minden művelet.
 slug: rendszergazdai-terulet
 section: sajat-peldany-uzemeltetese
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Mire való a rendszergazdai terület
@@ -31,6 +31,7 @@ A **Kezelendő** azt tartalmazza, ami döntésre vár:
 
 - **Piactér-felülvizsgálat**: a @doc(marketplace.overview, "piactérre") beküldött sablonok, amelyeket jóváhagysz vagy elutasítasz. Lásd a @doc(admin.moderation) oldalt.
 - **Ügynökjelentések**: azok a problémák, amelyekkel MI-ügynökök találkoztak valakinek a fiókjában dolgozva, mindegyik azzal, amit kértek tőlük, és azzal a javítással, amelyet az ügynök javasol.
+- **Várólista**: azok a címek, amelyeket a látogatók hagytak hátra, hogy fiókra várjanak, amíg a regisztráció zárva van. Ha beengedsz valakit, ő e-mailben kap egy hivatkozást a fiókja létrehozásához.
 
 Az **Emberek** azt tartalmazza, ki van a példányon:
 

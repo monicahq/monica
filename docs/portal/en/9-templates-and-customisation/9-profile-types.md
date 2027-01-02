@@ -4,7 +4,7 @@ title: Create a kind of profile
 description: Create a kind of profile for things that are not people, such as plants or companies, next to the built in Animals.
 slug: profile-types
 section: templates-and-customisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Create a kind of profile
@@ -47,7 +47,7 @@ Once saved, a profile appears in its list and opens on a page of its own, where 
 
 - **Reorder.** Drag a row to change the order the kinds appear in the vault’s sidebar.
 - **Switch off.** On the kind, turn off **New records of this type can be created**. Nobody can add new ones, and the existing profiles stay.
-- **Delete.** Choose **Delete**, then **Delete the type**. This works only while no profile of that kind exists. Otherwise Monica says **The type still holds records and stays**, and suggests switching it off instead.
+- **Delete.** Choose **Delete this type**, then **Delete the type**. This works only while no profile of that kind exists. Otherwise Monica says **The type still holds records and stays**, and suggests switching it off instead.
 
 ## Next steps
 

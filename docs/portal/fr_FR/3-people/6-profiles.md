@@ -4,7 +4,7 @@ title: Tenir une fiche pour un animal ou autre chose
 description: Enregistrez un animal ou tout ce qui n’est pas une personne sous forme de profil, et voyez en quoi il diffère d’un contact.
 slug: tenir-une-fiche-pour-un-animal-ou-autre-chose
 section: personnes
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Tenir une fiche pour un animal ou autre chose
@@ -13,7 +13,7 @@ Tout ce dont vous voulez vous souvenir n’est pas une personne. Ross avait un s
 
 ## Profils et contacts
 
-Un profil est une fiche pour quelque chose qui n’est pas une personne. Chaque profil appartient à un type de profil, et Monica en prépare un pour vous : **Animaux**. Vous pouvez créer d’autres types dans les paramètres de votre compte, sous **Types de profil**.
+Un profil est une fiche pour quelque chose qui n’est pas une personne. Chaque profil appartient à un type de profil, et Monica en prépare un pour vous : **Animaux**. Vous pouvez créer d’autres types dans les paramètres de votre compte, sous **Contacts et plus**.
 
 Un profil diffère d’un contact de deux façons :
 
@@ -24,7 +24,7 @@ Un profil diffère d’un contact de deux façons :
 
 ## Ajouter un animal
 
-Chaque type de profil a sa propre entrée dans la barre latérale du coffre, sous **Vos relations**, après **Personnes**. Un type apparaît dans chaque coffre dès qu’il est activé et que l’un de ses modèles est publié.
+Chaque type de profil a sa propre entrée dans le groupe **Personnes** de la barre latérale du coffre, après **Personnes**. Un type apparaît dans chaque coffre dès qu’il est activé et que l’un de ses modèles est publié.
 
 ::::steps
 :::step title="Ouvrir la liste des animaux"
@@ -85,18 +85,18 @@ Choisissez **Sauvegarder**. Monica indique **Marcel est enregistré** et affiche
 
 Corriger un profil ne le fait jamais passer à une version plus récente de son modèle. Si le modèle **Animal de base** a gagné un champ depuis que Marcel a été noté, son formulaire demande toujours ce que demande sa propre version.
 
-Vous ne pouvez pas encore supprimer un profil depuis le web.
+Pour supprimer un profil, ouvrez son formulaire **Éditer** et choisissez **Supprimer Marcel** en bas, puis confirmez. Il va dans la corbeille du coffre, d’où vous pouvez le restaurer pendant 30 jours depuis les paramètres du coffre.
 
 ## Quand un type de profil manque dans la barre latérale
 
-Le type est désactivé dans les paramètres de votre compte, ou aucun de ses modèles n’est publié. Réactivez-le sous **Types de profil**, et vérifiez que son modèle, **Animal de base** pour les animaux, est publié et activé. Les profils déjà notés sont conservés dans les deux cas, et la recherche les trouve toujours.
+Le type est désactivé dans les paramètres de votre compte, ou aucun de ses modèles n’est publié. Réactivez-le sous **Contacts et plus**, et vérifiez que son modèle, **Animal de base** pour les animaux, est publié et activé. Les profils déjà notés sont conservés dans les deux cas, et la recherche les trouve toujours.
 
 ## Quand Ajouter est indisponible
 
 La liste d’un type de profil dit pourquoi vous ne pouvez pas y ajouter :
 
-- **Ce type est désactivé.** Le type de profil est désactivé dans les paramètres de votre compte. Réactivez-le sous **Types de profil**.
-- **Rien ne peut être ajouté tant qu’un modèle n’est pas publié.** Aucun modèle de ce type de profil n’est publié et activé. Dans les paramètres de votre compte, vérifiez que le modèle, **Animal de base** pour les animaux, est publié et activé.
+- **Ce type est désactivé.** Le type de profil est désactivé dans les paramètres de votre compte. Réactivez-le sous **Contacts et plus**.
+- **Rien ne peut être ajouté tant qu’un modèle pour Animaux n’est pas publié.** Aucun modèle de ce type de profil n’est publié et activé. Dans les paramètres de votre compte, vérifiez que le modèle, **Animal de base** pour les animaux, est publié et activé.
 
 ## Pour aller plus loin
 

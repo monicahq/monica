@@ -4,7 +4,7 @@ title: Log ind med GitHub, Google, Apple, Microsoft eller Facebook
 description: Brug en konto hos GitHub, Google, Apple, Microsoft eller Facebook til at logge ind, og forbind en til en konto, du allerede har.
 slug: log-ind-med-en-udbyder
 section: din-konto-og-sikkerhed
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Log ind med GitHub, Google, Apple, Microsoft eller Facebook
@@ -43,7 +43,7 @@ Log ind hos tjenesten, hvis den beder om det, og giv Monica lov. Du kommer tilba
 :::
 ::::
 
-Din konto kan være forbundet til én tjeneste ad gangen. For at skifte skal du først frakoble den nuværende.
+Din konto kan være forbundet til flere tjenester, hver af dem én gang. Når du forbinder en, får du en ekstra måde at logge ind på, og ingen forsvinder.
 
 ## Frakobl en tjeneste
 

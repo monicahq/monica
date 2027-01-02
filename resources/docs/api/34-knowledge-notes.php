@@ -105,7 +105,7 @@ $bodyParam = 'The text of the note in Markdown, up to 200,000 characters: # for 
 
 return [
     'name' => 'Knowledge notes',
-    'description' => 'Free text kept in a folder of a vault\'s Knowledge, written in Markdown. A note links to no contact, possession or other note.',
+    'description' => "Free text kept in a folder of a vault's Knowledge, written in Markdown. A note links to no contact, possession or other note.",
     'sections' => [
         [
             'id' => 'knowledge-notes-index',
@@ -125,7 +125,7 @@ return [
             'method' => 'GET',
             'path' => '/vaults/{vault}/knowledge/notes',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/notes",
-            'description' => 'List the notes of a vault\'s Knowledge by title, without their text.',
+            'description' => "List the notes of a vault's Knowledge by title, without their text.",
             'body' => ['A note can be long, so the list leaves its text out. Read one note to get it.'],
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam],
@@ -155,7 +155,7 @@ return [
             'method' => 'POST',
             'path' => '/vaults/{vault}/knowledge/notes',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/notes",
-            'description' => 'Write a note in a vault\'s Knowledge.',
+            'description' => "Write a note in a vault's Knowledge.",
             'body' => [
                 'Every field is optional. A note without a title is called “Untitled note”. Without a folder it goes to the first folder of the vault, and a vault without any folder gets one called “General” to hold it.',
                 'The change is written to the account log.',
@@ -199,7 +199,7 @@ return [
             'method' => 'DELETE',
             'path' => '/vaults/{vault}/knowledge/notes/{note}',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/notes/{$drillId}",
-            'description' => 'Delete a note of a vault\'s Knowledge.',
+            'description' => "Delete a note of a vault's Knowledge.",
             'body' => ['The deletion is final. The account log keeps the title of the note.'],
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam, $noteParam],
@@ -226,7 +226,7 @@ return [
             'method' => 'GET',
             'path' => '/vaults/{vault}/knowledge/search',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/search",
-            'description' => 'Find the notes and lists of a vault\'s Knowledge holding every word given.',
+            'description' => "Find the notes and lists of a vault's Knowledge holding every word given.",
             'body' => ['A note or a list is found when each word is in its title, its text, its description or any of its cells. Case and accents are ignored as the language of the account ignores them, a word is found at the start of a longer one, and one typing mistake is tolerated from five letters, two from nine.'],
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam],

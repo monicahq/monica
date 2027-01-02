@@ -4,7 +4,7 @@ title: Fluttu tengilið út sem vCard
 description: Sæktu einn tengilið sem .vcf-skrá sem hvaða heimilisfangaskrá sem er getur flutt inn, til að afhenda hann einu sinni.
 slug: fluttu-tengilid-ut-sem-vcard
 section: deiling-utflutningur-og-samstilling
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Fluttu tengilið út sem vCard
@@ -31,15 +31,16 @@ Opnaðu skrána í tækinu eða forritinu sem á að taka við tengiliðnum. Fle
 
 ## Hvað skráin geymir
 
-Skráin geymir það sem heimilisfangaskrá skilur: nafnið, gælunafnið, afmælisdaginn, netföngin, símanúmerin, póstföngin, vefsíðuna og myndina. Allt annað sem þú skrifaðir í Monicu, svo sem minnispunktar, tengsl og athafnir, verður eftir í Monicu.
+Skráin geymir það sem heimilisfangaskrá skilur: nafnið, gælunafnið, afmælisdaginn og aðrar árlegar dagsetningar, netföngin, símanúmerin, póstföngin, vefsíðuna, flokkana og myndina. Allt annað sem þú skrifaðir í Monicu, svo sem minnispunktar, tengsl og athafnir, verður eftir í Monicu.
 
 :::warning
 Skráin inniheldur reiti sem þú merktir viðkvæma. Hver sem fær hana getur lesið þá. Til að deila aðeins sumum upplýsingum skaltu nota @doc(sharing.create-link, "deilitengil") í staðinn.
 :::
 
-## Hvað er ekki í boði
+## Fleiri en einn tengiliður
 
-- **Einn tengiliður í einu.** Enn er engin leið til að flytja út heila hvelfingu eða allan aðganginn þinn af vefnum.
+- **Hópur.** Á síðu hóps skaltu opna valmyndina við hliðina á **Bæta við manneskju** og velja **Flytja út sem vCard**. Skráin geymir vCard-kort hópsins sjálfs og síðan eitt kort fyrir hverja manneskju í honum.
+- **Heil hvelfing eða allur aðgangurinn þinn.** **Útflutningur** í stillingunum þínum, eða **Flytja út þessa hvelfingu** í stillingum hvelfingarinnar, undirbýr Monica-útflutning, `.json` skrá en ekki vCard, sem þú getur sótt í sjö daga.
 
 Til að flytja inn skrá með tengiliðum skaltu fylgja @doc(import.vcard). Til að flytja tengiliði inn úr síma, eða halda síma og hvelfingu í takti allan tímann, skaltu setja upp [CardDAV og CalDAV](/docs/carddav). Það virkar í báðar áttir.
 

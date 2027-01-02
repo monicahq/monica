@@ -4,7 +4,7 @@ title: Skapa ett valv
 description: Starta ett nytt valv för en annan del av ditt liv, till exempel jobbet, och se vad gratisplanen tillåter.
 slug: skapa-ett-valv
 section: valv
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Skapa ett valv
@@ -47,7 +47,7 @@ Monica säger **Valvet är skapat** och visar det under **Dina valv**. Öppna de
 
 ## Vad det nya valvet börjar med
 
-Ett nytt valv börjar tomt. För nya kontakter använder det **Enkel kontakt**, mallen som Monica förberett åt dig, och för djur **Enkelt djur**. När ditt konto har fler än en kontaktmall visar formuläret också **Vad en ny kontakt utgår från**, med en lista **Standardmall**, så att du kan välja en annan redan från början. Du kan ändra den senare i valvets inställningar.
+Ett nytt valv börjar med en kontakt: den som står för dig, så att du kan länka personerna du lägger till till dig själv. För nya kontakter använder det **Enkel kontakt**, mallen som Monica förberett åt dig, och för djur **Enkelt djur**. När ditt konto har fler än en kontaktmall visar formuläret också **Vad en ny kontakt utgår från**, med en lista **Standardmall**, så att du kan välja en annan redan från början. Du kan ändra den senare i valvets inställningar.
 
 ## Standardvalvet
 

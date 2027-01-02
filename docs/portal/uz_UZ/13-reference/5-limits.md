@@ -4,7 +4,7 @@ title: Chegaralar va standart qiymatlar
 description: Monica ishlatadigan har bir sonni, masalan, parol uzunligi, havola muddatlari va xotirani, hamda har birini kim oʻzgartira olishini koʻring.
 slug: chegaralar
 section: malumotnoma
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Chegaralar va standart qiymatlar
@@ -15,8 +15,8 @@ Monica ishlatadigan har bir son. **Kim oʻzgartira oladi** ustuni u hamma joyda 
 
 | Nima | Standart qiymat | Kim oʻzgartira oladi |
 | --- | --- | --- |
-| Parol uzunligi | Kamida 8 ta belgi | Oʻzgarmas |
-| Meni eslab qol | 30 kun | Administrator |
+| Parol | Kamida 12 ta belgi, bosh va kichik harflar, raqam va belgi bilan, hamda maʻlumotlar sizib chiqishidan maʻlum boʻlmagan parol. Ishlab chiqarish rejimida ishlamaydigan nusxada kamida 8 ta belgi | Oʻzgarmas |
+| Meni eslab qol | 400 kun | Administrator |
 | Kirish havolasi | Bir marta, 5 daqiqa ishlaydi | Administrator, u havolalarni oʻchirib ham qoʻya oladi |
 | Yangi parol tanlash havolasi | 60 daqiqa ishlaydi, daqiqada bitta yangi havola | Oʻzgarmas |
 | Elektron pochta manzilingizni tasdiqlash havolasi | 60 daqiqa ishlaydi | Oʻzgarmas |
@@ -42,7 +42,7 @@ Kimdir oʻz serverida yuritadigan nusxada bu cheklovlarning hech biri yoʻq.
 | --- | --- | --- |
 | Bitta fayl | 10 MB gacha | Administrator |
 | Odamning yoki oʻzingizning surati | JPEG, PNG yoki WebP, 5 MB gacha | Oʻzgarmas |
-| Rasm maydoniga qoʻshilgan surat | Yuklanganidek saqlanadi. Administrator uni belgilangan oʻlchamgacha kichraytirib, WebP sifatida saqlatishi mumkin | Administrator |
+| Rasm maydoniga qoʻshilgan surat | Yuklanganidek saqlanadi. Uni belgilangan oʻlchamgacha kichraytirib, WebP sifatida saqlash mumkin | Nusxa konfiguratsiyasi |
 | Yozuvidan ajratilgan fayl | Olib tashlanishidan oldin 30 kun saqlanadi | Administrator |
 
 ## Eslatmalar va bildirishnomalar
@@ -62,17 +62,17 @@ Kimdir oʻz serverida yuritadigan nusxada bu cheklovlarning hech biri yoʻq.
 | Nima | Standart qiymat | Kim oʻzgartira oladi |
 | --- | --- | --- |
 | Ulashish havolasi qachon ishlamay qoladi | 7 kunda, 30 kunda, 3 oyda yoki hech qachon | Oʻzgarmas |
-| Ulashish havolasiga tashriflar | Doimiy saqlanadi | Administrator |
+| Ulashish havolasiga tashriflar | Doimiy saqlanadi | Nusxa konfiguratsiyasi |
 
 ## Skriptlar, telefonlar va yordamchilar
 
 | Nima | Standart qiymat | Kim oʻzgartira oladi |
 | --- | --- | --- |
 | API va telefon sinxronlash soʻrovlari | Har bir odam uchun daqiqada 60 ta, umumiy | Oʻzgarmas |
-| AI yordamchi soʻrovlari | monicahq.com da har bir odam uchun daqiqada 60 ta, boshqa kishi yuritadigan nusxada cheklov yoʻq | Oʻzgarmas |
+| AI yordamchi soʻrovlari | monicahq.com da har bir API kaliti yoki ulangan yordamchi uchun daqiqada 60 ta, boshqa kishi yuritadigan nusxada cheklov yoʻq | Nusxa konfiguratsiyasi |
 | APIda bir sahifadagi elementlar | 25, koʻpi bilan 100 | Administrator |
 | API kalitlari | Hech qachon tugamaydi | Oʻzgarmas |
 
 ## Tillar
 
-Monica 31 tilda mavjud. @doc(account.preferences) sahifasiga qarang.
+Monica 33 tilda mavjud. @doc(account.preferences) sahifasiga qarang.

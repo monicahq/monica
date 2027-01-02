@@ -4,7 +4,7 @@ title: Magtago ng mga listahan
 description: Magtago ng talahanayan na ikaw ang pumipili ng mga column, para sa mga bagay na patuloy mong dinaragdagan at gusto mong ihambing sa isang tingin.
 slug: magtago-ng-mga-listahan
 section: kaalaman
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Magtago ng mga listahan
@@ -35,7 +35,7 @@ I-click ang **I-edit ang mga column** para baguhin ang hugis ng listahan:
 - Piliin ang **Alisin** sa menu ng column para alisin ito.
 
 :::warning
-Ang pag-alis ng column ay nagbubura nang tuluyan sa hawak ng bawat item sa column na iyon.
+Ang pag-alis ng column ay nagbubura nang tuluyan sa hawak ng bawat item sa column na iyon. Ang item na walang hawak sa alinmang ibang column ay binubura kasama nito.
 :::
 
 Laging may natitirang kahit isang column ang listahan, kaya hindi maaalis ang huli.

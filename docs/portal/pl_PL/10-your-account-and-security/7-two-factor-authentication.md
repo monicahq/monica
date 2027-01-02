@@ -4,7 +4,7 @@ title: Włączanie uwierzytelniania dwuskładnikowego
 description: Dodaj do logowania sześciocyfrowy kod z aplikacji uwierzytelniającej, aby samo skradzione hasło nie otworzyło twojego konta.
 slug: uwierzytelnianie-dwuskladnikowe
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Włączanie uwierzytelniania dwuskładnikowego
@@ -62,7 +62,7 @@ Klucz bezpieczeństwa tylko dodaje krok po haśle. Klucz dostępu zastępuje has
 W części **Bezpieczeństwo i dostęp** otwórz **Uwierzytelnianie dwuskładnikowe**, wybierz **Wyłącz**, a potem potwierdź.
 
 :::warning
-Wyłączenie usuwa sparowanie z aplikacją i twoje kody odzyskiwania. Ponownie loguje cię samo hasło. Aby włączyć je z powrotem, parujesz aplikację od początku.
+Wyłączenie usuwa sparowanie z aplikacją i twoje kody odzyskiwania. Ponownie loguje cię samo hasło, chyba że do konta dodano klucz bezpieczeństwa: Monica nadal o niego prosi, a twoje kody odzyskiwania nadal działają. Aby włączyć je z powrotem, parujesz aplikację od początku.
 :::
 
 Monica nie wysyła e-maila, gdy uwierzytelnianie dwuskładnikowe jest włączane lub wyłączane.

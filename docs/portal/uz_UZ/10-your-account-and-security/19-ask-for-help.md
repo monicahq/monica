@@ -4,7 +4,7 @@ title: Yordam soʻrash
 description: Monica nusxangizni boshqaradigan odamlarga ilovaning ichidan yozing, ularning javobini kuzating va hal boʻlgach, soʻrovni yoping.
 slug: yordam-sorash
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Nimadir buzilgan, tushunarsiz yoki yetishmayotgan boʻlsa, Monica’ni tark etmay, uni boshqaradigan odamlarga yozishingiz mumkin. Xostlangan versiyada bu biz. Kimdir siz uchun yuritadigan nusxada esa uni boshqaradigan kishi.
 
-Suratingiz ostidagi menyuni oching va **Yordam va qoʻllab-quvvatlash** ni tanlang. Bu band boʻlmasa, bu nusxani hali hech kim boshqarmaydi, demak yozadigan odam yoʻq.
+Suratingiz ostidagi menyuni oching va **Yordam va qoʻllab-quvvatlash** ni tanlang. Bu band boʻlmasa, bu nusxani boshqaradigan kishi yordamni yoqmagan yoki uni hali hech kim boshqarmaydi, demak yozadigan odam yoʻq.
 
 ## Soʻrov yuborish
 

@@ -4,7 +4,7 @@ title: Pedir ajuda
 description: Escreva para quem administra o seu Monica de dentro do aplicativo, acompanhe a resposta e encerre o pedido quando estiver resolvido.
 slug: pedir-ajuda
 section: sua-conta-e-seguranca
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Quando algo está quebrado, confuso ou faltando, você pode escrever para quem administra o seu Monica sem sair dele. Na versão hospedada, somos nós. Em uma instância que alguém administra para você, é essa pessoa.
 
-Abra o menu sob a sua foto e escolha **Ajuda e suporte**. Se a entrada não estiver lá, ninguém administra esta instância ainda, então não há ninguém a quem escrever.
+Abra o menu sob a sua foto e escolha **Ajuda e suporte**. Se a entrada não estiver lá, quem administra esta instância não ativou o suporte, ou ninguém a administra ainda, então não há ninguém a quem escrever.
 
 ## Envie um pedido
 

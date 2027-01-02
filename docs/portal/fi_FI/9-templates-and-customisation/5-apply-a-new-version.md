@@ -4,7 +4,7 @@ title: Siirrä yhteystieto uuteen mallin versioon
 description: Siirrä yhteystieto uudempaan mallin versioon, kun haluat sen sivun näyttävän uudet osiot ja kentät.
 slug: ota-uusi-versio-kayttoon
 section: mallit-ja-mukauttaminen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Siirrä yhteystieto uuteen mallin versioon
@@ -31,7 +31,7 @@ Monica sanoo **Rachel Green on nyt versiossa 2** ja että mitään kirjoitettua 
 
 Jos haluat jättää yhteystiedon nykyiseen versioonsa, älä tee mitään. Banneri pysyy, kunnes otat uuden version käyttöön.
 
-Jokainen yhteystieto siirretään erikseen. Verkossa ei voi siirtää kaikkia mallin yhteystietoja kerralla.
+Jokainen yhteystieto siirretään erikseen omalta sivultaan. Voit siirtää kerralla kaikki yhteystiedot, jotka ovat vielä vanhemmassa versiossa, valitsemalla luettelon tilastoissa **Päivitä versioon v2…**, kuten @doc(templates.change-many) kertoo.
 
 ## Mitä kirjoittamallesi tapahtuu
 
@@ -55,7 +55,7 @@ Valitse **Palauta** palataksesi tai **Pysy versiossa 2** pitääksesi nykyisen.
 :::
 ::::
 
-Voit palauttaa vain saman mallin julkaistuun versioon. Siirto kirjataan versiohistoriaan kuten mikä tahansa muu.
+Voit palauttaa vain julkaistuun versioon, joko tämän mallin tai toisen mallin, jota yhteystieto käytti aiemmin ja joka on yhä käytössä. Siirto kirjataan versiohistoriaan kuten mikä tahansa muu.
 
 Historian alla rivi kertoo, kuinka monta muiden versioiden aikana kirjoitettua arvoa on piilotettu, ja siinä on linkki kohtaan **Käyttämättömät vastaukset**.
 

@@ -4,7 +4,7 @@ title: Liên kết hai người
 description: Ghi lại hai người có liên quan với nhau thế nào để trang của mỗi người hiển thị người kia, kể cả khi bạn chưa biết tên người còn lại.
 slug: lien-ket-hai-nguoi
 section: quan-he-va-hoat-dong
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Liên kết hai người
@@ -58,7 +58,7 @@ Với hai tùy chọn sau, biểu mẫu còn đưa ra **Tạo liên hệ cho ng�
 
 ## Quan hệ gia đình và cây gia phả
 
-Cha mẹ, con cái và bạn đời cũng xuất hiện bên ngoài thẻ **Quan hệ**. Thẻ **Tổng quan** hiển thị **Gia đình gần**, gồm con cái và bạn đời hiện tại, còn thẻ **Quan hệ** vẽ một **Cây gia phả** gồm cha mẹ, bạn đời và con cái. Bạn bè, đồng nghiệp và các quan hệ khác chỉ xuất hiện trong danh sách.
+Cha mẹ, con cái và bạn đời cũng xuất hiện bên ngoài thẻ **Quan hệ**. Thẻ **Tổng quan** hiển thị **Gia đình gần**, gồm cha mẹ, con cái và bạn đời hiện tại, còn thẻ **Quan hệ** vẽ một **Cây gia phả** gồm cha mẹ, bạn đời và con cái. Bạn bè, đồng nghiệp và các quan hệ khác chỉ xuất hiện trong danh sách.
 
 ## Nếu biểu mẫu từ chối
 

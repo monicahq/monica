@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SubmitAgentFeedbackTest extends TestCase
+final class SubmitAgentFeedbackTest extends TestCase
 {
     use RefreshDatabase;
 

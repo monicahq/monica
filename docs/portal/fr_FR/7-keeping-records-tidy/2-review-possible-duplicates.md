@@ -4,7 +4,7 @@ title: Passer en revue les doublons possibles
 description: Voyez quels contacts Monica suggère comme pouvant être la même personne, pourquoi elle les a suggérés, et marquez les paires qui ne le sont pas.
 slug: passer-en-revue-les-doublons-possibles
 section: garder-vos-fiches-en-ordre
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Passer en revue les doublons possibles
@@ -22,7 +22,7 @@ Chaque paire indique pourquoi elle a été suggérée, par exemple **leurs noms 
 
 Le contact qui vous représente n’est jamais suggéré.
 
-Monica cherche en arrière-plan, à trois moments : peu après l’ajout d’un contact, chaque nuit dans tout le coffre, et chaque fois que vous le lui demandez. La recherche de nuit est aussi celle qui remarque un modèle qui vient de gagner un champ d’identification. Pendant qu’un import écrit dans un coffre, Monica attend, et cherche une fois dans ce coffre quand l’import se termine.
+Monica cherche en arrière-plan, à trois moments : peu après l’ajout d’un contact ou le changement de son nom, chaque nuit dans tout le coffre, et chaque fois que vous le lui demandez. La recherche de nuit est aussi celle qui remarque un modèle qui vient de gagner un champ d’identification. Pendant qu’un import écrit dans un coffre, Monica attend, et cherche une fois dans ce coffre quand l’import se termine.
 
 ## Ouvrir la liste
 

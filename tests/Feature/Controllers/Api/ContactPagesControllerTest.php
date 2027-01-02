@@ -37,7 +37,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ContactPagesControllerTest extends TestCase
+final class ContactPagesControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -744,7 +744,7 @@ class ContactPagesControllerTest extends TestCase
 
         $this->json('PUT', $url, [
             'fields' => [
-                $nickname->id => 'Mose\'s cousin',
+                $nickname->id => "Mose's cousin",
                 $hobbies->id => [$karate->id, $beets->id],
                 $deskPhone->id => '+1 570 555 0100',
                 $birthday->id => '1970-01-20',

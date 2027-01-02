@@ -4,7 +4,7 @@ title: Choose your language, formats and time zone
 description: Set the language, time and date formats, number separators, time zone and the list of vaults Monica uses for you on every device.
 slug: preferences
 section: your-account-and-security
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Choose your language, formats and time zone
@@ -15,7 +15,7 @@ Open your settings and choose **Preferences**. Each option saves as soon as you 
 
 ## Language and formats
 
-- **Language** is the language Monica is shown in. Monica speaks 31 languages. The names of your contacts are also sorted the way that language sorts them.
+- **Language** is the language Monica is shown in. Monica speaks 33 languages. The names of your contacts are also sorted the way that language sorts them.
 - **Time format** is **24-hour**, as in 14:00, or **12-hour**, as in 2:00 PM.
 - **Date format** decides the order of the day, the month and the year. The list shows each choice as an example date, such as 21/09/2026. The first one follows the usual order of your language.
 - **Number format** decides the separators in a number. The list shows each choice as an example, such as 1,234.56. The first one follows your language.

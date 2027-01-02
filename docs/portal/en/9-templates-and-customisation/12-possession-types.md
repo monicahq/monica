@@ -4,7 +4,7 @@ title: Describe the things you own
 description: Set up the kinds of things you own and the details each kind carries, shared by every vault of your account.
 slug: possession-types
 section: templates-and-customisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Describe the things you own
@@ -19,7 +19,7 @@ Your account comes with 25 types already written, each with fields that suit it 
 
 They are written in the language you chose when you signed up. They are yours like any type you create: rename them, change their fields, or delete the ones you do not need. A type you delete does not come back.
 
-A type describes a kind of thing. Where the things are kept is the separate list of [locations](locations), and the things themselves are your @doc(customise.possessions, "possessions").
+A type describes a kind of thing. Where the things are kept is the separate list of @doc(customise.locations, "locations"), and the things themselves are your @doc(customise.possessions, "possessions").
 
 ## Add a type
 
@@ -55,6 +55,7 @@ Removing a group keeps its fields. They become standalone fields, after the ones
 | --- | --- |
 | Text | A few words, such as a serial number |
 | Number | A quantity, such as a power rating |
+| Year | A year, such as a vintage |
 | Date | A day, such as the end of a warranty |
 | Yes or no | One of two answers |
 | Choice from a list | One of the choices you wrote |

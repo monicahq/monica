@@ -36,7 +36,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreatePossessionLoanTest extends TestCase
+final class CreatePossessionLoanTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -208,7 +208,7 @@ class CreatePossessionLoanTest extends TestCase
                     direction: PossessionLoanDirectionEnum::Lent,
                     status: PossessionLoanStatusEnum::Active,
                     startedOn: CarbonImmutable::parse('2024-06-12'),
-                    newContactFirstName: $firstName === '' ? null : (string) $firstName,
+                    newContactFirstName: $firstName === '' ? null : $firstName,
                 )->execute();
                 $this->fail('A loan without a contact was accepted.');
             } catch (ValidationException $exception) {

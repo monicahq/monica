@@ -4,7 +4,7 @@ title: Xatlar kelmayapti
 description: Kirish, parol yoki eslatma xati nega kelmaganini bilish uchun spam jildini, manzilingizni va Yuborilgan xatlar jurnalini tekshiring.
 slug: xatlar-kelmayapti
 section: muammolarni-hal-qilish
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Xatlar kelmayapti
@@ -31,7 +31,7 @@ Kira olsangiz, sozlamalaringizni oching, **Jurnallar** ni tanlang va **Yuborilga
 
 Umuman hech qanday xat chiqmasa, quyidagilarni tartib bilan tekshiring:
 
-1. **Navbat ishchisi ishlayapti va `high` navbatga xizmat qilyapti.** Monica yuboradigan har bir xat, bildirishnoma kanalining sinov xabaridan tashqari, `high` navbatda kutadi. Shu navbatni qayta ishlaydigan ishchi boʻlmasa, hech narsa yuborilmaydi.
+1. **Navbat ishchisi ishlayapti va `high` hamda `low` navbatlarga xizmat qilyapti.** Monica yuboradigan har bir xat, bildirishnoma kanalining darhol yuboriladigan sinov xabari hamda `low` navbatdan yuboriladigan kunlik xulosa va Aloqada boʻlish xatidan tashqari, `high` navbatda kutadi. Shu navbatlarni qayta ishlaydigan ishchi boʻlmasa, hech narsa yuborilmaydi.
 2. **Pochta xizmati sozlangan.** Nusxaning pochta sozlamalarini, muhitda yoki administrator sozlash ekranida tekshiring.
 3. **Pochta yuboruvchi jurnalga yozmayapti.** `log` yuboruvchi bilan xatlar yuborilmasdan ilova jurnaliga yoziladi. Bu ishlab chiqish kompyuterida foydali, lekin amaliy foydalanishda hech qachon kerak emas.
 

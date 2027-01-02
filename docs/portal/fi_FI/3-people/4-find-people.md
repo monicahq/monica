@@ -4,7 +4,7 @@ title: Etsi ihmisiä holvista
 description: Hae holvin ihmisiä nimellä tai lempinimellä, suodata ja lajittele luetteloa, valitse sen sarakkeet ja toimi usealle ihmiselle kerralla.
 slug: etsi-ihmisia-holvista
 section: ihmiset
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Etsi ihmisiä holvista
@@ -38,7 +38,7 @@ Holvin ihmisten **Tilastot** ovat **Lisää joku** -painikkeen vieressä olevass
 
 ## Lajittele luettelo
 
-Valitse sarakkeen otsikko lajitellaksesi sen mukaan: **Nimi**, **Lempinimi**, **Viimeksi puhuttu** tai **Lisätty**, kun nämä sarakkeet näytetään. Valitse sama otsikko uudelleen kääntääksesi järjestyksen. Otsikko, jonka mukaan lajittelit, on merkitty nuolella.
+Valitse sarakkeen otsikko lajitellaksesi sen mukaan: **Nimi**, **Lempinimi**, **Viimeksi puhuttu** tai **Lisäyspäivä**, kun nämä sarakkeet näytetään. Valitse sama otsikko uudelleen kääntääksesi järjestyksen. Otsikko, jonka mukaan lajittelit, on merkitty nuolella.
 
 Lajittelu **Nimen** mukaan noudattaa kieltä, jolla luet Monicaa. Useimmat kielet listaavat ihmiset sukunimen mukaan. Islanti, sinhala, tamili ja vietnam listaavat heidät etunimen mukaan. Hollanti, saksa, ranska, espanja ja portugali listaavat sukunimen, kuten van Gogh tai de la Cruz, sen ensimmäisen sanan alle, joka ei ole pieni sana, kuten van, de tai la. Japani listaa jonkun nimensä ääntämyksen mukaan, kun se on kirjoitettu hiraganalla tai katakanalla. @doc(account.preferences) selittää, miten kielen vaihdetaan.
 

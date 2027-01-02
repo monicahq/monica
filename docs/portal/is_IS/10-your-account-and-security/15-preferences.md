@@ -4,7 +4,7 @@ title: Veldu tungumál, snið og tímabelti
 description: Stilltu tungumálið, tíma- og dagsetningarsnið, tölusnið, tímabeltið og listann yfir hvelfingar sem Monica notar fyrir þig í öllum tækjum.
 slug: veldu-tungumal-snid-og-timabelti
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Veldu tungumál, snið og tímabelti
@@ -15,7 +15,7 @@ Opnaðu stillingarnar þínar og veldu **Stillingar**. Hver valkostur vistast um
 
 ## Tungumál og snið
 
-- **Tungumál** er tungumálið sem Monica birtist á. Monica talar 31 tungumál. Nöfn tengiliðanna þinna raðast líka eins og það tungumál raðar þeim.
+- **Tungumál** er tungumálið sem Monica birtist á. Monica talar 33 tungumál. Nöfn tengiliðanna þinna raðast líka eins og það tungumál raðar þeim.
 - **Snið tíma** er **24 klukkustundir**, eins og 14:00, eða **12 klukkustundir**, eins og 2:00 PM.
 - **Snið dagsetningar** ræður röð dagsins, mánaðarins og ársins. Listinn sýnir hvern valkost sem dæmi um dagsetningu, til dæmis 21/09/2026. Sá fyrsti fylgir venjulegri röð tungumálsins þíns.
 - **Snið talna** ræður skiljunum í tölu. Listinn sýnir hvern valkost sem dæmi, til dæmis 1,234.56. Sá fyrsti fylgir tungumálinu þínu.

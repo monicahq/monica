@@ -4,7 +4,7 @@ title: Dela en kontakt med en länk
 description: Skapa en privat skrivskyddad länk till en kontakt som bara visar det du väljer, kan gå ut och kan stoppas när som helst.
 slug: dela-en-kontakt
 section: delning-export-och-synkronisering
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Dela en kontakt med en länk
@@ -19,11 +19,11 @@ Bara kontakter kan delas på det här sättet. Det finns ingen länk till ett he
 
 ::::steps
 :::step title="Öppna delningslänkarna"
-På Joeys sida öppnar du menyn bredvid **Redigera kontakt** och väljer **Dela**. Skärmen listar de länkar du redan har gjort åt honom.
+På Joeys sida öppnar du menyn bredvid **Redigera kontakt** och väljer **Dela**. Så länge en länk till honom är i bruk anger posten i stället hur många, till exempel **Delad med en länk**. Skärmen listar de länkar du redan har gjort åt honom.
 :::
 
 :::step title="Börja en ny länk"
-Välj **Skapa delningslänk**, eller **Skapa din första delningslänk** när det inte finns någon än.
+Välj **Skapa delningslänk**. När det inte finns någon än står det **Skapa din första delningslänk** ovanför samma knapp.
 
 ::screenshot{label="Formuläret Dela Joey Tribbiani, med Ge den här länken ett namn, Vem den är till för, Slutar fungera, Lösenord och valen för vad mottagaren ser" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica sparar alla besök. Den som driver din Monica kan välja att ta bort bes�
 
 ## Ändra vad en länk visar
 
-Välj **Ändra** eller **Ändra vad Till Rachel, födelsedagsfesten visar** på länken, justera avsnitten, utgångsdatumet eller lösenordet och välj sedan **Spara vad den visar**. Monica säger **Länken är ändrad.** Adressen är densamma, och Rachel ser ändringen nästa gång hon öppnar en sida.
+Välj **Ändra** på länken. I **Ändra vad Till Rachel, födelsedagsfesten visar** justerar du avsnitten, utgångsdatumet eller lösenordet och väljer sedan **Spara vad den visar**. Monica säger **Länken är ändrad.** Adressen är densamma, och Rachel ser ändringen nästa gång hon öppnar en sida.
 
 För att ta bort lösenordet markerar du **Sluta be om ett lösenord**. För att behålla det nuvarande lämnar du **Lösenord** tomt.
 

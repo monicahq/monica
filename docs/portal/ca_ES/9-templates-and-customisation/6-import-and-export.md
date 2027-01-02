@@ -4,7 +4,7 @@ title: Comparteix una plantilla com a fitxer
 description: Exporta una plantilla o una secció com a fitxer i importa-la a un altre compte o a una altra instància.
 slug: comparteix-una-plantilla-com-a-fitxer
 section: plantilles-i-personalitzacio
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Comparteix una plantilla com a fitxer
@@ -25,7 +25,7 @@ Només es pot exportar una plantilla que tingui una versió publicada.
 
 ::::steps
 :::step title="Obre la pantalla de compartició"
-Obre la plantilla a la configuració, obre el menú de **Crea una versió nova** i tria **Comparteix al mercat**. La pantalla **Comparteix Amics**, amb el nom de la teva plantilla, ofereix dues maneres de compartir.
+Obre la plantilla a la configuració, obre el menú de **Crea una versió nova** i tria **Comparteix al mercat**, que diu **Exporta la plantilla** quan el mercat no és obert al teu compte. La pantalla **Comparteix Amics**, amb el nom de la teva plantilla, ofereix dues maneres de compartir.
 :::
 
 :::step title="Obre el fitxer"

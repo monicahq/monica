@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarkChangelogSeenTest extends TestCase
+final class MarkChangelogSeenTest extends TestCase
 {
     use RefreshDatabase;
 

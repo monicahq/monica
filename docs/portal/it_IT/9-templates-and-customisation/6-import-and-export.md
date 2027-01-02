@@ -4,7 +4,7 @@ title: Condividi un modello come file
 description: Esporta un modello o una sola sezione come file e importalo in un altro account o in un’altra istanza.
 slug: condividi-un-modello-come-file
 section: modelli-e-personalizzazione
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Condividi un modello come file
@@ -25,7 +25,7 @@ Si può esportare solo un modello con una versione pubblicata.
 
 ::::steps
 :::step title="Apri la schermata di condivisione"
-Apri il modello nelle impostazioni, apri il menu di **Crea una nuova versione** e scegli **Condividi sul mercato**. La schermata **Condividi Amici**, con il nome del tuo modello, offre due modi di condividere.
+Apri il modello nelle impostazioni, apri il menu di **Crea una nuova versione** e scegli **Condividi sul mercato**, che diventa **Esporta il modello** quando il mercato non è aperto sul tuo account. La schermata **Condividi Amici**, con il nome del tuo modello, offre due modi di condividere.
 :::
 
 :::step title="Apri il file"

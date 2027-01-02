@@ -4,7 +4,7 @@ title: Para saan ang espasyo ng admin
 description: Unawain kung ano ang magagawa ng administrator sa espasyo ng admin, ano ang laman ng bawat bahagi, ano ang hindi niya maaabot, at paano naitatala ang bawat aksyon.
 slug: espasyo-ng-admin
 section: patakbuhin-ang-sarili-mong-instance
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Para saan ang espasyo ng admin
@@ -31,6 +31,7 @@ Ang **Aasikasuhin** ay naglalaman ng naghihintay ng pasya:
 
 - **Pagsusuri ng marketplace**: ang mga template na isinumite ng mga tao sa @doc(marketplace.overview, "marketplace"), na aaprubahan o tatanggihan mo. Tingnan ang @doc(admin.moderation).
 - **Mga ulat ng agent**: mga problemang naranasan ng mga AI agent habang nagtatrabaho sa account ng isang tao, bawat isa kasama ang hiniling at ang ayos na iminumungkahi ng agent.
+- **Waiting list**: ang mga address na iniwan ng mga bisita para maghintay ng account habang sarado ang pagpaparehistro. Kapag may pinapasok, ie-email sa taong iyon ang link para gawin ang account niya.
 
 Ang **Mga tao** ay naglalaman kung sino ang nasa instance:
 

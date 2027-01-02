@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupFileContentControllerTest extends TestCase
+final class GroupFileContentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

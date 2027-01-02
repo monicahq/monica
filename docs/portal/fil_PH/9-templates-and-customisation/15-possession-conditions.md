@@ -4,7 +4,7 @@ title: Sabihin kung anong kalagayan ang mga gamit mo
 description: Itakda ang mga kalagayan ng isang ari-arian, mula pinakamabuti hanggang pinakamasama, bawat isa may sariling kulay.
 slug: sabihin-kung-anong-kalagayan-ang-mga-gamit-mo
 section: mga-template-at-pag-personalize
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Sabihin kung anong kalagayan ang mga gamit mo
@@ -15,7 +15,7 @@ Buksan ang mga setting mo, at sa ilalim ng **Mga ari-arian** piliin ang **Mga ko
 
 May anim na kondisyon ang account mo sa simula, mula pinakamabuti hanggang pinakamasama: **Bago**, **Parang bago**, **Gamit na**, **Luma na**, **May pinsala** at **Sira**. Nakasulat ang mga ito sa wikang ginamit mo nang likhain ang account mo, at puwede mong baguhin, ilipat o tanggalin ang alinman sa mga ito.
 
-Darating sa susunod na release ang paglalagay ng kondisyon sa isang ari-arian. Sa ngayon, inihahanda mo lang ang listahan.
+Wala pang sariling kondisyon ang isang ari-arian. Iniaalok ang listahan kapag itinatala mo ang kondisyon bago at pagkatapos ng isang @doc(customise.possession-maintenance, "trabahong pagpapanatili"), at ang kondisyon ng isang @doc(customise.possession-loans, "pautang") nang umalis ito at nang bumalik.
 
 ## Magdagdag ng kondisyon
 

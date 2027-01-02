@@ -4,7 +4,7 @@ title: Udostępnij szablon jako plik
 description: Wyeksportuj szablon lub jedną sekcję jako plik i zaimportuj go na inne konto lub do innej instancji.
 slug: udostepnij-szablon-jako-plik
 section: szablony-i-personalizacja
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Udostępnij szablon jako plik
@@ -25,7 +25,7 @@ Eksportować można tylko szablon, który ma opublikowaną wersję.
 
 ::::steps
 :::step title="Otwórz ekran udostępniania"
-Otwórz szablon w ustawieniach, otwórz menu przycisku **Utwórz nową wersję** i wybierz **Udostępnij na rynku**. Ekran **Udostępnij Przyjaciele**, z nazwą twojego szablonu, oferuje dwa sposoby udostępniania.
+Otwórz szablon w ustawieniach, otwórz menu przycisku **Utwórz nową wersję** i wybierz **Udostępnij na rynku**, co brzmi **Eksportuj szablon**, gdy rynek nie jest otwarty na twoim koncie. Ekran **Udostępnij Przyjaciele**, z nazwą twojego szablonu, oferuje dwa sposoby udostępniania.
 :::
 
 :::step title="Otwórz plik"

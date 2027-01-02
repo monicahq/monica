@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PublicDirectoryRouteConflictTest extends TestCase
+final class PublicDirectoryRouteConflictTest extends TestCase
 {
     #[Test]
     public function no_directory_of_public_takes_the_path_of_a_route(): void

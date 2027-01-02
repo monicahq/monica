@@ -4,7 +4,7 @@ title: Mit Ihrem Passwort anmelden
 description: Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an, entscheiden Sie, ob Sie angemeldet bleiben, und verstehen Sie, was Monica sagt, wenn es die Anmeldung ablehnt.
 slug: mit-ihrem-passwort-anmelden
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Mit Ihrem Passwort anmelden
@@ -23,7 +23,7 @@ Geben Sie Ihre **E-Mail-Adresse** und Ihr **Passwort** ein.
 :::
 
 :::step title="Entscheiden, ob Sie angemeldet bleiben"
-Setzen Sie ein Häkchen bei **Mich 30 Tage lang merken**, aber nur auf einem Computer, den nur Sie benutzen. Der Bildschirm zeigt die Zahl der Tage, die Ihr Monica Sie angemeldet lässt. Lassen Sie das Feld auf einem gemeinsam genutzten oder öffentlichen Computer leer.
+**Mich … Tage lang merken** ist zunächst angehakt. Es zeigt die Zahl der Tage, die Ihr Monica Sie angemeldet lässt, 400, sofern die Person, die es betreibt, keine andere Zahl gewählt hat. Lassen Sie den Haken auf einem Computer, den nur Sie benutzen, und entfernen Sie ihn auf einem gemeinsam genutzten oder öffentlichen Computer.
 :::
 
 :::step title="Fortfahren"

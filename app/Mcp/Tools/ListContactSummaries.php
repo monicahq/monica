@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Every contact of a vault, a page at a time, with only id, name, partial and archived; archived ones only when asked. Use it to see everybody or check a person exists.')]
+#[Description('Every contact of a vault, a page at a time, with only id, name, partial, archived and deceased; archived ones only when asked. Use it to see everybody or check a person exists.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

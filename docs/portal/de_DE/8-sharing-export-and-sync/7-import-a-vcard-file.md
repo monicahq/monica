@@ -4,7 +4,7 @@ title: Eine vCard-Datei importieren
 description: Holen Sie die Kontakte einer .vcf-Datei in einen Tresor, sehen Sie vorher, was die Datei enthält, und wählen Sie, was mit Personen geschieht, die der Tresor schon hat.
 slug: eine-vcard-datei-importieren
 section: teilen-export-und-synchronisierung
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Eine vCard-Datei importieren
@@ -18,7 +18,7 @@ Sie können den Import an zwei Stellen starten:
 
 ## Bevor Sie beginnen
 
-- **Eine Möglichkeit, zu bestätigen, dass Sie es sind.** Die Importbildschirme fragen nach Ihrem Passwort oder einem Link, der an Ihre E-Mail-Adresse gesendet wird, bevor sie sich öffnen.
+- **Eine Möglichkeit, zu bestätigen, dass Sie es sind.** Wenn Sie **Diese Datei lesen** wählen, bittet Monica Sie zu bestätigen, dass Sie es sind, mit Ihrem Passwort, einem Passkey oder einem Link, der an Ihre E-Mail-Adresse gesendet wird.
 - **Ein Tresor für die Kontakte oder Platz für einen neuen.** Der kostenlose Tarif begrenzt, wie viele Kontakte und Tresore ein Konto enthält, wie @doc(reference.limits) auflistet. Würde die Datei eine Grenze überschreiten, weigert sich Monica zu starten und sagt, welche.
 
 ## Die Datei in einen Tresor importieren
@@ -82,7 +82,7 @@ Jede Karte der Datei wird entweder importiert oder aufgelistet, nichts verschwin
 
 ## Einen Import rückgängig machen
 
-Während der Import schreibt, wählen Sie **Import anhalten**, um alles zu entfernen, was er geschrieben hat. Ihr Konto bleibt so, wie es vor dem Start war.
+Während der Import schreibt, wählen Sie **Import anhalten** und dann **Anhalten und rückgängig machen**, um alles zu entfernen, was er geschrieben hat. Ihr Konto bleibt so, wie es vor dem Start war.
 
 ## Nächste Schritte
 

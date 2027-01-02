@@ -4,7 +4,7 @@ title: Change the template of a contact
 description: Move somebody onto another template, see beforehand what happens to everything you wrote about them, and go back if you change your mind.
 slug: change-the-template
 section: people
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Change the template of a contact
@@ -122,8 +122,7 @@ Scripts and AI assistants can do the same thing, with the same rules and the sam
 
 ## What you cannot do yet
 
-- **Change the template of something that is not a person**, such as an animal. Only contacts can change templates for now.
-- **Change many people at once.** On the screen, you change one person at a time.
+- **Change the template of a single profile**, such as one animal. Profiles change template all together, from the **Statistics** page of their list, as @doc(templates.change-many) explains.
 - **Pick a template that is turned off.** A template that is turned off is not offered. A person already on it keeps it until you move them.
 
 ## Next steps

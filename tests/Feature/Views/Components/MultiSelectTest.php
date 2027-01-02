@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -17,7 +17,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MultiSelectTest extends TestCase
+final class MultiSelectTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -45,6 +45,13 @@ class MultiSelectTest extends TestCase
         $chosen->assertSee('value="'.$items[0]->id.'"', escape: false);
         $this->assertSame(1, substr_count((string) $chosen, ' checked'));
         $this->assertSame(0, substr_count((string) $nothing, ' checked'));
+    }
+
+    #[Test]
+    public function its_list_is_anchored_to_the_button_where_no_panel_can_hide_it(): void
+    {
+        $this->render($this->offering(['Sales']))
+            ->assertSee('x-anchor.fixed.bottom-start.offset.6="$refs.trigger"', escape: false);
     }
 
     #[Test]

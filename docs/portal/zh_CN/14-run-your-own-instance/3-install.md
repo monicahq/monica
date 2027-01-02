@@ -4,7 +4,7 @@ title: 安装 Monica
 description: 用已发布的镜像通过 Docker Compose 安装 Monica 实例，或在你管理的服务器上从源码安装，然后创建第一个账户。
 slug: anzhuang-monica
 section: yunxing-ni-ziji-de-shili
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # 安装 Monica
@@ -196,6 +196,20 @@ monica.example.com {
 docker compose exec app php artisan monica:list-flags
 ```
 
+### 如果 Monica 无法写入存储
+
+Monica 在容器内以 `www-data` 用户运行。2026 年 12 月 16 日之前发布的镜像使用另一个用户，`storage` 卷中的文件仍属于那个用户。从这样的镜像更新后，`app` 容器会不断重启，其日志会提示 Monica 无法写入存储。
+
+请将文件转交给新用户，然后重新启动 Monica：
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+这只会更改文件的所有者，不会更改文件内容。恢复用旧镜像制作的卷备份之后，也请执行同样的操作。
+
 ### 用 FrankenPHP 让 Monica 常驻内存
 
 `main-apache` 镜像会为每个请求重新启动 Monica。项目还发布了 `main-octane-frankenphp`，它只启动一次 Monica，把它保留在内存中，并从内存里回答每个请求。如果你想让服务器省去这些重复的工作，就选它。如果没有理由更换，就继续用 `main-apache`：两者运行的是同一个 Monica。
@@ -286,11 +300,11 @@ bun run build
 按顺序运行设置命令的两个部分。
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-第一条创建数据表。如果数据库仍在启动，它最多等待一分钟；没有 SQLite 文件时，它会创建该文件。第二条链接存储文件夹，创建为 AI 助手的令牌签名的密钥，并编译配置。
+第一条链接存储文件夹，创建为 AI 助手的令牌签名的密钥，并编译配置。第二条创建数据表，并填充参考数据，例如市场的分类。如果数据库仍在启动，两条命令都最多等待一分钟；没有 SQLite 文件时，两条命令都会创建该文件。
 :::
 
 :::step title="把文件交给网页服务器"

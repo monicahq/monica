@@ -4,7 +4,7 @@ title: Legg til en person
 description: Skriv ned noen i et hvelv som en fullstendig kontakt eller en ufullstendig, så du har en side å samle det du vet om dem på.
 slug: legg-til-en-person
 section: personer
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Legg til en person
@@ -25,7 +25,7 @@ Velg **Personer** i sidefeltet til hvelvet, og deretter **Legg til noen**. Overs
 :::
 
 :::step title="Skriv inn navnet"
-Skriv `Mike` i **Fornavn** og `Hannigan` i **Etternavn**. Bare fornavnet er påkrevd.
+Skriv `Mike` i **Fornavn** og `Hannigan` i **Etternavn**. Én del av navnet er nok, så du kan la den ene stå tom.
 
 ::screenshot{label="Skjemaet Ny kontakt, med seksjonen Navn, bryterne Favoritt og Ufullstendig kontakt, og knappen Opprett kontakten" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica sier **Mike Hannigan er skrevet ned.** og åpner siden hans. Siden er tom
 
 ## Velg hvordan navnet leses
 
-**Navnerekkefølge** bestemmer om Monica skriver fornavnet eller etternavnet først, og sorterer personen i listene dine på den måten. Når den står på **Følg din egen preferanse**, kommer fornavnet først. Velg **Etternavn først** for noen hvis navn skrives slik, for eksempel på japansk eller ungarsk. Under feltet viser **Skrives som** navnet nøyaktig slik Monica vil skrive det.
+**Leses som** bestemmer om Monica skriver fornavnet eller etternavnet først, og sorterer personen i listene dine på den måten. Når den står på **Følg innstillingen min**, kommer fornavnet først. Velg **Etternavn først** for noen hvis navn skrives slik, for eksempel på japansk eller ungarsk.
 
 ## Marker en favoritt
 
@@ -73,7 +73,7 @@ En mal bestemmer hvilke faner og seksjoner siden til en kontakt inneholder. Hver
 
 ## Hvis skjemaet nekter
 
-- **Hvelvet har ingen mal.** Skjemaet sier **Dette hvelvet har ingen mal nye kontakter kan ta utgangspunkt i.** Rett etter at du har registrert deg, gjør Monica fortsatt klar malene dine: vent litt og åpne skjemaet på nytt. Ellers gir du hvelvet en standardmal i innstillingene.
+- **Hvelvet har ingen mal.** Skjemaet sier **Dette hvelvet har ingen mal nye kontakter kan ta utgangspunkt i.** Gi hvelvet en standardmal i innstillingene.
 - **Du har nådd gratisplanen.** På monicahq.com rommer gratisplanen et fast antall kontakter på tvers av alle hvelvene dine. Når du når det, sier skjemaet fra, og **Opprett kontakten** forblir utilgjengelig. Full tilgang opphever grensen. Ufullstendige kontakter teller ikke med.
 
 ## Etter at du har lagret

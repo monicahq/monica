@@ -4,7 +4,7 @@ title: Créer un coffre
 description: Commencez un nouveau coffre pour une autre partie de votre vie, comme le travail, et voyez ce que permet la formule gratuite.
 slug: creer-un-coffre
 section: coffres
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Créer un coffre
@@ -47,7 +47,7 @@ Monica affiche **Le coffre est créé** et le montre dans **Vos coffres**. Ouvre
 
 ## Ce que contient un nouveau coffre au départ
 
-Un nouveau coffre commence vide. Pour les nouveaux contacts, il utilise **Contact de base**, le modèle que Monica a préparé pour vous, et pour les animaux, **Animal de base**. Quand votre compte a plus d’un modèle de contact, le formulaire affiche aussi **Ce dont part un nouveau contact**, avec une liste **Modèle par défaut**, pour que vous puissiez en choisir un autre dès le début. Vous pouvez le changer plus tard dans les paramètres du coffre.
+Un nouveau coffre commence avec un contact : celui qui vous représente, pour que vous puissiez vous relier aux personnes que vous ajoutez. Pour les nouveaux contacts, il utilise **Contact de base**, le modèle que Monica a préparé pour vous, et pour les animaux, **Animal de base**. Quand votre compte a plus d’un modèle de contact, le formulaire affiche aussi **Ce dont part un nouveau contact**, avec une liste **Modèle par défaut**, pour que vous puissiez en choisir un autre dès le début. Vous pouvez le changer plus tard dans les paramètres du coffre.
 
 ## Le coffre par défaut
 

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AuthorizationServerMetadataControllerTest extends TestCase
+final class AuthorizationServerMetadataControllerTest extends TestCase
 {
     #[Test]
     public function it_keeps_what_assistants_read_and_adds_what_the_mobile_apps_need(): void

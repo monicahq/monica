@@ -4,7 +4,7 @@ title: Vie yhteystieto vCardina
 description: Lataa yksi yhteystieto .vcf-tiedostona, jonka mikä tahansa osoitekirja voi tuoda, luovuttaaksesi sen kerran.
 slug: vie-yhteystieto-vcardina
 section: jakaminen-vienti-ja-synkronointi
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Vie yhteystieto vCardina
@@ -31,15 +31,16 @@ Avaa tiedosto laitteella tai ohjelmassa, jonka pitäisi saada yhteystieto. Useim
 
 ## Mitä tiedosto sisältää
 
-Tiedosto sisältää sen, minkä osoitekirja ymmärtää: nimen, lempinimen, syntymäpäivän, sähköpostiosoitteet, puhelinnumerot, postiosoitteet, verkkosivun ja valokuvan. Kaikki muu, minkä kirjoitit Monicaan, kuten muistiinpanot, suhteet ja aktiviteetit, jää Monicaan.
+Tiedosto sisältää sen, minkä osoitekirja ymmärtää: nimen, lempinimen, syntymäpäivän ja muut vuosittaiset päivämäärät, sähköpostiosoitteet, puhelinnumerot, postiosoitteet, verkkosivun, luokat ja valokuvan. Kaikki muu, minkä kirjoitit Monicaan, kuten muistiinpanot, suhteet ja aktiviteetit, jää Monicaan.
 
 :::warning
 Tiedosto sisältää arkaluonteisiksi merkitsemäsi kentät. Jokainen, joka sen saa, voi lukea ne. Jos haluat jakaa vain osan tiedoista, käytä sen sijaan @doc(sharing.create-link, "jakolinkkiä").
 :::
 
-## Mikä ei ole käytettävissä
+## Useampi kuin yksi yhteystieto
 
-- **Yksi yhteystieto kerrallaan.** Kokonaisen holvin tai koko tilin vientiä verkosta ei vielä ole.
+- **Ryhmä.** Avaa ryhmän sivulla **Lisää joku** -painikkeen vieressä oleva valikko ja valitse **Vie vCard-muodossa**. Tiedosto sisältää ryhmän oman kortin ja sen jälkeen kortin jokaisesta ryhmän jäsenestä.
+- **Kokonainen holvi tai koko tilisi.** **Viedä** asetuksissasi tai **Vie tämä holvi** holvin asetuksissa valmistelee Monica-viennin, `.json`-tiedoston vCardin sijaan, jonka voit ladata seitsemän päivän ajan.
 
 Jos haluat tuoda yhteystietotiedoston, seuraa ohjetta @doc(import.vcard). Jos haluat tuoda yhteystietoja puhelimesta tai pitää puhelimen ja holvin jatkuvasti ajan tasalla, ota käyttöön [CardDAV ja CalDAV](/docs/carddav). Se toimii molempiin suuntiin.
 

@@ -15,7 +15,7 @@ use App\ViewModels\Auth\LoginViewModel;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LoginViewModelTest extends TestCase
+final class LoginViewModelTest extends TestCase
 {
     #[Test]
     public function it_offers_passkeys_over_a_secure_connection(): void

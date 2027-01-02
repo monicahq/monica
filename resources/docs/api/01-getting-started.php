@@ -46,7 +46,7 @@ return [
             'body' => [
                 'A key acts as you, with exactly the access you have. Make one per integration, so you can revoke it alone.',
                 'Tokens do not expire. They are revoked rather than refreshed, either by logging out or from the security screen.',
-                'The Monica mobile apps sign in another way: through OAuth 2.0 with PKCE in the phone\'s browser, on the authorization server described at /.well-known/oauth-authorization-server. They receive an access token that lasts an hour and a refresh token that renews it, and they sign out at /oauth/revoke. Such a token carries the api scope, reaches this API like a key without extra scopes, and is listed under phone sessions.',
+                "The Monica mobile apps sign in another way: through OAuth 2.0 with PKCE in the phone's browser, on the authorization server described at /.well-known/oauth-authorization-server. They receive an access token that lasts an hour and a refresh token that renews it, and they sign out at /oauth/revoke. Such a token carries the api scope, reaches this API like a key without extra scopes, and is listed under phone sessions.",
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'response' => [
@@ -92,7 +92,7 @@ return [
             'description' => 'Endpoints that answer with a list are paginated, and they all page the same way. Pass page to move through the results and per_page to size them, between 1 and 100.',
             'body' => [
                 'The meta object says which page this is, how many objects a page holds, and how many there are in total, so a caller knows when it has reached the last page.',
-                'Two short lists answer whole, with no meta: the notification channels and the fields a life event type asks for.',
+                'Some short lists answer whole, with no meta, among them the notification channels, the fields a life event type asks for, and the countries, currencies, languages and time zones.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'queryParams' => [
@@ -179,7 +179,7 @@ return [
             'description' => 'The API uses the ordinary HTTP status codes. 2xx means it worked, 4xx means the request was wrong, 5xx means this end was.',
             'body' => [
                 'Every refusal answers JSON with a message saying what went wrong. A request that fails validation answers 422 and adds an errors object keyed by field name, naming every field at fault at once. The example on the right is one of those.',
-                'The API never answers 403. Something you can reach but may not change in its current state answers 422 with the reason, and something you cannot reach answers 404.',
+                'Something you can reach but may not change in its current state answers 422 with the reason, and something you cannot reach answers 404. The API answers 403 only to an OAuth token that does not carry the api scope, and to the mobile app asking to create a key.',
             ],
             'statusCodes' => [
                 [

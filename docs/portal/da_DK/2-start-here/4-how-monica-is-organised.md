@@ -4,7 +4,7 @@ title: Sådan er Monica organiseret
 description: Forstå, hvordan konti, bokse, kontakter, profiler og skabeloner hænger sammen, og hvad der hører til hvad i Monica.
 slug: sadan-er-monica-organiseret
 section: kom-godt-i-gang
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Sådan er Monica organiseret
@@ -21,9 +21,12 @@ Alt, du registrerer, ligger inde i én konto, sådan her:
   - **Bokse**, én eller flere. Monica starter dig med **Privat**.
     - **Kontakter**: de mennesker, du registrerer, som Rachel Green og Ross Geller.
     - **Profiler**: registreringer af ting, der ikke er mennesker, som et kæledyr.
-- **Skabeloner**, som giver hver kontakt og hver profil dens faner, afsnit og felter.
+    - **Ejendele**: ting, du ejer, for eksempel en cykel, med deres reparationshistorik.
+    - **Viden**: mapper med noter og lister. Se @doc(knowledge.introduction).
+  - **Placeringer**: steder, du kan bruge på tværs af bokse, for eksempel din garage.
+  - **Skabeloner**, som giver hver kontakt og hver profil dens faner, afsnit og felter.
 
-Afsnittene nedenfor tager dem én ad gangen.
+For eksempel kan to cykler i hver sin boks dele den samme garage. Hver cykels historik bliver i sin egen boks.
 
 ## Din konto er kun din
 
@@ -49,9 +52,9 @@ En **profil** er en registrering af noget, der ikke er et menneske, som et kæle
 
 Forskellen har betydning for relationer. Ross kan være Rachels **ven**, fordi begge er mennesker. Relationer forbinder kun kontakter, så en profil vises aldrig på en kontakts fane **Relationer**.
 
-## Skabeloner former hver side
+## Skabeloner former sider for kontakter og profiler
 
-En skabelon bestemmer, hvad en side rummer: hvilke faner den har, hvilke afsnit hver fane viser, og hvilke felter hvert afsnit tilbyder. Monica starter dig med to, **Enkel kontakt** til mennesker og **Enkelt dyr** til kæledyr.
+En skabelon bestemmer, hvad en side rummer: hvilke faner den har, hvilke afsnit hver fane viser, og hvilke felter hvert afsnit tilbyder. Hver ny boks bruger **Enkel kontakt** til mennesker og **Enkelt dyr** til kæledyr. Monica giver dig også **Det væsentlige**, **Venner og familie**, **Professionelt netværk** og **Det fulde billede** til mennesker og **Dyr** til kæledyr, som du kan vælge i stedet.
 
 Da du åbnede Rachels side i @doc(start.first-contact), kom fanerne **Generelt** og **Måder at få fat i hinanden på** fra **Enkel kontakt**. Fanerne **Overblik** og **Relationer** er der altid, uanset skabelonen.
 
@@ -61,11 +64,11 @@ Du kan ændre en skabelon eller bygge din egen, så den rummer det, der betyder 
 
 Nogle ideer i Monica er faste, fordi resten af produktet bygger på dem: kontoen, boksen, kontakten, relationen, aktiviteten og påmindelsen. En kontakt har for eksempel altid et navn, der består af de sædvanlige dele.
 
-Alt andet kan du forme gennem skabeloner. En fødselsdag eller et køn er ikke indbygget: det er almindelige felter, som **Enkel kontakt** tilfældigvis leverer, og du kan fjerne dem eller tilføje egne felter.
+På en kontakt eller profil vælger du felterne gennem skabeloner. For eksempel leverer **Enkel kontakt** felter til fødselsdag og køn. Du kan fjerne dem eller tilføje egne felter. For en ejendel er det typen, der bestemmer felterne. I en liste under Viden vælger du selv kolonnerne.
 
 ## Kontakten, der står for dig
 
-Monica har ideen om en kontakt, der repræsenterer dig, kaldet Mig-kontakten. Ingen skærm opretter den endnu, så du ser den ikke i din boks i dag.
+Hver boks rummer en kontakt, der repræsenterer dig, kaldet Mig-kontakten. Monica opretter den sammen med boksen, under dit navn, og dens side er markeret med **Dig**. Den tæller ikke med i den gratis plan på monicahq.com.
 
 ## Næste skridt
 

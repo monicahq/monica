@@ -4,7 +4,7 @@ title: Importuj plik vCard
 description: Wprowadź kontakty z pliku .vcf do sejfu, najpierw zobacz, co plik zawiera, i wybierz, co ma się stać z osobami, które sejf już ma.
 slug: importuj-plik-vcard
 section: udostepnianie-eksport-i-synchronizacja
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importuj plik vCard
@@ -18,7 +18,7 @@ Import można rozpocząć w dwóch miejscach:
 
 ## Zanim zaczniesz
 
-- **Sposób potwierdzenia, że to ty.** Ekrany importu proszą o hasło albo o link wysłany na twój adres e-mail, zanim się otworzą.
+- **Sposób potwierdzenia, że to ty.** Gdy wybierzesz **Odczytaj ten plik**, Monica prosi o potwierdzenie, że to ty, hasłem, kluczem dostępu albo linkiem wysłanym na twój adres e-mail.
 - **Sejf na kontakty albo miejsce na nowy.** Plan darmowy ogranicza liczbę kontaktów i sejfów na koncie, jak wymienia @doc(reference.limits). Jeśli plik przekroczyłby limit, Monica odmawia rozpoczęcia i mówi, który.
 
 ## Zaimportuj plik do sejfu
@@ -82,7 +82,7 @@ Każda karta z pliku jest albo zaimportowana, albo wymieniona, więc żadna nie 
 
 ## Cofnij import
 
-Gdy import zapisuje dane, wybierz **Zatrzymaj import**, aby usunąć wszystko, co zapisał. Twoje konto zostaje takie, jakie było przed jego rozpoczęciem.
+Gdy import zapisuje dane, wybierz **Zatrzymaj import**, a potem **Zatrzymaj i cofnij**, aby usunąć wszystko, co zapisał. Twoje konto zostaje takie, jakie było przed jego rozpoczęciem.
 
 ## Dalsze kroki
 

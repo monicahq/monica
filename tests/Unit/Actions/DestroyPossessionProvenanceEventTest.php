@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyPossessionProvenanceEventTest extends TestCase
+final class DestroyPossessionProvenanceEventTest extends TestCase
 {
     use RefreshDatabase;
 

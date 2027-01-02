@@ -54,8 +54,8 @@ class CreatePossessionLoan extends Tool
             'status' => $schema->string()->enum(array_column(PossessionLoanStatusEnum::cases(), 'value'))->description('Loan status.')->required(),
             'contact_id' => $schema->string()->description('The id from list-contacts.'),
             'new_contact' => $schema->object([
-                'first_name' => $schema->string()->description('First name.')->required(),
-                'last_name' => $schema->string()->description('Last name.'),
+                'first_name' => $schema->string()->required(),
+                'last_name' => $schema->string(),
             ])->description('Contact to create, instead of contact_id.'),
             'started_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
             'due_on' => $schema->string()->description('Due back, YYYY-MM-DD.'),

@@ -4,7 +4,7 @@ title: Lisää henkilö
 description: Kirjaa joku holviin täydeksi tai puutteelliseksi yhteystiedoksi, jotta sinulla on sivu, jolle tallentaa, mitä hänestä tiedät.
 slug: lisaa-henkilo
 section: ihmiset
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Lisää henkilö
@@ -25,7 +25,7 @@ Valitse holvin sivupalkista **Ihmiset** ja sitten **Lisää joku**. Myös holvin
 :::
 
 :::step title="Kirjoita nimi"
-Kirjoita `Mike` kenttään **Etunimi** ja `Hannigan` kenttään **Sukunimi**. Vain etunimi on pakollinen.
+Kirjoita `Mike` kenttään **Etunimi** ja `Hannigan` kenttään **Sukunimi**. Yksi nimen osa riittää, joten voit jättää jommankumman tyhjäksi.
 
 ::screenshot{label="Uuden yhteystiedon lomake, nimiosiolla, Suosikki- ja Puutteellinen yhteystieto -kytkimillä sekä Luo yhteystieto -painikkeella" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica ilmoittaa **Mike Hannigan on kirjattu ylös.** ja avaa hänen sivunsa. Si
 
 ## Valitse, miten nimi luetaan
 
-**Nimen järjestys** päättää, kirjoittaako Monica etunimen vai sukunimen ensin, ja lajittelee henkilön luetteloissasi sen mukaan. Kun valintana on **Noudata omaa asetustasi**, etunimi tulee ensin. Valitse **Sukunimi ensin** henkilölle, jonka nimi kirjoitetaan niin, esimerkiksi japaniksi tai unkariksi. Kentän alla **Kirjoitetaan muodossa** näyttää nimen täsmälleen sellaisena kuin Monica sen kirjoittaa.
+**Luetaan muodossa** päättää, kirjoittaako Monica etunimen vai sukunimen ensin, ja lajittelee henkilön luetteloissasi sen mukaan. Kun valintana on **Seuraa asetustani**, etunimi tulee ensin. Valitse **Sukunimi ensin** henkilölle, jonka nimi kirjoitetaan niin, esimerkiksi japaniksi tai unkariksi.
 
 ## Merkitse suosikki
 
@@ -73,7 +73,7 @@ Malli päättää, mitä välilehtiä ja osioita yhteystiedon sivulla on. Jokais
 
 ## Jos lomake kieltäytyy
 
-- **Holvilla ei ole mallia.** Lomake sanoo **Tässä holvissa ei ole mallia, josta uudet yhteystiedot alkaisivat**. Heti rekisteröitymisen jälkeen Monica valmistelee vielä malleja: odota hetki ja avaa lomake uudelleen. Muussa tapauksessa anna holville oletusmalli sen asetuksissa.
+- **Holvilla ei ole mallia.** Lomake sanoo **Tässä holvissa ei ole mallia, josta uudet yhteystiedot alkaisivat**. Anna holville oletusmalli sen asetuksissa.
 - **Ilmaisen paketin raja täyttyi.** Monicahq.comissa ilmaiseen pakettiin mahtuu tietty määrä yhteystietoja kaikissa holveissasi yhteensä. Kun raja täyttyy, lomake kertoo siitä ja **Luo yhteystieto** pysyy poissa käytöstä. Täysi käyttöoikeus poistaa rajan. Puutteellisia yhteystietoja ei lasketa siihen.
 
 ## Tallennuksen jälkeen

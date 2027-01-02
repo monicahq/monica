@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components\Support;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FileInputTest extends TestCase
+final class FileInputTest extends TestCase
 {
     #[Test]
     public function it_sends_several_files_and_leaves_out_on_the_spot_the_ones_that_cannot_be_sent(): void

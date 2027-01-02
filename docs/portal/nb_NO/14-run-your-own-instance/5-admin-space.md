@@ -4,7 +4,7 @@ title: Hva administratorområdet er til for
 description: Forstå hva en administrator kan gjøre i administratorområdet, hva hvert område inneholder, hva som er utenfor rekkevidde, og hvordan hver handling registreres.
 slug: administratoromradet
 section: kjor-din-egen-instans
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Hva administratorområdet er til for
@@ -31,6 +31,7 @@ De andre områdene er gruppert etter hva du gjør der.
 
 - **Gjennomgang av markedsplass**: malene folk sendte inn til @doc(marketplace.overview, "markedsplassen"), som du godkjenner eller avviser. Se @doc(admin.moderation).
 - **Agentrapporter**: problemer KI-agenter møtte mens de arbeidet i noens konto, hver med det som ble bedt om og rettingen agenten foreslår.
+- **Venteliste**: adressene besøkende har lagt igjen for å vente på en konto mens registreringen er stengt. Når du slipper en inn, får personen en e-post med en lenke for å opprette kontoen sin.
 
 **Personer** inneholder hvem som er på instansen:
 

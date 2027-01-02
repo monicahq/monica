@@ -13,7 +13,7 @@ use App\ViewModels\Docs\ApiDocsSection;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StatusCodesTest extends TestCase
+final class StatusCodesTest extends TestCase
 {
     /** @param  array<string, mixed>  $overrides */
     private function section(array $overrides = []): ApiDocsSection

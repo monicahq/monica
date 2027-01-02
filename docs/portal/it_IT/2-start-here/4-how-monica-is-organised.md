@@ -4,7 +4,7 @@ title: Come è organizzato Monica
 description: Capisci come si combinano account, casseforti, contatti, profili e modelli, e cosa appartiene a cosa in Monica.
 slug: come-e-organizzato-monica
 section: inizia-da-qui
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Come è organizzato Monica
@@ -21,9 +21,12 @@ Tutto ciò che registri si trova dentro un solo account, così:
   - **Archivi**, uno o più. Monica ti fa partire con **Personale**.
     - **Contatti**: le persone che registri, come Rachel Green e Ross Geller.
     - **Profili**: schede di cose che non sono persone, come un animale domestico.
-- **Modelli**, che danno a ogni contatto e a ogni profilo le sue schede, sezioni e campi.
+    - **Beni**: le cose che possiedi, come una bicicletta, con lo storico delle loro riparazioni.
+    - **Conoscenze**: cartelle di note e liste. Vedi @doc(knowledge.introduction).
+  - **Luoghi**: posti che puoi usare in più casseforti, come il tuo garage.
+  - **Modelli**, che danno a ogni contatto e a ogni profilo le sue schede, sezioni e campi.
 
-Le sezioni qui sotto trattano ciascuno di questi elementi a turno.
+Per esempio, due biciclette in casseforti diverse possono condividere lo stesso garage. Lo storico di ogni bicicletta resta nella sua cassaforte.
 
 ## Il tuo account è solo tuo
 
@@ -49,9 +52,9 @@ Un **profilo** è una scheda di qualcosa che non è una persona, come un animale
 
 La differenza conta per le relazioni. Ross può essere l’**amico** di Rachel, perché entrambi sono persone. Le relazioni collegano solo contatti, quindi un profilo non compare mai nella scheda **Relazioni** di un contatto.
 
-## I modelli danno forma a ogni pagina
+## I modelli danno forma alle pagine di contatti e profili
 
-Un modello decide cosa contiene una pagina: quali schede ha, quali sezioni mostra ogni scheda e quali campi offre ogni sezione. Monica ti fa partire con due modelli, **Contatto essenziale** per le persone e **Animale essenziale** per gli animali domestici.
+Un modello decide cosa contiene una pagina: quali schede ha, quali sezioni mostra ogni scheda e quali campi offre ogni sezione. Ogni nuova cassaforte usa **Contatto essenziale** per le persone e **Animale essenziale** per gli animali domestici. Monica ti dà anche **Essenziale**, **Amici e famiglia**, **Rete professionale** e **Ritratto completo** per le persone, e **Animale** per gli animali domestici, da scegliere al loro posto.
 
 Quando hai aperto la pagina di Rachel in @doc(start.first-contact), le sue schede **Generale** e **Modi per farsi sentire** venivano da **Contatto essenziale**. Le schede **Panoramica** e **Relazioni** ci sono sempre, qualunque sia il modello.
 
@@ -61,11 +64,11 @@ Puoi cambiare un modello, o costruirne uno tuo, per contenere ciò che conta per
 
 Alcune idee in Monica sono fisse, perché il resto del prodotto ci si appoggia: l’account, la cassaforte, il contatto, la relazione, l’attività e il promemoria. Un contatto, per esempio, ha sempre un nome composto dalle sue parti abituali.
 
-Tutto il resto lo definisci tu con i modelli. Un compleanno o un genere non sono incorporati: sono campi ordinari che **Contatto essenziale** fornisce, e puoi rimuoverli o aggiungere campi tuoi.
+In un contatto o in un profilo scegli i campi tramite i modelli. Per esempio, **Contatto essenziale** fornisce i campi del compleanno e del genere. Puoi rimuoverli o aggiungere campi tuoi. Per un bene, è il suo tipo a determinare i campi. In una lista di Conoscenze scegli tu le colonne.
 
 ## Il contatto che rappresenta te
 
-Monica ha l’idea di un contatto che rappresenta te, chiamato contatto Io. Nessuna schermata lo crea ancora, quindi oggi non lo vedrai nella tua cassaforte.
+Ogni cassaforte contiene un contatto che rappresenta te, chiamato contatto Io. Monica lo crea con la cassaforte, con il tuo nome, e la sua pagina è segnata da **Tu**. Non conta per il piano gratuito su monicahq.com.
 
 ## Passi successivi
 

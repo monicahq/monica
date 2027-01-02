@@ -4,7 +4,7 @@ title: Eigene Kontaktvorlage erstellen
 description: Kopieren Sie Einfacher Kontakt, fügen Sie einen Abschnitt „Wie wir uns kennengelernt haben“ hinzu, veröffentlichen Sie Ihre Vorlage und legen Sie damit einen Freund an, Schritt für Schritt.
 slug: eigene-kontaktvorlage-erstellen
 section: vorlagen-und-anpassung
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Eigene Kontaktvorlage erstellen
@@ -91,7 +91,7 @@ Wählen Sie in Ihrem Tresor **Persönlich** den Eintrag **Personen** und dann **
 :::
 
 :::step title="Die Vorlage wählen"
-Wählen Sie unter **Wovon dieser Kontakt ausgeht** bei **Vorlage** den Eintrag **Friends**. Die Liste erscheint, weil Ihr Konto jetzt mehr als eine Kontaktvorlage hat.
+Wählen Sie unter **Wovon dieser Kontakt ausgeht** bei **Vorlage** den Eintrag **Friends**. Die Liste enthält jede veröffentlichte Kontaktvorlage, die Ihr Konto anbietet.
 :::
 
 :::step title="Den Namen eingeben"
@@ -109,8 +109,8 @@ Sie haben eine Vorlage kopiert, als Entwurf geändert, veröffentlicht und einem
 
 Wenn ein Schritt nicht mit dem übereinstimmt, was Sie sehen:
 
-- **Keine Liste Vorlage im Formular für einen neuen Kontakt.** Sie erscheint nur, wenn Sie mehr als eine veröffentlichte Kontaktvorlage haben. Prüfen Sie, ob Sie **Friends** in Schritt 3 veröffentlicht haben.
-- **Ein Feld hinzufügen wird abgelehnt.** Der Builder zeigt eine veröffentlichte Version. Wählen Sie **Eine neue Version erstellen**, um zuerst einen Entwurf zu beginnen.
+- **Friends fehlt in der Liste Vorlage.** Die Liste enthält nur veröffentlichte Vorlagen. Prüfen Sie, ob Sie **Friends** in Schritt 3 veröffentlicht haben.
+- **Ein Feld hinzufügen fehlt.** Der Builder zeigt eine veröffentlichte Version. Wählen Sie **Eine neue Version erstellen**, um zuerst einen Entwurf zu beginnen.
 
 ## Nächste Schritte
 

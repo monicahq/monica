@@ -4,7 +4,7 @@ title: Breyttu, settu eða fjarlægðu lykilorðið
 description: Breyttu lykilorðinu þegar þú þekkir það, settu eitt ef aðgangurinn á ekkert, eða fjarlægðu það og treystu á aðrar leiðir til að skrá þig inn.
 slug: breyttu-settu-eda-fjarlaegdu-lykilordid
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Breyttu, settu eða fjarlægðu lykilorðið
@@ -23,7 +23,7 @@ Skrifaðu það í **Núverandi lykilorð**.
 :::
 
 :::step title="Sláðu inn það nýja"
-Skrifaðu það í **Nýtt lykilorð** og aftur í **Staðfesta nýtt lykilorð**. Það þarf að vera að minnsta kosti 8 stafir.
+Skrifaðu það í **Nýtt lykilorð** og aftur í **Staðfesta nýtt lykilorð**. Það þarf að vera að minnsta kosti 12 stafir, með há- og lágstöfum, tölustaf og tákni, og má ekki vera lykilorð sem er þekkt úr gagnaleka.
 :::
 
 :::step title="Vistaðu"
@@ -33,13 +33,13 @@ Veldu **Sparaðu**.
 
 Monica segir **Lykilorðinu þínu hefur verið breytt.** Þú ert áfram innskráð og nýja lykilorðið er það sem þú skrifar næst. Monica sendir þér tölvupóst með efninu **Lykilorðinu þínu í Monica var breytt**. **Síðast breytt** undir eyðublaðinu segir hvenær þú breyttir því síðast.
 
-Breyting á lykilorðinu skráir þig ekki út í öðrum tækjum.
+Breyting á lykilorðinu skráir þig út í öllum öðrum vöfrum þar sem þú varst innskráð. Tengd forrit og API-lyklar halda áfram að virka.
 
 Ef þú gleymdir núverandi lykilorði skaltu fylgja @doc(signin.forgot-password) í staðinn.
 
 ## Setja lykilorð
 
-Aðgangur sem var búinn til með utanaðkomandi þjónustu eða aðgangslykli á ekkert lykilorð. Línan **Lykilorð** segir þá **Ekki stillt**, og þegar hún er opnuð segir hún **Þessi aðgangur á ekkert lykilorð.** Til að bæta einu við skaltu skrifa það í **Nýtt lykilorð** og **Staðfesta nýtt lykilorð**, að minnsta kosti 8 stafi, og velja **Setja lykilorð**.
+Aðgangur sem var búinn til með utanaðkomandi þjónustu eða aðgangslykli á ekkert lykilorð. Línan **Lykilorð** segir þá **Ekki stillt**, og þegar hún er opnuð segir hún **Þessi aðgangur á ekkert lykilorð.** Til að bæta einu við skaltu skrifa það í **Nýtt lykilorð** og **Staðfesta nýtt lykilorð**, samkvæmt sömu reglum, og velja **Setja lykilorð**.
 
 Monica segir **Lykilorðið þitt er sett.** og sendir þér tölvupóst með efninu **Lykilorð var sett á Monica-aðganginn þinn**.
 

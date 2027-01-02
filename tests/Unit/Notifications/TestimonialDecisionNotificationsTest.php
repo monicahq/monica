@@ -17,7 +17,7 @@ use App\Notifications\TestimonialRemovalRequested;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TestimonialDecisionNotificationsTest extends TestCase
+final class TestimonialDecisionNotificationsTest extends TestCase
 {
     #[Test]
     public function it_tells_an_author_the_testimonial_was_approved(): void

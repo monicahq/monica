@@ -71,7 +71,7 @@ class ContactAvatar
             ->whereNotNull('value_string')
             ->whereHas('field', fn (Builder $query): Builder => $query
                 ->where('type', FieldTypeEnum::Email)
-                ->where('is_sensitive', false))
+                ->withoutSensitiveValues())
             ->with(['field', 'row'])
             ->get()
             ->sortBy([

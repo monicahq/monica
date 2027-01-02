@@ -94,6 +94,26 @@ const contactSelection = (config) => ({
         this.clear();
     },
 
+    // A filter menu closes as its request leaves, which would drop the focus held by the entry picked.
+    leaveMenu(event) {
+        event.target.closest('[role="menu"]')?.parentElement.querySelector('[aria-haspopup="menu"]')?.focus();
+    },
+
+    // The answer replaces the whole list, so the control in use is found again in it, for Alpine Ajax to focus.
+    // One the answer no longer holds (a page link, "Clear") hands over to the box at the head of the people.
+    keepFocus(event) {
+        const focused = document.activeElement;
+
+        if (!this.list.contains(focused)) {
+            return;
+        }
+
+        const { content } = event.detail;
+        const same = focused.id ? content.querySelector(`[id="${focused.id}"]`) : null;
+
+        (same ?? content.querySelector('[data-select-all]'))?.setAttribute('x-autofocus', '');
+    },
+
     // The row listens rather than a stretched link, since Safari does not position against a <tr>.
     rowClick(event, uuid) {
         const link = event.currentTarget.querySelector('a[href]');

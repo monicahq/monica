@@ -30,7 +30,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactCategoryControllerTest extends TestCase
+final class ContactCategoryControllerTest extends TestCase
 {
     use RefreshDatabase;
 

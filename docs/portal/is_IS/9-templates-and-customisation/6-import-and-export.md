@@ -4,7 +4,7 @@ title: Deildu sniðmáti sem skrá
 description: Fluttu sniðmát eða einn hluta út sem skrá og fluttu hana inn á annan aðgang eða aðra uppsetningu.
 slug: deildu-snidmati-sem-skra
 section: snidmat-og-sersnid
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Deildu sniðmáti sem skrá
@@ -25,7 +25,7 @@ Aðeins er hægt að flytja út sniðmát sem hefur birta útgáfu.
 
 ::::steps
 :::step title="Opnaðu deilingarskjáinn"
-Opnaðu sniðmátið í stillingunum þínum, opnaðu valmyndina við **Búa til nýja útgáfu** og veldu **Deila á markaðstorginu**. Skjárinn **Deila Vinir**, með nafni sniðmátsins þíns, býður upp á tvær leiðir til að deila.
+Opnaðu sniðmátið í stillingunum þínum, opnaðu valmyndina við **Búa til nýja útgáfu** og veldu **Deila á markaðstorginu**, sem segir **Flytja sniðmátið út** þegar markaðstorgið er ekki opið á aðganginum þínum. Skjárinn **Deila Vinir**, með nafni sniðmátsins þíns, býður upp á tvær leiðir til að deila.
 :::
 
 :::step title="Opnaðu skrána"

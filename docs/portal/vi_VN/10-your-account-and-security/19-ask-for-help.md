@@ -4,7 +4,7 @@ title: Nhờ trợ giúp
 description: Viết cho những người vận hành Monica của bạn ngay trong ứng dụng, theo dõi phản hồi của họ, và đóng yêu cầu khi nó đã được giải quyết.
 slug: nho-tro-giup
 section: tai-khoan-va-bao-mat
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Khi có gì đó hỏng, khó hiểu hoặc thiếu, bạn có thể viết cho những người vận hành Monica của bạn mà không cần rời khỏi nó. Trên bản được lưu trữ, đó là chúng tôi. Trên một bản chạy do ai đó vận hành cho bạn, đó là người quản trị nó.
 
-Mở menu dưới ảnh của bạn và chọn **Trợ giúp và hỗ trợ**. Nếu mục này không có, chưa ai quản trị bản chạy này, nên không có ai để viết cho.
+Mở menu dưới ảnh của bạn và chọn **Trợ giúp và hỗ trợ**. Nếu mục này không có, người vận hành bản chạy này chưa bật hỗ trợ, hoặc chưa ai quản trị nó, nên không có ai để viết cho.
 
 ## Gửi một yêu cầu
 

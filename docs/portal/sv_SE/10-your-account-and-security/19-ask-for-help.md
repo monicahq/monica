@@ -4,7 +4,7 @@ title: Be om hjälp
 description: Skriv till dem som driver din Monica inifrån applikationen, följ deras svar och stäng ärendet när det är löst.
 slug: be-om-hjalp
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 När något är trasigt, förvirrande eller saknas kan du skriva till dem som driver din Monica utan att lämna den. På den värdbaserade versionen är det vi. På en instans som någon driver åt dig är det den som administrerar den.
 
-Öppna menyn under din bild och välj **Hjälp och support**. Om posten inte finns där administrerar ingen den här instansen ännu, så det finns ingen att skriva till.
+Öppna menyn under din bild och välj **Hjälp och support**. Om posten inte finns där har den som driver den här instansen inte slagit på support, eller så administrerar ingen den ännu, så det finns ingen att skriva till.
 
 ## Skicka ett ärende
 

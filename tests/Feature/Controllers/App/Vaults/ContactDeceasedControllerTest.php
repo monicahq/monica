@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactDeceasedControllerTest extends TestCase
+final class ContactDeceasedControllerTest extends TestCase
 {
     use RefreshDatabase;
 

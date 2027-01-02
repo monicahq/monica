@@ -4,7 +4,7 @@ title: Instalar o Monica
 description: Instale uma instância do Monica com o Docker Compose a partir da imagem publicada, ou a partir do código-fonte num servidor que gere, e crie depois a primeira conta.
 slug: instalar
 section: gerir-a-sua-propria-instancia
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Instalar o Monica
@@ -196,6 +196,20 @@ Para executar um comando do Monica, como o que nomeia um administrador, execute-
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Se o Monica não conseguir escrever no armazenamento
+
+O Monica é executado com o utilizador `www-data` dentro do contentor. As imagens publicadas antes de 16 de dezembro de 2026 usavam outro utilizador, e os ficheiros do volume `storage` ainda lhe pertencem. Depois de uma atualização a partir de uma dessas imagens, o contentor `app` reinicia repetidamente, e o seu registo diz que o Monica não consegue escrever no armazenamento.
+
+Atribua os ficheiros ao novo utilizador e volte a iniciar o Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Isto muda o proprietário dos ficheiros, não o seu conteúdo. Faça o mesmo depois de restaurar uma cópia de segurança do volume feita com uma imagem anterior.
+
 ### Mantenha o Monica carregado com o FrankenPHP
 
 A imagem `main-apache` inicia o Monica de novo a cada pedido. O projeto também publica a `main-octane-frankenphp`, que inicia o Monica uma vez, o mantém na memória e responde a cada pedido a partir daí. Escolha-a se quiser poupar o servidor a esse trabalho repetido. Fique com a `main-apache` se não tiver motivo para mudar: as duas executam o mesmo Monica.
@@ -286,11 +300,11 @@ bun run build
 Execute as duas metades do comando de instalação, por esta ordem.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-O primeiro cria as tabelas. Espera até um minuto por uma base de dados que ainda está a arrancar e cria o ficheiro SQLite quando não existe. O segundo liga a pasta de armazenamento, cria as chaves que assinam os tokens dos assistentes de IA e compila a configuração.
+O primeiro liga a pasta de armazenamento, cria as chaves que assinam os tokens dos assistentes de IA e compila a configuração. O segundo cria as tabelas e preenche os dados de referência, como as categorias do mercado. Ambos esperam até um minuto por uma base de dados que ainda está a arrancar e criam o ficheiro SQLite quando não existe.
 :::
 
 :::step title="Dar os ficheiros ao servidor web"

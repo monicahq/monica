@@ -4,7 +4,7 @@ title: Limits and defaults
 description: Look up every number Monica works with, such as password length, link lifetimes and storage, and who can change each one.
 slug: limits
 section: reference
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Limits and defaults
@@ -15,8 +15,8 @@ Every number Monica works with. **Who can change it** says whether it is the sam
 
 | What | Default | Who can change it |
 | --- | --- | --- |
-| Password length | At least 8 characters | Fixed |
-| Remember me | 30 days | Administrator |
+| Password | At least 12 characters, with upper and lower case letters, a number and a symbol, and not one known from a data leak. At least 8 characters on an instance not running in production | Fixed |
+| Remember me | 400 days | Administrator |
 | Sign in link | Works once, for 5 minutes | Administrator, who can also switch links off |
 | Link to choose a new password | Works for 60 minutes, one new link a minute | Fixed |
 | Link to confirm your email address | Works for 60 minutes | Fixed |
@@ -42,7 +42,7 @@ An instance somebody runs on their own server has none of these limits.
 | --- | --- | --- |
 | One file | Up to 10 MB | Administrator |
 | A photo of a person, or your own | JPEG, PNG or WebP, up to 5 MB | Fixed |
-| A photo added to an image field | Kept as uploaded. An administrator can have it scaled down to a set size and saved as WebP | Administrator |
+| A photo added to an image field | Kept as uploaded. It can be scaled down to a set size and saved as WebP | Instance configuration |
 | A file detached from its record | Kept 30 days before it is removed | Administrator |
 
 ## Reminders and notifications
@@ -62,17 +62,17 @@ An instance somebody runs on their own server has none of these limits.
 | What | Default | Who can change it |
 | --- | --- | --- |
 | When a sharing link stops working | In 7 days, in 30 days, in 3 months, or never | Fixed |
-| Visits of a sharing link | Kept for good | Administrator |
+| Visits of a sharing link | Kept for good | Instance configuration |
 
 ## Scripts, phones and assistants
 
 | What | Default | Who can change it |
 | --- | --- | --- |
 | API and phone sync requests | 60 a minute per person, shared | Fixed |
-| AI assistant requests | 60 a minute per person on monicahq.com, none on an instance run by somebody else | Fixed |
+| AI assistant requests | 60 a minute for each API key or connected assistant on monicahq.com, none on an instance run by somebody else | Instance configuration |
 | Items per page in the API | 25, and at most 100 | Administrator |
 | API keys | Never expire | Fixed |
 
 ## Languages
 
-Monica is available in 31 languages. See @doc(account.preferences).
+Monica is available in 33 languages. See @doc(account.preferences).

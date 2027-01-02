@@ -4,7 +4,7 @@ title: Két ember összekapcsolása
 description: Rögzítsd, hogyan kapcsolódik egymáshoz két ember, hogy mindkét oldal mutassa a másikat, akkor is, ha a másik ember nevét még nem ismered.
 slug: ket-ember-osszekapcsolasa
 section: kapcsolatok-es-tevekenysegek
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Két ember összekapcsolása
@@ -58,7 +58,7 @@ Az utolsó két lehetőségnél az űrlap a **Névjegy létrehozása ehhez a sze
 
 ## Családi kapcsolatok és a családfa
 
-A szülők, a gyermekek és a partnerek a **Kapcsolatok** fülön kívül is megjelennek. Az **Áttekintés** fül a **Közvetlen család** részben mutatja a gyermekeket és a jelenlegi partnert, a **Kapcsolatok** fül pedig egy **Családfa** ábrát rajzol a szülőkből, partnerekből és gyermekekből. A barátok, a munkatársak és a többi kapcsolat csak a listában jelenik meg.
+A szülők, a gyermekek és a partnerek a **Kapcsolatok** fülön kívül is megjelennek. Az **Áttekintés** fül a **Közvetlen család** részben mutatja a szülőket, a gyermekeket és a jelenlegi partnert, a **Kapcsolatok** fül pedig egy **Családfa** ábrát rajzol a szülőkből, partnerekből és gyermekekből. A barátok, a munkatársak és a többi kapcsolat csak a listában jelenik meg.
 
 ## Ha az űrlap visszautasítja
 

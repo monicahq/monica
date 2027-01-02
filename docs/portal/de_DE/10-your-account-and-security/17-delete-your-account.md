@@ -4,7 +4,7 @@ title: Ihr Konto löschen
 description: Erfahren Sie, was das Löschen Ihres Kontos endgültig entfernt, was Sie vorher aufbewahren sollten und mit welchen Schritten Sie es löschen.
 slug: ihr-konto-loeschen
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Ihr Konto löschen
@@ -15,7 +15,7 @@ Das Löschen Ihres Kontos löscht alles darin: jeden Tresor, jede Person darin, 
 
 ## Bevor Sie es löschen
 
-- **Bewahren Sie auf, was Sie möchten.** Monica kann noch kein ganzes Konto exportieren. Sie können Kontakte einzeln speichern, wie @doc(export.vcard) zeigt, oder sie zuvor mit [CardDAV](/docs/carddav) mit Ihrem Telefon abgleichen.
+- **Bewahren Sie auf, was Sie möchten.** Wählen Sie in Ihren Einstellungen **Exportieren** und dann **Export vorbereiten**, um eine Datei herunterzuladen, die jeden von Ihnen gewählten Tresor enthält. Sie können Kontakte auch einzeln speichern, wie @doc(export.vcard) zeigt, oder sie zuvor mit [CardDAV](/docs/carddav) mit Ihrem Telefon abgleichen.
 - **Ein Abonnement endet.** Auf monicahq.com endet ein laufendes Abonnement in dem Moment, in dem das Konto weg ist. Der Bildschirm sagt, was mit den bereits bezahlten Tagen geschieht.
 
 ## Löschen

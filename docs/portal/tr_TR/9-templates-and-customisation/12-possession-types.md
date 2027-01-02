@@ -4,7 +4,7 @@ title: Sahip olduğunuz şeyleri tanımlayın
 description: Sahip olduğunuz şeylerin türlerini ve her türün taşıdığı ayrıntıları ayarlayın; hesabınızın her kasası tarafından paylaşılır.
 slug: esya-turleri
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Sahip olduğunuz şeyleri tanımlayın
@@ -19,7 +19,7 @@ Hesabınız, her biri kendine uygun alanlar ve türüne ait bir simgeyle, 25 haz
 
 Kaydolurken seçtiğiniz dilde yazılmışlardır. Oluşturduğunuz her tür gibi sizindirler: yeniden adlandırın, alanlarını değiştirin ya da ihtiyacınız olmayanları silin. Sildiğiniz bir tür geri gelmez.
 
-Bir tür, bir şeyin türünü anlatır. Şeylerin nerede tutulduğu ise ayrı [konumlar](locations) listesidir; şeylerin kendileri ise @doc(customise.possessions, "eşyalarınız") olur.
+Bir tür, bir şeyin türünü anlatır. Şeylerin nerede tutulduğu ise ayrı @doc(customise.locations, "konumlar") listesidir; şeylerin kendileri ise @doc(customise.possessions, "eşyalarınız") olur.
 
 ## Bir tür ekleyin
 
@@ -55,6 +55,7 @@ Bir grubu kaldırmak alanlarını korur. Zaten orada olanların ardından, tek b
 | --- | --- |
 | Metin | Bir seri numarası gibi birkaç sözcük |
 | Sayı | Bir güç değeri gibi bir miktar |
+| Yıl | Bir üretim yılı gibi bir yıl |
 | Tarih | Bir garantinin bitişi gibi bir gün |
 | Evet ya da hayır | İki yanıttan biri |
 | Listeden seçim | Yazdığınız seçeneklerden biri |

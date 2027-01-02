@@ -18,11 +18,11 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordResetRequestedTest extends TestCase
+final class PasswordResetRequestedTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
+    private const string TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
 
     #[Test]
     public function it_carries_the_link_to_the_screen_that_resets_the_password(): void

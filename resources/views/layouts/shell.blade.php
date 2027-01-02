@@ -29,6 +29,8 @@
     data-date-example="{{ $dateExample }}"
     data-date-invalid="{{ __('Enter a date such as :example.', ['example' => $dateExample]) }}"
   >
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-3 focus:top-3 focus:z-60 focus:rounded-md focus:bg-canvas focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus-ring">{{ __('Skip to the content') }}</a>
+
     <div
       x-data="{ navOpen: false }"
       @class(['grid h-dvh grid-cols-1 grid-rows-1 overflow-hidden print:block print:h-auto print:overflow-visible', 'lg:grid-cols-[248px_minmax(0,1fr)]' => isset($sidebar)])
@@ -66,8 +68,10 @@
         @endisset
 
         <div
+          id="main-content"
+          tabindex="-1"
           @class([
-            'w-full px-4 pt-6 sm:px-6 sm:pt-7 print:max-w-none print:p-0',
+            'w-full px-4 pt-6 focus:outline-none sm:px-6 sm:pt-7 print:max-w-none print:p-0',
             'mx-auto max-w-240 space-y-8' => ! $wide,
             'mx-auto flex w-full flex-col gap-4' => $wide,
             'max-w-350' => $wide && ! $fullWidth,

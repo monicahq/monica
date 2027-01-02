@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SmartListViewControllerTest extends TestCase
+final class SmartListViewControllerTest extends TestCase
 {
     use RefreshDatabase;
 

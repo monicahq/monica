@@ -4,7 +4,7 @@ title: Dilinizi, biçimlerinizi ve saat diliminizi seçin
 description: Monica’nın her cihazda sizin için kullandığı dili, saat ve tarih biçimlerini, sayı ayırıcılarını, saat dilimini ve kasa listesini belirleyin.
 slug: tercihleriniz
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Dilinizi, biçimlerinizi ve saat diliminizi seçin
@@ -15,7 +15,7 @@ Ayarlarınızı açın ve **Tercihler** seçeneğini seçin. Her seçenek seçer
 
 ## Dil ve biçimler
 
-- **Dil**, Monica’nın gösterildiği dildir. Monica 31 dil konuşur. Kişilerinizin adları da o dilin sıraladığı şekilde sıralanır.
+- **Dil**, Monica’nın gösterildiği dildir. Monica 33 dil konuşur. Kişilerinizin adları da o dilin sıraladığı şekilde sıralanır.
 - **Saat biçimi** **24 saat** (14:00 gibi) ya da **12 saat** (2:00 PM gibi) olur.
 - **Tarih biçimi** gün, ay ve yılın sırasını belirler. Liste her seçeneği örnek bir tarih olarak gösterir, örneğin 21/09/2026. İlki dilinizin olağan sırasını izler.
 - **Sayı biçimi** bir sayıdaki ayırıcıları belirler. Liste her seçeneği bir örnek olarak gösterir, örneğin 1,234.56. İlki dilinizi izler.

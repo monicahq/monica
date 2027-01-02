@@ -4,7 +4,7 @@ title: Crea un tipus de perfil
 description: Crea un tipus de perfil per a coses que no són persones, com plantes o empreses, al costat dels Animals integrats.
 slug: crea-un-tipus-de-perfil
 section: plantilles-i-personalitzacio
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Crea un tipus de perfil
@@ -47,7 +47,7 @@ Un cop desat, un perfil apareix a la seva llista i s’obre en una pàgina pròp
 
 - **Reordena.** Arrossega una fila per canviar l’ordre en què els tipus apareixen a la barra lateral de la caixa forta.
 - **Desactiva.** En el tipus, desactiva **Es poden crear registres nous d’aquest tipus**. Ningú no en pot afegir de nous, i els perfils existents es queden.
-- **Esborrar.** Tria **Esborrar** i després **Esborra el tipus**. Només funciona mentre no existeixi cap perfil d’aquell tipus. Si no, Monica diu **El tipus encara conté registres i es queda.**, i suggereix desactivar-lo.
+- **Esborrar.** Tria **Esborra aquest tipus** i després **Esborra el tipus**. Només funciona mentre no existeixi cap perfil d’aquell tipus. Si no, Monica diu **El tipus encara conté registres i es queda.**, i suggereix desactivar-lo.
 
 ## Passos següents
 

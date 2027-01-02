@@ -4,7 +4,7 @@ title: Diga em que estado estão as suas coisas
 description: Defina os estados em que um bem pode estar, do melhor ao pior, cada um com a sua cor.
 slug: diga-em-que-estado-estao-as-suas-coisas
 section: modelos-e-personalizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Diga em que estado estão as suas coisas
@@ -15,7 +15,7 @@ Abra suas configurações e, em **Bens**, escolha **Estados de bem**.
 
 Sua conta começa com seis, do melhor ao pior: **Novo**, **Como novo**, **Usado**, **Desgastado**, **Danificado** e **Quebrado**. Eles estão escritos no idioma que você usou ao criar sua conta, e você pode alterar, mover ou excluir qualquer um deles.
 
-Atribuir um estado a um bem virá em uma versão futura. Por enquanto, você prepara a lista.
+Um bem ainda não tem um estado próprio. A lista é oferecida quando você registra o estado antes e depois de um @doc(customise.possession-maintenance, "serviço de manutenção") e o estado em que um @doc(customise.possession-loans, "empréstimo") saiu e voltou.
 
 ## Adicione um estado
 

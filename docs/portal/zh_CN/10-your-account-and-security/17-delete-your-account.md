@@ -4,7 +4,7 @@ title: 删除你的账户
 description: 了解删除账户会永久移除什么、事先应保留什么，以及删除账户的步骤。
 slug: shanchu-ni-de-zhanghu
 section: ni-de-zhanghu-yu-anquan
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # 删除你的账户
@@ -15,7 +15,7 @@ last_updated: 2026-11-27
 
 ## 删除之前
 
-- **保留你想要的内容。** Monica 目前还无法导出整个账户。你可以逐个保存联系人，操作见 @doc(export.vcard)，也可以先用 [CardDAV](/docs/carddav) 与手机保持同步。
+- **保留你想要的内容。** 在设置中选择 **导出**，再选择 **准备导出**，即可下载一个包含你所选全部保险库的文件。你也可以逐个保存联系人，操作见 @doc(export.vcard)，也可以先用 [CardDAV](/docs/carddav) 与手机保持同步。
 - **订阅会停止。** 在 monicahq.com 上，账户一旦删除，正在进行的订阅就会立即停止。页面会说明已付费的天数如何处理。
 
 ## 删除它

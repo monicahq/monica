@@ -28,7 +28,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactMergeControllerTest extends TestCase
+final class ContactMergeControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -221,6 +221,32 @@ class ContactMergeControllerTest extends TestCase
         Sanctum::actingAs($user);
 
         $this->json('DELETE', "/api/v1/vaults/{$vault->uuid}/merges/{$stranger->uuid}")->assertNotFound();
+    }
+
+    #[Test]
+    public function it_previews_a_difference_in_a_sensitive_field_without_its_values(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->publishedContactVersion($user);
+        $field = $this->fieldCarriedBy($version);
+        $field->update(['is_sensitive' => true]);
+        [$jim, $james] = $this->twoContactsOf($user, $version);
+        $this->valueFor($jim, $field, 'jim@dundermifflin.com');
+        $this->valueFor($james, $field, 'james@dundermifflin.com');
+
+        $this->withToken($user->createToken('Dwight’s phone')->plainTextToken);
+        $this->json('GET', $this->url($jim, $james))
+            ->assertOk()
+            ->assertJsonPath('data.attributes.conflicts.0.field_key', $field->key)
+            ->assertJsonPath('data.attributes.conflicts.0.kept_value', null)
+            ->assertJsonPath('data.attributes.conflicts.0.other_value', null);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+        $this->json('GET', $this->url($jim, $james))
+            ->assertOk()
+            ->assertJsonPath('data.attributes.conflicts.0.kept_value', 'jim@dundermifflin.com')
+            ->assertJsonPath('data.attributes.conflicts.0.other_value', 'james@dundermifflin.com');
     }
 
     private function url(Contact $kept, Contact $other): string

@@ -4,7 +4,7 @@ title: Adicione algo que você possui
 description: Registre algo que você possui em um cofre, com o tipo, o local onde fica guardado, o valor e as palavras-chave.
 slug: adicione-algo-que-voce-possui
 section: modelos-e-personalizacao
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Adicione algo que você possui
@@ -27,7 +27,7 @@ Escolha um bem em **Todos os bens** para abrir a página dele. O alto da página
 
 **Vista geral** mostra a descrição e, em **Detalhes**, os campos do tipo que você preencheu, nos grupos que o tipo define. Os campos deixados vazios não aparecem. Ao lado deles, **Valor estimado atual** mostra a @doc(customise.possession-valuations, "avaliação") mais recente, de onde ela vem e como variou em relação à anterior, ou o valor declarado enquanto não há avaliação. Uma lista curta dá o tipo, o local onde ele fica guardado, o status, como e quando você o obteve e de quem veio (ambos lidos das suas @doc(customise.possession-transactions, "transações")), quem o segura e por quanto (lido do seu @doc(customise.possession-insurance, "seguro")) e quantos você tem, quando é mais de um.
 
-**Transações** registra o dinheiro e a propriedade que mudam de mãos, **Seguro** registra como ele está segurado, um registro por período de apólice, **Avaliações** registra quanto ele vale ao longo dos anos, **Procedência** registra @doc(customise.possession-provenance, "de onde ele vem") e quem o teve, **Manutenção** registra o @doc(customise.possession-maintenance, "trabalho feito nele"), um registro por serviço, **Empréstimos** registra @doc(customise.possession-loans, "quem está com ele") quando ele sai das suas mãos sem mudar de dono, e **Locais** registra @doc(customise.possession-locations, "onde ele fica guardado") agora e todos os lugares por onde passou. A última seção da página, **Documentos**, aparece na lista, mas virá em uma versão futura.
+**Linha do tempo** reúne tudo o que foi registrado nas outras seções em uma lista, como @doc(customise.possession-timeline) mostra. **Transações** registra o dinheiro e a propriedade que mudam de mãos, **Seguro** registra como ele está segurado, um registro por período de apólice, **Avaliações** registra quanto ele vale ao longo dos anos, **Procedência** registra @doc(customise.possession-provenance, "de onde ele vem") e quem o teve, **Manutenção** registra o @doc(customise.possession-maintenance, "trabalho feito nele"), um registro por serviço, **Empréstimos** registra @doc(customise.possession-loans, "quem está com ele") quando ele sai das suas mãos sem mudar de dono, e **Locais** registra @doc(customise.possession-locations, "onde ele fica guardado") agora e todos os lugares por onde passou. A última seção da página, **Documentos**, aparece na lista, mas virá em uma versão futura.
 
 **Editar** abre o formulário com o qual você adicionou o bem, preenchido com o que ele guarda: o nome, a descrição, os campos do tipo, o local onde fica guardado, o valor declarado, as palavras-chave e se está em destaque. Altere o que precisar e escolha **Salvar as alterações**. O tipo não pode ser alterado. Esvaziar um campo remove o que ele guardava.
 

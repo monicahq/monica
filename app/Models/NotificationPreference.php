@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -23,11 +23,11 @@ use Override;
 /**
  * How the account wants to be told things.
  *
- * Section 10.4 puts this at the account level and names exactly what it holds:
- * the channels that are on, the hours during which nothing may disturb, and
- * whether things arrive at once or folded into a daily summary. It is one row
- * rather than a handful of columns scattered over the account, because delivery
- * reads all of it together on every single send.
+ * This sits at the account level and holds three things: the channels that are
+ * on, the hours during which nothing may disturb, and whether things arrive at
+ * once or folded into a daily summary. It is one row rather than a handful of
+ * columns scattered over the account, because delivery reads all of it together
+ * on every single send.
  *
  * It adds no lead time. A reminder is told on its day and at its rule's hour,
  * and nothing here moves a notification earlier than that.

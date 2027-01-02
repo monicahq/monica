@@ -4,7 +4,7 @@ title: Crea il tuo account
 description: Registrati con una passkey o una password, conferma il tuo indirizzo email e apri la prima cassaforte che Monica prepara per te.
 slug: crea-il-tuo-account
 section: inizia-da-qui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Crea il tuo account
@@ -21,10 +21,10 @@ Vai su monicahq.com, oppure all’indirizzo dell’istanza che usi se qualcuno g
 
 ## Scegli come accedere
 
-Monica offre due modi per accedere, e il modulo parte dal primo.
+Monica offre due modi per accedere, e il modulo parte da una password.
 
-- **Una passkey.** Il tuo dispositivo la sblocca con la tua impronta, il tuo volto o il PIN del dispositivo. Non c’è nulla da ricordare e nulla da digitare. Una passkey richiede una connessione sicura: se il modulo dice **Le passkey richiedono una connessione sicura**, l’indirizzo non inizia con `https`, e l’account viene creato con una password.
-- **Una password.** Almeno 8 caratteri.
+- **Una passkey.** Il tuo dispositivo la sblocca con la tua impronta, il tuo volto o il PIN del dispositivo. Non c’è nulla da ricordare e nulla da digitare. Una passkey richiede una connessione sicura: se l’indirizzo non inizia con `https`, il modulo offre solo una password.
+- **Una password.** Il modulo dice di che cosa ha bisogno sotto i campi della password. Su monicahq.com sono almeno 12 caratteri con lettere maiuscole e minuscole, un numero e un simbolo, e Monica rifiuta una password nota da una fuga di dati.
 
 Puoi aggiungere l’altro modo più tardi, da **Impostazioni**, sotto **Sicurezza e accessi**.
 
@@ -41,8 +41,8 @@ Compila **Nome**, **Cognome** e **Indirizzo email**. Monica rifiuta gli indirizz
 ::screenshot{label="Il modulo Crea il tuo account, pronto per una passkey" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Scegli una password, se la vuoi"
-Per usare una password invece di una passkey, scegli **Altre opzioni**, poi compila **Password** e **Conferma la password**. Per tornare a una passkey, scegli **Usa invece una passkey**.
+:::step title="Scegli una password o una passkey"
+Compila **Password** e **Conferma la password**. Per usare una passkey invece di una password, scegli **Usa invece una passkey**. Per tornare a una password, scegli **Imposta una password**.
 :::
 
 :::step title="Accetta le condizioni"
@@ -50,7 +50,7 @@ Seleziona la casella che dice che accetti le condizioni d’uso e l’informativ
 :::
 
 :::step title="Crea l’account"
-Scegli **Crea una passkey**, oppure **Prossimo passo: conferma il tuo indirizzo email** se hai scelto una password.
+Scegli **Prossimo passo: conferma il tuo indirizzo email**, oppure **Crea una passkey** se hai scelto una passkey.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Arrivi su **Le tue casseforti**. Monica ha già creato una cassaforte per te, ch
 Apri **Personale**. Il suo pannello per ora è vuoto, ed è normale: non c’è ancora nessuno.
 
 :::note
-Subito dopo la registrazione, Monica prepara in background i tuoi modelli e le tue liste. Se, nel primo minuto, il modulo per una nuova persona dice che la cassaforte non ha un modello da cui far partire i nuovi contatti, aspetta un momento e riaprilo.
+Subito dopo la registrazione, Monica prepara in background i tuoi altri modelli, i tuoi tipi di relazione e i tuoi tipi di attività. Se, nel primo minuto, un modulo dice che non c’è ancora nulla da scegliere, aspetta un momento e riaprilo.
 :::
 
 ## Registrati con un altro servizio

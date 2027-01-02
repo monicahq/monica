@@ -280,7 +280,7 @@ class ContactEditViewModel
             return __('Latest');
         }
 
-        return $version->published_at?->isoFormat('MMMM YYYY') ?? '';
+        return $version->published_at?->setTimezone($this->user->timezone)->isoFormat('MMMM YYYY') ?? '';
     }
 
     public function action(): string
@@ -389,6 +389,6 @@ class ContactEditViewModel
 
     public function value(string $field): ?string
     {
-        return old($field, $this->contact->$field);
+        return old($field, $this->contact->{$field});
     }
 }

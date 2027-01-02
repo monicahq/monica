@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateKnowledgeNoteTest extends TestCase
+final class CreateKnowledgeNoteTest extends TestCase
 {
     use RefreshDatabase;
 

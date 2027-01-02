@@ -4,7 +4,7 @@ title: Poista tilisi
 description: Opi, mitä tilisi poistaminen poistaa lopullisesti, mitä kannattaa säilyttää ensin ja miten tili poistetaan.
 slug: poista-tilisi
 section: tilisi-ja-turvallisuus
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Poista tilisi
@@ -15,7 +15,7 @@ Tilisi poistaminen poistaa kaiken sen sisällön: jokaisen holvin, jokaisen niis
 
 ## Ennen kuin poistat sen
 
-- **Säilytä, mitä haluat.** Monica ei vielä voi viedä koko tiliä. Voit tallentaa yhteystietoja yksi kerrallaan, kuten @doc(export.vcard) näyttää, tai pitää ne ensin synkronoituna puhelimesi kanssa [CardDAVilla](/docs/carddav).
+- **Säilytä, mitä haluat.** Valitse asetuksissasi **Viedä** ja sitten **Valmistele vienti** ladataksesi yhden tiedoston, joka sisältää kaikki valitsemasi holvit. Voit myös tallentaa yhteystietoja yksi kerrallaan, kuten @doc(export.vcard) näyttää, tai pitää ne ensin synkronoituna puhelimesi kanssa [CardDAVilla](/docs/carddav).
 - **Tilaus päättyy.** Palvelussa monicahq.com käynnissä oleva tilaus päättyy sillä hetkellä, kun tili on poissa. Näkymä kertoo, mitä jo maksetuille päiville tapahtuu.
 
 ## Poista se

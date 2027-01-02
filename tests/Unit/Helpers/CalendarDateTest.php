@@ -15,7 +15,7 @@ use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CalendarDateTest extends TestCase
+final class CalendarDateTest extends TestCase
 {
     #[Test]
     public function it_finds_the_next_occurrence_of_a_chinese_date_without_a_year(): void

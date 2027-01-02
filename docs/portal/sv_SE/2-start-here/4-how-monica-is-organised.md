@@ -4,7 +4,7 @@ title: Så är Monica organiserat
 description: Förstå hur konton, valv, kontakter, profiler och mallar hänger ihop och vad som hör till vad i Monica.
 slug: sa-ar-monica-organiserat
 section: borja-har
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Så är Monica organiserat
@@ -21,9 +21,12 @@ Allt du registrerar ligger i ett konto, så här:
   - **Valv**, ett eller flera. Monica ger dig från början **Privat**.
     - **Kontakter**: de personer du registrerar, till exempel Rachel Green och Ross Geller.
     - **Profiler**: poster för sådant som inte är personer, till exempel ett husdjur.
-- **Mallar**, som ger varje kontakt och varje profil dess flikar, avsnitt och fält.
+    - **Ägodelar**: saker du äger, till exempel en cykel, med deras reparationshistorik.
+    - **Kunskap**: mappar med anteckningar och listor. Se @doc(knowledge.introduction).
+  - **Platser**: ställen du kan använda i flera valv, till exempel ditt garage.
+  - **Mallar**, som ger varje kontakt och varje profil dess flikar, avsnitt och fält.
 
-Avsnitten nedan tar upp var och en av dem i tur och ordning.
+Två cyklar i olika valv kan till exempel dela samma garage. Varje cykels historik stannar i sitt eget valv.
 
 ## Ditt konto är bara ditt
 
@@ -49,9 +52,9 @@ En **profil** är en post för något som inte är en person, till exempel ett h
 
 Skillnaden spelar roll för relationer. Ross kan vara Rachels **vän**, eftersom båda är personer. Relationer länkar bara ihop kontakter, så en profil visas aldrig på en kontakts flik **Relationer**.
 
-## Mallar formar varje sida
+## Mallar formar sidorna för kontakter och profiler
 
-En mall avgör vad en sida innehåller: vilka flikar den har, vilka avsnitt varje flik visar och vilka fält varje avsnitt erbjuder. Monica ger dig två från början, **Enkel kontakt** för personer och **Enkelt djur** för husdjur.
+En mall avgör vad en sida innehåller: vilka flikar den har, vilka avsnitt varje flik visar och vilka fält varje avsnitt erbjuder. Varje nytt valv använder **Enkel kontakt** för personer och **Enkelt djur** för husdjur. Monica ger dig också **Det viktigaste**, **Vänner och familj**, **Professionellt nätverk** och **Fullständigt porträtt** för personer, och **Djur** för husdjur, som du kan välja i stället.
 
 När du öppnade Rachels sida i @doc(start.first-contact) kom flikarna **Allmänt** och **Sätt att nå varandra** från **Enkel kontakt**. Flikarna **Översikt** och **Relationer** finns alltid, oavsett mall.
 
@@ -61,11 +64,11 @@ Du kan ändra en mall, eller bygga en egen, så att den rymmer det som är vikti
 
 Vissa begrepp i Monica är fasta, eftersom resten av produkten förlitar sig på dem: kontot, valvet, kontakten, relationen, aktiviteten och påminnelsen. En kontakt har till exempel alltid ett namn som består av sina vanliga delar.
 
-Allt annat kan du forma genom mallar. En födelsedag eller ett kön är inte inbyggda: de är vanliga fält som **Enkel kontakt** råkar tillhandahålla, och du kan ta bort dem eller lägga till egna fält.
+För en kontakt eller profil väljer du fälten genom mallar. Till exempel tillhandahåller **Enkel kontakt** fält för födelsedag och kön. Du kan ta bort dem eller lägga till egna fält. För en ägodel bestämmer dess ägodelstyp fälten. I en lista i Kunskap väljer du kolumnerna.
 
 ## Kontakten som står för dig
 
-Monica har idén om en kontakt som representerar dig, kallad Jag-kontakten. Ingen skärm skapar den ännu, så du ser den inte i ditt valv i dag.
+Varje valv innehåller en kontakt som representerar dig, kallad Jag-kontakten. Monica skapar den tillsammans med valvet, under ditt namn, och dess sida är märkt **Du**. Den räknas inte mot gratisplanen på monicahq.com.
 
 ## Nästa steg
 

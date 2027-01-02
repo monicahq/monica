@@ -2,18 +2,14 @@ schema_version: "1.0"
 workflow:
   id: "speckit-companion"
   name: "SpecKit Companion"
-  version: "1.0.0"
+  version: "1.1.0"
   author: "alfredoperez"
-  description: "Companion SDD pipeline: specify → (route by size) → plan → tasks → implement → converge, with review gates."
+  description: "Companion SDD pipeline: specify → (route by size) → plan → tasks → build and converge until nothing is left, with review gates."
 
 requires:
-  # Floor is the engine surface this workflow rides: `specify workflow run`/`resume`
-  # plus the `command`/`gate`/`switch` step registry, present from 0.9.5. Bare floor —
-  # spec-kit's stable line is long past this, so git/`uv` dev builds (`X.Y.Z.devN`)
-  # already satisfy `>=0.9.5` under PEP 440; a `.dev0` suffix would only matter if
-  # this floor equalled the exact line spec-kit HEAD currently builds. Keep it bare
-  # unless that becomes true again — do not "restore" a `.dev0` suffix here.
-  speckit_version: ">=0.9.5"
+  # 1.3.0 is the first release whose shell steps take `env:`; `do-while`, `slot`,
+  # `show_file` and `verdict_input` are older.
+  speckit_version: ">=1.3.0"
   integrations:
     # Advisory, non-exhaustive compatibility hint (the documented `any: [...]` shape).
     # The workflow runs against any integration that provides the Companion commands.
@@ -44,6 +40,8 @@ inputs:
     default: ""
     enum: ["", "approve", "reject"]
 
+# The `slot` steps do nothing until a project fills them with a workflow overlay
+# (`.specify/workflows/overlays/speckit-companion/`, a `replace` on the slot's id).
 steps:
   - id: specify
     command: speckit.companion.specify
@@ -51,100 +49,115 @@ steps:
     input:
       args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
 
-  # Read-only: prints the size specify recorded in the spec's .spec-context.json
-  # (found through .specify/feature.json), or nothing when there is none.
-  - id: size
+  # Fails while the spec still asks something; answer it and resume.
+  - id: spec-answered
     type: shell
-    run: "python3 .specify/extensions/companion/scripts/status-context.py --size"
+    run: "python3 .specify/extensions/companion/scripts/workflow-state.py answered"
+    env:
+      COMPANION_REQUEST: "{{ inputs.spec }}"
 
-  # Routes on the recorded size; the cases are the verdicts in
-  # nodes/specify/_order.yml that fold or warn. `normal`, a missing size and any
-  # unknown value take `default:`, the full pipeline with review gates, so doubt
-  # never skips a phase.
-  - id: route
-    type: switch
-    expression: "{{ steps.size.output.stdout }}"
-    cases:
-      # `simple` is the verdict the classifier emits (presets/_parts/routing.md:
-      # "`small` names the *bar*, never the verdict"). This key read `small`
-      # once, so no run ever matched it and every spec took the full default.
-      simple:
-        # Folded path — the `specify` step above already wrote the lean plan.md
-        # and tasks.md and recorded plan and tasks as complete on a `simple`
-        # verdict (nodes/specify/_order.yml: `simple → folds: [plan, tasks]`).
-        # Running plan and tasks again here would overwrite those files and
-        # repeat the work the fold saved, so this route goes straight to
-        # implement, with no review-gate pauses.
-        - id: simple-implement
-          command: speckit.companion.implement
-          integration: "{{ inputs.integration }}"
-          input:
-            args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
-      oversized:
-        # Visible warning, then the SAME full pipeline — never a silent skip.
-        - id: oversized-warn
-          type: shell
-          run: "echo '[companion] ⚠️ Oversized change detected — running the FULL pipeline (no phase skipped).'"
-        - id: oversized-review-spec
-          type: gate
-          message: "Oversized change. Review the generated spec before planning."
-          options: [approve, reject]
-          on_reject: abort
-          verdict_input: review_spec
-        - id: oversized-plan
-          command: speckit.companion.plan
-          integration: "{{ inputs.integration }}"
-          input:
-            args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
-        - id: oversized-review-plan
-          type: gate
-          message: "Review the plan before generating tasks."
-          options: [approve, reject]
-          on_reject: abort
-          verdict_input: review_plan
-        - id: oversized-tasks
-          command: speckit.companion.tasks
-          integration: "{{ inputs.integration }}"
-          input:
-            args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
-        - id: oversized-implement
-          command: speckit.companion.implement
-          integration: "{{ inputs.integration }}"
-          input:
-            args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
-    # normal (and any unresolved value) → full pipeline with review gates.
-    default:
+  # Finds the spec folder specify made, in this checkout or in a worktree of its
+  # own, and says which steps the project's routing leaves for its size.
+  - id: place
+    type: shell
+    run: "python3 .specify/extensions/companion/scripts/workflow-state.py place"
+    env:
+      COMPANION_REQUEST: "{{ inputs.spec }}"
+    output_format: json
+
+  - id: after-specify
+    type: slot
+    name: after-specify
+
+  # A size that skips plan and tasks goes straight to the build, with no gates.
+  - id: planning
+    type: if
+    condition: "{{ steps.place.output.data.plan }}"
+    then:
       - id: review-spec
         type: gate
-        message: "Review the generated spec before planning."
+        message: "{{ steps.place.output.data.review }}"
+        show_file: "{{ steps.place.output.data.spec_file }}"
         options: [approve, reject]
-        on_reject: abort
+        on_reject: retry
         verdict_input: review_spec
       - id: plan
         command: speckit.companion.plan
         integration: "{{ inputs.integration }}"
         input:
-          args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
+          args: "{{ steps.place.output.data.args }}"
       - id: review-plan
         type: gate
-        message: "Review the plan before generating tasks."
+        message: "Review the plan before the next step."
+        show_file: "{{ steps.place.output.data.plan_file }}"
         options: [approve, reject]
-        on_reject: abort
+        on_reject: retry
         verdict_input: review_plan
+      # Approving the gate above never answers a question the plan left open; resume re-checks.
+      - id: plan-answered
+        type: shell
+        run: "python3 .specify/extensions/companion/scripts/status-context.py --plan-answered"
+        env:
+          SPECIFY_FEATURE_DIRECTORY: "{{ steps.place.output.data.dir }}"
+      - id: after-plan
+        type: slot
+        name: after-plan
+
+  - id: listing
+    type: if
+    condition: "{{ steps.place.output.data.tasks }}"
+    then:
       - id: tasks
         command: speckit.companion.tasks
         integration: "{{ inputs.integration }}"
         input:
-          args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
+          args: "{{ steps.place.output.data.args }}"
+      - id: after-tasks
+        type: slot
+        name: after-tasks
+
+  # Implement completes a spec whose own check found nothing, so converge only
+  # runs when it can add something. The tasks it adds are built in one more
+  # round, the same limit auto has.
+  - id: build
+    type: do-while
+    condition: "{{ steps.left.output.data.again }}"
+    max_iterations: 2
+    steps:
       - id: implement
         command: speckit.companion.implement
         integration: "{{ inputs.integration }}"
         input:
-          args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
+          args: "{{ steps.place.output.data.args }}"
+      - id: built
+        type: shell
+        run: "python3 .specify/extensions/companion/scripts/workflow-state.py state"
+        env:
+          SPECIFY_FEATURE_DIRECTORY: "{{ steps.place.output.data.dir }}"
+        output_format: json
+      - id: checking
+        type: if
+        condition: "{{ steps.built.output.data.converge }}"
+        then:
+          - id: converge
+            command: speckit.converge
+            integration: "{{ inputs.integration }}"
+            input:
+              args: "{{ steps.place.output.data.args }}"
+      - id: left
+        type: shell
+        run: "python3 .specify/extensions/companion/scripts/workflow-state.py state"
+        env:
+          SPECIFY_FEATURE_DIRECTORY: "{{ steps.place.output.data.dir }}"
+        output_format: json
 
-  # Terminal step — stock converge; its after-converge hook completes a clean spec.
-  - id: converge
-    command: speckit.converge
-    integration: "{{ inputs.integration }}"
-    input:
-      args: "{{ inputs.spec }} (workflow engine step: run this step only, the engine runs the next one)"
+  - id: after-build
+    type: slot
+    name: after-build
+
+  - id: finish
+    type: shell
+    run: "python3 .specify/extensions/companion/scripts/workflow-state.py finish"
+    env:
+      SPECIFY_FEATURE_DIRECTORY: "{{ steps.place.output.data.dir }}"
+    output_format: json

@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldValueInputTest extends TestCase
+final class FieldValueInputTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -43,6 +43,17 @@ class FieldValueInputTest extends TestCase
         $this->assertSame(42, FieldValueInput::of($this->value($user, FieldTypeEnum::Number, ['value_number' => '42.000000']))['value']);
         $this->assertSame(1234.56, FieldValueInput::of($this->value($user, FieldTypeEnum::Number, ['value_number' => '1234.560000']))['value']);
         $this->assertSame(90, FieldValueInput::of($this->value($user, FieldTypeEnum::Duration, ['value_number' => '90']))['value']);
+    }
+
+    #[Test]
+    public function it_gives_a_number_back_when_the_database_returns_a_number(): void
+    {
+        $user = User::factory()->create();
+
+        $this->assertSame(1234.56, FieldValueInput::of($this->value($user, FieldTypeEnum::Number, ['value_number' => 1234.56]))['value']);
+        $this->assertSame(42, FieldValueInput::of($this->value($user, FieldTypeEnum::Number, ['value_number' => 42.0]))['value']);
+        $this->assertSame(0, FieldValueInput::of($this->value($user, FieldTypeEnum::Number, ['value_number' => 0]))['value']);
+        $this->assertNull(FieldValueInput::of($this->value($user, FieldTypeEnum::Number, ['value_number' => null]))['value']);
     }
 
     #[Test]

@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImportAccountCommandTest extends TestCase
+final class ImportAccountCommandTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -4,7 +4,7 @@ title: Eigene Beziehungstypen hinzufügen
 description: Fügen Sie eigene Beziehungstypen hinzu, etwa Patenonkel oder Patentante, und ordnen Sie sie einer Kategorie zu.
 slug: beziehungstypen
 section: vorlagen-und-anpassung
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Eigene Beziehungstypen hinzufügen
@@ -52,7 +52,7 @@ Die Richtung eines Typs bleibt fest, sobald Beziehungen ihn verwenden, und bei e
 ## Einen Typ nicht mehr anbieten oder löschen
 
 - **Nicht mehr anbieten.** Schalten Sie beim Typ **Diesen Typ für neue Beziehungen anbieten** aus. Er verschwindet aus dem Beziehungsformular, und alles, was schon damit geschrieben wurde, liest sich weiter wie bisher.
-- **Löschen.** Wählen Sie **Löschen** und dann **Art löschen**. Das geht nur für einen Typ, den Sie hinzugefügt haben und den keine Beziehung verwendet. Monica lehnt die anderen ab: **Der Typ kam mit Ihrem Konto und bleibt** oder **Mit diesem Typ sind Beziehungen erfasst, daher bleibt er**.
+- **Löschen.** Wählen Sie **Diese Art löschen** und dann **Art löschen**. Das geht nur für einen Typ, den Sie hinzugefügt haben und den keine Beziehung verwendet. Monica lehnt die anderen ab: **Der Typ kam mit Ihrem Konto und bleibt** oder **Mit diesem Typ sind Beziehungen erfasst, daher bleibt er**.
 
 ## Kategorien
 

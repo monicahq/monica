@@ -4,7 +4,7 @@ title: Cài đặt Monica
 description: Cài đặt một phiên bản Monica bằng Docker Compose từ image đã phát hành, hoặc từ mã nguồn trên một máy chủ do bạn quản lý, rồi tạo tài khoản đầu tiên.
 slug: cai-dat-monica
 section: tu-chay-phien-ban-rieng
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Cài đặt Monica
@@ -196,6 +196,20 @@ Khi bạn đổi một thiết lập trong `.env`, hãy chạy lại `docker com
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Nếu Monica không ghi được vào nơi lưu trữ
+
+Monica chạy dưới người dùng `www-data` bên trong container. Các image phát hành trước ngày 16 tháng 12 năm 2026 dùng một người dùng khác, và các tệp trong volume `storage` vẫn thuộc về người dùng đó. Sau khi cập nhật từ một image như vậy, container `app` khởi động lại liên tục, và nhật ký của nó báo rằng Monica không ghi được vào nơi lưu trữ.
+
+Chuyển các tệp cho người dùng mới, rồi khởi động lại Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Việc này đổi chủ sở hữu của các tệp, không đổi nội dung của chúng. Hãy làm tương tự sau khi bạn khôi phục một bản sao lưu của volume được tạo với image cũ hơn.
+
 ### Giữ Monica luôn được nạp với FrankenPHP
 
 Image `main-apache` khởi động lại Monica cho mỗi yêu cầu. Dự án cũng phát hành `main-octane-frankenphp`, image này khởi động Monica một lần, giữ nó trong bộ nhớ và trả lời mọi yêu cầu từ đó. Hãy chọn nó nếu bạn muốn máy chủ khỏi phải làm đi làm lại việc này. Hãy giữ `main-apache` nếu bạn không có lý do để đổi: cả hai đều chạy cùng một Monica.
@@ -286,11 +300,11 @@ bun run build
 Chạy hai nửa của lệnh thiết lập, theo thứ tự này.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Lệnh đầu tạo các bảng. Lệnh này chờ tối đa một phút nếu cơ sở dữ liệu vẫn đang khởi động, và tạo tệp SQLite khi chưa có. Lệnh thứ hai liên kết thư mục lưu trữ, tạo các khóa ký token của trợ lý AI, và biên dịch cấu hình.
+Lệnh đầu liên kết thư mục lưu trữ, tạo các khóa ký token của trợ lý AI, và biên dịch cấu hình. Lệnh thứ hai tạo các bảng và điền dữ liệu tham chiếu, chẳng hạn các danh mục của chợ. Cả hai lệnh chờ tối đa một phút nếu cơ sở dữ liệu vẫn đang khởi động, và tạo tệp SQLite khi chưa có.
 :::
 
 :::step title="Giao các tệp cho máy chủ web"

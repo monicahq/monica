@@ -23,7 +23,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SecurityViewModelTest extends TestCase
+final class SecurityViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -48,7 +48,7 @@ class SecurityViewModelTest extends TestCase
 
         $viewModel = new SecurityViewModel(user: $user);
 
-        $this->assertEquals('2 days ago', $viewModel->passwordChangedAt());
+        $this->assertSame('2 days ago', $viewModel->passwordChangedAt());
     }
 
     #[Test]

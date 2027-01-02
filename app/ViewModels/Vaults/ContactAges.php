@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DefaultFieldEnum;
+use App\Helpers\Birthday;
 use App\Models\Contact;
 use App\Models\FieldValue;
+use Carbon\CarbonImmutable;
 
 class ContactAges
 {
@@ -28,7 +30,7 @@ class ContactAges
      * @param  array<int, mixed>  $ids
      * @return array<int, int>
      */
-    public static function of(array $ids): array
+    public static function of(array $ids, CarbonImmutable $today): array
     {
         if ($ids === []) {
             return [];
@@ -44,16 +46,18 @@ class ContactAges
             ->where('year_is_unknown', false)
             ->where('month_is_unknown', false)
             ->whereNotNull('value_date')
-            ->get(['valuable_id', 'value_date']);
+            ->get(['valuable_id', 'value_date', 'year_is_unknown', 'month_is_unknown']);
 
         $ages = [];
 
         foreach ($birthdays as $birthday) {
-            if ($birthday->value_date === null) {
+            $age = new Birthday(value: $birthday, today: $today)->age();
+
+            if ($age === null) {
                 continue;
             }
 
-            $ages[$birthday->valuable_id] = $birthday->value_date->age;
+            $ages[$birthday->valuable_id] = $age;
         }
 
         return $ages;

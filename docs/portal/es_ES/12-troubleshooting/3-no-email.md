@@ -4,7 +4,7 @@ title: No recibo correos
 description: Compruebe su carpeta de spam, su dirección y el historial Correos enviados para saber por qué no llegó un correo de inicio de sesión, de contraseña o de recordatorio.
 slug: no-recibo-correos
 section: resolucion-de-problemas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # No recibo correos
@@ -31,7 +31,7 @@ Si puede iniciar sesión, abra sus ajustes, elija **Historial** y mire **Correos
 
 Cuando no sale ningún correo, compruebe esto, por orden:
 
-1. **Hay un worker de cola en ejecución y atiende la cola `high`.** Todos los correos que envía Monica esperan en la cola `high`, salvo el mensaje de prueba de un canal de notificación. Sin un worker que procese esa cola, no se envía nada.
+1. **Hay un worker de cola en ejecución y atiende las colas `high` y `low`.** Todos los correos que envía Monica esperan en la cola `high`, salvo el mensaje de prueba de un canal de notificación, que sale al instante, y el resumen diario y el correo Mantener el contacto, que salen de la cola `low`. Sin un worker que procese esas colas, no se envía nada.
 2. **Hay un servicio de correo configurado.** Compruebe los ajustes de correo de la instancia, en el entorno o en la pantalla de configuración del administrador.
 3. **El mailer no escribe en el registro.** Con el mailer `log`, los correos se escriben en el registro de la aplicación en lugar de enviarse. Es útil en una máquina de desarrollo, y nunca es lo que se quiere en uso.
 

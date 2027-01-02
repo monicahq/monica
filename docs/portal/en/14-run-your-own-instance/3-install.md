@@ -4,7 +4,7 @@ title: Install Monica
 description: Install an instance of Monica with Docker Compose from the published image, or from the sources on a server you manage, then create the first account.
 slug: install
 section: run-your-own-instance
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Install Monica
@@ -196,6 +196,20 @@ To run a command of Monica, such as the one that names an administrator, run it 
 docker compose exec app php artisan monica:list-flags
 ```
 
+### If Monica cannot write to its storage
+
+Monica runs as the user `www-data` inside the container. Images published before 16 December 2026 used another user, and the files in the `storage` volume still belong to that one. After an update from such an image, the `app` container restarts again and again, and its log says that Monica cannot write to its storage.
+
+Give the files to the new user, then start Monica again:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+This changes who owns the files, not what is in them. Do the same after you restore a backup of the volume made with an earlier image.
+
 ### Keep Monica loaded with FrankenPHP
 
 The `main-apache` image starts Monica again for every request. The project also publishes `main-octane-frankenphp`, which starts Monica once, keeps it in memory and answers every request from there. Choose it if you want to spare the server that repeated work. Stay with `main-apache` if you have no reason to change: both run the same Monica.
@@ -286,11 +300,11 @@ bun run build
 Run the two halves of the setup command, in this order.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-The first creates the tables. It waits up to a minute for a database that is still starting, and creates the SQLite file when there is none. The second links the storage folder, creates the keys that sign the tokens of AI assistants, and compiles the configuration.
+The first links the storage folder, creates the keys that sign the tokens of AI assistants, and compiles the configuration. The second creates the tables and fills the reference data, such as the categories of the marketplace. Both wait up to a minute for a database that is still starting, and create the SQLite file when there is none.
 :::
 
 :::step title="Give the files to the web server"
