@@ -130,7 +130,7 @@ Only once step 4 found nothing.
 - Local testing database only. No production `.env`, key, database or real external credentials.
 - Dependencies changed: ask before `composer install` or `bun install`.
 - Reproduce the problem on `main`, confirm it is gone on the pull request.
-- Run the touched tests, `composer test:parallel`, `vendor/bin/phpstan analyse --no-progress`, `vendor/bin/pint --test --format agent` (test mode: the audit changes nothing), `php artisan monica:localize --check`.
+- Run the touched tests, `composer test:parallel`, `vendor/bin/phpstan analyse --no-progress`, `vendor/bin/ecs check` (without `--fix`: the audit changes nothing), `php artisan monica:localize --check`.
 - Go back to your branch. Keep the audit branch until the user says whether corrections follow.
 
 ## 8. The tests

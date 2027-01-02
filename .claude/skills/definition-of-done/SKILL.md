@@ -1,6 +1,6 @@
 ---
 name: definition-of-done
-description: The checklist a change passes before every commit and pull request (tests, translations, PHPStan, Pint, licences, changelog, API, MCP, account export, docs). Use also when asked whether a change is finished.
+description: The checklist a change passes before every commit and pull request (tests, translations, PHPStan, ECS, licences, changelog, API, MCP, account export, docs). Use also when asked whether a change is finished.
 ---
 
 # Definition of done
@@ -48,15 +48,15 @@ vendor/bin/phpstan analyse --no-progress
 
 Nothing reported. Fix the code, never the baseline unless the user asks.
 
-## 6. Pint and licences
+## 6. ECS and licences
 
 ```bash
 composer licence:year
-vendor/bin/pint --dirty --format agent
+vendor/bin/ecs check --fix
 uvx reuse lint
 ```
 
-`composer licence:year` gives every uncommitted file the year written in `pint.json`; stage the files it names again. If Pint changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
+`composer licence:year` gives every uncommitted file the year written in `ecs.php`; stage the files it names again. If ECS changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
 
 ## 7. Changelog
 

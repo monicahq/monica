@@ -31,7 +31,7 @@ const CHECKS = `How the checks run in this repository, from the worktree:
 - Failures en masse reading "touch(): Utime failed" come from compiled views owned by www-data: run 'php artisan view:clear --quiet' and start again.
 - A test that fails now and then, or that also fails at the base commit, is not a regression. Name it and go on: never look for its cause, never repeat it to measure how often it fails.
 - PHPStan: 'vendor/bin/phpstan analyse --no-progress'.
-- Pint: 'vendor/bin/pint --dirty --format agent', before the commit and only when a PHP file changed. The whole tree only when laravel/pint itself moved.
+- ECS: 'vendor/bin/ecs check --fix', before the commit and only when a PHP file changed.
 - Translations: 'php artisan monica:localize --check'.
 - Assets: 'bun run build'.
 - Composer: 'composer validate --no-check-publish' and 'composer audit --locked --abandoned=report --no-interaction' (two abandoned dragon-code packages make a plain 'composer audit' fail on main already).
@@ -201,7 +201,7 @@ const ECOSYSTEMS = [
     title: 'Composer packages',
     brief: `Files: composer.json, composer.lock. Read 'composer outdated --direct --format=json --no-interaction'. Resolve on copies of composer.json and composer.lock in your scratch directory ('composer update --no-install --no-scripts --no-plugins') to see the whole change before applying it.
 'composer update' runs post-update-cmd, which publishes the framework assets.
-When laravel/pint moves, the routine item runs 'vendor/bin/pint --format agent' on the whole tree and its changes ride in the same commit.
+When symplify/easy-coding-standard moves, the routine item runs 'vendor/bin/ecs check --fix' on the whole tree and its changes ride in the same commit.
 A package constrained to an exact version (no caret) is held on purpose, and composer.json cannot say why: read the commit that set it ('git log -S <package> -- composer.json') and keep it held while the reason it gives still stands.
 Hosts: repo.packagist.org, packagist.org, github.com, api.github.com, codeload.github.com.`,
     checks: 'PHPStan, the translations check, composer validate and audit; for a major, the test files covering the code that uses the package',

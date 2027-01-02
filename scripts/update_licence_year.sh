@@ -7,10 +7,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-year=$(sed -nE 's/.*"header": "SPDX-FileCopyrightText: 2016-(20[0-9]{2}) Monica Team.*/\1/p' pint.json)
+year=$(sed -nE "s/.*'header' => \"SPDX-FileCopyrightText: 2016-(20[0-9]{2}) Monica Team.*/\1/p" ecs.php)
 
 if [[ -z "$year" ]]; then
-    echo "No licence year found in pint.json." >&2
+    echo "No licence year found in ecs.php." >&2
     exit 1
 fi
 
