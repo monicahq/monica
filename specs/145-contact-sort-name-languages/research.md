@@ -23,6 +23,8 @@ of ISO 15924 codes). All optional. A locale without the key files family first a
 | es_ES | family | de la, de las, de los, del, de | | AACR2, Spanish: an article alone is not skipped |
 | pt_PT, pt_BR | family | da, das, de, do, dos, d', d’ | | AACR2, Portuguese: every prefix is skipped. Its examples are da and dos, none is elided |
 | ja_JP | family | | Hira, Kana | Wikipedia, "Gojūon": the prevalent order for collating Japanese. Checked here: the collation orders 山田 before 鈴木, against their readings |
+| gu_IN | family | | | CLDR 49.0.0, Gujarati: the `sorting` patterns open with the surname (`{surname-core}, {given} {given2} {surname-prefix}`). Read on 2027-01-01 |
+| te_IN | family | | | CLDR: the `te` pattern opens with `{surname-core}`. AACR2 22.25B1 and 22.25B2, "Kannada, Malayalam, Tamil, and Telugu names" (text reproduced in chapter 22 of Rules for Archival Description, March 2008, https://archivescanada.ca/wp-content/uploads/2022/08/RAD_Chapter22_March2008.pdf): a modern name is entered under the surname, here the house name (intiperu), and under the given name only when there is no surname. Read on 2027-01-01 |
 | The other 21 | family | | | CLDR: the pattern opens with the surname. AACR2 files English and modern Italian names under the prefix |
 
 Malaysian Chinese names are filed under the family name by the same rules, and one locale holds one rule,
