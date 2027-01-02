@@ -36,9 +36,12 @@
 
       <x-help
         :label="__('Help about the end date')"
-        :title="__('What does an end date change?')"
+        :title="__('Events that span several days')"
         guide="life-events.record#record-something-that-lasted-several-days"
-      >{{ __('The life event stays one entry and covers every day up to this one. If you were there, Last in touch moves forward each day until then. The duration is separate: it says how long it took.') }}</x-help>
+      >
+        <p>{{ __('Use an end date for events that last more than a day, such as a vacation, a family visit or a business trip.') }}</p>
+        <p class="mt-2">{{ __('If you took part, Monica updates your last interaction with the people involved as the event progresses.') }}</p>
+      </x-help>
 
       <x-button.ghost type="button" size="small" x-on:click="removeEndDate($el)" aria-label="{{ __('Remove the end date') }}">{{ __('Remove') }}</x-button.ghost>
     </div>
