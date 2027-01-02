@@ -4,7 +4,7 @@ title: Deildu tengilið með tengli
 description: Búðu til einkatengil, aðeins til lestrar, að einum tengilið sem sýnir aðeins það sem þú velur, getur runnið út og er hægt að stöðva hvenær sem er.
 slug: deildu-tengilid-med-tengli
 section: deiling-utflutningur-og-samstilling
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Deildu tengilið með tengli
@@ -19,11 +19,11 @@ Aðeins tengiliðum er hægt að deila svona. Enginn tengill er til á heila hve
 
 ::::steps
 :::step title="Opnaðu deilitenglana"
-Á síðu Joey skaltu opna valmyndina við hliðina á **Breyta tengilið** og velja **Deila**. Skjárinn sýnir tenglana sem þú hefur þegar búið til fyrir hann.
+Á síðu Joey skaltu opna valmyndina við hliðina á **Breyta tengilið** og velja **Deila**. Á meðan tengill á hann er virkur segir færslan í staðinn hversu marga, til dæmis **Deilt með einum tengli**. Skjárinn sýnir tenglana sem þú hefur þegar búið til fyrir hann.
 :::
 
 :::step title="Byrjaðu nýjan tengil"
-Veldu **Búa til deilitengil**, eða **Búðu til fyrsta deilitengilinn þinn** þegar enginn er til enn.
+Veldu **Búa til deilitengil**. Þegar enginn er til enn segir skjárinn **Búðu til fyrsta deilitengilinn þinn** fyrir ofan sama hnapp.
 
 ::screenshot{label="Eyðublaðið Deila Joey Tribbiani, með Gefðu þessum tengli nafn, Fyrir hvern það er, Hættir að virka, Lykilorð og valkostunum um hvað viðtakandinn sér" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica geymir allar heimsóknir. Sá sem rekur Monica þína getur valið að fj
 
 ## Breyttu því sem tengill sýnir
 
-Veldu **Breyta** á tenglinum, eða **Breyta því sem Fyrir Rachel, afmælisveislan sýnir**, lagaðu hlutana, gildistímann eða lykilorðið og veldu síðan **Vista það sem hann sýnir**. Monica segir **Tenglinum hefur verið breytt.** Heimilisfangið helst það sama og Rachel sér breytinguna næst þegar hún opnar síðu.
+Veldu **Breyta** á tenglinum. Í **Breyta því sem Fyrir Rachel, afmælisveislan sýnir** skaltu laga hlutana, gildistímann eða lykilorðið og veldu síðan **Vista það sem hann sýnir**. Monica segir **Tenglinum hefur verið breytt.** Heimilisfangið helst það sama og Rachel sér breytinguna næst þegar hún opnar síðu.
 
 Til að fjarlægja lykilorðið skaltu haka við **Hætta að biðja um lykilorð**. Til að halda núverandi lykilorði skaltu skilja **Lykilorð** eftir autt.
 

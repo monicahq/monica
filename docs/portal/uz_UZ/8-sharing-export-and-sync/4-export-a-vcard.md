@@ -4,7 +4,7 @@ title: Kontaktni vCard sifatida eksport qilish
 description: Bir kontaktni istalgan manzillar kitobi import qila oladigan .vcf fayl sifatida yuklab oling, uni bir martalik topshirish uchun.
 slug: kontaktni-vcard-sifatida-eksport-qilish
 section: ulashish-eksport-va-sinxronlash
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kontaktni vCard sifatida eksport qilish
@@ -31,15 +31,16 @@ Faylni kontaktni olishi kerak boʻlgan qurilmada yoki dasturda oching. Koʻpchil
 
 ## Fayl nimani oʻz ichiga oladi
 
-Fayl manzillar kitobi tushunadigan narsani oʻz ichiga oladi: ism, laqab, tugʻilgan kun, elektron pochta manzillari, telefon raqamlari, pochta manzillari, veb-sayt va surat. Monica’da yozgan boshqa hamma narsa, masalan qaydlar, munosabatlar va faoliyatlar, Monica’da qoladi.
+Fayl manzillar kitobi tushunadigan narsani oʻz ichiga oladi: ism, laqab, tugʻilgan kun va boshqa yillik sanalar, elektron pochta manzillari, telefon raqamlari, pochta manzillari, veb-sayt, kategoriyalar va surat. Monica’da yozgan boshqa hamma narsa, masalan qaydlar, munosabatlar va faoliyatlar, Monica’da qoladi.
 
 :::warning
 Fayl siz maxfiy deb belgilagan maydonlarni ham oʻz ichiga oladi. Uni olgan har kim ularni oʻqiy oladi. Faqat baʼzi tafsilotlarni ulashish uchun buning oʻrniga @doc(sharing.create-link, "ulashish havolasidan") foydalaning.
 :::
 
-## Nima mavjud emas
+## Bir nechta kontakt
 
-- **Bir vaqtda bitta kontakt.** Veb orqali butun seyfni yoki butun hisobingizni eksport qilishning usuli hozircha yoʻq.
+- **Guruh.** Guruh sahifasida **Kimnidir qoʻshish** yonidagi menyuni oching va **vCard sifatida eksport qilish** ni tanlang. Faylda guruhning oʻz kartasi, keyin undagi har bir odam uchun karta boʻladi.
+- **Butun seyf yoki butun hisob.** Sozlamalaringizdagi **Eksport qilish** yoki seyf sozlamalaridagi **Bu seyfni eksport qilish** Monica eksportini, vCard emas, `.json` faylini tayyorlaydi, uni yetti kun yuklab olishingiz mumkin.
 
 Kontaktlar faylini olib kirish uchun @doc(import.vcard) ga amal qiling. Kontaktlarni telefondan olib kirish yoki telefon va seyfni doimo bir xil holda saqlash uchun [CardDAV va CalDAV](/docs/carddav) ni sozlang. U ikki tomonga ishlaydi.
 

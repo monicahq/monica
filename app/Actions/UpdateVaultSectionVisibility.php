@@ -57,11 +57,11 @@ class UpdateVaultSectionVisibility
         ];
 
         foreach ($after as $field => $value) {
-            if ($value !== $this->vault->$field) {
-                $this->changes[$field] = ['before' => $this->vault->$field, 'after' => $value];
+            if ($value !== $this->vault->{$field}) {
+                $this->changes[$field] = ['before' => $this->vault->{$field}, 'after' => $value];
             }
 
-            $this->vault->$field = $value;
+            $this->vault->{$field} = $value;
         }
 
         $this->vault->save();

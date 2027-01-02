@@ -4,7 +4,7 @@ title: Margadh na dteimpléad
 description: Brabhsáil an chatalóg phoiblí de theimpléid agus rannáin a thóg daoine, agus féach cad nach féidir leat a dhéanamh léi go fóill.
 slug: margadh
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Margadh na dteimpléad
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Is catalóg phoiblí é an margadh de theimpléid agus rannáin a thóg daoine dóibh féin: próifíl do mhadra, teimpléad do chliaint teiripeora, rannán do theagmhálaithe bannaí. Is simplí an smaoineamh: is minic go bhfuil an rud atá uait tógtha ag duine éigin cheana.
 
 ## Cad is féidir leat a dhéanamh inniu
+
+:::note
+Tá an margadh á thógáil fós, mar sin castar air é cuntas ar chuntas. Go dtí go mbeidh sé casta air do do chuntas féin, tá **Margadh** ar iarraidh ó bharr na scáileán, agus ní fheiceann cuairteoir gan chuntas é ach nuair a bhíonn sé casta air do gach cuntas.
+:::
 
 Is féidir leat an chatalóg a bhrabhsáil. Roghnaigh **Margadh** ag barr aon scáileáin, nó oscail é gan chuntas. Cuardaigh de réir ainm, agus cúngaigh an liosta de réir cineáil (**Teimpléid** nó **Rannáin**), de réir catagóra agus de réir teanga, sórtáilte de réir **Nuashonraithe le déanaí**, **Foilsithe le déanaí**, **Is mó suiteáilte** nó **Ainm**.
 

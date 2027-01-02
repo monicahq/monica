@@ -4,7 +4,7 @@ title: Eine Profilart erstellen
 description: Erstellen Sie eine Profilart für Dinge, die keine Personen sind, etwa Pflanzen oder Unternehmen, neben den integrierten Tieren.
 slug: profilarten
 section: vorlagen-und-anpassung
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Eine Profilart erstellen
@@ -47,7 +47,7 @@ Einmal gespeichert, erscheint ein Profil in seiner Liste und öffnet sich auf ei
 
 - **Neu ordnen.** Ziehen Sie eine Zeile, um die Reihenfolge zu ändern, in der die Arten in der Seitenleiste des Tresors erscheinen.
 - **Abschalten.** Schalten Sie bei der Art **Neue Datensätze dieser Art können erstellt werden** aus. Niemand kann neue hinzufügen, und die bestehenden Profile bleiben.
-- **Löschen.** Wählen Sie **Löschen** und dann **Art löschen**. Das geht nur, solange kein Profil dieser Art existiert. Sonst sagt Monica **Die Art hält noch Datensätze und bleibt** und schlägt vor, sie stattdessen abzuschalten.
+- **Löschen.** Wählen Sie **Diese Art löschen** und dann **Art löschen**. Das geht nur, solange kein Profil dieser Art existiert. Sonst sagt Monica **Die Art hält noch Datensätze und bleibt** und schlägt vor, sie stattdessen abzuschalten.
 
 ## Nächste Schritte
 

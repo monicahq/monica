@@ -33,7 +33,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventControllerTest extends TestCase
+final class LifeEventControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -235,6 +235,22 @@ class LifeEventControllerTest extends TestCase
         [$user, $vault, $jim] = $this->office();
         $lifeEvent = $this->lifeEventOn($vault, '2026-03-01', [$jim], 'Doctor visit');
         $this->valueOn($lifeEvent, 'Diagnosis', 'Vasectomy', sensitive: true);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('GET', "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}")
+            ->assertOk()
+            ->assertJsonPath('data.attributes.fields.0.value', null)
+            ->assertJsonPath('data.attributes.fields.0.is_hidden', true);
+    }
+
+    #[Test]
+    public function it_hides_a_value_held_in_a_sensitive_repeater_from_a_key_without_the_scope(): void
+    {
+        [$user, $vault, $jim] = $this->office();
+        $lifeEvent = $this->lifeEventOn($vault, '2026-03-01', [$jim], 'Doctor visit');
+        $this->valueOn($lifeEvent, 'Diagnosis', 'Vasectomy', sensitive: false);
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->where('label', 'Diagnosis')->update(['parent_field_id' => $repeater->id]);
 
         $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
             ->json('GET', "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}")
@@ -758,6 +774,29 @@ class LifeEventControllerTest extends TestCase
         $this->json('GET', $list, ['in_person' => 'unspecified'])->assertOk()
             ->assertJsonCount(1, 'data')->assertJsonPath('data.0.attributes.title', 'Unsaid');
         $this->json('GET', $list, ['in_person' => 'sometimes'])->assertUnprocessable()->assertJsonValidationErrors(['in_person']);
+    }
+
+    #[Test]
+    public function it_refuses_to_write_a_sensitive_field_without_the_scope(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        $visit = $this->lifeEventTypeHolding($user, 'Doctor visit', function (SectionVersion $sectionVersion): void {
+            Field::factory()->sensitive()->create(['section_version_id' => $sectionVersion->id, 'label' => 'Diagnosis', 'position' => 1]);
+        });
+        $diagnosis = $visit->structure->publishedVersion->inputFields()->sole();
+        $lifeEvent = $this->recorded($user, $vault, $jim, $visit, [$diagnosis->id => 'Vasectomy']);
+        $payload = ['life_event_type' => $visit->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid], 'fields' => [$diagnosis->id => 'Flu']];
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken);
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}", $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$diagnosis->id}");
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$diagnosis->id}");
+
+        $this->assertDatabaseHas('field_values', ['valuable_id' => $lifeEvent->id, 'value_string' => 'Vasectomy']);
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Contact} */

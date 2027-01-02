@@ -43,7 +43,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactTest extends TestCase
+final class ContactTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -262,6 +262,30 @@ class ContactTest extends TestCase
 
         $this->assertCount(1, $contacts);
         $this->assertTrue($schrute->is($contacts->first()));
+    }
+
+    #[Test]
+    public function it_matches_the_words_of_a_search_term_wherever_a_name_has_a_hyphen_or_an_apostrophe(): void
+    {
+        $vault = Vault::factory()->create();
+        $dupont = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Jean-Pierre', 'last_name' => 'Dupont']);
+        $obrien = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Patrick', 'last_name' => "O'Brien"]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Pierre', 'last_name' => 'Martin']);
+
+        $this->assertTrue($dupont->is(Contact::query()->matchingSearch('jean pierre')->sole()));
+        $this->assertTrue($dupont->is(Contact::query()->matchingSearch('dupont jean pierre')->sole()));
+        $this->assertTrue($obrien->is(Contact::query()->matchingSearch('patrick o’brien')->sole()));
+        $this->assertTrue($obrien->is(Contact::query()->matchingSearch('o’brien')->sole()));
+    }
+
+    #[Test]
+    public function it_keeps_a_word_of_a_search_term_whole_when_it_holds_combining_marks(): void
+    {
+        $vault = Vault::factory()->create();
+        $priya = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'प्रिया', 'last_name' => 'शर्मा']);
+        Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'रूपाली', 'last_name' => 'यादव']);
+
+        $this->assertTrue($priya->is(Contact::query()->matchingSearch('प्रिया')->sole()));
     }
 
     #[Test]
@@ -1070,6 +1094,23 @@ class ContactTest extends TestCase
     }
 
     #[Test]
+    public function it_treats_a_value_held_in_a_sensitive_repeater_as_sensitive_when_searched(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute']);
+        $recipes = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        $this->writeOn($dwight, FieldTypeEnum::Text, 'Recipe', ['value_string' => 'Secret brine'])->field->update(['parent_field_id' => $recipes->id]);
+
+        $document = $dwight->refresh()->searchableDocument();
+
+        $this->assertSame('', $document['body']);
+        $this->assertSame('Secret brine', $document['sensitive_body']);
+        $this->assertNull($dwight->matchedField(['brine'], withSensitive: false));
+        $this->assertSame(['label' => 'Recipe', 'excerpt' => null], $dwight->matchedField(['brine'], withSensitive: true));
+    }
+
+    #[Test]
     public function it_writes_what_is_sent_to_the_search_engine_in_the_language_of_its_account(): void
     {
         $user = User::factory()->create(['locale' => 'fr_FR']);
@@ -1188,6 +1229,28 @@ class ContactTest extends TestCase
         $this->assertTrue($engine->wasSent($dinner));
         $this->assertTrue($engine->wasSent($dwight));
         $this->assertFalse($engine->wasSent($pam));
+    }
+
+    #[Test]
+    public function it_sends_the_records_naming_it_to_search_again_when_its_nickname_or_maiden_name_changes(): void
+    {
+        $engine = $this->useRecordingSearchEngine();
+        $vault = Vault::factory()->create();
+        $jim = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert']);
+        $pam = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Pam', 'last_name' => 'Halpert']);
+        $dwight = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight']);
+        Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id, 'contact_a_id' => $pam->id, 'contact_b_id' => $jim->id]);
+        $engine->forget();
+
+        $jim->update(['nickname' => 'Big Tuna']);
+
+        $this->assertTrue($engine->wasSent($pam));
+        $this->assertFalse($engine->wasSent($dwight));
+
+        $engine->forget();
+        $pam->update(['maiden_name' => 'Beesly']);
+
+        $this->assertTrue($engine->wasSent($jim));
     }
 
     #[Test]
@@ -1473,6 +1536,23 @@ class ContactTest extends TestCase
 
         $this->assertSame([$sales->id], $michael->heldCategories(false)->pluck('id')->all());
         $this->assertSame([$sales->id, $therapy->id], $michael->heldCategories(true)->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_leaves_out_a_category_held_in_a_sensitive_repeater_for_a_caller_that_does_not_reach_sensitive_fields(): void
+    {
+        $vault = Vault::factory()->create();
+        $list = ValueList::factory()->supplied(ValueListEnum::ContactCategories)->create(['account_id' => $vault->account_id]);
+        $therapy = ValueListItem::factory()->create(['account_id' => $vault->account_id, 'value_list_id' => $list->id]);
+        $sessions = Field::factory()->repeater()->sensitive()->create();
+        $field = Field::factory()->create(['type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id, 'parent_field_id' => $sessions->id]);
+        $michael = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        $this->hold($michael, $field, [$therapy->id]);
+
+        $this->assertSame([], $michael->heldCategories(false)->pluck('id')->all());
+        $this->assertSame([$therapy->id], $michael->heldCategories(true)->pluck('id')->all());
+        $this->assertSame([], Contact::query()->holdingAnyCategory([$therapy->id], false)->pluck('id')->all());
+        $this->assertSame([$michael->id], Contact::query()->holdingAnyCategory([$therapy->id], true)->pluck('id')->all());
     }
 
     #[Test]

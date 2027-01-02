@@ -4,7 +4,7 @@ title: Criar um cofre
 description: Comece um novo cofre para outra parte da sua vida, como o trabalho, e veja o que o plano gratuito permite.
 slug: criar-um-cofre
 section: cofres
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Criar um cofre
@@ -47,7 +47,7 @@ O Monica diz **O cofre está criado** e mostra-o em **Os seus cofres**. Abra-o p
 
 ## Com o que o novo cofre começa
 
-Um novo cofre começa vazio. Para novos contactos, usa **Contacto básico**, o modelo que o Monica preparou para si, e para animais, **Animal básico**. Quando a sua conta tem mais de um modelo de contacto, o formulário mostra também **Do que parte um novo contacto**, com uma lista **Modelo por omissão**, para poder escolher outro desde o início. Pode alterá-lo mais tarde nas definições do cofre.
+Um novo cofre começa com um contacto: o que o representa, para poder ligar a si as pessoas que adicionar. Para novos contactos, usa **Contacto básico**, o modelo que o Monica preparou para si, e para animais, **Animal básico**. Quando a sua conta tem mais de um modelo de contacto, o formulário mostra também **Do que parte um novo contacto**, com uma lista **Modelo por omissão**, para poder escolher outro desde o início. Pode alterá-lo mais tarde nas definições do cofre.
 
 ## O cofre predefinido
 

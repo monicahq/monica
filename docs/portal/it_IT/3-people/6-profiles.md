@@ -4,7 +4,7 @@ title: Tieni una scheda di un animale o di qualsiasi altra cosa
 description: Registra un animale o qualsiasi altra cosa che non sia una persona come profilo, e scopri in cosa si differenzia da un contatto.
 slug: tieni-una-scheda-di-un-animale
 section: persone
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Tieni una scheda di un animale o di qualsiasi altra cosa
@@ -13,7 +13,7 @@ Non tutto ciò che vuoi ricordare è una persona. Ross aveva una scimmia di nome
 
 ## Profili e contatti
 
-Un profilo è una scheda di qualcosa che non è una persona. Ogni profilo appartiene a un tipo di profilo, e Monica ne prepara uno per te: **Animali**. Puoi creare altri tipi nelle impostazioni del tuo account, sotto **Tipi di profilo**.
+Un profilo è una scheda di qualcosa che non è una persona. Ogni profilo appartiene a un tipo di profilo, e Monica ne prepara uno per te: **Animali**. Puoi creare altri tipi nelle impostazioni del tuo account, sotto **Contatti e altro**.
 
 Un profilo si differenzia da un contatto in due modi:
 
@@ -24,7 +24,7 @@ Un profilo si differenzia da un contatto in due modi:
 
 ## Aggiungi un animale
 
-Ogni tipo di profilo ha una propria voce nella barra laterale della cassaforte, sotto **Le tue relazioni**, dopo **Persone**. Un tipo compare in ogni cassaforte una volta attivato e dopo che è stato pubblicato uno dei suoi modelli.
+Ogni tipo di profilo ha una propria voce nel gruppo **Persone** della barra laterale della cassaforte, dopo **Persone**. Un tipo compare in ogni cassaforte una volta attivato e dopo che è stato pubblicato uno dei suoi modelli.
 
 ::::steps
 :::step title="Apri l’elenco degli animali"
@@ -85,18 +85,18 @@ Scegli **Salva**. Monica dice **Marcel è salvato** e mostra di nuovo la sua pag
 
 Correggere un profilo non lo sposta mai su una versione più recente del suo modello. Se da quando Marcel è stato annotato il modello **Animale essenziale** ha ricevuto un campo in più, il suo modulo chiede comunque ciò che chiede la sua versione.
 
-Per ora non puoi eliminare un profilo dal web.
+Per eliminare un profilo, apri il suo modulo **Modifica** e scegli **Cancella Marcel** in fondo, poi conferma. Va nel cestino della cassaforte, dove puoi ripristinarlo per 30 giorni dalle impostazioni della cassaforte.
 
 ## Quando un tipo di profilo manca dalla barra laterale
 
-Il tipo è disattivato nelle impostazioni del tuo account, oppure nessuno dei suoi modelli è pubblicato. Riattivalo sotto **Tipi di profilo**, e controlla che il suo modello, **Animale essenziale** per gli animali, sia pubblicato e attivato. I profili già annotati vengono conservati in ogni caso, e la ricerca li trova ancora.
+Il tipo è disattivato nelle impostazioni del tuo account, oppure nessuno dei suoi modelli è pubblicato. Riattivalo sotto **Contatti e altro**, e controlla che il suo modello, **Animale essenziale** per gli animali, sia pubblicato e attivato. I profili già annotati vengono conservati in ogni caso, e la ricerca li trova ancora.
 
 ## Quando Aggiungi non è disponibile
 
 L’elenco di un tipo di profilo dice perché non puoi aggiungervi nulla:
 
-- **Questo tipo è disattivato.** Il tipo di profilo è disattivato nelle impostazioni del tuo account. Riattivalo sotto **Tipi di profilo**.
-- **Non si può aggiungere nulla finché non viene pubblicato un modello.** Nessun modello di questo tipo di profilo è pubblicato e attivato. Nelle impostazioni del tuo account, controlla che il modello, **Animale essenziale** per gli animali, sia pubblicato e attivato.
+- **Questo tipo è disattivato.** Il tipo di profilo è disattivato nelle impostazioni del tuo account. Riattivalo sotto **Contatti e altro**.
+- **Non si può aggiungere nulla finché non viene pubblicato un modello per Animali.** Nessun modello di questo tipo di profilo è pubblicato e attivato. Nelle impostazioni del tuo account, controlla che il modello, **Animale essenziale** per gli animali, sia pubblicato e attivato.
 
 ## Passi successivi
 

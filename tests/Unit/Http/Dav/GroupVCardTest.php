@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupVCardTest extends TestCase
+final class GroupVCardTest extends TestCase
 {
     use RefreshDatabase;
 

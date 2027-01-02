@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Hash;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasskeyChallengeTest extends TestCase
+final class PasskeyChallengeTest extends TestCase
 {
     use RefreshDatabase;
 

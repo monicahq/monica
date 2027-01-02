@@ -25,11 +25,11 @@ use Webauthn\TrustPath\EmptyTrustPath;
 
 class SoftwareAuthenticator
 {
-    private string $credentialId;
+    private readonly string $credentialId;
 
-    private string $userHandle;
+    private readonly string $userHandle;
 
-    private OpenSSLAsymmetricKey $privateKey;
+    private readonly OpenSSLAsymmetricKey $privateKey;
 
     private int $counter = 0;
 

@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WithdrawLifetimeAccessTest extends TestCase
+final class WithdrawLifetimeAccessTest extends TestCase
 {
     use RefreshDatabase;
 

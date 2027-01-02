@@ -14,7 +14,6 @@ use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\LogSourceEnum;
-use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
@@ -31,6 +30,7 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\LifeEvent;
+use App\Models\Reminder;
 use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
@@ -179,6 +179,13 @@ class WriteAccountImportItem implements SourceFormatVisitor
             ),
             vault: $this->vault(),
         )->execute();
+    }
+
+    private function updatingTheContactOnce(Contact $contact, Closure $write): void
+    {
+        Model::withoutTouchingOn([Contact::class], $write);
+
+        $contact->touch();
     }
 
     private function writeIntoMe(Contact $me, Closure $write): void
@@ -382,19 +389,6 @@ class WriteAccountImportItem implements SourceFormatVisitor
             ?? ValueListItem::query()->where('value_list_id', $field->value_list_id)->whereNull('key')->where('label', $key)->first();
     }
 
-    private function nextOccurrence(CarbonImmutable $date, ReminderCadenceEnum $cadence, int $interval): CarbonImmutable
-    {
-        while ($date->isBefore(today())) {
-            $date = match ($cadence) {
-                ReminderCadenceEnum::Weekly => $date->addWeeks($interval),
-                ReminderCadenceEnum::Monthly => $date->addMonthsNoOverflow($interval),
-                default => $date->addYearsNoOverflow($interval),
-            };
-        }
-
-        return $date;
-    }
-
     private function contactOf(mixed $sourceUuid): ?Contact
     {
         if ($this->isWrittenIntoMe($sourceUuid)) {
@@ -426,10 +420,12 @@ class WriteAccountImportItem implements SourceFormatVisitor
             return null;
         }
 
+        // A reminder kept as a note has a row as its record, which is not a reminder.
         $id = AccountImportItem::query()
             ->where('account_import_id', $this->import->id)
             ->where('kind', $kind)
             ->where('source_uuid', $sourceUuid)
+            ->when($kind === 'reminder', fn ($query) => $query->where('record_type', new Reminder()->getMorphClass()))
             ->value('record_id');
 
         return $id === null ? null : (int) $id;
@@ -441,8 +437,8 @@ class WriteAccountImportItem implements SourceFormatVisitor
             return;
         }
 
-        // A day rating already uses the day rated for both the note and its row.
-        if ($this->item->kind === 'journal_entry' && $record instanceof FieldValueRow) {
+        // A day rating and a reminder kept as a note already date the note and its row by the day they are about.
+        if ($record instanceof FieldValueRow && in_array($this->item->kind, ['journal_entry', 'reminder'], true)) {
             return;
         }
 
@@ -489,9 +485,15 @@ class WriteAccountImportItem implements SourceFormatVisitor
         return Arr::get($this->item->payload ?? [], $key, $default);
     }
 
-    private function text(mixed $value): ?string
+    private function text(mixed $value, bool $keepAsWritten = false): ?string
     {
-        $text = is_scalar($value) ? mb_trim((string) $value) : '';
+        $text = is_scalar($value) ? (string) $value : '';
+
+        if ($keepAsWritten) {
+            return mb_trim($text) === '' ? null : $text;
+        }
+
+        $text = mb_trim($text);
 
         return $text === '' ? null : $text;
     }

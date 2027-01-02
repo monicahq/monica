@@ -4,7 +4,7 @@ title: Ativar a autenticação em dois passos
 description: Acrescente ao seu início de sessão um código de seis dígitos de uma aplicação de autenticação, para que uma palavra-passe roubada, por si só, não abra a sua conta.
 slug: autenticacao-em-dois-passos
 section: a-sua-conta-e-a-seguranca
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ativar a autenticação em dois passos
@@ -62,7 +62,7 @@ Uma chave de segurança apenas acrescenta um passo depois da palavra-passe. Uma 
 Em **Segurança e acessos**, abra **Autenticação em dois passos**, escolha **Desativar** e confirme.
 
 :::warning
-Desativar esquece o emparelhamento com a sua aplicação e os seus códigos de recuperação. A palavra-passe sozinha volta a iniciar a sua sessão. Para a ativar de novo, tem de emparelhar a aplicação outra vez desde o início.
+Desativar esquece o emparelhamento com a sua aplicação e os seus códigos de recuperação. A palavra-passe sozinha volta a iniciar a sua sessão, a menos que tenha adicionado uma chave de segurança: o Monica continua a pedi-la, e os seus códigos de recuperação continuam a funcionar. Para a ativar de novo, tem de emparelhar a aplicação outra vez desde o início.
 :::
 
 O Monica não envia nenhum e-mail quando ativa ou desativa a autenticação em dois passos.

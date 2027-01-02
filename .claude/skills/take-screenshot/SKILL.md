@@ -119,18 +119,9 @@ DEBUGBAR_ENABLED=false
 
 ## Workflow
 
-When visual validation is required:
-
-1. Make sure the application is running.
-2. Take the smallest screenshot that adequately validates the work.
-3. Prefer an element screenshot when checking a specific component.
-4. Prefer a normal viewport screenshot when checking page composition.
-5. Use `--full` only when the entire page matters.
-6. Open and inspect the resulting image.
-7. Compare what is visible against the requested design or expected behavior.
-8. If something is wrong, make the necessary changes and capture a new
-   screenshot.
-9. Continue until the screenshot confirms the requested result.
+When a change has to be checked visually, take the smallest capture that shows it: an element for a
+component, the viewport for a composition, `--full` only when the entire page matters. Open the image
+and compare it with the requested design or behavior, then fix and capture again until they match.
 
 Do not claim that a visual change works without inspecting the screenshot.
 

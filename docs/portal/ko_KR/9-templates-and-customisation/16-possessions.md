@@ -4,7 +4,7 @@ title: 소유한 물건 추가하기
 description: 보관함에 소유한 물건을 기록하고, 그 유형과 보관 위치, 가치, 태그를 함께 남깁니다.
 slug: soyuhan-mulgeon-chugahagi
 section: tempeullitgwa-sayongja-jijeong
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # 소유한 물건 추가하기
@@ -27,7 +27,7 @@ last_updated: 2026-12-18
 
 **개요**에는 설명이 나오고, 그 아래 **상세**에는 유형의 필드 중 채운 것이 유형이 정한 묶음대로 나옵니다. 비워 둔 필드는 표시되지 않습니다. 그 옆의 **현재 추정 가치**에는 최신 @doc(customise.possession-valuations, "평가"), 그 출처, 직전 평가에서 얼마나 달라졌는지가 나오며, 평가가 없는 동안에는 신고 가액이 나옵니다. 짧은 목록에는 유형, 보관 위치, 상태, 입수 방법과 시기, 누구에게서 받았는지(둘 다 @doc(customise.possession-transactions, "거래")에서 읽어 옵니다), 보험 가입처와 금액(@doc(customise.possession-insurance, "보험")에서 읽어 옵니다), 그리고 하나보다 많을 때 보유 수량이 나옵니다.
 
-**거래**에는 그 물건을 두고 오간 돈과 소유권이 기록되고, **보험**에는 보험 가입 방식이 보험 기간마다 하나씩 기록되며, **평가**에는 해마다의 가치가 기록되고, **소장 이력**에는 @doc(customise.possession-provenance, "출처")와 그것을 지녔던 사람들이 기록되며, **유지 관리**에는 @doc(customise.possession-maintenance, "그 물건에 한 작업")이 작업마다 하나씩 기록되고, **대여**에는 소유자가 바뀌지 않은 채 손을 떠날 때 @doc(customise.possession-loans, "누가 가지고 있는지")가 기록되며, **위치**에는 @doc(customise.possession-locations, "보관된 곳")과 지금까지 있었던 모든 곳이 기록됩니다. 페이지의 마지막 섹션인 **문서**는 목록에는 있지만 이후 릴리스에서 제공됩니다.
+**타임라인**은 다른 섹션에 기록한 모든 것을 하나의 목록으로 모아 보여 주며, @doc(customise.possession-timeline)에서 보여 줍니다. **거래**에는 그 물건을 두고 오간 돈과 소유권이 기록되고, **보험**에는 보험 가입 방식이 보험 기간마다 하나씩 기록되며, **평가**에는 해마다의 가치가 기록되고, **소장 이력**에는 @doc(customise.possession-provenance, "출처")와 그것을 지녔던 사람들이 기록되며, **유지 관리**에는 @doc(customise.possession-maintenance, "그 물건에 한 작업")이 작업마다 하나씩 기록되고, **대여**에는 소유자가 바뀌지 않은 채 손을 떠날 때 @doc(customise.possession-loans, "누가 가지고 있는지")가 기록되며, **위치**에는 @doc(customise.possession-locations, "보관된 곳")과 지금까지 있었던 모든 곳이 기록됩니다. 페이지의 마지막 섹션인 **문서**는 목록에는 있지만 이후 릴리스에서 제공됩니다.
 
 **수정**은 소유물을 추가할 때 쓴 양식을 그 내용으로 채워 엽니다. 이름, 설명, 유형의 필드, 보관 위치, 신고 가액, 태그, 추천 여부가 들어 있습니다. 필요한 부분을 바꾸고 **변경 사항 저장**을 선택하세요. 유형은 바꿀 수 없습니다. 필드를 비우면 담겨 있던 내용이 지워집니다.
 

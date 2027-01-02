@@ -13,11 +13,16 @@ use Stevebauman\Purify\Facades\Purify;
 
 class TextSanitizer
 {
-    public static function plainText(string $value): string
+    private static function stripped(string $value): string
     {
         $stripped = Purify::config(['HTML.Allowed' => ''])->clean(str_replace('&', '&amp;', $value));
 
-        return mb_trim(html_entity_decode($stripped, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        return html_entity_decode($stripped, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    public static function plainText(string $value): string
+    {
+        return mb_trim(self::stripped($value));
     }
 
     public static function nullablePlainText(?string $value): ?string
@@ -29,6 +34,17 @@ class TextSanitizer
         $sanitized = self::plainText($value);
 
         return $sanitized === '' ? null : $sanitized;
+    }
+
+    public static function nullablePlainTextAsWritten(?string $value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $sanitized = self::stripped($value);
+
+        return mb_trim($sanitized) === '' ? null : $sanitized;
     }
 
     public static function html(string $value): string

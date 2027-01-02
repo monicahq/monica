@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventTypeFormTest extends TestCase
+final class LifeEventTypeFormTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -56,6 +56,21 @@ class LifeEventTypeFormTest extends TestCase
         $response->assertSee('data-block-template', false);
         $response->assertSee('data-field-template', false);
         $response->assertSee('data-choice-template', false);
+    }
+
+    #[Test]
+    public function it_announces_the_block_a_field_is_moved_into(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+
+        $html = $this->actingAs($user)->get(route('settings.lifeEventTypes.new'))->getContent();
+
+        $this->assertStringContainsString('<output x-text="announcement" aria-live="polite"', $html);
+        $this->assertMatchesRegularExpression('/name="groups\[__ref__\]\[name\]"[^>]*data-block-name/', $html);
+        $this->assertMatchesRegularExpression('/data-block-name[^>]*>Not in a block</', $html);
     }
 
     #[Test]

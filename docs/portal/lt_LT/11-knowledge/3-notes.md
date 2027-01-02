@@ -4,7 +4,7 @@ title: Rašykite pastabas
 description: Rašykite laisvą tekstą aplanke su antraštėmis, sąrašo punktais ir užduotimis, kurias galite pažymėti skaitydami.
 slug: rasykite-pastabas
 section: zinios
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Rašykite pastabas
@@ -58,6 +58,14 @@ Meniu **Markdown** šalia **Redaguoti** dirba su pastabos tekstu, kokį jį para
 - **Atsisiųsti kaip MD** išsaugo jį kaip `.md` failą, pavadintą pagal pastabą.
 
 Meniu atsiranda, kai pastaba turi šiek tiek teksto.
+
+## Eksportuokite pastabą kaip PDF
+
+Naudokite PDF, kai norite perduoti pastabą žmogui, kuris nenaudoja Monica, arba ją išspausdinti. Spustelėkite **Eksportuoti kaip PDF** šalia meniu **Markdown**. Naršyklė atidaro savo spausdinimo langą: jame pasirinkite išsaugoti kaip PDF arba pasirinkite spausdintuvą.
+
+PDF faile yra pavadinimas ir suformatuotas tekstas, be aplinkui esančių aplankų ir mygtukų. Puslapio dydis ir data ar adresas, kuriuos naršyklė prideda puslapio kraštuose, nustatomi tame pačiame lange.
+
+Mygtukas atsiranda, kai pastaba turi šiek tiek teksto.
 
 ## Redaguokite arba ištrinkite pastabą
 

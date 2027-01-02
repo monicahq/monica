@@ -4,7 +4,7 @@ title: Descriu les coses que tens
 description: Prepara els tipus de coses que tens i els detalls que porta cada tipus, compartits per totes les caixes fortes del teu compte.
 slug: descriu-les-coses-que-tens
 section: plantilles-i-personalitzacio
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Descriu les coses que tens
@@ -19,7 +19,7 @@ El teu compte ve amb 25 tipus ja escrits, cadascun amb camps que li escauen i un
 
 Estan escrits en l’idioma que vas triar en registrar-te. Són teus com qualsevol tipus que creïs: canvia’ls el nom, canvia’n els camps o esborra els que no necessitis. Un tipus que esborres no torna.
 
-Un tipus descriu una mena de cosa. On es guarden les coses és la llista a part d’[ubicacions](locations), i les coses mateixes són els teus @doc(customise.possessions, "béns").
+Un tipus descriu una mena de cosa. On es guarden les coses és la llista a part d’@doc(customise.locations, "ubicacions"), i les coses mateixes són els teus @doc(customise.possessions, "béns").
 
 ## Afegeix un tipus
 
@@ -55,6 +55,7 @@ Treure un grup en conserva els camps. Passen a ser camps solts, després dels qu
 | --- | --- |
 | Text | Unes quantes paraules, com un número de sèrie |
 | Número | Una quantitat, com una potència |
+| Any | Un any, com una anyada |
 | Data | Un dia, com el final d’una garantia |
 | Sí o no | Una de dues respostes |
 | Opció d’una llista | Una de les opcions que has escrit |

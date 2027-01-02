@@ -4,7 +4,7 @@ title: Lýstu því sem þú átt
 description: Settu upp tegundir þess sem þú átt og atriðin sem hver tegund ber, sameiginlegar öllum hvelfingum aðgangsins þíns.
 slug: lystu-thvi-sem-thu-att
 section: snidmat-og-sersnid
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Lýstu því sem þú átt
@@ -19,7 +19,7 @@ Aðgangurinn þinn kemur með 25 tegundum sem þegar eru skrifaðar, hver með r
 
 Þær eru skrifaðar á tungumálinu sem þú valdir þegar þú skráðir þig. Þær eru þínar eins og hver tegund sem þú býrð til: endurnefndu þær, breyttu reitum þeirra eða eyddu þeim sem þú þarft ekki. Tegund sem þú eyðir kemur ekki aftur.
 
-Tegund lýsir einni gerð hluta. Hvar hlutirnir eru geymdir er sérstakur listi yfir [staðsetningar](locations), og hlutirnir sjálfir eru @doc(customise.possessions, "eignirnar") þínar.
+Tegund lýsir einni gerð hluta. Hvar hlutirnir eru geymdir er sérstakur listi yfir @doc(customise.locations, "staðsetningar"), og hlutirnir sjálfir eru @doc(customise.possessions, "eignirnar") þínar.
 
 ## Bættu við tegund
 
@@ -55,6 +55,7 @@ Að fjarlægja hóp heldur reitum hans. Þeir verða stakir reitir, á eftir þe
 | --- | --- |
 | Texti | Nokkur orð, svo sem raðnúmer |
 | Tala | Magn, svo sem afl |
+| Ár | Ár, svo sem árgangur |
 | Dagsetning | Dag, svo sem lok ábyrgðar |
 | Já eða nei | Eitt af tveimur svörum |
 | Val úr lista | Eitt af valkostunum sem þú skrifaðir |

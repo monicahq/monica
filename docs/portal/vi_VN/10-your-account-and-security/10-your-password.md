@@ -4,7 +4,7 @@ title: Đổi, đặt hoặc xóa mật khẩu của bạn
 description: Đổi mật khẩu khi bạn biết nó, đặt một mật khẩu nếu tài khoản chưa có, hoặc xóa nó và dựa vào các cách đăng nhập khác.
 slug: mat-khau-cua-ban
 section: tai-khoan-va-bao-mat
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Đổi, đặt hoặc xóa mật khẩu của bạn
@@ -23,7 +23,7 @@ Gõ nó vào **Mật khẩu hiện tại**.
 :::
 
 :::step title="Nhập mật khẩu mới"
-Gõ nó vào **Mật khẩu mới** và gõ lại vào **Xác nhận mật khẩu mới**. Mật khẩu cần ít nhất 8 ký tự.
+Gõ nó vào **Mật khẩu mới** và gõ lại vào **Xác nhận mật khẩu mới**. Mật khẩu cần ít nhất 12 ký tự, gồm chữ hoa, chữ thường, một chữ số và một ký hiệu, và không được là mật khẩu đã biết từ một vụ rò rỉ dữ liệu.
 :::
 
 :::step title="Lưu"
@@ -33,13 +33,13 @@ Chọn **Lưu**.
 
 Monica nói **Đã đổi mật khẩu của bạn.** Bạn vẫn đăng nhập, và mật khẩu mới là thứ bạn gõ lần sau. Monica gửi thư cho bạn với chủ đề **Mật khẩu Monica của bạn đã được đổi**. **Đổi lần cuối** dưới biểu mẫu cho biết lần gần nhất bạn đổi nó.
 
-Đổi mật khẩu không đăng xuất bạn trên các thiết bị khác.
+Đổi mật khẩu đăng xuất bạn khỏi mọi trình duyệt khác mà bạn đã đăng nhập. Các ứng dụng đã kết nối và khóa API vẫn hoạt động.
 
 Nếu bạn quên mật khẩu hiện tại, hãy làm theo @doc(signin.forgot-password).
 
 ## Đặt mật khẩu
 
-Một tài khoản được tạo bằng dịch vụ bên ngoài hoặc khóa truy cập thì không có mật khẩu. Khi đó dòng **Mật khẩu** ghi **Chưa đặt**, và khi mở ra thì ghi **Tài khoản này không có mật khẩu.** Để thêm một mật khẩu, gõ nó vào **Mật khẩu mới** và **Xác nhận mật khẩu mới**, ít nhất 8 ký tự, và chọn **Đặt mật khẩu**.
+Một tài khoản được tạo bằng dịch vụ bên ngoài hoặc khóa truy cập thì không có mật khẩu. Khi đó dòng **Mật khẩu** ghi **Chưa đặt**, và khi mở ra thì ghi **Tài khoản này không có mật khẩu.** Để thêm một mật khẩu, gõ nó vào **Mật khẩu mới** và **Xác nhận mật khẩu mới**, theo cùng các quy tắc, và chọn **Đặt mật khẩu**.
 
 Monica nói **Đã đặt mật khẩu của bạn.** và gửi thư cho bạn với chủ đề **Đã đặt mật khẩu trên tài khoản Monica của bạn**.
 

@@ -150,6 +150,8 @@ $fileNote = 'Files are sent as multipart form data, in a field called files that
 
 $rateLimit = 'Sixty requests per minute, per user, shared by every key and device.';
 
+$writeLimit = 'Five requests per minute and fifty per day, per user, shared by every key and device, and between opening a request and writing to one.';
+
 return [
     'name' => 'Support requests',
     'description' => 'Ask the support team a question and follow the conversation. A request holds a thread of messages between you and the team, and moves between three statuses: to_handle while the team has yet to answer, waiting_on_user once it has, and solved. Writing to a request always puts it back in to_handle.',
@@ -203,7 +205,7 @@ return [
                 $fileNote,
                 'An instance that has no active administrator has nobody to answer, so it answers 404 here.',
             ],
-            'rateLimit' => $rateLimit,
+            'rateLimit' => $writeLimit,
             'bodyParams' => [
                 ['name' => 'category', 'type' => 'string', 'required' => true, 'description' => 'What the request is about: feature, billing, email, question or technical.', 'example' => 'question'],
                 ['name' => 'subject', 'type' => 'string', 'required' => true, 'description' => 'The title of the request, up to 255 characters.', 'example' => 'My conference room reminder never arrived'],
@@ -235,7 +237,7 @@ return [
             'examplePath' => '/support-requests/'.$requestId.'/messages',
             'description' => 'Add a message to a request you opened. Whatever its status, including solved, the request goes back to to_handle.',
             'body' => [$fileNote],
-            'rateLimit' => $rateLimit,
+            'rateLimit' => $writeLimit,
             'pathParams' => $requestIdentifier,
             'bodyParams' => [
                 ['name' => 'body', 'type' => 'string', 'required' => true, 'description' => 'What you want to say, in Markdown, up to 20,000 characters. A body left empty answers 422.', 'example' => 'Thank you, Jim. Could you also move the one for the Scranton Business Park meeting?'],
@@ -272,7 +274,6 @@ return [
                     ...$supportRequest['attributes'],
                     'status' => 'solved',
                     'status_label' => 'Solved',
-                    'last_activity_at' => 1791558000,
                     'solved_at' => 1791558000,
                 ],
             ]],

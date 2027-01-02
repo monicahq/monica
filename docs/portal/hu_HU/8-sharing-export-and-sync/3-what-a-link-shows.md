@@ -4,7 +4,7 @@ title: Mit mutat egy megosztási hivatkozás
 description: Nézd meg pontosan, mit olvashat egy névjegyről az, akinél a megosztási hivatkozás van, és mit nem lát soha.
 slug: mit-mutat-egy-megosztasi-hivatkozas
 section: megosztas-exportalas-es-szinkronizalas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Mit mutat egy megosztási hivatkozás
@@ -20,6 +20,7 @@ Minden, amit a megosztási hivatkozás birtokosa láthat, és minden, amit soha 
 | A névjegy oldalának egy szakasza | Hacsak nem veszed ki a jelölést. Minden szakasz be van jelölve kezdetben |
 | Egy lap, amelynek minden szakasza rejtett | Soha. Nem jelenik meg üres lapként |
 | A bizalmasnak jelölt mezők | Csak ha bekapcsolod ezt: **A bizalmasnak jelölt mezők**. Alapból ki van kapcsolva, még egy megosztott szakaszon belül is |
+| A csoportok nevei, amelyekben ma benne vannak | Csak akkor, ha bekapcsolod a **Csoportjaik** lehetőséget, ahol az űrlap felkínálja. Alapból ki van kapcsolva. A csoportok többi tagját soha nem mutatja |
 | A te neved, mint a megosztóé | Mindig, az **osztotta meg veled** szavakkal |
 | A hivatkozás lejárati dátuma | Mindig, ha a hivatkozásnak van |
 

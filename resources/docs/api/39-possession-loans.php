@@ -155,7 +155,7 @@ return [
             'description' => 'Record a possession lent to a contact of its vault, or borrowed from one.',
             'body' => [
                 'Name an existing contact with contact_id, or write a new one down with new_contact: the contact and the loan are then saved together, or neither is. A contact of another vault answers 404. The change is written to the account log.',
-                'A planned or active loan of a possession that is sold, given away, thrown away, lost or stolen answers 422 on status ("This possession is no longer in your hands, so only a returned loan can be recorded for it."). A second active loan answers 422 on status ("Another loan of this possession is active. Mark it as returned first."). A due day before the start answers 422 on due_on, and a returned loan without its return day answers 422 on returned_on ("Say when it came back.").',
+                'A planned or active loan of a possession that is sold, given away, thrown away, lost or stolen answers 422 on status ("This possession is no longer in your hands, so only a returned loan can be recorded for it."). A second active loan answers 422 on status ("Another loan of this possession is active. Mark it as returned first."). A due day before the start answers 422 on due_on, and a returned loan without its return day answers 422 on returned_on ("Say when it came back."). A new_contact in a vault without a template for new contacts answers 422 on new_contact ("This vault has no template for new contacts to start from. Choose one in the vault settings.").',
             ],
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam, $possessionParam],
@@ -181,7 +181,7 @@ return [
             'examplePath' => "/vaults/{$vaultSlug}/possessions/{$mugId}/loans/{$weddingLoanId}",
             'description' => 'Change one loan of a possession, including marking it as returned.',
             'body' => [
-                'What you leave out keeps its value, and what you send as null is cleared. A loan that is not returned loses its return day and the condition it came back in, and its provenance events follow what it now says. The change is written to the account log.',
+                'What you leave out keeps its value, and what you send as null is cleared, except the direction, the status, the contact, started_on and is_in_provenance, which cannot be null. A loan that is not returned loses its return day and the condition it came back in, and its provenance events follow what it now says. The change is written to the account log.',
                 'The same refusals apply as when recording a loan.',
             ],
             'rateLimit' => $rateLimit,

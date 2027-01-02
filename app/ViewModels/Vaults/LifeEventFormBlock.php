@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -192,10 +192,6 @@ class LifeEventFormBlock
 
     public function newUrl(): string
     {
-        if ($this->choosesSubject) {
-            return route('vaults.lifeEvents.new', $this->vault);
-        }
-
         return route('contacts.lifeEvents.new', ['vault' => $this->vault, 'contact' => $this->contact]);
     }
 

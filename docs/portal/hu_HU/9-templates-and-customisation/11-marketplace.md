@@ -4,7 +4,7 @@ title: A sablonok piactere
 description: Böngészd az emberek által készített sablonok és szakaszok nyilvános katalógusát, és nézd meg, mit nem tehetsz vele még.
 slug: a-sablonok-piactere
 section: sablonok-es-testreszabas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # A sablonok piactere
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 A piactér az emberek által maguknak készített sablonok és szakaszok nyilvános katalógusa: egy profil egy kutyához, egy sablon egy terapeuta ügyfeleihez, egy szakasz egy zenekar névjegyeihez. Az elgondolás egyszerű: valaki általában már megépítette azt, amire szükséged van.
 
 ## Mit tehetsz ma
+
+:::note
+A piactér még épül, ezért fiókonként kapcsoljuk be. Amíg a tiédnél nincs bekapcsolva, a **Piactér** hiányzik a képernyők tetejéről, a fiók nélküli látogató pedig csak akkor látja, ha minden fióknál be van kapcsolva.
+:::
 
 Böngészheted a katalógust. Válaszd a **Piactér** elemet bármelyik képernyő tetején, vagy nyisd meg fiók nélkül. Keress név szerint, és szűkítsd a listát fajta (**Sablonok** vagy **Szakaszok**), kategória és nyelv szerint, **Nemrég frissítve**, **Nemrég közzétéve**, **Legtöbbet telepített** vagy **Név** szerint rendezve.
 

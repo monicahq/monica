@@ -4,7 +4,7 @@ title: Accedi con la password
 description: Accedi con il tuo indirizzo email e la password, scegli se mantenere l’accesso e capisci cosa dice Monica quando rifiuta l’accesso.
 slug: accedi-con-la-password
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Accedi con la password
@@ -23,7 +23,7 @@ Scrivi il tuo **Indirizzo email** e la tua **Password**.
 :::
 
 :::step title="Scegli se mantenere l’accesso"
-Spunta **Ricordami per 30 giorni** su un computer che usi solo tu. La schermata mostra il numero di giorni per cui la tua Monica mantiene il tuo accesso. Lascia la casella vuota su un computer condiviso o pubblico.
+**Ricordami per … giorni** è già spuntata. Indica il numero di giorni per cui la tua Monica mantiene il tuo accesso, 400 a meno che chi la gestisce non abbia scelto un altro numero. Lasciala spuntata su un computer che usi solo tu, e toglila su un computer condiviso o pubblico.
 :::
 
 :::step title="Continua"

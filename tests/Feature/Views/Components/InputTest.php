@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class InputTest extends TestCase
+final class InputTest extends TestCase
 {
     #[Test]
     public function it_wires_the_label_the_hint_and_the_error_to_the_control(): void

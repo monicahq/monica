@@ -4,7 +4,7 @@ title: Bật xác thực hai lớp
 description: Thêm mã sáu chữ số từ ứng dụng xác thực vào bước đăng nhập, để riêng mật khẩu bị đánh cắp cũng không mở được tài khoản của bạn.
 slug: xac-thuc-hai-lop
 section: tai-khoan-va-bao-mat
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bật xác thực hai lớp
@@ -62,7 +62,7 @@ Khóa bảo mật chỉ thêm một bước sau mật khẩu. Một khóa truy c
 Trên **Bảo mật và quyền truy cập**, mở **Xác thực hai lớp**, chọn **Tắt nó**, rồi xác nhận.
 
 :::warning
-Tắt nó sẽ xóa việc ghép với ứng dụng và các mã phục hồi của bạn. Chỉ mật khẩu là đủ để đăng nhập trở lại. Muốn bật lại, bạn ghép lại ứng dụng từ đầu.
+Tắt nó sẽ xóa việc ghép với ứng dụng và các mã phục hồi của bạn. Chỉ mật khẩu là đủ để đăng nhập trở lại, trừ khi bạn đã thêm một khóa bảo mật: Monica vẫn hỏi khóa đó, và các mã phục hồi của bạn vẫn dùng được. Muốn bật lại, bạn ghép lại ứng dụng từ đầu.
 :::
 
 Monica không gửi thư nào khi bạn bật hoặc tắt xác thực hai lớp.

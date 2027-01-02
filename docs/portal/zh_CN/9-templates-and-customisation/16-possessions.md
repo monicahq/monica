@@ -4,7 +4,7 @@ title: 添加你拥有的物品
 description: 在保险库中记录你拥有的东西，包括它的类型、存放位置、价值和关键词。
 slug: tianjia-ni-yongyou-de-wupin
 section: moban-yu-gexinghua
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # 添加你拥有的物品
@@ -27,7 +27,7 @@ last_updated: 2026-12-18
 
 **概览** 显示它的描述，然后在 **详情** 下按其类型定义的分组，显示你填写过的类型字段。留空的字段不显示。在它们旁边，**当前估值** 给出它最新的 @doc(customise.possession-valuations, "估值")、来源以及相比上一次的变化；在还没有估值时，则显示它的申报价值。一份简短的列表给出它的类型、存放位置、状态、你如何以及何时得到它、它来自谁（两者都读取自它的 @doc(customise.possession-transactions, "交易")）、谁为它投保以及投保金额（读取自它的 @doc(customise.possession-insurance, "保险")），以及数量超过一件时你有多少件。
 
-**交易** 记录与它有关的金钱和所有权的转手，**保险** 记录它如何投保，每个保单期间一条记录，**估值** 记录它多年来的价值，**流转记录** 记录 @doc(customise.possession-provenance, "它从何而来") 以及谁持有过它，**维护** 记录 @doc(customise.possession-maintenance, "对它做过的工作")，每项工作一条记录，**借出** 记录它离开你的手但所有权不变时 @doc(customise.possession-loans, "谁持有它")，**位置** 记录 @doc(customise.possession-locations, "它存放在哪里") 以及它去过的所有地方。页面的最后一个区块 **文档** 已列出，但将在后续版本中推出。
+**时间线** 把其他区块中记录的所有内容汇集在一个列表中，见 @doc(customise.possession-timeline)。**交易** 记录与它有关的金钱和所有权的转手，**保险** 记录它如何投保，每个保单期间一条记录，**估值** 记录它多年来的价值，**流转记录** 记录 @doc(customise.possession-provenance, "它从何而来") 以及谁持有过它，**维护** 记录 @doc(customise.possession-maintenance, "对它做过的工作")，每项工作一条记录，**借出** 记录它离开你的手但所有权不变时 @doc(customise.possession-loans, "谁持有它")，**位置** 记录 @doc(customise.possession-locations, "它存放在哪里") 以及它去过的所有地方。页面的最后一个区块 **文档** 已列出，但将在后续版本中推出。
 
 **编辑** 会打开你添加这件物品时用的表单，并填入它现有的内容：名称、描述、类型的字段、存放位置、申报价值、关键词，以及是否精选。修改你需要的内容，然后选择 **保存更改**。它的类型无法更改。清空一个字段，会移除它原有的内容。
 

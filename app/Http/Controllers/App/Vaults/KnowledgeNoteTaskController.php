@@ -32,6 +32,6 @@ class KnowledgeNoteTaskController extends Controller
             bodyHash: $request->string('body_hash')->toString(),
         )->execute();
 
-        return redirect()->route('knowledge.notes.show', [$vault, $knowledgeNote]);
+        return redirect()->route('knowledge.notes.show', [$vault, $knowledgeNote])->withFragment("task-{$request->integer('task')}");
     }
 }

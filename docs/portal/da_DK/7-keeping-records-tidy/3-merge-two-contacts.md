@@ -4,26 +4,24 @@ title: Slå to kontakter sammen
 description: Slå to poster om én person sammen til én, vælg hvad der skal beholdes, hvor de er uenige, og fortryd sammenlægningen, hvis det er nødvendigt.
 slug: sla-to-kontakter-sammen
 section: hold-optegnelserne-ryddelige
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Slå to kontakter sammen
 
-Når én person har to poster, kan du slå dem sammen. Den ene post bliver, og den anden optages i den: dens svar, dens foto, dens påmindelser og dens delingslinks kommer med over. Intet bliver kasseret, og du kan fortryde sammenlægningen.
+Når én person har to poster, kan du slå dem sammen. Den ene post bliver, og den anden optages i den: dens svar, dens foto, dens påmindelser, dens delingslinks, dens gruppemedlemskaber, dens relationer og de aktiviteter, den deltager i, kommer med over. Intet bliver kasseret, og du kan fortryde sammenlægningen.
 
 Lad os sige, at din telefon har synkroniseret endnu en Phoebe Buffay med hendes arbejdsmail ved siden af den Phoebe, du selv skrev ind. Du beholder din egen post og tager den anden ind i den.
 
 ## Vælg, hvilken post der bliver
 
-Den post, hvis side du starter fra, er den, der bliver. Dens navn, dens adresse og dens skabelon beholdes. Start derfor fra den bedste af de to, som regel den, du selv har udfyldt.
+Den post, hvis side du starter fra, er den, der bliver. Dens adresse og dens skabelon beholdes, og det samme gælder dens navn, medmindre du vælger den andens, hvor de to navne er uenige. Start derfor fra den bedste af de to, som regel den, du selv har udfyldt.
 
 Den kontakt, der står for dig selv, kan blive, men den kan aldrig optages i en anden kontakt.
 
-## Flyt relationer og aktiviteter først
+## Relationer og aktiviteter
 
-En sammenlægning bringer det med over, der står på den anden post, men ikke dens relationer eller de aktiviteter, den deltager i. De bliver hos den optagne post, uden for synsvidde.
-
-Før du slår sammen, skal du åbne fanen **Relationer** på den post, der forsvinder, tilføje hver af dens relationer igen på den post, der bliver, og derefter fjerne dem fra den, der forsvinder. For dens aktiviteter skal du åbne hver af dem fra den post, der forsvinder, og tilføje den person, der bliver, under **Hvem var der**. @doc(relationships.edit) og @doc(life-events.record) viser, hvordan.
+En sammenlægning flytter også den anden posts relationer og de aktiviteter, den deltager i, over til den post, der bliver. En relation, som den post, der bliver, allerede har, med den samme person og af samme type, bevares kun én gang. En aktivitet, som begge poster deltog i, nævner personen kun én gang.
 
 ## Slå dem sammen
 

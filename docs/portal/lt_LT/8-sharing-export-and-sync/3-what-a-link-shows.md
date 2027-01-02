@@ -4,7 +4,7 @@ title: Ką rodo bendrinimo nuoroda
 description: Pažiūrėkite, ką tiksliai apie kontaktą gali perskaityti žmogus, turintis bendrinimo nuorodą, ir ko jis niekada nemato.
 slug: ka-rodo-bendrinimo-nuoroda
 section: bendrinimas-eksportas-ir-sinchronizavimas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ką rodo bendrinimo nuoroda
@@ -20,6 +20,7 @@ Viskas, ką gali matyti žmogus, turintis bendrinimo nuorodą, ir viskas, ko jis
 | Kontakto lapo skyrius | Nebent nuimate žymėjimą. Kiekvienas skyrius iš pradžių pažymėtas |
 | Skirtukas, kurio visi skyriai paslėpti | Niekada. Jis nerodomas kaip tuščias skirtukas |
 | Laukai, pažymėti kaip jautrūs | Tik kai įjungiate **Laukai, kuriuos pažymėjote kaip jautrius**. Pagal nutylėjimą išjungta, net bendrintame skyriuje |
+| Šiuo metu jų grupių pavadinimai | Tik kai įjungiate **Jų grupės**, jei forma tai siūlo. Pagal nutylėjimą išjungta. Kiti tų grupių žmonės niekada nerodomi |
 | Jūsų vardas, kaip to, kas bendrino | Visada, su žodžiais **Su jumis bendrina** |
 | Nuorodos pabaigos data | Visada, kai nuoroda ją turi |
 

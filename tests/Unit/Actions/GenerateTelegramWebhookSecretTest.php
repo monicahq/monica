@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GenerateTelegramWebhookSecretTest extends TestCase
+final class GenerateTelegramWebhookSecretTest extends TestCase
 {
     use RefreshDatabase;
 

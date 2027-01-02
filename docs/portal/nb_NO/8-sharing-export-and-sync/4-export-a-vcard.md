@@ -4,7 +4,7 @@ title: Eksporter en kontakt som vCard
 description: Last ned én kontakt som en .vcf-fil som alle adressebøker kan importere, for å levere den over én gang.
 slug: eksporter-som-vcard
 section: deling-eksport-og-synkronisering
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Eksporter en kontakt som vCard
@@ -31,15 +31,16 @@ Et vCard er en liten fil som ender på `.vcf`, og som alle adressebøker kan les
 
 ## Hva filen inneholder
 
-Filen inneholder det en adressebok forstår: navnet, kallenavnet, fødselsdagen, e-postadressene, telefonnumrene, postadressene, nettstedet og bildet. Alt annet du skrev i Monica, som notater, relasjoner og aktiviteter, blir værende i Monica.
+Filen inneholder det en adressebok forstår: navnet, kallenavnet, fødselsdagen og de andre årlige datoene, e-postadressene, telefonnumrene, postadressene, nettstedet, kategoriene og bildet. Alt annet du skrev i Monica, som notater, relasjoner og aktiviteter, blir værende i Monica.
 
 :::warning
 Filen inneholder felter du har merket som følsomme. Alle som mottar den, kan lese dem. For å dele bare noen opplysninger bruker du @doc(sharing.create-link, "en delingslenke") i stedet.
 :::
 
-## Hva som ikke er tilgjengelig
+## Mer enn én kontakt
 
-- **Én kontakt om gangen.** Det finnes ennå ingen måte å eksportere et helt hvelv eller hele kontoen din fra nettet.
+- **En gruppe.** På siden til en gruppe åpner du menyen ved siden av **Legg til noen** og velger **Eksporter som vCard**. Filen inneholder gruppens eget kort, og deretter et kort for hver person i den.
+- **Et helt hvelv eller hele kontoen din.** **Eksport** i innstillingene dine, eller **Eksporter dette hvelvet** i innstillingene til hvelvet, klargjør en Monica-eksport, en `.json`-fil i stedet for et vCard, som du kan laste ned i sju dager.
 
 For å hente inn en fil med kontakter følger du @doc(import.vcard). For å hente inn kontakter fra en telefon, eller holde en telefon og et hvelv i takt hele tiden, setter du opp [CardDAV og CalDAV](/docs/carddav). Det virker i begge retninger.
 

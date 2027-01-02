@@ -13,7 +13,7 @@ use App\Helpers\KnowledgeMarkdown;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeMarkdownTest extends TestCase
+final class KnowledgeMarkdownTest extends TestCase
 {
     #[Test]
     public function a_document_is_the_title_as_a_heading_then_the_text_exactly_as_written(): void
@@ -73,8 +73,8 @@ class KnowledgeMarkdownTest extends TestCase
     {
         $html = KnowledgeMarkdown::toHtml("- [x] Book the Dundies\n- [ ] Buy the trophies");
 
-        $this->assertStringContainsString('<input data-task="1" aria-label="Book the Dundies" type="checkbox" checked="">', $html);
-        $this->assertStringContainsString('<input data-task="2" aria-label="Buy the trophies" type="checkbox">', $html);
+        $this->assertStringContainsString('<input id="task-1" data-task="1" aria-label="Book the Dundies" type="checkbox" checked="">', $html);
+        $this->assertStringContainsString('<input id="task-2" data-task="2" aria-label="Buy the trophies" type="checkbox">', $html);
         $this->assertStringNotContainsString('disabled', $html);
     }
 
@@ -110,22 +110,22 @@ class KnowledgeMarkdownTest extends TestCase
     {
         $markdown = "```\n- [ ] not a task\n```\n\n- [ ] Call Jan";
 
-        $this->assertEquals(5, KnowledgeMarkdown::taskLine($markdown, 1));
+        $this->assertSame(5, KnowledgeMarkdown::taskLine($markdown, 1));
     }
 
     #[Test]
     public function inline_text_reads_bold_and_links_and_escapes_html(): void
     {
-        $html = KnowledgeMarkdown::inline('**Cooper\'s** <b>Seafood</b>');
+        $html = KnowledgeMarkdown::inline("**Cooper's** <b>Seafood</b>");
 
-        $this->assertEquals('<strong>Cooper\'s</strong> &lt;b&gt;Seafood&lt;/b&gt;', $html);
+        $this->assertSame("<strong>Cooper's</strong> &lt;b&gt;Seafood&lt;/b&gt;", $html);
     }
 
     #[Test]
     public function nothing_written_draws_nothing(): void
     {
-        $this->assertEquals('', KnowledgeMarkdown::toHtml(null));
-        $this->assertEquals('', KnowledgeMarkdown::inline(''));
+        $this->assertSame('', KnowledgeMarkdown::toHtml(null));
+        $this->assertSame('', KnowledgeMarkdown::inline(''));
         $this->assertEquals([], KnowledgeMarkdown::headings(null));
     }
 }

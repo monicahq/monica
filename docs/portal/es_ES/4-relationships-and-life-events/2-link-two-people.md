@@ -4,7 +4,7 @@ title: Vincular a dos personas
 description: Anote cómo se relacionan dos personas para que la página de cada una muestre a la otra, aunque todavía no sepa cómo se llama la otra persona.
 slug: vincular-a-dos-personas
 section: relaciones-y-actividades
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Vincular a dos personas
@@ -58,7 +58,7 @@ Con las dos últimas opciones, el formulario ofrece también **Crear una ficha d
 
 ## Relaciones familiares y árbol genealógico
 
-Los padres, los hijos y las parejas aparecen también fuera de la pestaña **Relaciones**. La pestaña **Resumen** muestra la **Familia cercana**, con los hijos y la pareja actual, y la pestaña **Relaciones** dibuja un **Árbol genealógico** con padres, parejas e hijos. Los amigos, los compañeros de trabajo y las demás relaciones aparecen solo en la lista.
+Los padres, los hijos y las parejas aparecen también fuera de la pestaña **Relaciones**. La pestaña **Resumen** muestra la **Familia cercana**, con los padres, los hijos y la pareja actual, y la pestaña **Relaciones** dibuja un **Árbol genealógico** con padres, parejas e hijos. Los amigos, los compañeros de trabajo y las demás relaciones aparecen solo en la lista.
 
 ## Si el formulario lo rechaza
 

@@ -4,18 +4,20 @@ title: Chào mừng đến với hướng dẫn Monica
 description: Tìm hiểu Monica là gì, nó lưu những gì, và nên bắt đầu từ đâu, dù bạn dùng monicahq.com hay một phiên bản riêng.
 slug: chao-mung-den-voi-huong-dan-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Chào mừng đến với hướng dẫn Monica
 
-Monica giúp bạn nhớ những người trong cuộc sống của mình: họ là ai, họ có quan hệ với nhau thế nào, điều gì đã xảy ra với họ, và khi nào nên liên lạc.
+Monica là một cơ sở dữ liệu cá nhân mã nguồn mở cho cuộc sống của bạn. Hãy theo dõi những người bạn quan tâm, những đồ vật bạn sở hữu, những nơi bạn biết và những điều bạn học được trên đường đi.
 
 ## Monica là gì
 
-Monica là một công cụ quản lý quan hệ cá nhân mã nguồn mở. Hãy hình dung nó như một cuốn sổ riêng về những người quanh bạn. Nó không phải là mạng xã hội: những người bạn viết về không bao giờ được báo, và không ai khác mở được tài khoản của bạn.
+Hãy hình dung Monica như một cuốn sổ riêng nơi bạn có thể kết nối các mục với nhau. Ghi lại một bữa tối với Rachel Green một lần và tìm thấy nó cả trên dòng thời gian của kho lẫn trên trang của Rachel. Việc thêm Rachel làm liên hệ không gửi thông báo cho cô ấy.
 
-Giả sử bạn muốn nhớ rằng sinh nhật của Rachel Green là ngày 5 tháng 5, và cô ấy là bạn của Ross Geller. Bạn ghi cả hai một lần. Monica giữ chúng trên trang của Rachel và nhắc bạn về sinh nhật của cô ấy mỗi năm.
+Tài khoản của bạn là tài khoản cá nhân. Bạn có thể @doc(sharing.create-link, "chia sẻ một liên hệ bằng liên kết"). Bất kỳ ai truy cập được liên kết đều có thể đọc những gì bạn chọn cho xem, nhưng không thể sửa. Monica chưa có không gian để nhiều người cùng sửa các bản ghi.
+
+Bạn có thể chỉ dùng riêng Monica. Nếu bạn chọn kết nối một trợ lý AI, sau này bạn có thể thu hồi quyền truy cập của nó.
 
 ## Monica lưu những gì
 
@@ -24,8 +26,10 @@ Giả sử bạn muốn nhớ rằng sinh nhật của Rachel Green là ngày 5 
 - **Hoạt động.** Những điều đã xảy ra với một người, chẳng hạn chuyển nhà, công việc mới hay một đám cưới, theo thứ tự chúng xảy ra.
 - **Lời nhắc.** Những ngày Monica báo cho bạn, một lần hoặc mỗi năm.
 - **Mẫu.** Hình dạng của mỗi trang: một liên hệ có những mục nào, và mỗi mục chứa những trường nào. Bạn có thể thay đổi chúng cho phù hợp với những gì bạn muốn lưu.
+- **Tài sản và vị trí.** Ghi lại một chiếc xe đạp, nơi bạn cất nó và lần gần nhất bạn sửa nó.
+- **Kiến thức.** Lưu ghi chú và danh sách, chẳng hạn công thức nấu ăn hoặc những cuốn sách bạn đã đọc. Xem @doc(knowledge.introduction).
 
-Mọi thứ bạn ghi lại nằm trong một kho, một ngăn bạn có thể dành cho một phần cuộc sống. @doc(concepts.model) giải thích cách các phần này khớp với nhau.
+Một kho giữ một phần cuộc sống của bạn tách biệt với phần khác. Liên hệ, tài sản và ghi chú của bạn thuộc về một kho. Bạn có thể dùng cùng các vị trí ở nhiều kho. @doc(concepts.model) giải thích cách các phần này khớp với nhau.
 
 ## Monica chạy ở đâu
 

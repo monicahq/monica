@@ -4,7 +4,7 @@ title: Diga en qué estado están sus cosas
 description: Defina los estados en que puede estar una pertenencia, del mejor al peor, cada uno con su color.
 slug: diga-en-que-estado-estan-sus-cosas
 section: plantillas-y-personalizacion
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Diga en qué estado están sus cosas
@@ -15,7 +15,7 @@ Abra sus ajustes y, en **Pertenencias**, elija **Estados de pertenencia**.
 
 Su cuenta empieza con seis, del mejor al peor: **Nuevo**, **Como nuevo**, **Usado**, **Desgastado**, **Dañado** y **Roto**. Están escritos en el idioma que usó al crear su cuenta, y puede cambiar, mover o eliminar cualquiera de ellos.
 
-Asignar su estado a una pertenencia llegará en una versión posterior. Por ahora, prepara la lista.
+Una pertenencia todavía no tiene un estado propio. La lista se ofrece cuando registra el estado antes y después de una @doc(customise.possession-maintenance, "tarea de mantenimiento"), y el estado en que salió y volvió un @doc(customise.possession-loans, "préstamo").
 
 ## Añadir un estado
 

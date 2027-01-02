@@ -18,7 +18,7 @@ added, copied from `ActivateEntityType`. **Complexity Tracking** below and
 | | |
 | --- | --- |
 | Language, dependencies | PHP 8.4, Laravel 12, Sanctum. Already wired for the API group; nothing new. |
-| Storage | `relationship_categories` and `relationship_types`, already migrated. No schema change, migration or factory change. The records are described in [spec/models/024](../../spec/models/024-relationship-category-done.md) and [025](../../spec/models/025-relationship-type-done.md), which is why there is no `data-model.md`. |
+| Storage | `relationship_categories` and `relationship_types`, already migrated. No schema change, migration or factory change. The records are described in spec/models/024 and spec/models/025, which is why there is no `data-model.md`. |
 | Testing | PHPUnit, `php artisan test --compact` |
 | Target, type | Linux server, hosted and self hosted alike. Server rendered Laravel with a versioned JSON API beside it. |
 | Performance | An account holds five categories and ten types. `relationship_count` has no denormalised column, so the lists carry `withCount` rather than a count per row. See [research.md](research.md) section 5. |

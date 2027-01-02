@@ -54,6 +54,10 @@ class UpdateGroup
             'ended_precision' => $this->endedOn === null ? DatePrecisionEnum::Unknown : $this->endedPrecision,
         ]);
 
+        if ($this->group->wasChanged('name')) {
+            $this->group->resendTheLifeEventsRecordedOnIt();
+        }
+
         LogUserAction::dispatch(
             account: $this->user->account,
             user: $this->user,

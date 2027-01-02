@@ -13,7 +13,7 @@ use App\Enums\ContactSortEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactSortEnumTest extends TestCase
+final class ContactSortEnumTest extends TestCase
 {
     #[Test]
     public function it_offers_the_list_every_order_but_the_last_view(): void

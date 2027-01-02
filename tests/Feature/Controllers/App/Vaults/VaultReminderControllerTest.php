@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultReminderControllerTest extends TestCase
+final class VaultReminderControllerTest extends TestCase
 {
     use RefreshDatabase;
 

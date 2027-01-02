@@ -14,7 +14,7 @@ use App\Helpers\TimezoneCatalogue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TimezoneCatalogueTest extends TestCase
+final class TimezoneCatalogueTest extends TestCase
 {
     #[Test]
     public function it_leaves_out_the_deprecated_aliases(): void

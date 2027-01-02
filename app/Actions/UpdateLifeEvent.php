@@ -277,7 +277,7 @@ class UpdateLifeEvent
             ->orderBy('position')
             ->value('participant_id');
 
-        return Contact::query()->findOrFail($subjectId);
+        return Contact::withTrashed()->findOrFail($subjectId);
     }
 
     /** @return array<int, int> */

@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class IntegrationPayloadTest extends TestCase
+final class IntegrationPayloadTest extends TestCase
 {
     #[Test]
     public function it_keeps_only_allowed_keys_whose_value_is_shaped_like_an_identifier(): void

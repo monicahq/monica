@@ -1,6 +1,6 @@
 {{-- The panel recording a life event, inline or as its own page: choose what happened, then fill it in. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -294,13 +294,13 @@
                 </span>
               </template>
 
-              <button type="button" x-show="! adding" x-on:click="startAdding()" class="focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-hairline-strong px-3 text-[13px] font-medium text-body hover:bg-hover hover:text-ink">
+              <button type="button" x-ref="addPersonButton" x-show="! adding" x-on:click="startAdding()" class="focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-hairline-strong px-3 text-[13px] font-medium text-body hover:bg-hover hover:text-ink">
                 <x-icon name="plus" :size="14" />
                 {{ __('Add someone') }}
               </button>
             </div>
 
-            <div x-show="adding" x-cloak class="flex max-w-90 flex-col gap-1.5">
+            <div x-show="adding" x-cloak x-on:keydown.escape.stop="adding = false; $nextTick(() => $refs.addPersonButton.focus())" class="flex max-w-90 flex-col gap-1.5">
               <div class="flex gap-2">
                 <x-input
                   type="search"

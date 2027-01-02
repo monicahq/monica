@@ -4,7 +4,7 @@ title: Qué muestra un enlace para compartir
 description: Vea exactamente qué puede leer sobre un contacto una persona que tiene un enlace para compartir y qué no ve nunca.
 slug: que-muestra-un-enlace-para-compartir
 section: compartir-exportar-y-sincronizar
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Qué muestra un enlace para compartir
@@ -20,6 +20,7 @@ Todo lo que puede ver una persona que tiene un enlace para compartir, y todo lo 
 | Una sección de la página del contacto | A menos que la desmarque. Todas las secciones empiezan marcadas |
 | Una pestaña cuyas secciones están todas ocultas | Nunca. No aparece como una pestaña vacía |
 | Campos marcados como sensibles | Solo cuando activa **Campos que marcó como sensibles**. Desactivado por defecto, incluso dentro de una sección compartida |
+| Los nombres de los grupos en los que está hoy | Solo cuando activa **Sus grupos**, donde el formulario lo ofrece. Desactivado por defecto. Las demás personas de esos grupos no se muestran nunca |
 | Su nombre, como la persona que lo compartió | Siempre, con las palabras **Compartido con usted por** |
 | La fecha de fin del enlace | Siempre, cuando el enlace tiene una |
 

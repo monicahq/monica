@@ -4,7 +4,7 @@ title: Yardım isteyin
 description: Uygulamanın içinden Monica’nızı işleten kişilere yazın, yanıtlarını izleyin ve çözüldüğünde talebi kapatın.
 slug: yardim-isteyin
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Bir şey bozuk, kafa karıştırıcı ya da eksik olduğunda, Monica’nızı işleten kişilere ondan ayrılmadan yazabilirsiniz. Barındırılan sürümde bu biziz. Birinin sizin için işlettiği bir örnekte, onu yöneten kişidir.
 
-Resminizin altındaki menüyü açın ve **Yardım ve destek** seçeneğini seçin. Seçenek orada yoksa bu örneği henüz kimse yönetmiyordur, dolayısıyla yazılacak kimse yoktur.
+Resminizin altındaki menüyü açın ve **Yardım ve destek** seçeneğini seçin. Seçenek orada yoksa bu örneği yöneten kişi desteği açmamıştır ya da örneği henüz kimse yönetmiyordur, dolayısıyla yazılacak kimse yoktur.
 
 ## Talep gönderin
 

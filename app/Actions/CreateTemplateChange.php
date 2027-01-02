@@ -10,15 +10,19 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
+use App\Helpers\FieldCorrespondence;
 use App\Helpers\RecordKind;
 use App\Helpers\TemplateChangeBatch;
 use App\Jobs\ChangeTemplateOfRecords;
 use App\Jobs\LogUserAction;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Template;
 use App\Models\TemplateChange;
 use App\Models\TemplateChangeItem;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -42,6 +46,7 @@ class CreateTemplateChange
         private readonly Template $source,
         private readonly array $versionNumbers,
         private readonly Template $target,
+        private readonly bool $reachesSensitiveFields = true,
     ) {}
 
     public function execute(): TemplateChange
@@ -108,6 +113,8 @@ class CreateTemplateChange
                 throw new InvalidArgumentException(__('No record is left to move.'));
             }
 
+            $this->refuseToRevealSensitiveValues();
+
             $templateChange = TemplateChange::query()->create([
                 'account_id' => $this->user->account_id,
                 'vault_id' => $this->kind->vault->id,
@@ -135,6 +142,22 @@ class CreateTemplateChange
 
             return $templateChange;
         });
+    }
+
+    private function refuseToRevealSensitiveValues(): void
+    {
+        if ($this->reachesSensitiveFields) {
+            return;
+        }
+
+        $heldFieldIds = FieldValue::query()
+            ->where('valuable_type', $this->kind->morphClass())
+            ->whereIn('valuable_id', $this->batch->query()->select('id'))
+            ->select('field_id');
+
+        if (new FieldCorrespondence($this->batch->target)->mayRevealSensitiveValues(Field::query()->whereIn('id', $heldFieldIds))) {
+            throw new AuthorizationException(__('This would show the values of a sensitive field, so it needs an API key with the sensitive fields scope.'));
+        }
     }
 
     private function log(): void

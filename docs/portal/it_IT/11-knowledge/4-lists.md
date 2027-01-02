@@ -4,7 +4,7 @@ title: Tieni liste
 description: Tieni una tabella di cui scegli le colonne, per ciò a cui aggiungi di continuo e che vuoi confrontare a colpo d’occhio.
 slug: tieni-liste
 section: conoscenze
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Tieni liste
@@ -35,7 +35,7 @@ Fai clic su **Modifica le colonne** per cambiare la forma della lista:
 - Scegli **Rimuovi** nel menu di una colonna per rimuoverla.
 
 :::warning
-Rimuovere una colonna elimina per sempre ciò che ogni elemento contiene in quella colonna.
+Rimuovere una colonna elimina per sempre ciò che ogni elemento contiene in quella colonna. Un elemento che non contiene nulla in nessun’altra colonna viene eliminato con essa.
 :::
 
 Una lista mantiene sempre almeno una colonna, quindi l’ultima non si può rimuovere.

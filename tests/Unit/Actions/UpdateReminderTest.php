@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateReminderTest extends TestCase
+final class UpdateReminderTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -165,7 +165,7 @@ class UpdateReminderTest extends TestCase
 
             $this->fail('The reminder should have been refused.');
         } catch (ReminderIsNotValid $e) {
-            $this->assertEquals('cadence', $e->field);
+            $this->assertSame('cadence', $e->field);
         }
     }
 

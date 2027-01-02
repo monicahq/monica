@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WelcomeViewModelTest extends TestCase
+final class WelcomeViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

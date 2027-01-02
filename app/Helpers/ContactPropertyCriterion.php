@@ -121,7 +121,13 @@ class ContactPropertyCriterion implements FilterCriterion
             return;
         }
 
-        FilterDates::applyToMoment($query->getQuery(), $column, $condition->operator, $condition->value, $scope);
+        // Added and changed are moments, read in the reader's timezone. Last in touch and the
+        // last life event are days, stored at midnight, and keep their date in every timezone.
+        if (in_array($condition->criterion, [FilterCriterionEnum::LastInTouch, FilterCriterionEnum::LastLifeEvent], true)) {
+            FilterDates::applyToDay($query->getQuery(), $column, $condition->operator, $condition->value, $scope);
+        } else {
+            FilterDates::applyToMoment($query->getQuery(), $column, $condition->operator, $condition->value, $scope);
+        }
     }
 
     private function namePhrase(string $value, FilterScope $scope): string
@@ -131,24 +137,30 @@ class ContactPropertyCriterion implements FilterCriterion
 
     /**
      * The name is read the way search reads it: the folded name, compared word for word, so "is
-     * Michael" finds Michael Scott and "starts with sch" finds Dwight Schrute.
+     * Michael" finds Michael Scott and "starts with sch" finds Dwight Schrute. Every word typed
+     * must match on its own, because the name is stored family name first: "is Michael Scott"
+     * finds Michael Scott, whose name is stored as "scott michael".
      *
      * @param  Builder<Contact>  $query
      */
     private function applyToName(Builder $query, FilterOperatorEnum $operator, string $value, FilterScope $scope): void
     {
-        $phrase = $this->namePhrase($value, $scope);
+        $words = explode(' ', $this->namePhrase($value, $scope));
 
-        $patterns = match ($operator->positive()) {
-            FilterOperatorEnum::Is => [$phrase, "{$phrase} %", "% {$phrase}", "% {$phrase} %"],
-            FilterOperatorEnum::Contains => ["%{$phrase}%"],
-            FilterOperatorEnum::StartsWith => ["{$phrase}%", "% {$phrase}%"],
-            default => ["%{$phrase}", "%{$phrase} %"],
-        };
+        $matching = function (Builder $query) use ($operator, $words): void {
+            foreach ($words as $word) {
+                $patterns = match ($operator->positive()) {
+                    FilterOperatorEnum::Is => [$word, "{$word} %", "% {$word}", "% {$word} %"],
+                    FilterOperatorEnum::Contains => ["%{$word}%"],
+                    FilterOperatorEnum::StartsWith => ["{$word}%", "% {$word}%"],
+                    default => ["%{$word}", "%{$word} %"],
+                };
 
-        $matching = function (Builder $query) use ($patterns): void {
-            foreach ($patterns as $pattern) {
-                $query->orWhereLike('contacts.search_key', $pattern, caseSensitive: true);
+                $query->where(function (Builder $query) use ($patterns): void {
+                    foreach ($patterns as $pattern) {
+                        $query->orWhereLike('contacts.search_key', $pattern, caseSensitive: true);
+                    }
+                });
             }
         };
 

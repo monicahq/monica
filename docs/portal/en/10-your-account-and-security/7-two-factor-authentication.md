@@ -4,7 +4,7 @@ title: Turn on two factor authentication
 description: Add a six digit code from an authenticator app to your sign in, so a stolen password alone cannot open your account.
 slug: two-factor-authentication
 section: your-account-and-security
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Turn on two factor authentication
@@ -62,7 +62,7 @@ A security key only adds a step after your password. A passkey replaces the pass
 On **Security and access**, open **Two-factor authentication**, choose **Turn it off**, then confirm.
 
 :::warning
-Turning it off forgets the pairing with your app and your recovery codes. Your password alone signs you in again. To turn it back on, you pair your app again from the start.
+Turning it off forgets the pairing with your app and your recovery codes. Your password alone signs you in again, unless you added a security key: it keeps asking for that key, and your recovery codes keep working. To turn it back on, you pair your app again from the start.
 :::
 
 Monica sends no email when you turn two factor authentication on or off.

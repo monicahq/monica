@@ -4,7 +4,7 @@ title: Dodaj własne typy relacji
 description: Dodaj własne typy relacji, takie jak Rodzic chrzestny, i przypisz je do kategorii.
 slug: typy-relacji
 section: szablony-i-personalizacja
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Dodaj własne typy relacji
@@ -52,7 +52,7 @@ Kierunek typu pozostaje stały, gdy używają go relacje, a w przypadku typu dos
 ## Przestań oferować typ albo go usuń
 
 - **Przestań go oferować.** Przy typie wyłącz **Oferuj ten typ dla nowych relacji**. Znika z formularza relacji, a wszystko, co zostało z nim zapisane, nadal czyta się tak jak dotąd.
-- **Usuń go.** Wybierz **Usuń**, a potem **Usuń typ**. Działa to tylko dla typu, który dodano i którego nie używa żadna relacja. Monica odmawia w pozostałych przypadkach: **Ten typ pojawił się razem z twoim kontem i zostaje** albo **Relacje są zapisane z tym typem, więc zostaje**.
+- **Usuń go.** Wybierz **Usuń ten typ**, a potem **Usuń typ**. Działa to tylko dla typu, który dodano i którego nie używa żadna relacja. Monica odmawia w pozostałych przypadkach: **Ten typ pojawił się razem z twoim kontem i zostaje** albo **Relacje są zapisane z tym typem, więc zostaje**.
 
 ## Kategorie
 

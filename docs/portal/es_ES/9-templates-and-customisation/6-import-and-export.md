@@ -4,7 +4,7 @@ title: Compartir una plantilla como un archivo
 description: Exporte una plantilla o una sección como un archivo e impórtela en otra cuenta o instancia.
 slug: compartir-una-plantilla-como-un-archivo
 section: plantillas-y-personalizacion
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Compartir una plantilla como un archivo
@@ -25,7 +25,7 @@ Solo se puede exportar una plantilla que tenga una versión publicada.
 
 ::::steps
 :::step title="Abra la pantalla para compartir"
-Abra la plantilla en sus ajustes, abra el menú de **Crear una nueva versión** y elija **Compartir en el mercado**. La pantalla **Compartir Friends**, con el nombre de su plantilla, ofrece dos formas de compartir.
+Abra la plantilla en sus ajustes, abra el menú de **Crear una nueva versión** y elija **Compartir en el mercado**, que dice **Exportar la plantilla** cuando el mercado no está abierto en su cuenta. La pantalla **Compartir Friends**, con el nombre de su plantilla, ofrece dos formas de compartir.
 :::
 
 :::step title="Abra el archivo"

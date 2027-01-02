@@ -25,6 +25,7 @@ Stdlib only. Safe to run anywhere `python3` is available.
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import re
@@ -42,6 +43,8 @@ from spec_context import (  # noqa: E402,F401
     CROSS_STEP_TERMINAL,
     PREFIX_RE,
     STEP_COMPLETED_STATUS,
+    SIDE_STEPS,
+    STATUS_ORDER,
     STEP_ORDER,
     TERMINAL_STATUSES,
     _entry_kind,
@@ -52,6 +55,8 @@ from spec_context import (  # noqa: E402,F401
     status_moves_back,
     _is_per_task,
     _is_step_level,
+    _latest_run_ended,
+    _part_built,
     _journaled_tasks,
     _match_by_prefix,
     _now_iso,
@@ -89,6 +94,7 @@ from capture import (  # noqa: E402,F401
     append_string_list,
     append_verification_runs,
     record_plan_check,
+    resolve_concern,
     set_classification,
     set_fields,
     set_request,
@@ -105,17 +111,16 @@ from task_sync import (  # noqa: E402,F401
     _fold_task_finish,
     _gc_events_log,
     _mark_tasks_done,
-    _maybe_close_implement,
     _tasks_at_100,
     _upsert_task_summary,
     append_task_log,
     close_task,
     journal_task_finish,
     materialize_log,
-    next_open_wave,
+    next_open_phase,
     parse_task_markers,
+    phases_spanned,
     sync_tasks,
-    waves_spanned,
 )
 
 
@@ -160,10 +165,35 @@ def _note_working_branch(ctx: dict, feature_dir: Path) -> None:
             ctx["workingBranch"] = checked_out
 
 
+def record_side_step(feature_dir: Path, step: str, kind: str, by: str, at: str | None = None) -> Path | None:
+    """Add one boundary of a clarify, analyze or checklist run, on a spec of any status.
+
+    A run is open from its start to its finish. Several writers report the same boundary (the button,
+    the hook, the assistant), so a start on an open run and a finish without one add nothing."""
+    target = feature_dir / ".spec-context.json"
+    ctx = read_ctx(target)
+    log = canonical_log(ctx)
+    fill_required(ctx, feature_dir, _git_branch(_repo_root_for(feature_dir)) or "main")
+    own = [e for e in log if isinstance(e, dict) and e.get("step") == step and _is_step_level(e)]
+    is_open = bool(own) and _entry_kind(own[-1]) == "start"
+    if is_open == (kind == "start") and (own or kind == "start"):
+        return target
+    if not ctx.get("status") or not ctx.get("currentStep"):
+        # A spec nobody recorded yet: its files say where it stands, never this side step.
+        ctx["currentStep"], ctx["status"] = (
+            importlib.import_module("derive-from-files")._infer(feature_dir) or ("specify", "draft"))
+    log.append({"step": step, "substep": None, "kind": kind, "by": by, "at": at or _now_iso()})
+    commit_log(ctx, log)
+    atomic_write(target, ctx)
+    return target
+
+
 def update_context(
     feature_dir: Path, step: str, status: str | None, by: str, kind: str = "start",
     substep: str | None = None, at: str | None = None,
 ) -> Path | None:
+    if step in SIDE_STEPS and substep is None:
+        return record_side_step(feature_dir, step, kind, by, at)
     target = feature_dir / ".spec-context.json"
     # `at` carries the dispatcher's own clock for a start it already decided —
     # the GUI sends a dispatch time and asks for it verbatim, and until this
@@ -173,6 +203,10 @@ def update_context(
     branch = _git_branch(_repo_root_for(feature_dir)) or "main"
 
     ctx = read_ctx(target)
+
+    # The check belongs to one build: an old clean answer must not complete the next one.
+    new_build = kind == "start" and step == "implement" and substep is None and ctx.get("status") not in ("completed", "archived")
+    dropped = ctx.pop("requirements_check", None) if new_build else None
 
     # Never drag a more-advanced (e.g. shipped) spec backward. Leave it fully
     # intact — this is the bug the schema reconciliation exists to prevent.
@@ -186,15 +220,17 @@ def update_context(
             f"status={ctx.get('status')}; not regressing to {step}/{status}.",
             file=sys.stderr,
         )
+        if dropped is not None:
+            atomic_write(target, ctx)
         return None
 
     log = canonical_log(ctx)
     fill_required(ctx, feature_dir, branch)
     if kind == "start" and not converge_on_completed:
         _note_working_branch(ctx, feature_dir)
-
     # A start that lands after its step already finished is late, not a re-open.
-    late_start = kind == "start" and substep is None and _has_complete(log, step)
+    next_part = kind == "start" and step == "implement" and substep is None and _part_built(ctx, log)
+    late_start = kind == "start" and substep is None and _has_complete(log, step) and not next_part
     if converge_on_completed:
         late_start, status = True, None
     if status is not None and not late_start and status_moves_back(ctx, step, status):
@@ -221,7 +257,7 @@ def update_context(
         # A step is started once. Skip a redundant start if this (step, substep)
         # already has a start anywhere in the log — this collapses the GUI startStep +
         # the body start + the late after_specify hook-start into one entry.
-        if not _has_step_start(log, step, substep):
+        if next_part or not _has_step_start(log, step, substep):
             log.append({
                 "step": step,
                 "substep": substep,
@@ -261,6 +297,8 @@ def journal_finish(feature_dir: Path, step: str, by: str, substep: str | None = 
             file=sys.stderr,
         )
         return None
+    if step in SIDE_STEPS and substep is None:
+        return record_side_step(feature_dir, step, "complete", by)
     target = feature_dir / ".spec-context.json"
     opened = _open_ctx_or_none(feature_dir, f"a {step}{('/' + substep) if substep else ''} finish")
     if opened is None:
@@ -272,7 +310,24 @@ def journal_finish(feature_dir: Path, step: str, by: str, substep: str | None = 
     return target
 
 
-def journal_advance(feature_dir: Path, step: str, by: str) -> Path | None:
+def _end_run(log: list, step: str, by: str) -> None:
+    if not _latest_run_ended(log, step):
+        log.append({"step": step, "substep": None, "kind": "complete", "by": by, "at": _now_iso()})
+
+
+def _built_in_parts(log: list) -> bool:
+    """Whether one implement run followed another with no converge between them."""
+    steps = [(e.get("step"), _entry_kind(e)) for e in log
+             if isinstance(e, dict) and e.get("step") in ("implement", "converge") and _is_step_level(e)]
+    return any(pair == (("implement", "complete"), ("implement", "start")) for pair in zip(steps, steps[1:]))
+
+
+def _open_task_count(feature_dir: Path) -> int:
+    all_ids, done_ids = parse_task_markers(feature_dir / "tasks.md")
+    return len(all_ids) - len(done_ids)
+
+
+def journal_advance(feature_dir: Path, step: str, by: str, part: bool = False) -> Path | None:
     """Finish a step AND flip status to its canonical completed-status in one write.
 
     The single-call alternative to `--finish` followed by a status write: it appends
@@ -291,12 +346,25 @@ def journal_advance(feature_dir: Path, step: str, by: str) -> Path | None:
             file=sys.stderr,
         )
         return None
+    if step in SIDE_STEPS:
+        return record_side_step(feature_dir, step, "complete", by)
     target = feature_dir / ".spec-context.json"
     opened = _open_ctx_or_none(feature_dir, f"an {step} advance")
     if opened is None:
         return None
     ctx, log, _branch = opened
-    append_complete(log, step, by=by, at=_now_iso())
+    still_open = _open_task_count(feature_dir) if part and step == "implement" else 0
+    if still_open and not _is_more_advanced(ctx, step):
+        # This run ended, so its clock stops; the step is done only once every task is.
+        _end_run(log, step, by)
+        ctx["status"] = "implementing"
+        ctx["currentStep"] = step
+        commit_log(ctx, log)
+        atomic_write(target, ctx)
+        print(f"[companion] {still_open} task{'' if still_open == 1 else 's'} still open in tasks.md, "
+              "so implement stays in progress.")
+        return target
+    _end_run(log, step, by)
     completed_status = STEP_COMPLETED_STATUS.get(step)
     if completed_status is not None:
         if _is_more_advanced(ctx, step):
@@ -373,7 +441,18 @@ def _apply_hook(args):
             print(f"[companion] Saved the specify start ({stamp}) until its folder exists")
         _record_outcome(True, None)
         return 0
+    if step == "specify" and args.hook == "finish":
+        feature_dir = resolve_feature_dir(_repo_root(), args.feature_dir)
+        if feature_dir is not None and (feature_dir / "roadmap.md").is_file():
+            print("[companion] This specify split the change into slices; its finish is already recorded.")
+            _record_outcome(True, None)
+            return 0
     if args.hook == "start":
+        if step in ("tasks", "implement") and open_plan_question(resolve_feature_dir(_repo_root(), args.feature_dir)) is not None:
+            msg = f"not starting {step}: the plan still waits for your answer"
+            print(f"[companion] {msg}", file=sys.stderr)
+            _record_outcome(False, msg)
+            return 0
         args.kind, args.status = "start", HOOK_START_STATUS.get(step)
         return None
     if step == "implement":
@@ -464,13 +543,25 @@ def _bug_hook(args) -> int:
 #: The steps a document can show finished; converge is left to its hooks.
 STEP_DOCUMENTS = {"plan": "plan.md", "tasks": "tasks.md", "implement": "tasks.md"}
 EVENT_STEPS = ("specify", *STEP_DOCUMENTS)
-_STEP_PROMPT = re.compile(r"^\s*/speckit(?:[-.]companion)?[-.](" + "|".join(EVENT_STEPS) + r")\b")
+_STEP_PROMPT = re.compile(r"^\s*[/$]speckit(?:[-.]companion)?[-.](" + "|".join((*EVENT_STEPS, *SIDE_STEPS)) + r")\b")
 #: Skipped when an event changed nothing, so a turn that is not a step leaves no trace line.
 _EVENT_NOOP = False
 
 
 def _epoch(stamp: str) -> float:
     return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+
+
+_OPEN_DECIDE = re.compile(r"\bDecide\W.*?\[NEEDS CLARIFICATION:?\s*([^\]]*)", re.I)
+
+
+def open_plan_question(feature_dir: Path | None) -> str | None:
+    """The question the plan's `Decide:` line still waits on, or None; an unreadable plan waits on nothing."""
+    try:
+        waiting = _OPEN_DECIDE.search((feature_dir / "plan.md").read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return None
+    return waiting.group(1).strip() if waiting else None
 
 
 def _apply_event(args):
@@ -536,7 +627,7 @@ def _finished_step(feature_dir: Path):
 
 
 def _written_past_template(doc: Path, step: str) -> bool:
-    """False while the document is still spec-kit's template copy, or a spec still waits on answers."""
+    """False while the document is still spec-kit's template copy, or a spec or plan still waits on answers."""
     try:
         text = doc.read_text(encoding="utf-8")
     except (OSError, ValueError):
@@ -544,7 +635,7 @@ def _written_past_template(doc: Path, step: str) -> bool:
     stub = core_template_text(_repo_root(), STEP_TEMPLATES.get(step, STEP_TEMPLATES["tasks"]))
     if stub is not None and text.strip() == stub.strip():
         return False
-    return not (step == "specify" and "[NEEDS CLARIFICATION" in text)
+    return not (step in ("specify", "plan") and "[NEEDS CLARIFICATION" in text)
 
 
 def _age_s(stamp: str) -> float:
@@ -569,23 +660,35 @@ def _record_pending_specify_start(args) -> None:
 FOLD_BOUNDARIES = (("plan", "start"), ("plan", "complete"), ("tasks", "start"), ("tasks", "complete"))
 
 
-def fold_plan_tasks(feature_dir: Path, by: str) -> Path | None:
-    """Append the missing plan/tasks boundaries in order, 1 ms apart, in one write."""
+def skipped_line(ctx: dict, folded: str) -> str:
+    """What the fold skipped and how to get it back. A workflow without a size check records no size."""
+    skipped = folded.replace(",", " and ")
+    if ctx.get("size"):
+        return (f"[companion] Skipped {skipped}: this change was sized {ctx['size']}. For the full path, start the "
+                'spec again and write "run the full pipeline on this" in the request.')
+    return (f"[companion] Skipped {skipped}, as this workflow does. For the full path, start the "
+            "spec again with a workflow that runs every step.")
+
+
+def fold_plan_tasks(feature_dir: Path, by: str, folded: str = "plan,tasks") -> Path | None:
+    """Append the missing boundaries of the folded steps in order, 1 ms apart, in one write."""
+    boundaries = [b for b in FOLD_BOUNDARIES if b[0] in folded.split(",")]
+    last = boundaries[-1][0]
     target = feature_dir / ".spec-context.json"
     opened = _open_ctx_or_none(feature_dir, "the plan/tasks fold")
     if opened is None:
         return None
     ctx, log, _branch = opened
-    if _is_more_advanced(ctx, "tasks"):
+    if _is_more_advanced(ctx, last):
         print(
             f"[companion] {target} already at currentStep={ctx.get('currentStep')} / "
-            f"status={ctx.get('status')}; not folding plan and tasks.",
+            f"status={ctx.get('status')}; not folding {folded}.",
             file=sys.stderr,
         )
         return None
     present = [
         _has_step_start(log, step) if kind == "start" else _has_complete(log, step)
-        for step, kind in FOLD_BOUNDARIES
+        for step, kind in boundaries
     ]
     if present != sorted(present, reverse=True):
         print(
@@ -593,8 +696,8 @@ def fold_plan_tasks(feature_dir: Path, by: str) -> Path | None:
             file=sys.stderr,
         )
         return None
-    missing = [b for b, there in zip(FOLD_BOUNDARIES, present) if not there]
-    if not missing and (ctx.get("currentStep"), ctx.get("status")) == ("tasks", "ready-to-implement"):
+    missing = [b for b, there in zip(boundaries, present) if not there]
+    if not missing and (ctx.get("currentStep"), ctx.get("status")) == (last, STEP_COMPLETED_STATUS[last]):
         return target
     if missing and missing[0][1] == "start":
         _note_working_branch(ctx, feature_dir)
@@ -603,11 +706,47 @@ def fold_plan_tasks(feature_dir: Path, by: str) -> Path | None:
         at = stamp.strftime("%Y-%m-%dT%H:%M:%S.") + f"{stamp.microsecond // 1000:03d}Z"
         log.append({"step": step, "substep": None, "kind": kind, "by": by, "at": at})
         stamp += timedelta(milliseconds=1)
-    ctx["currentStep"] = "tasks"
-    ctx["status"] = "ready-to-implement"
+    ctx["currentStep"], ctx["status"] = last, STEP_COMPLETED_STATUS[last]
     commit_log(ctx, log)
     atomic_write(target, ctx)
     return target
+
+
+_HAND_STEP = re.compile(r"^\s*[-*][ \t]+\[([ xX])\][ \t]+\*\*Do:\*\*")
+_HAND_ENTRY = re.compile(r"^\s*[-*][ \t]+\*{0,2}Step\s+(\d+)", re.I)
+HAND_CHECK_WAITS = "Waits for a person's check"
+
+
+def open_hand_checks(feature_dir: Path) -> tuple[int, int]:
+    """How many steps of verify.md nobody has passed or skipped, and how many it has; (0, 0) without that document.
+
+    The same reading as the viewer's `preprocessVerifyChecklist`: a tick passes a step, and a step
+    named under "Skipped" counts as answered. A step named under "What did not work" is still open."""
+    try:
+        text = (feature_dir / "verify.md").read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return 0, 0
+    if not re.search(r"^#[ \t]+Verify by hand\b", text, re.I | re.M):
+        return 0, 0
+    passed: list[bool] = []
+    skipped: set[int] = set()
+    failed: set[int] = set()
+    section, fenced = "", False
+    for line in text.splitlines():
+        if re.match(r"\s*(```|~~~)", line):
+            fenced = not fenced
+        elif fenced:
+            continue
+        elif line.startswith("#"):
+            section = line.lstrip("#").strip().lower()
+        elif step := _HAND_STEP.match(line):
+            passed.append(step.group(1) != " ")
+        elif (entry := _HAND_ENTRY.match(line)) and section == "skipped":
+            skipped.add(int(entry.group(1)))
+        elif entry and section.startswith("what did not work"):
+            failed.add(int(entry.group(1)))
+    waiting = {n for n, ok in enumerate(passed, 1) if not ok and n not in skipped} | failed
+    return len(waiting), len(passed)
 
 
 def _complete_after_clean_converge(feature_dir: Path, by: str) -> Path | None:
@@ -618,7 +757,32 @@ def _complete_after_clean_converge(feature_dir: Path, by: str) -> Path | None:
     open still blocks, because then the spec is not 100%."""
     if not _feature_tasks_at_100(feature_dir):
         return None
+    waiting, steps = open_hand_checks(feature_dir)
+    if waiting:
+        note = f"{HAND_CHECK_WAITS}: {waiting} of {steps} steps in verify.md are open"
+        set_fields(feature_dir, [f"last_action={note}"])
+        print(f"[companion] {note}. The spec stays at implemented until a person passes or skips each one, "
+              f"then marks it completed.")
+        return None
     return mark_spec_complete(feature_dir, by)
+
+
+def _complete_after_clean_check(feature_dir: Path, by: str) -> Path | None:
+    """Complete a spec at implement's close when its requirements check ran and its first answer found nothing.
+
+    Converge asks the same question again, so it only runs when that check found something, was
+    skipped, or did not say."""
+    ctx = read_ctx(feature_dir / ".spec-context.json")
+    check = ctx.get("requirements_check")
+    if _built_in_parts(canonical_log(ctx)):
+        return None  # each check judged one part, so converge looks at the whole
+    if not isinstance(check, dict) or check.get("ran") not in ("worker", "session") or check.get("found") != 0:
+        return None
+    done = _complete_after_clean_converge(feature_dir, by)
+    if done is not None:
+        print("[companion] The requirements check found nothing, so the spec is completed without converge. "
+              "Run speckit.converge any time for a second look.")
+    return done
 
 
 def _open_converge_pass(ctx: dict) -> dict | None:
@@ -708,11 +872,13 @@ def _after_converge(feature_dir: Path, by: str) -> None:
             completed = _complete_after_clean_converge(feature_dir, by) is not None
         else:
             all_ids, done_ids = parse_task_markers(feature_dir / "tasks.md")
-            open_count = len(all_ids) - len(done_ids)
+            # Without a recorded start nobody knows which tasks are new, so the note does not say converge added them.
+            verb = "left" if added is None else "appended"
+            open_count = len(set(all_ids if added is None else added) - set(done_ids))
             if open_count > 0:
                 append_capture_entries(
                     feature_dir, "concerns", "note",
-                    [f"converge appended {open_count} open task(s) after completion"],
+                    [f"converge {verb} {open_count} open task(s) after completion"],
                 )
     finally:
         try:
@@ -787,12 +953,20 @@ def mark_spec_complete(feature_dir: Path, by: str) -> Path | None:
     # Promoting straight from implementing@100%: close the implement step first so the canonical `implemented` state exists before `completed`.
     if from_implementing_at_100:
         append_complete(log, "implement", by=by, at=_now_iso())
+    elif _has_step_start(log, "implement") and not _latest_run_ended(log, "implement"):
+        # Nobody closed this run, so it ends where its work did: at the last task.
+        ends = [e["at"] for e in log if isinstance(e, dict) and e.get("step") == "implement" and isinstance(e.get("at"), str)]
+        log.append({"step": "implement", "substep": None, "kind": "complete", "by": by, "at": max(ends, default=_now_iso())})
     ctx["status"] = "completed"
     # Nothing is in flight in a finished spec; the task steps leave the last finished id here.
     ctx["currentTask"] = None
-    if not _has_entries(ctx.get("verified")) and not ctx.get("concerns"):
+    if str(ctx.get("last_action") or "").startswith(HAND_CHECK_WAITS):
+        ctx.pop("last_action")
+    concerns = ctx.get("concerns")
+    solved = [c for c in concerns if isinstance(c, dict) and c.get("resolved")] if isinstance(concerns, list) else []
+    if not _has_entries(ctx.get("verified")) and (not concerns or concerns == solved):
         # Added to the record this function is about to publish, so the status and its caveat land in one write.
-        ctx["concerns"] = [{"note": UNVERIFIED_NOTE, "step": "implement"}]
+        ctx["concerns"] = [*solved, {"note": UNVERIFIED_NOTE, "step": "implement"}]
         print(
             f"[companion] Warning: {target} completed with nothing verified and no "
             f'concern explaining why; recorded "{UNVERIFIED_NOTE}".',
@@ -808,7 +982,7 @@ def _main() -> int:
     parser = argparse.ArgumentParser(description="Write/update a feature's .spec-context.json")
     parser.add_argument("--step", default="specify")
     # No default: a caller that does not name a status does not want one changed.
-    parser.add_argument("--status", default=None)
+    parser.add_argument("--status", default=None, choices=["draft", *STATUS_ORDER])
     parser.add_argument("--by", default="extension")
     parser.add_argument("--kind", default="start", choices=["start", "complete"])
     parser.add_argument(
@@ -861,6 +1035,11 @@ def _main() -> int:
              "clarify/analyze record only the finish (no status change).",
     )
     parser.add_argument(
+        "--part", action="store_true",
+        help="With --step implement --advance: the run built one part, so while tasks are open "
+             "its clock stops and the spec stays at implementing.",
+    )
+    parser.add_argument(
         "--hook", default=None, choices=["start", "finish"],
         help="A lifecycle hook's one call: the boundary of --step, with the status this "
              "writer picks. A specify start waits outside the project for its folder.",
@@ -878,7 +1057,8 @@ def _main() -> int:
     parser.add_argument(
         "--fold", default=None, metavar="plan,tasks",
         help="A simple spec's fast path: record plan start, plan complete, tasks start and "
-             "tasks complete (ready-to-implement) in order, in one write. Idempotent.",
+             "tasks complete (ready-to-implement) in order, in one write; `plan` folds plan alone. "
+             "Idempotent.",
     )
     parser.add_argument(
         "--did", default=None,
@@ -922,6 +1102,11 @@ def _main() -> int:
         "--concern", dest="concerns", action="append", default=None, metavar="JSON|TEXT",
         help="Append a concern to concerns[] (de-duped on 'note'). "
              "JSON object with a 'note' key (plus step/kind), or bare text. Repeatable.",
+    )
+    parser.add_argument(
+        "--resolve-concern", dest="resolved_concerns", nargs=2, action="append", default=None, metavar=("NOTE", "HOW"),
+        help="Close a recorded concern with how it was solved. NOTE is its text, or enough of its "
+             "start to name one. Recording the concern again opens it. Repeatable.",
     )
     parser.add_argument(
         "--amend", dest="amendments", action="append", default=None, metavar="JSON|TEXT",
@@ -984,7 +1169,7 @@ def _main() -> int:
         "--batch", dest="batch", default=None, metavar="JSON",
         help="Apply the whole end-of-step capture volley in one call — a JSON object with "
              "any of verified/decisions/concerns/amendments/expectations/context/coverage (with tasks/tests/"
-             "title/assumes)/step_summary/"
+             "title/assumes)/requirements_check/least_sure/step_summary/"
              "last_action, written through the same additive writers. Collapses the volley "
              "to one invocation; each writer still performs its own atomic write. Every list "
              "de-dupes except amendments, which appends on each run.",
@@ -1022,8 +1207,8 @@ def _main() -> int:
         if handled is not None:
             return handled
 
-    if args.fold is not None and args.fold != "plan,tasks":
-        msg = f"--fold takes exactly 'plan,tasks'; got {args.fold!r}."
+    if args.fold is not None and args.fold not in ("plan,tasks", "plan"):
+        msg = f"--fold takes 'plan,tasks' or 'plan'; got {args.fold!r}."
         print(f"[companion] {msg}", file=sys.stderr)
         _record_outcome(False, msg)
         return 2
@@ -1032,7 +1217,7 @@ def _main() -> int:
     # Terminal state belongs in `status`, not `currentStep`. Skipped in task-sync
     # mode, which always operates on the implement step.
     capture_mode = bool(
-        args.decisions or args.verified or args.verify_runs or args.concerns or args.amendments or args.expectations
+        args.decisions or args.verified or args.verify_runs or args.concerns or args.resolved_concerns or args.amendments or args.expectations
         or args.coverage_req or args.assumes or args.risk or args.risk_raise or args.mutation_report or args.step_summary or args.classification or args.context_entries
         or args.batch or args.request
     )
@@ -1217,6 +1402,12 @@ def _main() -> int:
         if args.concerns:
             target = append_capture_entries(feature_dir, "concerns", "note", args.concerns)
             captured.append(f"[companion] Recorded {len(args.concerns)} concern(s) in {target}")
+        for note, how in args.resolved_concerns or []:
+            try:
+                target = resolve_concern(feature_dir, note, how)
+                captured.append(f"[companion] Closed a concern in {target}")
+            except ValueError as exc:
+                declined.append(f"no concern was closed: {exc}")
         if args.amendments:
             target = append_amendments(feature_dir, args.amendments)
             if target:
@@ -1347,9 +1538,9 @@ def _main() -> int:
         elif args.finish:
             target = journal_finish(feature_dir, args.step, args.by, args.substep)
         elif args.advance:
-            target = journal_advance(feature_dir, args.step, args.by)
+            target = journal_advance(feature_dir, args.step, args.by, part=args.part)
         elif args.fold:
-            target = fold_plan_tasks(feature_dir, args.by)
+            target = fold_plan_tasks(feature_dir, args.by, args.fold)
         elif args.materialize:
             target = materialize_log(feature_dir, args.by)
         elif args.close_task:
@@ -1406,6 +1597,11 @@ def _main() -> int:
     closes_converge = args.step == "converge" and not args.substep and (
         args.hook == "finish" or args.advance or args.finish
         or (args.kind == "complete" and not (args.task or args.close_task or args.tasks_file)))
+    if target is not None and args.advance and args.step == "implement" and not args.substep:
+        try:
+            _complete_after_clean_check(feature_dir, args.by)
+        except Exception as exc:  # noqa: BLE001 - the implement close already landed
+            print(f"[companion] Warning: skipped completing after the requirements check: {exc}", file=sys.stderr)
     if target is not None and closes_converge:
         try:
             _after_converge(feature_dir, args.by)
@@ -1421,12 +1617,13 @@ def _main() -> int:
         elif args.advance:
             print(f"[companion] Advanced {args.step} in {target} (by={args.by})")
         elif args.fold:
-            print(f"[companion] Folded plan and tasks in {target} (status=ready-to-implement, by={args.by})")
+            print(f"[companion] Folded {args.fold} in {target} (by={args.by})")
+            print(skipped_line(read_ctx(target), args.fold))
         elif args.materialize:
             print(f"[companion] Materialized append-log into {target}")
         elif args.close_task:
             print(f"[companion] Closed task {args.close_task} in {target} (by={args.by})")
-            _print_wave_hint(feature_dir, args.close_task)
+            _print_phase_hint(feature_dir, args.close_task)
         elif args.task and args.append:
             print(f"[companion] Appended finish for task {args.task} to {target} (by={args.by})")
         elif args.task:
@@ -1437,6 +1634,9 @@ def _main() -> int:
                 _shown = json.loads(target.read_text(encoding="utf-8")).get("status") or _shown
             except (OSError, ValueError, AttributeError):
                 pass
+            if args.step in SIDE_STEPS:
+                print(f"[companion] Recorded the {args.step} {'start' if args.kind == 'start' else 'finish'} in {target} (by={args.by})")
+                return 0
             print(f"[companion] Updated {target} (currentStep={args.step}, status={_shown}, kind={args.kind}, by={args.by})")
     return 0
 
@@ -1466,7 +1666,7 @@ _OP_FLAGS = (
 
 _CAPTURE_FLAGS = (
     "--batch",
-    "--decision", "--verified", "--concern", "--amend", "--expectation", "--context",
+    "--decision", "--verified", "--concern", "--resolve-concern", "--amend", "--expectation", "--context",
     "--coverage-req", "--step-summary", "--classification",
     "--request", "--assumes", "--risk", "--risk-raise", "--mutation-report",
 )
@@ -1570,17 +1770,17 @@ def _last_companion_line(text: str) -> str | None:
     return lines[-1] if lines else None
 
 
-def _print_wave_hint(feature_dir: Path, closed: str) -> None:
-    """After a close, say which wave to close next, so the next close is one copied line away."""
+def _print_phase_hint(feature_dir: Path, closed: str) -> None:
+    """After a close, say which phase to close next, so the next close is one copied line away."""
     tasks_md = feature_dir / "tasks.md"
     ids = [t.strip() for t in closed.split(",") if t.strip()]
-    spanned = waves_spanned(tasks_md, ids)
+    spanned = phases_spanned(tasks_md, ids)
     if spanned > 1:
-        print(f"[companion] That call closed {spanned} waves at once, so they share one time. "
-              "Close each wave the moment its last task is done.")
-    upcoming = next_open_wave(tasks_md)
+        print(f"[companion] That call closed {spanned} phases at once, so they share one time. "
+              "Close each phase the moment its last task is done.")
+    upcoming = next_open_phase(tasks_md)
     if upcoming:
-        print(f"[companion] Next wave: {', '.join(upcoming)}. When its last task is done, close it: "
+        print(f"[companion] Next phase: {', '.join(upcoming)}. When its last task is done, close it: "
               f"--close-task {','.join(upcoming)}")
 
 
@@ -1697,4 +1897,7 @@ def _trace_call(argv: list, out: str, err: str, ms: int) -> None:
 
 
 if __name__ == "__main__":
+    from spec_context import utf8_streams
+
+    utf8_streams()
     sys.exit(main())

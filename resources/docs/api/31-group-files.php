@@ -141,7 +141,7 @@ return [
             'description' => 'Stop keeping a file with a group. The change is written to the account log.',
             'body' => [
                 $flagNote,
-                'The file is let go rather than deleted outright. It stays wherever else it is used, and is swept up after a grace period once nothing uses it.',
+                'The file goes to the trash of the vault, where it can be restored with the stored file intact. Only deleting it for good from the trash lets the stored file go, which is then swept up after a grace period once nothing uses it.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $fileIdentifier,

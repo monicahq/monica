@@ -4,7 +4,7 @@ title: Parol bilan kirish
 description: Elektron pochta manzilingiz va parolingiz bilan kiring, tizimda qolish yoki qolmasligingizni tanlang va Monica rad etganda nima deyishini tushuning.
 slug: parol-bilan-kirish
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Parol bilan kirish
@@ -23,7 +23,7 @@ Oʻz Monica nusxangizga, masalan, monicahq.com ga oʻting. **Qaytganingiz bilan*
 :::
 
 :::step title="Tizimda qolish yoki qolmasligingizni tanlang"
-Faqat oʻzingiz foydalanadigan kompyuterda **Meni 30 kun eslab qol** belgisini qoʻying. Ekranda Monica sizni necha kun tizimda saqlashi koʻrsatiladi. Umumiy yoki jamoat kompyuterida belgini qoʻymang.
+**Meni … kun eslab qol** boshida belgilangan boʻladi. U Monica sizni necha kun tizimda saqlashini koʻrsatadi: 400 kun, agar uni boshqaradigan kishi boshqa son tanlamagan boʻlsa. Faqat oʻzingiz foydalanadigan kompyuterda belgini qoldiring, umumiy yoki jamoat kompyuterida esa uni olib tashlang.
 :::
 
 :::step title="Davom eting"

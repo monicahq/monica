@@ -4,7 +4,7 @@ title: Yhdistä kaksi ihmistä
 description: Kirjaa, miten kaksi ihmistä liittyy toisiinsa, jotta kummankin sivu näyttää toisen, vaikka et vielä tietäisi toisen nimeä.
 slug: yhdista-kaksi-ihmista
 section: suhteet-ja-aktiviteetit
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Yhdistä kaksi ihmistä
@@ -58,7 +58,7 @@ Kahdella viimeisellä vaihtoehdolla lomake tarjoaa myös valinnan **Luo tälle h
 
 ## Perhesuhteet ja sukupuu
 
-Vanhemmat, lapset ja kumppanit näkyvät myös **Suhteet**-välilehden ulkopuolella. **Yleiskatsaus**-välilehti näyttää **Lähiperheen**, jossa ovat lapset ja nykyinen kumppani, ja **Suhteet**-välilehti piirtää **Sukupuun** vanhemmista, kumppaneista ja lapsista. Ystävät, työtoverit ja muut suhteet näkyvät vain luettelossa.
+Vanhemmat, lapset ja kumppanit näkyvät myös **Suhteet**-välilehden ulkopuolella. **Yleiskatsaus**-välilehti näyttää **Lähiperheen**, jossa ovat vanhemmat, lapset ja nykyinen kumppani, ja **Suhteet**-välilehti piirtää **Sukupuun** vanhemmista, kumppaneista ja lapsista. Ystävät, työtoverit ja muut suhteet näkyvät vain luettelossa.
 
 ## Jos lomake kieltäytyy
 

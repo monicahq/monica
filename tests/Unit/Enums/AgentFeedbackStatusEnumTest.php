@@ -13,7 +13,7 @@ use App\Enums\AgentFeedbackStatusEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AgentFeedbackStatusEnumTest extends TestCase
+final class AgentFeedbackStatusEnumTest extends TestCase
 {
     #[Test]
     public function it_lets_a_new_report_be_accepted_or_dismissed(): void

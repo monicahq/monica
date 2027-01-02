@@ -4,7 +4,7 @@ title: Bed om hjælp
 description: Skriv til dem, der driver din Monica, inde fra programmet, følg deres svar, og luk henvendelsen, når den er løst.
 slug: bed-om-hjaelp
 section: din-konto-og-sikkerhed
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Når noget er i stykker, uklart eller mangler, kan du skrive til dem, der driver din Monica, uden at forlade den. På den hostede version er det os. På en instans, nogen driver for dig, er det den, der administrerer den.
 
-Åbn menuen under dit billede, og vælg **Hjælp og support**. Hvis valget ikke er der, er der endnu ingen, der administrerer denne instans, så der er ingen at skrive til.
+Åbn menuen under dit billede, og vælg **Hjælp og support**. Hvis valget ikke er der, har den, der driver denne instans, ikke slået support til, eller også administrerer ingen den endnu, så der er ingen at skrive til.
 
 ## Send en henvendelse
 

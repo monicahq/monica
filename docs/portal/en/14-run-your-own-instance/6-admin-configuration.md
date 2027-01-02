@@ -4,7 +4,7 @@ title: Change instance settings from the admin space
 description: Change a setting of your instance from the admin space, put it back to the value of the deployment, read the warnings, and register the Telegram bot.
 slug: change-instance-settings
 section: run-your-own-instance
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Change instance settings from the admin space
@@ -78,6 +78,7 @@ A few changes take something away. For those, the first click on **Save** shows 
 | --- | --- |
 | Switching sign in links off | Links already emailed stop working, and whoever holds one needs another way in. |
 | Opening registration | Anybody who reaches the instance can create an account until you close it again. |
+| Switching testimonials off | Nobody can share or edit a testimonial any more. |
 | Keeping notifications for fewer months | Older notifications are removed on the next clean up, for good. |
 | Keeping unattached files for fewer days | Files detached longer ago can be removed, and restoring a record no longer brings them back. |
 | Replacing the Telegram bot token or secret | Telegram stops reaching the instance until you register the bot again. |

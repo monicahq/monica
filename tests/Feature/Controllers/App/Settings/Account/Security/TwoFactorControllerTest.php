@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
-class TwoFactorControllerTest extends TestCase
+final class TwoFactorControllerTest extends TestCase
 {
     use RefreshDatabase;
 

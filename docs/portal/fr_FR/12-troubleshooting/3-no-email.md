@@ -4,7 +4,7 @@ title: Je ne reçois pas d’e-mails
 description: Vérifiez vos courriers indésirables, votre adresse et l’historique des e-mails envoyés pour savoir pourquoi un e-mail de connexion, de mot de passe ou de rappel n’est pas arrivé.
 slug: je-ne-recois-pas-d-e-mails
 section: depannage
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Je ne reçois pas d’e-mails
@@ -31,7 +31,7 @@ Si vous pouvez vous connecter, ouvrez vos paramètres, choisissez **Historique**
 
 Quand aucun e-mail ne part, vérifiez ceci, dans l’ordre :
 
-1. **Un processus de file d’attente tourne, et sert la file `high`.** Chaque e-mail que Monica envoie attend dans la file `high`, sauf le message de test d’un canal de notification. Sans processus qui traite cette file, rien n’est envoyé.
+1. **Un processus de file d’attente tourne, et sert les files `high` et `low`.** Chaque e-mail que Monica envoie attend dans la file `high`, sauf le message de test d’un canal de notification, qui part aussitôt, et le résumé quotidien et l’e-mail Garder le contact, qui partent de la file `low`. Sans processus qui traite ces files, rien n’est envoyé.
 2. **Un service de messagerie est configuré.** Vérifiez les paramètres de messagerie de l’instance, dans l’environnement ou sur l’écran de configuration de l’administrateur.
 3. **Le mailer n’écrit pas dans le journal.** Avec le mailer `log`, les e-mails sont écrits dans le journal de l’application au lieu d’être envoyés. C’est utile sur une machine de développement, et jamais ce que vous voulez en production.
 

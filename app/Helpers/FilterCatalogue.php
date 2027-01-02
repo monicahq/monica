@@ -173,7 +173,7 @@ class FilterCatalogue
                     return null;
                 }
 
-                if (! $this->scope->reachesSensitiveFields && $all->contains(fn (Field $field): bool => $field->is_sensitive)) {
+                if (! $this->scope->reachesSensitiveFields && $all->contains(fn (Field $field): bool => $field->holdsSensitiveValues())) {
                     return null;
                 }
 

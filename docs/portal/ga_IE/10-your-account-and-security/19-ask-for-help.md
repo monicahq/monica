@@ -4,7 +4,7 @@ title: Iarr cabhair
 description: Scríobh chuig na daoine a reáchtálann do Monica ón bhfeidhmchlár féin, lean a bhfreagra, agus dún an t-iarratas nuair a bhíonn sé réitithe.
 slug: iarr-cabhair
 section: do-chuntas-agus-slandail
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Nuair a bhíonn rud éigin briste, mearbhallach nó ar iarraidh, is féidir leat scríobh chuig na daoine a reáchtálann do Monica gan í a fhágáil. Ar an leagan óstálta, is sinne iad. Ar ásc a reáchtálann duine éigin duit, is é an duine a riarann é.
 
-Oscail an roghchlár faoi do phictiúr agus roghnaigh **Cabhair agus tacaíocht**. Mura bhfuil an iontráil ann, ní riarann aon duine an t-ásc seo go fóill, mar sin níl aon duine ann le scríobh chuige.
+Oscail an roghchlár faoi do phictiúr agus roghnaigh **Cabhair agus tacaíocht**. Mura bhfuil an iontráil ann, níor chas an té a reáchtálann an t-ásc seo an tacaíocht air, nó ní riarann aon duine é go fóill, mar sin níl aon duine ann le scríobh chuige.
 
 ## Seol iarratas
 

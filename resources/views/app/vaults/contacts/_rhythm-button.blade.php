@@ -75,7 +75,8 @@
                     min="1"
                     max="{{ \App\Enums\RhythmFrequencyEnum::MAXIMUM_DAYS }}"
                     x-model="days"
-                    @focus="frequency = @js(\App\Enums\RhythmFrequencyEnum::Days->value)"
+                    @click="frequency = @js(\App\Enums\RhythmFrequencyEnum::Days->value)"
+                    @input="frequency = @js(\App\Enums\RhythmFrequencyEnum::Days->value)"
                     aria-label="{{ __('Number of days') }}"
                     @if ($errors->has('days')) aria-invalid="true" aria-describedby="contact-rhythm-days-error" @endif
                     class="h-8 w-20 rounded-md border border-hairline-strong bg-input px-2.5 font-sans text-sm text-ink focus-ring-field aria-[invalid=true]:border-error"

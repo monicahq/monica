@@ -96,6 +96,60 @@ hooks:
     prompt: Execute speckit.companion.after-converge?
     description: Record the converge finish
     condition: null
+  before_clarify:
+  - extension: companion
+    command: speckit.companion.before-step
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.companion.before-step?
+    description: Record the clarify start
+    condition: null
+  after_clarify:
+  - extension: companion
+    command: speckit.companion.after-step
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.companion.after-step?
+    description: Record the clarify finish
+    condition: null
+  before_analyze:
+  - extension: companion
+    command: speckit.companion.before-step
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.companion.before-step?
+    description: Record the analyze start
+    condition: null
+  after_analyze:
+  - extension: companion
+    command: speckit.companion.after-step
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.companion.after-step?
+    description: Record the analyze finish
+    condition: null
+  before_checklist:
+  - extension: companion
+    command: speckit.companion.before-step
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.companion.before-step?
+    description: Record the checklist start
+    condition: null
+  after_checklist:
+  - extension: companion
+    command: speckit.companion.after-step
+    enabled: true
+    optional: false
+    priority: 10
+    prompt: Execute speckit.companion.after-step?
+    description: Record the checklist finish
+    condition: null
   before_bug_assess:
   - extension: companion
     command: speckit.companion.before-bug

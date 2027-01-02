@@ -12,6 +12,7 @@ namespace App\Http\Controllers\Api;
 use App\Actions\RestoreTrashItem;
 use App\Enums\TrashItemKindEnum;
 use App\Exceptions\CannotRestoreFromTheTrash;
+use App\Helpers\VaultTrash;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,10 +24,14 @@ class TrashRestorationController extends Controller
     {
         $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
+        $kind = TrashItemKindEnum::from($kind);
+
+        new VaultTrash(vault: $vault, reachesSensitiveFields: $request->user()->reachesSensitiveFields())->find($kind, $item);
+
         $restoration = new RestoreTrashItem(
             user: $request->user(),
             vault: $vault,
-            kind: TrashItemKindEnum::from($kind),
+            kind: $kind,
             uuid: $item,
         );
 

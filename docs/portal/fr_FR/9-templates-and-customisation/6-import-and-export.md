@@ -4,7 +4,7 @@ title: Partager un modèle sous forme de fichier
 description: Exportez un modèle ou une section sous forme de fichier et importez-le dans un autre compte ou une autre instance.
 slug: partager-un-modele-sous-forme-de-fichier
 section: modeles-et-personnalisation
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Partager un modèle sous forme de fichier
@@ -25,7 +25,7 @@ Seul un modèle qui a une version publiée peut être exporté.
 
 ::::steps
 :::step title="Ouvrir l’écran de partage"
-Ouvrez le modèle dans vos paramètres, ouvrez le menu de **Créer une nouvelle version**, et choisissez **Partager sur la place de marché**. L’écran **Partager Amis**, avec le nom de votre modèle, propose deux façons de partager.
+Ouvrez le modèle dans vos paramètres, ouvrez le menu de **Créer une nouvelle version**, et choisissez **Partager sur la place de marché**, qui affiche **Exporter le modèle** quand la place de marché n’est pas ouverte sur votre compte. L’écran **Partager Amis**, avec le nom de votre modèle, propose deux façons de partager.
 :::
 
 :::step title="Ouvrir le fichier"

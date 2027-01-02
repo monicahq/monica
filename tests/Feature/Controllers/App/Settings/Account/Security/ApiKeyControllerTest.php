@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiKeyControllerTest extends TestCase
+final class ApiKeyControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -4,7 +4,7 @@ title: Activa la verificació en dos passos
 description: Afegeix al teu inici de sessió un codi de sis dígits d’una aplicació d’autenticació, de manera que una contrasenya robada no n’hi hagi prou per obrir el teu compte.
 slug: activa-la-verificacio-en-dos-passos
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Activa la verificació en dos passos
@@ -62,7 +62,7 @@ Una clau de seguretat només afegeix un pas després de la contrasenya. Una clau
 A **Seguretat i accés**, obre **Verificació en dos passos**, tria **Desactiva-ho** i confirma-ho.
 
 :::warning
-Desactivar-la oblida el vincle amb l’aplicació i els codis de recuperació. Només amb la contrasenya tornes a poder iniciar la sessió. Per tornar-la a activar, has de vincular l’aplicació de nou des del principi.
+Desactivar-la oblida el vincle amb l’aplicació i els codis de recuperació. Només amb la contrasenya tornes a poder iniciar la sessió, tret que hagis afegit una clau de seguretat: Monica continua demanant aquesta clau, i els codis de recuperació continuen funcionant. Per tornar-la a activar, has de vincular l’aplicació de nou des del principi.
 :::
 
 Monica no envia cap correu quan actives o desactives la verificació en dos passos.

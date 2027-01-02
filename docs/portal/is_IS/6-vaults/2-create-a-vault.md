@@ -4,7 +4,7 @@ title: Búðu til hvelfingu
 description: Byrjaðu nýja hvelfingu fyrir annan hluta lífs þíns, til dæmis vinnuna, og sjáðu hvað fría leiðin leyfir.
 slug: budu-til-hvelfingu
 section: hvelfingar
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Búðu til hvelfingu
@@ -47,7 +47,7 @@ Monica segir **Hvelfingin hefur verið búin til.** og sýnir hana í **Hvelfing
 
 ## Það sem nýja hvelfingin byrjar með
 
-Ný hvelfing byrjar tóm. Fyrir nýja tengiliði notar hún **Einfaldur tengiliður**, sniðmátið sem Monica útbjó fyrir þig, og fyrir dýr **Einfalt dýr**. Þegar aðgangurinn þinn hefur fleiri en eitt tengiliðasniðmát sýnir eyðublaðið líka **Á hverju nýr tengiliður byggir**, með lista **Sjálfgefið sniðmát**, svo þú getir valið annað frá byrjun. Þú getur breytt því síðar í stillingum hvelfingarinnar.
+Ný hvelfing byrjar með einum tengilið: þeim sem stendur fyrir þig, svo þú getir tengt fólkið sem þú bætir við við þig. Fyrir nýja tengiliði notar hún **Einfaldur tengiliður**, sniðmátið sem Monica útbjó fyrir þig, og fyrir dýr **Einfalt dýr**. Þegar aðgangurinn þinn hefur fleiri en eitt tengiliðasniðmát sýnir eyðublaðið líka **Á hverju nýr tengiliður byggir**, með lista **Sjálfgefið sniðmát**, svo þú getir valið annað frá byrjun. Þú getur breytt því síðar í stillingum hvelfingarinnar.
 
 ## Sjálfgefna hvelfingin
 

@@ -51,6 +51,8 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 class LifeEventController extends Controller
 {
+    use RefusesSensitiveFields;
+
     public function index(Request $request, string $vault): JsonResponse
     {
         $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
@@ -185,11 +187,6 @@ class LifeEventController extends Controller
         $fieldInput = $this->fieldInput($request, $vault, $version, keepsTheFilesLeftOut: $version?->id === $lifeEvent->structure_version_id);
         $values = $fieldInput['values'] ?? null;
 
-        $hiddenFieldIds = $this->reachesSensitiveFields($request->user()) ? [] : ($version?->inputFields() ?? new Collection)
-            ->filter(fn (Field $field): bool => $field->is_sensitive && ! array_key_exists($field->id, $values ?? []))
-            ->pluck('id')
-            ->all();
-
         $durationInMinutes = $lifeEvent->duration_in_minutes;
 
         if (array_key_exists('duration_in_minutes', $validated)) {
@@ -214,7 +211,7 @@ class LifeEventController extends Controller
                 yearIsUnknown: $fieldInput['yearIsUnknown'] ?? [],
                 monthIsUnknown: $fieldInput['monthIsUnknown'] ?? [],
                 calendars: $fieldInput['calendars'] ?? [],
-                keptFieldIds: $hiddenFieldIds,
+                keptFieldIds: $this->fieldIdsOutOfReach($request, $version?->inputFields() ?? new Collection),
                 removesAFileSentEmpty: true,
                 changesInPerson: array_key_exists('is_in_person', $validated),
                 inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
@@ -333,6 +330,8 @@ class LifeEventController extends Controller
         }
 
         $fields = $version?->inputFields() ?? new Collection;
+        $this->refuseSensitiveFields($request, $fields);
+
         $rules = FieldValueRules::for($fields, $vault);
 
         foreach ($keepsTheFilesLeftOut ? $fields : [] as $field) {

@@ -4,7 +4,7 @@ title: Jelszó módosítása, beállítása vagy eltávolítása
 description: Módosítsd a jelszavadat, ha ismered, állíts be egyet, ha a fiókodnak nincs, vagy távolítsd el, és támaszkodj más bejelentkezési módokra.
 slug: jelszo
 section: fiok-es-biztonsag
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Jelszó módosítása, beállítása vagy eltávolítása
@@ -23,7 +23,7 @@ Olyat válassz, amelyet sehol máshol nem használsz. A hosszú jelszó jobb, mi
 :::
 
 :::step title="Add meg az újat"
-Írd be az **Új jelszó** mezőbe, majd még egyszer az **Új jelszó megerősítése** mezőbe. Legalább 8 karakter kell hozzá.
+Írd be az **Új jelszó** mezőbe, majd még egyszer az **Új jelszó megerősítése** mezőbe. Legalább 12 karakter kell hozzá, kis- és nagybetűkkel, egy számmal és egy szimbólummal, és nem lehet olyan jelszó, amely ismert adatszivárgásból származik.
 :::
 
 :::step title="Mentsd el"
@@ -33,13 +33,13 @@ Válaszd a **Mentés** gombot.
 
 A Monica ezt mondja: **A jelszavadat megváltoztattuk.** Bejelentkezve maradsz, és legközelebb az új jelszót kell begépelned. A Monica e-mailt küld neked, amelynek tárgya **A(z) Monica jelszavad megváltozott**. Az űrlap alatti **Utoljára módosítva** megmondja, mikor módosítottad utoljára.
 
-A jelszó módosítása nem jelentkeztet ki a többi eszközödön.
+A jelszó módosítása kijelentkeztet minden más böngészőben, ahol be voltál jelentkezve. A csatlakoztatott alkalmazások és az API-kulcsok tovább működnek.
 
 Ha elfelejtetted a jelenlegi jelszót, kövesd inkább a @doc(signin.forgot-password) oldalt.
 
 ## Jelszó beállítása
 
-A külső szolgáltatóval vagy azonosítókulccsal létrehozott fióknak nincs jelszava. A **Jelszó** sor ilyenkor ezt mondja: **Nincs beállítva**, megnyitva pedig: **Ennek a fióknak nincs jelszava.** Egy hozzáadásához írd be az **Új jelszó** és az **Új jelszó megerősítése** mezőbe, legalább 8 karakter, és válaszd a **Jelszó beállítása** gombot.
+A külső szolgáltatóval vagy azonosítókulccsal létrehozott fióknak nincs jelszava. A **Jelszó** sor ilyenkor ezt mondja: **Nincs beállítva**, megnyitva pedig: **Ennek a fióknak nincs jelszava.** Egy hozzáadásához írd be az **Új jelszó** és az **Új jelszó megerősítése** mezőbe, ugyanezen szabályok szerint, és válaszd a **Jelszó beállítása** gombot.
 
 A Monica ezt mondja: **A jelszavadat beállítottuk.**, és e-mailt küld neked, amelynek tárgya **Jelszó lett beállítva a(z) Monica-fiókodon**.
 

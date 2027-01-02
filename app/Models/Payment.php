@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Models;
 
 use App\Enums\OfferKindEnum;
+use App\Helpers\AvailableLocales;
 use Carbon\CarbonImmutable;
 use Database\Factories\PaymentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -96,7 +97,7 @@ class Payment extends Model
      */
     public function total(): string
     {
-        return Cashier::formatAmount($this->total, $this->currency, App::currentLocale());
+        return Cashier::formatAmount($this->total, $this->currency, AvailableLocales::numberLocale(App::currentLocale()));
     }
 
     /**
@@ -104,7 +105,7 @@ class Payment extends Model
      */
     public function tax(): string
     {
-        return Cashier::formatAmount($this->tax, $this->currency, App::currentLocale());
+        return Cashier::formatAmount($this->tax, $this->currency, AvailableLocales::numberLocale(App::currentLocale()));
     }
 
     /**

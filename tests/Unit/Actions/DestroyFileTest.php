@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyFileTest extends TestCase
+final class DestroyFileTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -174,7 +174,7 @@ class DestroyFileTest extends TestCase
             queue: 'low',
             job: LogUserAction::class,
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::FileDeletion
-                && $job->user === null,
+                && ! $job->user instanceof User,
         );
     }
 

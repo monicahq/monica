@@ -4,7 +4,7 @@ title: Comparteix un contacte amb un enllaç
 description: Crea un enllaç privat de només lectura cap a un contacte, que mostra només el que triïs, pot caducar i es pot aturar en qualsevol moment.
 slug: comparteix-un-contacte
 section: comparticio-exportacio-i-sincronitzacio
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Comparteix un contacte amb un enllaç
@@ -19,11 +19,11 @@ Només es poden compartir d’aquesta manera els contactes. No hi ha cap enllaç
 
 ::::steps
 :::step title="Obre els enllaços per compartir"
-A la pàgina de Joey, obre el menú al costat d’**Edita el contacte** i tria **Comparteix**. La pantalla llista els enllaços que ja has creat per a ell.
+A la pàgina de Joey, obre el menú al costat d’**Edita el contacte** i tria **Comparteix**. Mentre hi ha un enllaç actiu cap a ell, l’element diu quants, com **Compartit per un enllaç**. La pantalla llista els enllaços que ja has creat per a ell.
 :::
 
 :::step title="Comença un enllaç nou"
-Tria **Crea un enllaç per compartir**, o **Crea el teu primer enllaç de comparació** quan encara no n’hi ha cap.
+Tria **Crea un enllaç per compartir**. Quan encara no n’hi ha cap, la pantalla diu **Crea el teu primer enllaç de comparació** sobre el mateix botó.
 
 ::screenshot{label="El formulari Comparteix Joey Tribbiani, amb Posa nom a aquest enllaç, Per a qui és, Deixa de funcionar, Contrasenya i les opcions del que veu el destinatari" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica conserva totes les visites. Qui gestiona el teu Monica pot decidir esborr
 
 ## Canviar què mostra un enllaç
 
-A l’enllaç, tria **Canvia** o **Canvia què mostra Per a la Rachel, la festa d’aniversari**, ajusta les seccions, la caducitat o la contrasenya, i tria **Desa què mostra**. Monica diu **S’ha canviat l’enllaç.** L’adreça continua sent la mateixa, i la Rachel veu el canvi la propera vegada que obri una pàgina.
+A l’enllaç, tria **Canvia**. A **Canvia què mostra Per a la Rachel, la festa d’aniversari**, ajusta les seccions, la caducitat o la contrasenya, i tria **Desa què mostra**. Monica diu **S’ha canviat l’enllaç.** L’adreça continua sent la mateixa, i la Rachel veu el canvi la propera vegada que obri una pàgina.
 
 Per treure la contrasenya, marca **Deixa de demanar una contrasenya**. Per conservar l’actual, deixa **Contrasenya** buit.
 

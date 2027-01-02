@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class FilterCatalogueTest extends TestCase
+final class FilterCatalogueTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;
@@ -72,6 +72,23 @@ class FilterCatalogueTest extends TestCase
         $this->versionOf($this->templateFor($user, 'Friend'), [$this->sectionVersionOf($this->sectionFor($user, 'Medical'), [
             ['key' => 'title', 'label' => 'Title', 'type' => FieldTypeEnum::Heading],
             ['key' => 'diagnosis', 'label' => 'Diagnosis', 'type' => FieldTypeEnum::Text, 'is_sensitive' => true],
+        ])]);
+
+        $reached = new FilterCatalogue(scope: new FilterScope(user: $user, vault: $vault))->fields();
+        $withheld = new FilterCatalogue(scope: new FilterScope(user: $user, vault: $vault, reachesSensitiveFields: false))->fields();
+
+        $this->assertSame(['Diagnosis'], $reached->pluck('label')->all());
+        $this->assertCount(0, $withheld);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_field_held_in_a_sensitive_repeater_the_caller_may_not_reach(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $this->versionOf($this->templateFor($user, 'Friend'), [$this->sectionVersionOf($this->sectionFor($user, 'Medical'), [
+            ['key' => 'visits', 'label' => 'Visits', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'is_sensitive' => true],
+            ['key' => 'diagnosis', 'label' => 'Diagnosis', 'type' => FieldTypeEnum::Text, 'parent' => 'visits'],
         ])]);
 
         $reached = new FilterCatalogue(scope: new FilterScope(user: $user, vault: $vault))->fields();

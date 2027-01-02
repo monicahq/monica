@@ -4,7 +4,7 @@ title: Créer votre propre modèle de contact
 description: Copiez Contact de base, ajoutez une section Notre rencontre, publiez votre modèle et ajoutez un ami avec lui, pas à pas.
 slug: creer-votre-propre-modele-de-contact
 section: modeles-et-personnalisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Créer votre propre modèle de contact
@@ -91,7 +91,7 @@ Dans votre coffre **Personnel**, choisissez **Personnes**, puis **Ajouter quelqu
 :::
 
 :::step title="Choisir le modèle"
-Sous **Ce dont part ce contact**, choisissez **Amis** dans **Modèle**. La liste apparaît parce que votre compte a maintenant plus d’un modèle de contact.
+Sous **Ce dont part ce contact**, choisissez **Amis** dans **Modèle**. La liste contient chaque modèle de contact publié que votre compte propose.
 :::
 
 :::step title="Saisir le nom"
@@ -109,8 +109,8 @@ Vous avez copié un modèle, vous l’avez modifié en brouillon, vous l’avez 
 
 Si une étape ne correspond pas à ce que vous voyez :
 
-- **Pas de liste Modèle sur le formulaire du nouveau contact.** Elle n’apparaît que si vous avez plus d’un modèle de contact publié. Vérifiez que vous avez publié **Amis** à l’étape 3.
-- **Ajouter un champ est refusé.** Le générateur affiche une version publiée. Choisissez **Créer une nouvelle version** pour démarrer d’abord un brouillon.
+- **Amis n’est pas dans la liste Modèle.** La liste ne contient que des modèles publiés. Vérifiez que vous avez publié **Amis** à l’étape 3.
+- **Ajouter un champ est absent.** Le générateur affiche une version publiée. Choisissez **Créer une nouvelle version** pour démarrer d’abord un brouillon.
 
 ## Pour aller plus loin
 

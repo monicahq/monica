@@ -24,7 +24,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LinkSupportIssueTest extends TestCase
+final class LinkSupportIssueTest extends TestCase
 {
     use RefreshDatabase;
 

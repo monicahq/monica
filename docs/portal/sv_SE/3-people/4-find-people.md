@@ -4,7 +4,7 @@ title: Hitta personer i ett valv
 description: Sök bland personerna i ett valv på namn eller smeknamn, filtrera listan, sortera den, välj vilka kolumner den visar och agera på flera personer samtidigt.
 slug: hitta-personer
 section: personer
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Hitta personer i ett valv
@@ -38,7 +38,7 @@ Sökningen fungerar inom de filter du har valt. För att hitta en ofullständig 
 
 ## Sortera listan
 
-Välj en kolumnrubrik för att sortera efter den: **Namn**, **Smeknamn**, **Talades vid senast** eller **Tillagd**, när de kolumnerna visas. Välj samma rubrik igen för att vända ordningen. Rubriken du sorterade efter markeras med en pil.
+Välj en kolumnrubrik för att sortera efter den: **Namn**, **Smeknamn**, **Talades vid senast** eller **Datum tillagd**, när de kolumnerna visas. Välj samma rubrik igen för att vända ordningen. Rubriken du sorterade efter markeras med en pil.
 
 Sortering efter **Namn** följer det språk du läser Monica på. De flesta språk listar personer efter efternamn. Isländska, singalesiska, tamil och vietnamesiska listar dem efter förnamn. Nederländska, tyska, franska, spanska och portugisiska listar ett efternamn som van Gogh eller de la Cruz under dess första ord som inte är ett litet ord som van, de eller la. Japanska listar någon efter uttalet av namnet, när det är skrivet i hiragana eller katakana. @doc(account.preferences) förklarar hur du ändrar språk.
 

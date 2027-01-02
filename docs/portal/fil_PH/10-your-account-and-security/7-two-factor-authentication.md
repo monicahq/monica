@@ -4,7 +4,7 @@ title: I-on ang two-factor authentication
 description: Magdagdag ng anim na digit na code mula sa authenticator app sa pag-sign in mo, para hindi mabuksan ang account mo ng ninakaw na password lang.
 slug: i-on-ang-two-factor-authentication
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # I-on ang two-factor authentication
@@ -62,7 +62,7 @@ Nagdaragdag lang ng hakbang ang security key pagkatapos ng password mo. Pinapali
 Sa **Seguridad at akseso**, buksan ang **Two-factor authentication**, piliin ang **Patayin ito**, pagkatapos ay kumpirmahin.
 
 :::warning
-Kapag pinatay ito, makakalimutan ang pag-pair sa app mo at ang mga recovery code mo. Ang password mo na lang ang magsa-sign in sa iyo muli. Para i-on itong muli, ipa-pair mo ulit ang app mo mula sa simula.
+Kapag pinatay ito, makakalimutan ang pag-pair sa app mo at ang mga recovery code mo. Ang password mo na lang ang magsa-sign in sa iyo muli, maliban kung nagdagdag ka ng security key: patuloy itong hihingi ng key na iyon, at patuloy na gagana ang mga recovery code mo. Para i-on itong muli, ipa-pair mo ulit ang app mo mula sa simula.
 :::
 
 Walang ipinapadalang email ang Monica kapag in-on o in-off mo ang two-factor authentication.

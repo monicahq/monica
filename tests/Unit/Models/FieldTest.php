@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldTest extends TestCase
+final class FieldTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -43,6 +43,24 @@ class FieldTest extends TestCase
         $field = Field::factory()->create(['label' => null, 'label_translation_key' => 'Street']);
 
         $this->assertEquals('Street', $field->label);
+    }
+
+    #[Test]
+    public function it_holds_sensitive_values_when_it_or_its_repeater_is_sensitive(): void
+    {
+        $sensitiveRepeater = Field::factory()->repeater()->sensitive()->create();
+        $repeater = Field::factory()->repeater()->create();
+        $inSensitiveRepeater = Field::factory()->create(['parent_field_id' => $sensitiveRepeater->id]);
+        $inRepeater = Field::factory()->create(['parent_field_id' => $repeater->id]);
+        $sensitiveInRepeater = Field::factory()->sensitive()->create(['parent_field_id' => $repeater->id]);
+        $alone = Field::factory()->create();
+
+        $this->assertTrue($sensitiveRepeater->holdsSensitiveValues());
+        $this->assertTrue($inSensitiveRepeater->holdsSensitiveValues());
+        $this->assertTrue($sensitiveInRepeater->holdsSensitiveValues());
+        $this->assertFalse($inRepeater->holdsSensitiveValues());
+        $this->assertFalse($alone->holdsSensitiveValues());
+        $this->assertEqualsCanonicalizing([$repeater->id, $inRepeater->id, $alone->id], Field::query()->withoutSensitiveValues()->pluck('id')->all());
     }
 
     #[Test]

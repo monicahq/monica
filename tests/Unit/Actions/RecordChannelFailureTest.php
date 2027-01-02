@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RecordChannelFailureTest extends TestCase
+final class RecordChannelFailureTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -64,7 +64,7 @@ class RecordChannelFailureTest extends TestCase
             queue: 'low',
             job: LogUserAction::class,
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::NotificationChannelGaveUp
-                && $job->user === null
+                && ! $job->user instanceof User
                 && $job->source === LogSourceEnum::System
                 && $job->parameters === ['name' => 'Telegram', 'reason' => 'The token has been revoked.'],
         );

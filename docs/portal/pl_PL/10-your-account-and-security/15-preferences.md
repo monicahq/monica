@@ -4,7 +4,7 @@ title: Wybór języka, formatów i strefy czasowej
 description: Ustaw język, formaty czasu i daty, separatory liczb, strefę czasową oraz listę sejfów, których Monica używa dla ciebie na każdym urządzeniu.
 slug: preferencje
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Wybór języka, formatów i strefy czasowej
@@ -15,7 +15,7 @@ Otwórz swoje ustawienia i wybierz **Preferencje**. Każda opcja zapisuje się, 
 
 ## Język i formaty
 
-- **Język** to język, w którym Monica jest wyświetlana. Monica jest dostępna w 31 językach. Nazwy twoich kontaktów są także sortowane tak, jak sortuje je ten język.
+- **Język** to język, w którym Monica jest wyświetlana. Monica jest dostępna w 33 językach. Nazwy twoich kontaktów są także sortowane tak, jak sortuje je ten język.
 - **Format godziny** to **24-godzinny**, jak 14:00, albo **12-godzinny**, jak 2:00 PM.
 - **Format daty** określa kolejność dnia, miesiąca i roku. Lista pokazuje każdy wybór jako przykładową datę, na przykład 21/09/2026. Pierwszy z nich odpowiada zwykłej kolejności w twoim języku.
 - **Format liczb** określa separatory w liczbie. Lista pokazuje każdy wybór jako przykład, na przykład 1,234.56. Pierwszy z nich odpowiada twojemu językowi.

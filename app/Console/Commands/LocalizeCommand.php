@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,8 +16,8 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
-use Illuminate\Translation\MessageSelector;
 use LaravelLang\Publisher\Collectors\PluginCollector;
 use LaravelLang\Publisher\Collectors\SourceCollector;
 use RecursiveDirectoryIterator;
@@ -349,7 +349,7 @@ class LocalizeCommand extends Command
     /** @param  list<string>  $words */
     private function usesAForbiddenWord(string $prose, array $words): bool
     {
-        $pattern = '/\b('.implode('|', array_map('preg_quote', $words)).')\b/iu';
+        $pattern = '/\b('.implode('|', array_map(preg_quote(...), $words)).')\b/iu';
 
         return preg_match($pattern, $prose) === 1;
     }
@@ -883,7 +883,7 @@ class LocalizeCommand extends Command
             return $this->wordingsPerLocale[$locale];
         }
 
-        $selector = new MessageSelector;
+        $selector = Lang::getSelector();
         $highest = 0;
 
         foreach (range(0, 200) as $number) {

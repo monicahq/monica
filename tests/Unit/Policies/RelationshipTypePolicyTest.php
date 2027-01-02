@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipTypePolicyTest extends TestCase
+final class RelationshipTypePolicyTest extends TestCase
 {
     use RefreshDatabase;
 

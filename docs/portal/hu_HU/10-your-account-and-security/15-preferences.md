@@ -4,7 +4,7 @@ title: Válaszd ki a nyelvedet, a formátumokat és az időzónát
 description: Állítsd be a nyelvet, az idő- és dátumformátumot, a számok elválasztóit, az időzónát és a széfek listáját, amelyet a Monica minden eszközödön használ.
 slug: beallitasok
 section: fiok-es-biztonsag
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Válaszd ki a nyelvedet, a formátumokat és az időzónát
@@ -15,7 +15,7 @@ Nyisd meg a beállításaidat, és válaszd a **Beállítások** pontot. Minden 
 
 ## Nyelv és formátumok
 
-- A **Nyelv** az a nyelv, amelyen a Monica megjelenik. A Monica 31 nyelven érhető el. A névjegyeid nevei is úgy vannak rendezve, ahogy az a nyelv rendez.
+- A **Nyelv** az a nyelv, amelyen a Monica megjelenik. A Monica 33 nyelven érhető el. A névjegyeid nevei is úgy vannak rendezve, ahogy az a nyelv rendez.
 - Az **Időformátum** lehet **24 órás**, mint a 14:00, vagy **12 órás**, mint a 2:00 PM.
 - A **Dátumformátum** a nap, a hónap és az év sorrendjét adja meg. A lista minden választást egy példadátummal mutat, például 2026. 09. 21. Az első a nyelved szokásos sorrendjét követi.
 - A **Számformátum** a számok elválasztóit adja meg. A lista minden választást egy példával mutat, például 1 234,56. Az első a nyelvedet követi.

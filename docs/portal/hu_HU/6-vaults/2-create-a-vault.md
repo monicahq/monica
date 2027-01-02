@@ -4,7 +4,7 @@ title: Széf létrehozása
 description: Indíts új széfet az életed egy másik részének, például a munkának, és nézd meg, mit enged az ingyenes csomag.
 slug: szef-letrehozasa
 section: szefek
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Széf létrehozása
@@ -47,7 +47,7 @@ A Monica kiírja: **A széf létrehozva.**, és megmutatja **A széfjeid** köz�
 
 ## Amivel az új széf indul
 
-Az új széf üresen indul. Az új névjegyekhez az **Egyszerű névjegy** sablont használja, amelyet a Monica készített neked, az állatokhoz pedig az **Egyszerű állat** sablont. Ha a fiókodban több névjegysablon van, az űrlap a **Miből indul egy új névjegy** részt is megmutatja egy **Alapértelmezett sablon** listával, így már az elején választhatsz másikat. Később módosíthatod a széf beállításaiban.
+Az új széf egy névjegyből indul: abból, amely téged képvisel, hogy a hozzáadott embereket magadhoz kapcsolhasd. Az új névjegyekhez az **Egyszerű névjegy** sablont használja, amelyet a Monica készített neked, az állatokhoz pedig az **Egyszerű állat** sablont. Ha a fiókodban több névjegysablon van, az űrlap a **Miből indul egy új névjegy** részt is megmutatja egy **Alapértelmezett sablon** listával, így már az elején választhatsz másikat. Később módosíthatod a széf beállításaiban.
 
 ## Az alapértelmezett széf
 

@@ -4,18 +4,20 @@ title: Benvinguda a la guia de Monica
 description: Descobreix què és Monica, què conté i per on començar, tant si fas servir monicahq.com com una instància pròpia.
 slug: benvinguda-a-la-guia-de-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Benvinguda a la guia de Monica
 
-Monica t’ajuda a recordar les persones de la teva vida: qui són, com es relacionen entre elles, què els ha passat i quan has de posar-te en contacte amb elles.
+Monica és una base de dades personal de codi obert per a la teva vida. Porta el control de les persones que t’importen, les coses que tens, els llocs que coneixes i el que aprens pel camí.
 
 ## Què és Monica
 
-Monica és un gestor de relacions personals de codi obert. Pensa-hi com en una llibreta privada sobre les persones que t’envolten. No és una xarxa social: les persones de qui escrius no n’estan mai assabentades, i ningú més pot obrir el teu compte.
+Pensa en Monica com en una llibreta privada on pots connectar entrades. Registra un sopar amb Rachel Green una sola vegada i el trobaràs tant a la cronologia de la teva caixa forta com a la pàgina de Rachel. Afegir Rachel com a contacte no li envia cap avís.
 
-Imagina que vols recordar que l’aniversari de Rachel Green és el 5 de maig, i que és amiga de Ross Geller. Registres les dues coses una sola vegada. Monica les guarda a la pàgina de Rachel i et recorda el seu aniversari cada any.
+El teu compte és personal. Pots @doc(sharing.create-link, "compartir un contacte amb un enllaç"). Qualsevol persona amb accés a l’enllaç pot llegir el que triïs mostrar, però no ho pot editar. Monica encara no ofereix espais on diverses persones puguin editar registres juntes.
+
+Pots fer servir Monica per si sola. Si decideixes connectar un assistent d’IA, més endavant en pots revocar l’accés.
 
 ## Què conté Monica
 
@@ -24,8 +26,10 @@ Imagina que vols recordar que l’aniversari de Rachel Green és el 5 de maig, i
 - **Activitats.** Allò que li ha passat a algú, com una mudança, una feina nova o un casament, en l’ordre en què ha passat.
 - **Recordatoris.** Dates de les quals Monica t’avisa, una vegada o cada any.
 - **Plantilles.** La forma de cada pàgina: les seccions que té un contacte i els camps que conté cada secció. Les pots canviar perquè s’ajustin al que vols guardar.
+- **Béns i ubicacions.** Registra una bicicleta, on la guardes i quan la vas reparar per última vegada.
+- **Coneixement.** Guarda notes i llistes, com ara receptes o llibres que has llegit. Consulta @doc(knowledge.introduction).
 
-Tot el que registres viu en una caixa forta, un compartiment que pots reservar per a una part de la teva vida. @doc(concepts.model) explica com encaixen aquestes peces.
+Una caixa forta manté una part de la teva vida separada de les altres. Els teus contactes, béns i notes pertanyen a una caixa forta. Pots fer servir les mateixes ubicacions en diverses caixes fortes. @doc(concepts.model) explica com encaixen aquestes peces.
 
 ## On funciona Monica
 

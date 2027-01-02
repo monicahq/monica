@@ -4,7 +4,7 @@ title: Monica installieren
 description: Installieren Sie eine Monica-Instanz mit Docker Compose aus dem veröffentlichten Image oder aus dem Quellcode auf einem Server, den Sie selbst verwalten, und erstellen Sie dann das erste Konto.
 slug: monica-installieren
 section: eigene-instanz-betreiben
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica installieren
@@ -196,6 +196,20 @@ Um einen Befehl von Monica auszuführen, etwa den, der einen Administrator besti
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Wenn Monica nicht in seinen Speicher schreiben kann
+
+Monica läuft im Container als Benutzer `www-data`. Images, die vor dem 16. Dezember 2026 veröffentlicht wurden, verwendeten einen anderen Benutzer, und die Dateien im Volume `storage` gehören noch diesem. Nach einer Aktualisierung von einem solchen Image startet der Container `app` immer wieder neu, und sein Log meldet, dass Monica nicht in seinen Speicher schreiben kann.
+
+Übertragen Sie die Dateien dem neuen Benutzer und starten Sie Monica dann erneut:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Das ändert, wem die Dateien gehören, nicht ihren Inhalt. Gehen Sie genauso vor, nachdem Sie eine Sicherung des Volumes wiederhergestellt haben, die mit einem älteren Image erstellt wurde.
+
 ### Monica mit FrankenPHP geladen halten
 
 Das Image `main-apache` startet Monica bei jeder Anfrage neu. Das Projekt veröffentlicht außerdem `main-octane-frankenphp`, das Monica einmal startet, im Speicher hält und jede Anfrage von dort beantwortet. Wählen Sie es, wenn Sie dem Server diese wiederholte Arbeit ersparen möchten. Bleiben Sie bei `main-apache`, wenn Sie keinen Grund zum Wechseln haben: Beide führen dasselbe Monica aus.
@@ -286,11 +300,11 @@ bun run build
 Führen Sie die beiden Hälften des Setup-Befehls in dieser Reihenfolge aus.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Der erste erstellt die Tabellen. Er wartet bis zu eine Minute auf eine Datenbank, die noch startet, und erstellt die SQLite-Datei, wenn es keine gibt. Der zweite verknüpft den Speicherordner, erzeugt die Schlüssel, die die Token der KI-Assistenten signieren, und kompiliert die Konfiguration.
+Der erste verknüpft den Speicherordner, erzeugt die Schlüssel, die die Token der KI-Assistenten signieren, und kompiliert die Konfiguration. Der zweite erstellt die Tabellen und füllt die Referenzdaten, etwa die Kategorien des Marktplatzes. Beide warten bis zu einer Minute auf eine Datenbank, die noch startet, und erstellen die SQLite-Datei, wenn es keine gibt.
 :::
 
 :::step title="Dem Webserver die Dateien übergeben"

@@ -4,7 +4,7 @@ title: Move a contact to a new template version
 description: Move a contact to a newer template version when you want their page to show the new sections and fields.
 slug: apply-a-new-version
 section: templates-and-customisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Move a contact to a new template version
@@ -31,7 +31,7 @@ Monica says **Rachel Green is on version 2 now**, and that nothing written down 
 
 To leave a contact on their version, do nothing. The banner stays until you apply the new version.
 
-Each contact moves on their own. There is no way to move every contact of a template at once from the web.
+Each contact moves on their own from their page. To move every contact still on an older version at once, use **Update to v2…** on the statistics of the list, as @doc(templates.change-many) explains.
 
 ## What happens to what you wrote
 
@@ -55,7 +55,7 @@ Choose **Revert** to go back, or **Stay on version 2** to keep the current one.
 :::
 ::::
 
-You can revert only to a published version of the same template. The move is recorded in the version history, like any other.
+You can revert only to a published version, of this template or of another template the contact used before and that is still turned on. The move is recorded in the version history, like any other.
 
 Under the history, a line says how many values written under other versions are hidden, with a link to **Unused answers**.
 

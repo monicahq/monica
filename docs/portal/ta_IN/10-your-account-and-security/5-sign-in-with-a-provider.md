@@ -4,7 +4,7 @@ title: GitHub, Google, Apple, Microsoft அல்லது Facebook உடன்
 description: உள்நுழைய GitHub, Google, Apple, Microsoft அல்லது Facebook கணக்கைப் பயன்படுத்துங்கள், ஏற்கெனவே உள்ள கணக்குடன் ஒன்றை இணையுங்கள்.
 slug: github-google-apple-microsoft-allathu-facebook-udan-ulnuzhaiyungal
 section: ungal-kanakkum-padhukappum
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub, Google, Apple, Microsoft அல்லது Facebook உடன் உள்நுழையுங்கள்
@@ -43,7 +43,7 @@ Monica இல் உள்நுழைய, வேறோரிடத்தில�
 :::
 ::::
 
-உங்கள் கணக்கை ஒரு நேரத்தில் ஒரு சேவையுடன் மட்டுமே இணைக்க முடியும். மாற்ற, முதலில் தற்போதையதைத் துண்டியுங்கள்.
+உங்கள் கணக்கை பல சேவைகளுடன் இணைக்கலாம், ஒவ்வொன்றையும் ஒருமுறை மட்டும். ஒன்றை இணைப்பது ஒரு வழியைச் சேர்க்கிறது, எதையும் நீக்குவதில்லை.
 
 ## ஒரு சேவையைத் துண்டியுங்கள்
 

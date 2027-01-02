@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -15,6 +15,16 @@ use Symfony\Component\Finder\Finder;
 
 class PortalCatalogue
 {
+    /**
+     * Readers of a locale without a guide of its own who read the guide of another one.
+     *
+     * @var array<string, string>
+     */
+    private const array GUIDE_LOCALES = [
+        'es_419' => 'es_ES',
+        'fr_CA' => 'fr_FR',
+    ];
+
     /** @var list<PortalPage>|null */
     private ?array $pages = null;
 
@@ -35,10 +45,12 @@ class PortalCatalogue
         return array_map(basename(...), $directories);
     }
 
-    /** The language of the user's guide: the one the reader uses when the guide is written in it, English otherwise. */
+    /** The language of the user's guide: the one the reader uses, or the edition standing in for it, English otherwise. */
     public static function localeForReader(): string
     {
-        return in_array(app()->getLocale(), self::locales(), true) ? app()->getLocale() : 'en';
+        $locale = self::GUIDE_LOCALES[app()->getLocale()] ?? app()->getLocale();
+
+        return in_array($locale, self::locales(), true) ? $locale : 'en';
     }
 
     /** @return array{id: string, title: string, description: string, slug: string, section: string, last_updated: ?string, requires: ?string}|null */
@@ -166,7 +178,7 @@ class PortalCatalogue
 
     public static function pageForReader(string $id): ?PortalPage
     {
-        return new self(locale: app()->getLocale())->page($id)
+        return new self(locale: self::localeForReader())->page($id)
             ?? new self(locale: 'en')->page($id);
     }
 

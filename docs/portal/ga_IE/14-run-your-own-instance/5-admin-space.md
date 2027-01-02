@@ -4,7 +4,7 @@ title: Cad chuige a bhfuil an spás riaracháin
 description: Tuig cad a fhéadann riarthóir a dhéanamh sa spás riaracháin, cad atá i ngach limistéar, cad atá thar a raon, agus conas a thaifeadtar gach gníomh.
 slug: spas-riarachain
 section: rith-do-asc-fein
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Cad chuige a bhfuil an spás riaracháin
@@ -31,6 +31,7 @@ Coinníonn **Le láimhseáil** an méid atá ag fanacht le cinneadh:
 
 - **Athbhreithniú ar an margadh**: na teimpléid a chuir daoine isteach chuig an @doc(marketplace.overview, "margadh"), a cheadaíonn nó a dhiúltaíonn tú. Féach @doc(admin.moderation).
 - **Tuarascálacha gníomhairí**: fadhbanna a casadh ar ghníomhairí AI agus iad ag obair i gcuntas duine, gach ceann leis an méid a iarradh agus an réiteach a mholann an gníomhaire.
+- **Liosta feithimh**: na seoltaí a d’fhág cuairteoirí chun fanacht le cuntas agus clárú dúnta. Nuair a ligtear duine isteach, seoltar nasc chuige le ríomhphost chun a chuntas a chruthú.
 
 Coinníonn **Daoine** cé atá ar an ásc:
 

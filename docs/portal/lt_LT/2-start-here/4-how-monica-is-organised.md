@@ -4,7 +4,7 @@ title: Kaip sutvarkyta Monica
 description: Supraskite, kaip Monica susijusios paskyros, seifai, kontaktai, profiliai ir šablonai bei kas kam priklauso.
 slug: kaip-sutvarkyta-monica
 section: pradekite-cia
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Kaip sutvarkyta Monica
@@ -21,9 +21,12 @@ Viskas, ką įrašote, yra vienoje paskyroje, štai taip:
   - **Seifai**, vienas ar keli. Monica pradžiai duoda **Asmeninis**.
     - **Kontaktai**: įrašomi žmonės, pavyzdžiui, Rachel Green ir Ross Geller.
     - **Profiliai**: įrašai apie dalykus, kurie nėra žmonės, pavyzdžiui, apie augintinį.
-- **Šablonai**, suteikiantys kiekvienam kontaktui ir kiekvienam profiliui skirtukus, skyrius ir laukus.
+    - **Turtas**: jums priklausantys daiktai, pavyzdžiui, dviratis, su jų remonto istorija.
+    - **Žinios**: aplankai su pastabomis ir sąrašais. Žr. @doc(knowledge.introduction).
+  - **Vietos**: vietos, kurias galite naudoti keliuose seifuose, pavyzdžiui, jūsų garažas.
+  - **Šablonai**, suteikiantys kiekvienam kontaktui ir kiekvienam profiliui skirtukus, skyrius ir laukus.
 
-Toliau kiekvieną iš jų aptariame paeiliui.
+Pavyzdžiui, du dviračiai skirtinguose seifuose gali būti laikomi tame pačiame garaže. Kiekvieno dviračio istorija lieka jo seife.
 
 ## Jūsų paskyra priklauso tik jums
 
@@ -49,9 +52,9 @@ Kiekvienas kontaktas yra lygiai viename seife. Monica dar negali perkelti kontak
 
 Šis skirtumas svarbus ryšiams. Ross gali būti Rachel **draugas**, nes abu yra žmonės. Ryšiai jungia tik kontaktus, todėl profilis niekada nepasirodo kontakto skirtuke **Ryšiai**.
 
-## Šablonai formuoja kiekvieną puslapį
+## Šablonai formuoja kontaktų ir profilių puslapius
 
-Šablonas nusprendžia, ką puslapis turi: kokius skirtukus, kokius skyrius rodo kiekvienas skirtukas ir kokius laukus siūlo kiekvienas skyrius. Monica pradžiai duoda du: **Paprastas kontaktas** žmonėms ir **Paprastas gyvūnas** augintiniams.
+Šablonas nusprendžia, ką puslapis turi: kokius skirtukus, kokius skyrius rodo kiekvienas skirtukas ir kokius laukus siūlo kiekvienas skyrius. Kiekvienas naujas seifas naudoja **Paprastas kontaktas** žmonėms ir **Paprastas gyvūnas** augintiniams. Monica taip pat duoda jums **Svarbiausia**, **Draugai ir šeima**, **Profesinis tinklas** ir **Pilnas portretas** žmonėms bei **Gyvūnas** augintiniams, kad galėtumėte rinktis juos vietoj pirmųjų.
 
 Kai @doc(start.first-contact) atidarėte Rachel puslapį, jo skirtukai **Bendra** ir **Susisiekimo būdai** buvo paimti iš šablono **Paprastas kontaktas**. Skirtukai **Apžvalga** ir **Ryšiai** yra visada, kad ir koks būtų šablonas.
 
@@ -61,11 +64,11 @@ Kai @doc(start.first-contact) atidarėte Rachel puslapį, jo skirtukai **Bendra*
 
 Kai kurios Monica sąvokos yra pastovios, nes visas likęs produktas jomis remiasi: paskyra, seifas, kontaktas, ryšys, veikla ir priminimas. Pavyzdžiui, kontaktas visada turi vardą, sudarytą iš įprastų dalių.
 
-Viską kita formuojate patys per šablonus. Gimimo diena ar lytis nėra įtaisyti: tai paprasti laukai, kuriuos **Paprastas kontaktas** tiesiog pateikia, ir juos galite pašalinti arba pridėti savo laukų.
+Kontakto ar profilio laukus pasirenkate per šablonus. Pavyzdžiui, **Paprastas kontaktas** pateikia gimimo dienos ir lyties laukus. Juos galite pašalinti arba pridėti savo laukų. Turto laukus nustato jo tipas. Žinių sąraše stulpelius pasirenkate patys.
 
 ## Kontaktas, žymintis jus
 
-Monica turi kontakto, atstovaujančio jums, sąvoką, vadinamą kontaktu Aš. Kol kas jo nekuria joks ekranas, todėl šiandien jo savo seife nematysite.
+Kiekviename seife yra kontaktas, atstovaujantis jums, vadinamas kontaktu Aš. Monica sukuria jį kartu su seifu, jūsų vardu, o jo puslapis pažymėtas **Jūs**. Jis neįskaičiuojamas į nemokamą planą monicahq.com.
 
 ## Kiti žingsniai
 

@@ -4,7 +4,7 @@ title: Ce que montre un lien de partage
 description: Voyez exactement ce que la personne qui détient un lien de partage peut lire sur un contact, et ce qu’elle ne voit jamais.
 slug: ce-que-montre-un-lien-de-partage
 section: partage-export-et-synchronisation
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ce que montre un lien de partage
@@ -20,6 +20,7 @@ Tout ce que la personne qui détient un lien de partage peut voir, et tout ce qu
 | Une section de la page du contact | Sauf si vous la décochez. Chaque section est cochée au départ |
 | Un onglet dont toutes les sections sont masquées | Jamais. Il n’apparaît pas comme un onglet vide |
 | Les champs marqués comme sensibles | Seulement quand vous activez **Les champs que vous avez marqués comme sensibles**. Désactivé par défaut, même dans une section que vous avez partagée |
+| Les noms des groupes dont la personne fait partie aujourd’hui | Seulement quand vous activez **Leurs groupes**, là où le formulaire le propose. Désactivé par défaut. Les autres personnes de ces groupes ne sont jamais montrées |
 | Votre nom, comme la personne qui a partagé | Toujours, avec les mots **Partagé avec vous par** |
 | La date de fin du lien | Toujours, quand le lien en a une |
 

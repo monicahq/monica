@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components\NavDrawer;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContainerTest extends TestCase
+final class ContainerTest extends TestCase
 {
     #[Test]
     public function it_is_the_drawer_the_menu_button_opens_and_holds_focus_while_open(): void

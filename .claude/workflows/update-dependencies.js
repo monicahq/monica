@@ -3,11 +3,11 @@ export const meta = {
   description: 'Update every dependency of the project (Composer, Bun, Spec Kit, Bun runtime, GitHub Actions, Docker images, Meilisearch) on a dated branch, one signed commit per change',
   whenToUse: 'When the dependencies of this repository need updating. Pass args {"mode": "plan"} to list what would change without changing anything.',
   phases: [
-    { title: 'Prepare', detail: 'branch and worktree from an up-to-date main, baseline checks', model: 'sonnet' },
+    { title: 'Prepare', detail: 'branch and worktree from an up-to-date main, quick baseline checks', model: 'sonnet' },
     { title: 'Inventory', detail: 'one reader per ecosystem lists what is outdated', model: 'sonnet' },
     { title: 'Research', detail: 'read the upgrade guide of every major version' },
-    { title: 'Apply', detail: 'one change at a time, verified, then committed or reverted' },
-    { title: 'Verify', detail: 'full gate on the branch and four independent reviews' },
+    { title: 'Apply', detail: 'one change at a time, quick checks, then committed or reverted' },
+    { title: 'Verify', detail: 'the whole test suite once, and four independent reviews' },
   ],
 }
 
@@ -26,13 +26,16 @@ const RULES = `Rules for every step of the update-dependencies workflow:
 - The specs/*/.spec-context.json files belong to the repository, and Spec Kit rewrites them on its own (it adds a telemetryInstanceId, among others). Their modifications never make a worktree dirty for this workflow and never fail a step. Whenever 'git status --porcelain' lists them, stage those files alone and commit them with 'git commit --quiet -S -m "chore(docs): spec context"' with the sandbox disabled, then go on. Never stage them in a dependency commit, and never discard them.`
 
 const CHECKS = `How the checks run in this repository, from the worktree:
-- PHP tests: 'php artisan view:clear --quiet', then 'php artisan test --parallel --compact' with a Bash timeout of 600000 ms (the suite takes about two minutes). Failures en masse reading "touch(): Utime failed" come from compiled views owned by www-data: clear them and run again. In an agent session laravel/pao replaces Paratest's runner; when the suite crashes before any test runs, run it again with PAO_DISABLE=1 (the path people and CI take) and report both results, since a crash only agents see is still a regression.
+- The whole PHP suite takes four to seven minutes. Only the final gate runs it, and only once. Every other step runs test files by name: 'php artisan test --compact <files>', even when the item's howToVerify asks for the whole suite.
+- Run the checks one after the other, never two at once: together they take three times as long.
+- Failures en masse reading "touch(): Utime failed" come from compiled views owned by www-data: run 'php artisan view:clear --quiet' and start again.
+- A test that fails now and then, or that also fails at the base commit, is not a regression. Name it and go on: never look for its cause, never repeat it to measure how often it fails.
 - PHPStan: 'vendor/bin/phpstan analyse --no-progress'.
-- Pint: 'vendor/bin/pint --dirty --format agent' leaves nothing to fix.
+- Pint: 'vendor/bin/pint --dirty --format agent', before the commit and only when a PHP file changed. The whole tree only when laravel/pint itself moved.
 - Translations: 'php artisan monica:localize --check'.
 - Assets: 'bun run build'.
 - Composer: 'composer validate --no-check-publish' and 'composer audit --locked --abandoned=report --no-interaction' (two abandoned dragon-code packages make a plain 'composer audit' fail on main already).
-A check passes when it is no worse than the baseline: no test failing that passed at baseline, no PHPStan error beyond the baseline count.`
+A check passes when it is no worse than the baseline: no test failing that passes at the base commit, no PHPStan error beyond the baseline count.`
 
 const CHANGE = {
   type: 'object',
@@ -76,12 +79,11 @@ const PREPARE = {
     worktree: { type: 'string' },
     branch: { type: 'string' },
     baseSha: { type: 'string' },
-    baselineFailingTests: STRINGS,
     baselinePhpstanErrors: { type: 'number' },
     baselineChecks: { type: 'array', items: CHECK },
     notes: STRINGS,
   },
-  required: ['ok', 'reason', 'root', 'worktree', 'branch', 'baseSha', 'baselineFailingTests', 'baselinePhpstanErrors', 'baselineChecks', 'notes'],
+  required: ['ok', 'reason', 'root', 'worktree', 'branch', 'baseSha', 'baselinePhpstanErrors', 'baselineChecks', 'notes'],
 }
 
 const ITEM = {
@@ -157,8 +159,9 @@ const GATE = {
     green: { type: 'boolean' },
     checks: { type: 'array', items: CHECK },
     regressions: STRINGS,
+    unrelatedFailures: STRINGS,
   },
-  required: ['green', 'checks', 'regressions'],
+  required: ['green', 'checks', 'regressions', 'unrelatedFailures'],
 }
 
 const FINDINGS = {
@@ -201,24 +204,24 @@ const ECOSYSTEMS = [
 When laravel/pint moves, the routine item runs 'vendor/bin/pint --format agent' on the whole tree and its changes ride in the same commit.
 A package constrained to an exact version (no caret) is held on purpose, and composer.json cannot say why: read the commit that set it ('git log -S <package> -- composer.json') and keep it held while the reason it gives still stands.
 Hosts: repo.packagist.org, packagist.org, github.com, api.github.com, codeload.github.com.`,
-    checks: 'the PHP tests, PHPStan, Pint, the translations check, composer validate and audit',
+    checks: 'PHPStan, the translations check, composer validate and audit; for a major, the test files covering the code that uses the package',
     commit: "routine: 'chore(deps): update composer packages'; a major: 'chore(deps): upgrade <package> to <major>'",
   },
   {
     key: 'bun-runtime',
     title: 'The Bun version the project declares',
-    brief: `Files: the packageManager field of package.json and the oven/bun:<version>-debian image the Dockerfile copies Bun from. Both must name the same version. Find the latest stable release ('npm view bun version', https://github.com/oven-sh/bun/releases, the release posts on bun.com/blog). Canary builds do not count.
-A newer release in the same major is a routine item touching package.json, the Dockerfile and bun.lock (regenerated with 'bun install'). It runs before the Bun packages, so that bun.lock is written by the version the project declares.
+    brief: `Files: the packageManager field of package.json and the oven/bun:<version> images the Dockerfiles under resources/docker copy Bun from. They must all name the same version. Find the latest stable release ('npm view bun version', https://github.com/oven-sh/bun/releases, the release posts on bun.com/blog). Canary builds do not count.
+A newer release in the same major is a routine item touching package.json, the Dockerfiles and bun.lock (regenerated with 'bun install'). It runs before the Bun packages, so that bun.lock is written by the version the project declares.
 Report the Bun installed on this machine ('bun --version'). This workflow never upgrades the local binary: when it is older than the target, say so in notes.
 Hosts: registry.npmjs.org, github.com, api.github.com, bun.com, hub.docker.com.`,
-    checks: "'bun install --frozen-lockfile' and 'bun run build'; the oven/bun tag exists on Docker Hub; the Docker build runs in the final gate",
+    checks: "'bun install --frozen-lockfile' and 'bun run build'; the oven/bun tags exist on Docker Hub; the images are not built here, CI builds them on the pull request",
     commit: "'chore(build): upgrade bun to <version>'",
   },
   {
     key: 'bun-packages',
     title: 'JavaScript packages installed with Bun',
     brief: `Files: package.json (devDependencies), bun.lock. Read 'bun outdated' with BUN_TMPDIR=$TMPDIR. Each caret in package.json names the installed version; the routine item keeps it that way ('bun update', without --latest). Simulate on copies of package.json and bun.lock in your scratch directory ('bun update --lockfile-only') to list the whole change.
-For a major, find where the package is used: vite.config.js, resources/js, resources/css, and the 'dev' script of composer.json, which runs 'bunx concurrently'. Read its engines field against the Node version the project runs (the node image of the Dockerfile).
+For a major, find where the package is used: vite.config.js, resources/js, resources/css, and the 'dev' script of composer.json, which runs 'bunx concurrently'. Read its engines field against the Node version the project runs (.github/workflows and .github/actions/js).
 Hosts: registry.npmjs.org.`,
     checks: "'bun install --frozen-lockfile', 'bun run build', and for a command line tool the command line the project runs it with",
     commit: "routine: 'chore(deps): update bun packages'; a major: 'chore(deps): upgrade <package> to <major>'",
@@ -252,11 +255,11 @@ Hosts: github.com, api.github.com, raw.githubusercontent.com.`,
   {
     key: 'docker-images',
     title: 'Container images',
-    brief: `Image tags in the Dockerfile (FROM and COPY --from), compose.yaml and .devcontainer/devcontainer.json (image and features). docker-compose.yml is generated by Laravel Sail and stays out. The oven/bun tag belongs to the Bun runtime ecosystem. PHP image tags are held back.
+    brief: `Image tags in the Dockerfiles under resources/docker (FROM and COPY --from), compose.yaml and .devcontainer/devcontainer.json (image and features). docker-compose.yml is generated by Laravel Sail and stays out. The oven/bun tag belongs to the Bun runtime ecosystem. PHP image tags are held back.
 A floating tag (node:24, mariadb:12, composer:2) already follows the releases inside its major. An image moves to a new major only when that major is a long term support line, which the user decided: Node when its lts field is set in https://nodejs.org/dist/index.json, MariaDB when https://downloads.mariadb.org/rest-api/mariadb/ lists it with long term support. For other images and the devcontainer features, a new stable major (Docker Hub https://hub.docker.com/v2/namespaces/library/repositories/<name>/tags, ghcr.io for features).
 Read the comment next to each pin: it says why the pin is what it is.
 Hosts: hub.docker.com, registry-1.docker.io, auth.docker.io, production.cloudflare.docker.com, ghcr.io, nodejs.org, downloads.mariadb.org.`,
-    checks: "'docker build' of the Dockerfile and 'docker compose config --quiet', both with the sandbox disabled; a devcontainer change cannot be built here, so say so",
+    checks: "each new tag exists in its registry, and 'docker compose config --quiet' with the sandbox disabled when compose.yaml changed; the images are not built here: CI builds them on a pull request that changes resources/docker, and nothing builds the devcontainer, so say so",
     commit: "'chore(build): update docker images'",
   },
   {
@@ -279,7 +282,7 @@ const LENSES = [
   {
     key: 'consistency',
     options: { model: 'sonnet' },
-    prompt: `Every pin that names the same thing must agree: the Bun version (packageManager in package.json, the oven/bun tag in the Dockerfile), the Meilisearch version (tests.yml, .devcontainer/postCreate.sh), the Node version (the Dockerfile, the commented setup-node step of static.yml), the Spec Kit version (.specify/init-options.json, .specify/integration.json, the manifests), each extension version (the registry, its extension.yml, a pin in the composer.json script), composer.json against composer.lock. A comment next to a pin must still tell the truth.`,
+    prompt: `Every pin that names the same thing must agree: the Bun version (packageManager in package.json, the oven/bun tags in the Dockerfiles under resources/docker), the Meilisearch version (tests.yml, .devcontainer/postCreate.sh), the Node version (.github/workflows, .github/actions/js), the Spec Kit version (.specify/init-options.json, .specify/integration.json, the manifests), each extension version (the registry, its extension.yml, a pin in the composer.json script), composer.json against composer.lock. A comment next to a pin must still tell the truth.`,
   },
   {
     key: 'commits',
@@ -321,7 +324,7 @@ Item:
 ${JSON.stringify(item, null, 2)}
 
 1. Read the upgrade guide, the changelog and the release notes of every version between the current one and the target. Start from the item's sources, then the project's releases and its UPGRADE file. Keep the URLs.
-2. Find every place in this repository a breaking change reaches: code, configuration, tests, scripts, CI, Dockerfile. Search for the APIs, options, attributes, command line flags and defaults that changed, and cite file:line. Write "none found" only after searching.
+2. Find every place in this repository a breaking change reaches: code, configuration, tests, scripts, CI, Dockerfiles. Search for the APIs, options, attributes, command line flags and defaults that changed, and cite file:line. Write "none found" only after searching.
 3. List what has to move with it: other packages' constraints ('composer why-not <package> <version>', peer dependencies).
 4. Write the plan the next agent follows: the exact constraint edits and commands, the code edit per file, and the checks that prove it.
 Set worthAttempting to false only when the upgrade cannot work yet (a required package has no compatible release, the target is not stable), and say why.`
@@ -335,7 +338,7 @@ Prepare the branch and the worktree this update runs in, then record the baselin
 3. If the branch or <root>/.claude/worktrees/<branch> already exists, stop and return ok=false with that reason. Never delete, reset or reuse them.
 4. Create the branch without writing .git/config: .git/config.lock is a device node here, so 'git checkout -b', 'git switch -c', a tracking 'git branch' and 'push -u' fail halfway. Run 'git update-ref refs/heads/<branch> origin/main', then 'git worktree add --quiet <root>/.claude/worktrees/<branch> <branch>' (.git/info/exclude already ignores that folder).
 5. In the worktree, copy .env and storage/oauth-*.key from the root when they exist (git ignores them). Then run 'composer install --no-interaction --no-progress --quiet', 'bun install --frozen-lockfile --silent', 'bun run build' and 'php artisan view:clear --quiet'.
-6. Record the baseline before anything changes: the PHP tests, PHPStan, 'php artisan monica:localize --check' and the composer audit. Give the failing test names exactly and the PHPStan error count. Fix nothing: every later step is compared against this.
+6. Record the baseline before anything changes: PHPStan with its error count, 'php artisan monica:localize --check' and the composer audit. Do not run the PHP tests: the final gate runs a failing test at the base commit when there is one. Fix nothing: every later step is compared against this.
 
 ${CHECKS}`
 
@@ -349,7 +352,7 @@ ${briefOf(item)}
 Item, proposed by the inventory:
 ${JSON.stringify(item, null, 2)}
 ${research ? `\nResearch made before this step, read only, by another agent. Check it against what you see:\n${JSON.stringify(research, null, 2)}\n` : ''}
-Baseline of this branch before any change: failing tests ${JSON.stringify(prepared.baselineFailingTests)}, PHPStan errors ${prepared.baselinePhpstanErrors}.
+Baseline of this branch before any change: PHPStan errors ${prepared.baselinePhpstanErrors}.
 Already committed on this branch: ${committed.length ? committed.map(result => result.commitMessage).join('; ') : 'nothing yet'}.
 
 1. Commit the specs/*/.spec-context.json files 'git status --porcelain' lists, as the rules say. After that it must print nothing. If it prints anything else, return status failed with what you found, and change nothing.
@@ -367,12 +370,31 @@ const gatePrompt = (prepared) => `${RULES}
 
 Run the full gate on branch ${prepared.branch} in the worktree ${prepared.worktree}. It holds every commit of this run on top of ${prepared.baseSha}. Fix nothing: report.
 
-Run every check below, and also:
+Run the whole PHP suite once, first and alone: 'php artisan view:clear --quiet', then 'php artisan test --parallel --compact' with a Bash timeout of 600000 ms, its output in a log you read afterwards. Only when it crashes before any test runs, run it a second time with PAO_DISABLE=1 (the path people and CI take) and report both.
+Then sort the failing tests, without running the suite again:
+1. Run the files of the failing tests once, by name. A test that passes there goes to unrelatedFailures, as depending on the order of the tests.
+2. When some still fail, run those files at the base commit: 'git worktree add --quiet --detach ${prepared.worktree}-base ${prepared.baseSha}' with the sandbox disabled, copy .env, storage/oauth-*.key and the database file .env names, when they exist, from ${prepared.worktree}, install its own vendor with the composer install command that works on this machine (never a symbolic link to the other vendor), build its own assets with 'bun install --frozen-lockfile --silent' and 'bun run build' (never a copy of the other public/build, which holds the updated packages), and run them there. A test that fails there too goes to unrelatedFailures. Remove that worktree afterwards ('git worktree remove --force', sandbox disabled).
+3. What is left is a regression.
+
+Then run every other check below, and also:
 - 'bun install --frozen-lockfile', and 'bun audit' when the installed Bun has that command.
-- 'docker build --quiet -t update-dependencies-gate .' with the sandbox disabled, then remove that image. The image installs composer.lock and bun.lock with the pinned Bun, so it proves the lock files and the pins together.
 - 'docker compose config --quiet' when 'git diff --name-only ${prepared.baseSha}..HEAD' lists compose.yaml.
 - 'git status --porcelain' prints nothing at the end, once the specs/*/.spec-context.json files are committed as the rules say.
-Name every regression against the baseline: failing tests ${JSON.stringify(prepared.baselineFailingTests)}, PHPStan errors ${prepared.baselinePhpstanErrors}.
+The baseline has ${prepared.baselinePhpstanErrors} PHPStan errors. green is true when regressions is empty and every other check passes: unrelatedFailures never make it false. Do not build the Docker images: say in a check that CI does, on a pull request that changes resources/docker.
+
+${CHECKS}`
+
+const recheckPrompt = (prepared, gate, fix) => `${RULES}
+
+The gate of branch ${prepared.branch} (worktree ${prepared.worktree}) ran, then another agent made the fix commits below. Check only what those commits can change. Fix nothing: report.
+
+Gate before the fix:
+${JSON.stringify(gate, null, 2)}
+
+Fix (null when that agent did not finish: read its commits in the log of the branch):
+${JSON.stringify(fix, null, 2)}
+
+Run again each check that failed and each check the files of the fix commits reach. For the PHP tests, run the files of the regressions above and the test files covering what the fix changed, never the whole suite. Copy every other check from the gate before the fix, and say in its detail that it did not run again. The baseline has ${prepared.baselinePhpstanErrors} PHPStan errors.
 
 ${CHECKS}`
 
@@ -392,7 +414,7 @@ ${JSON.stringify(gate, null, 2)}
 Findings:
 ${JSON.stringify(findings, null, 2)}
 
-Fix what you confirmed, in the worktree only, with new commits. Never amend, rebase or rewrite a commit already made. Each commit is signed ('git commit --quiet -S', sandbox disabled) and its subject is 'type(scope): short sentence' with scope deps, build or ci. When fixing a regression means undoing an item, run 'git revert --no-edit -S <sha>' and say so. Run the checks that cover what you changed.
+Fix what you confirmed, in the worktree only, with new commits. Never amend, rebase or rewrite a commit already made. Each commit is signed ('git commit --quiet -S', sandbox disabled) and its subject is 'type(scope): short sentence' with scope deps, build or ci. When fixing a regression means undoing an item, run 'git revert --no-edit -S <sha>' and say so. To find the commit behind a regression, run only its failing tests. Leave unrelatedFailures alone. Install the lock files again after changing them, and run the checks that cover what you changed. List in commits the sha of every commit you made, and nothing else: an empty list means that nothing changed.
 
 ${CHECKS}`
 
@@ -502,7 +524,7 @@ const summary = {
   worktree: prepared.worktree,
   baseSha: prepared.baseSha,
   prepareNotes: prepared.notes,
-  baseline: { failingTests: prepared.baselineFailingTests, phpstanErrors: prepared.baselinePhpstanErrors, checks: prepared.baselineChecks },
+  baseline: { phpstanErrors: prepared.baselinePhpstanErrors, checks: prepared.baselineChecks },
   committed: applied.filter(result => result.status === 'committed'),
   reverted: applied.filter(result => result.status === 'reverted'),
   failed: applied.filter(result => result.status === 'failed'),
@@ -532,7 +554,9 @@ let finalGate = gate
 
 if (!gate?.green || findingsToFix.length) {
   fix = await agent(fixPrompt(prepared, gate, findingsToFix), { label: 'fix', phase: 'Verify', schema: FIX })
-  finalGate = await agent(gatePrompt(prepared), { label: 'gate:after-fix', phase: 'Verify', schema: GATE, model: 'sonnet' })
+  if (!fix || fix.commits.length) {
+    finalGate = await agent(recheckPrompt(prepared, gate, fix), { label: 'gate:after-fix', phase: 'Verify', schema: GATE, model: 'sonnet' })
+  }
 }
 
 return { ...summary, firstGate: gate, finalGate, findings, fix }

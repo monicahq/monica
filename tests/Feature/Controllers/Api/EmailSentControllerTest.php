@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EmailSentControllerTest extends TestCase
+final class EmailSentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

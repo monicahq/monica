@@ -4,7 +4,7 @@ title: Ota kaksivaiheinen tunnistus käyttöön
 description: Lisää kirjautumiseen todennussovelluksen kuusinumeroinen koodi, jotta pelkkä varastettu salasana ei avaa tiliäsi.
 slug: kaksivaiheinen-tunnistus
 section: tilisi-ja-turvallisuus
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ota kaksivaiheinen tunnistus käyttöön
@@ -62,7 +62,7 @@ Suojausavain lisää vain vaiheen salasanan jälkeen. Avainkoodi korvaa salasana
 Valitse kohdassa **Turvallisuus ja pääsy** **Kaksivaiheinen tunnistus**, valitse **Ota pois käytöstä** ja vahvista.
 
 :::warning
-Käytöstä poistaminen unohtaa sovelluksesi yhdistämisen ja palautuskoodisi. Pelkkä salasanasi kirjaa sinut taas sisään. Ottaaksesi sen uudelleen käyttöön yhdistät sovelluksesi alusta alkaen uudelleen.
+Käytöstä poistaminen unohtaa sovelluksesi yhdistämisen ja palautuskoodisi. Pelkkä salasanasi kirjaa sinut taas sisään, ellet ole lisännyt suojausavainta: silloin Monica kysyy yhä sitä avainta, ja palautuskoodisi toimivat edelleen. Ottaaksesi sen uudelleen käyttöön yhdistät sovelluksesi alusta alkaen uudelleen.
 :::
 
 Monica ei lähetä sähköpostia, kun otat kaksivaiheisen tunnistuksen käyttöön tai pois käytöstä.

@@ -4,7 +4,7 @@ title: Legg til dine egne aktivitetstyper
 description: Legg til aktivitetstypene du trenger, for eksempel en julemiddag, med et ikon, en farge og en kategori.
 slug: aktivitetstyper
 section: maler-og-tilpasning
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Legg til dine egne aktivitetstyper
@@ -27,7 +27,7 @@ Velg et merke, ikonet og fargen den vises med på tidslinjen. Skriv `Julemiddag`
 :::
 
 :::step title="Legg til feltene"
-Under **Felt** legger du til det du vil bli spurt om hver gang, for eksempel `Hvem som var vert`, med **Kort tekst** som **Slags svar det tar imot**, eller `Retten du tok med`, med **Nedtrekksmeny**. For et valg legger du til ordlydene under **Valg som tilbys**. Kryss av **Påkrevd** når et felt alltid må fylles ut. Grupper felt med **Legg til en gruppe** når det er mange.
+Under **Felt** legger du til det du vil bli spurt om hver gang, for eksempel `Hvem som var vert`, med **Kort tekst** som **Slags svar det tar imot**, eller `Retten du tok med`, med **Nedtrekksmeny**. For et valg legger du til ordlydene under **Valg som tilbys**. Kryss av **Påkrevd** når et felt alltid må fylles ut. Grupper felt med **Legg til en blokk** når det er mange.
 :::
 
 :::step title="Legg den til"

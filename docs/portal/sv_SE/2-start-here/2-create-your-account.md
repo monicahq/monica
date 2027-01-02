@@ -4,7 +4,7 @@ title: Skapa ditt konto
 description: Registrera dig med en passnyckel eller ett lösenord, bekräfta din e-postadress och öppna det första valvet som Monica förbereder åt dig.
 slug: skapa-ditt-konto
 section: borja-har
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Skapa ditt konto
@@ -21,10 +21,10 @@ Gå till monicahq.com, eller till adressen för den instans du använder om någ
 
 ## Välj hur du ska logga in
 
-Monica erbjuder två sätt att logga in, och formuläret börjar med det första.
+Monica erbjuder två sätt att logga in, och formuläret börjar med ett lösenord.
 
-- **En passnyckel.** Din enhet låser upp den med ditt fingeravtryck, ditt ansikte eller enhetens pinkod. Det finns inget att komma ihåg och inget att skriva. En passnyckel kräver en säker anslutning: om formuläret säger **Passnycklar kräver en säker anslutning** börjar adressen inte med `https`, och kontot skapas i stället med ett lösenord.
-- **Ett lösenord.** Minst 8 tecken.
+- **En passnyckel.** Din enhet låser upp den med ditt fingeravtryck, ditt ansikte eller enhetens pinkod. Det finns inget att komma ihåg och inget att skriva. En passnyckel kräver en säker anslutning: om adressen inte börjar med `https` erbjuder formuläret bara ett lösenord.
+- **Ett lösenord.** Formuläret säger under lösenordsfälten vad som krävs. På monicahq.com är det minst 12 tecken med stora och små bokstäver, en siffra och en symbol, och Monica vägrar ett lösenord som är känt från ett dataintrång.
 
 Du kan lägga till det andra sättet senare, från **inställningar**, under **Säkerhet och åtkomst**.
 
@@ -41,8 +41,8 @@ Fyll i **Förnamn**, **Efternamn** och **E-postadress**. Monica avvisar adresser
 ::screenshot{label="Formuläret Skapa ditt konto, redo för en passnyckel" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Välj ett lösenord, om du vill ha ett"
-Om du vill använda ett lösenord i stället för en passnyckel väljer du **Andra alternativ** och fyller sedan i **Lösenord** och **Bekräfta lösenord**. Om du vill gå tillbaka till en passnyckel väljer du **Använd en passnyckel i stället**.
+:::step title="Välj ett lösenord eller en passnyckel"
+Fyll i **Lösenord** och **Bekräfta lösenord**. Om du vill använda en passnyckel i stället för ett lösenord väljer du **Använd en passnyckel i stället**. Om du vill gå tillbaka till ett lösenord väljer du **Sätt ett lösenord i stället**.
 :::
 
 :::step title="Godkänn villkoren"
@@ -50,7 +50,7 @@ Kryssa i rutan som säger att du godkänner användarvillkoren och integritetspo
 :::
 
 :::step title="Skapa kontot"
-Välj **Skapa en passnyckel**, eller **Nästa steg: bekräfta din e-postadress** om du valde ett lösenord.
+Välj **Nästa steg: bekräfta din e-postadress**, eller **Skapa en passnyckel** om du valde en passnyckel.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Du kommer till **Dina valv**. Monica har redan skapat ett valv åt dig, med namn
 Öppna **Privat**. Dess översikt är tom tills vidare, och det är väntat: ingen finns i det ännu.
 
 :::note
-Direkt efter att du har registrerat dig förbereder Monica dina mallar och listor i bakgrunden. Om formuläret för en ny person under den första minuten säger att valvet saknar en mall för nya kontakter att utgå från, vänta en stund och öppna det igen.
+Direkt efter att du har registrerat dig förbereder Monica dina andra mallar, dina relationstyper och dina aktivitetstyper i bakgrunden. Om ett formulär under den första minuten säger att det ännu inte finns något att välja, vänta en stund och öppna det igen.
 :::
 
 ## Registrera dig med en annan tjänst

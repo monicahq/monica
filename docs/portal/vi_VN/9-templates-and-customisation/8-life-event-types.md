@@ -4,7 +4,7 @@ title: Thêm các loại hoạt động của riêng bạn
 description: Thêm các loại hoạt động bạn cần, chẳng hạn một bữa tối Lễ Tạ ơn, với biểu tượng, màu và danh mục.
 slug: loai-hoat-dong
 section: mau-va-tuy-chinh
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Thêm các loại hoạt động của riêng bạn
@@ -27,7 +27,7 @@ Chọn một dấu hiệu, tức biểu tượng và màu nó hiển thị trên
 :::
 
 :::step title="Thêm các trường của nó"
-Dưới **Trường**, thêm những gì bạn muốn được hỏi mỗi lần, chẳng hạn `Ai đứng ra tổ chức`, với **Văn bản ngắn** làm **Loại câu trả lời mà nó nhận**, hoặc `Món bạn mang đến`, với **Danh sách chọn**. Với một lựa chọn, thêm các cách diễn đạt của nó dưới **Các lựa chọn được đưa ra**. Đánh dấu **Bắt buộc** khi một trường luôn phải được điền. Gộp các trường bằng **Thêm một nhóm** khi có nhiều trường.
+Dưới **Trường**, thêm những gì bạn muốn được hỏi mỗi lần, chẳng hạn `Ai đứng ra tổ chức`, với **Văn bản ngắn** làm **Loại câu trả lời mà nó nhận**, hoặc `Món bạn mang đến`, với **Danh sách chọn**. Với một lựa chọn, thêm các cách diễn đạt của nó dưới **Các lựa chọn được đưa ra**. Đánh dấu **Bắt buộc** khi một trường luôn phải được điền. Gộp các trường bằng **Thêm một khối** khi có nhiều trường.
 :::
 
 :::step title="Thêm nó"

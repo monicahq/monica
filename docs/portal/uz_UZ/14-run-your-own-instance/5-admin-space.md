@@ -4,7 +4,7 @@ title: Administrator maydoni nima uchun kerak
 description: Administrator administrator maydonida nima qila olishini, har bir soha nimani oʻz ichiga olishini, nima yetib boʻlmas qolishini va har bir harakat qanday qayd etilishini tushuning.
 slug: administrator-maydoni-nima-uchun-kerak
 section: oz-monica-nusxangizni-ishga-tushiring
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Administrator maydoni nima uchun kerak
@@ -31,6 +31,7 @@ Boshqa sohalar siz u yerda nima qilishingizga qarab guruhlangan.
 
 - **Bozor tekshiruvi**: odamlar @doc(marketplace.overview, "bozorga") yuborgan shablonlar, ularni tasdiqlaysiz yoki rad etasiz. @doc(admin.moderation) ga qarang.
 - **Agent hisobotlari**: AI agentlar kimningdir hisobida ishlayotganda duch kelgan muammolar, har biri nima soʻralgani va agent taklif qilgan tuzatish bilan.
+- **Kutish roʻyxati**: roʻyxatdan oʻtish yopiq boʻlganda tashrif buyuruvchilar hisob kutish uchun qoldirgan manzillar. Birini qabul qilish shu odamga hisob yaratish havolasi bilan xat yuboradi.
 
 **Odamlar** nusxada kim borligini oʻz ichiga oladi:
 

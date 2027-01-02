@@ -4,7 +4,7 @@ title: Elegir su idioma, sus formatos y su zona horaria
 description: Defina el idioma, los formatos de hora y de fecha, los separadores de números, la zona horaria y la lista de bóvedas que Monica usa para usted en cada dispositivo.
 slug: preferencias
 section: su-cuenta-y-su-seguridad
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Elegir su idioma, sus formatos y su zona horaria
@@ -15,7 +15,7 @@ Abra sus ajustes y elija **Preferencias**. Cada opción se guarda en cuanto la e
 
 ## Idioma y formatos
 
-- **Idioma** es el idioma en el que se muestra Monica. Monica habla 31 idiomas. Los nombres de sus contactos también se ordenan como los ordena ese idioma.
+- **Idioma** es el idioma en el que se muestra Monica. Monica habla 33 idiomas. Los nombres de sus contactos también se ordenan como los ordena ese idioma.
 - **Formato de hora** es **24 horas**, como 14:00, o **12 horas**, como 2:00 PM.
 - **Formato de fecha** decide el orden del día, el mes y el año. La lista muestra cada opción como una fecha de ejemplo, como 21/09/2026. La primera sigue el orden habitual de su idioma.
 - **Formato de números** decide los separadores de un número. La lista muestra cada opción como un ejemplo, como 1,234.56. La primera sigue su idioma.

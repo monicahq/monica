@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EntityTest extends TestCase
+final class EntityTest extends TestCase
 {
     use RefreshDatabase;
 

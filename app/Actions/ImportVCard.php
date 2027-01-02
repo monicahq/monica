@@ -482,7 +482,7 @@ class ImportVCard
     {
         $owned = new OwnedFields($contact);
         $fields = collect([...$owned->for('BDAY'), ...$owned->for('X-ABDATE')])
-            ->filter(fn (Field $field): bool => ! $field->is_sensitive || $this->reachesSensitiveFields)
+            ->filter(fn (Field $field): bool => ! $field->holdsSensitiveValues() || $this->reachesSensitiveFields)
             ->keyBy('key');
 
         foreach ($this->calendarDatesOnTheCard as $key => $dates) {
@@ -575,7 +575,7 @@ class ImportVCard
     {
         $field = new OwnedFields($contact)->categoryFields()[0] ?? null;
 
-        if ($field === null || ($field->is_sensitive && ! $this->reachesSensitiveFields)) {
+        if ($field === null || ($field->holdsSensitiveValues() && ! $this->reachesSensitiveFields)) {
             return;
         }
 
@@ -747,7 +747,8 @@ class ImportVCard
     /** @return array{value: string|null, yearIsUnknown: bool} */
     private function date(Property $onTheCard): array
     {
-        $written = preg_replace('/[^0-9-]/', '', (string) $onTheCard->getValue());
+        $date = preg_replace('/^([0-9-]+)T\d{2}[0-9:.,+-]*Z?$/i', '$1', mb_trim((string) $onTheCard->getValue()));
+        $written = preg_replace('/[^0-9-]/', '', (string) $date);
 
         if (preg_match('/^--(\d{2})-?(\d{2})$/', (string) $written, $yearless) === 1) {
             return [

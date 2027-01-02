@@ -83,6 +83,27 @@ class FilterDates
     }
 
     /**
+     * Narrow to the rows whose day, stored at midnight with no timezone of its own, is one of the
+     * days the operator names. Last in touch and the last life event are days like this, worked
+     * out from the date an event happened on, so the reader's timezone must not move them: west
+     * of UTC, comparing them as moments would read every such day as the day before.
+     */
+    public static function applyToDay(Builder $query, string $column, FilterOperatorEnum $operator, mixed $value, FilterScope $scope): void
+    {
+        [$from, $until] = self::bounds($operator, $value, $scope->today());
+
+        $query->whereNotNull($column);
+
+        if ($from instanceof CarbonImmutable) {
+            $query->where($column, '>=', $from->toDateString().' 00:00:00');
+        }
+
+        if ($until instanceof CarbonImmutable) {
+            $query->where($column, '<', $until->toDateString().' 00:00:00');
+        }
+    }
+
+    /**
      * Narrow field values to those whose calendar date meets the operator, reading the year and
      * month only where they are known.
      */

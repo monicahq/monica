@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TestimonialControllerTest extends TestCase
+final class TestimonialControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -117,6 +117,37 @@ class TestimonialControllerTest extends TestCase
                 'consent' => '1',
             ])
             ->assertSessionHasErrors(['website', 'photo']);
+    }
+
+    #[Test]
+    public function it_puts_the_focus_on_the_first_refused_field_when_the_form_comes_back(): void
+    {
+        $this->instanceRunBy();
+
+        $response = $this->actingAs(User::factory()->create())
+            ->from(route('settings.testimonials.index'))
+            ->followingRedirects()
+            ->post(route('settings.testimonials.create'), [
+                'display_name' => 'Pam B.',
+                'body' => 'Words',
+                'website' => 'javascript:alert(1)',
+                'photo' => UploadedFile::fake()->create('large.jpg', 2049, 'image/jpeg'),
+                'consent' => '1',
+            ])
+            ->assertOk();
+
+        $this->assertMatchesRegularExpression('/id="website"[^>]*\sautofocus/', $response->getContent());
+        $this->assertDoesNotMatchRegularExpression('/id="(display_name|body|photo|consent)"[^>]*\sautofocus/', $response->getContent());
+    }
+
+    #[Test]
+    public function it_puts_the_focus_on_no_field_before_anything_is_refused(): void
+    {
+        $this->instanceRunBy();
+
+        $response = $this->actingAs(User::factory()->create())->get(route('settings.testimonials.index'))->assertOk();
+
+        $this->assertDoesNotMatchRegularExpression('/id="(display_name|body|website|photo|consent)"[^>]*\sautofocus/', $response->getContent());
     }
 
     #[Test]

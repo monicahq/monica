@@ -4,7 +4,7 @@ title: Opprett en profiltype
 description: Opprett en profiltype for ting som ikke er personer, for eksempel planter eller firmaer, ved siden av de innebygde dyrene.
 slug: opprett-en-profiltype
 section: maler-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Opprett en profiltype
@@ -47,7 +47,7 @@ Når en profil er lagret, vises den i listen sin og åpnes på en egen side, der
 
 - **Endre rekkefølge.** Dra en rad for å endre rekkefølgen typene vises i sidefeltet i hvelvet.
 - **Slå av.** På typen slår du av **Det kan opprettes nye poster av denne typen**. Ingen kan legge til nye, og de eksisterende profilene blir.
-- **Slett.** Velg **Slett**, og så **Slett typen**. Dette fungerer bare mens ingen profil av den typen finnes. Ellers sier Monica **Typen inneholder fortsatt poster og blir**, og foreslår å slå den av i stedet.
+- **Slett.** Velg **Slett denne typen**, og så **Slett typen**. Dette fungerer bare mens ingen profil av den typen finnes. Ellers sier Monica **Typen inneholder fortsatt poster og blir**, og foreslår å slå den av i stedet.
 
 ## Neste steg
 

@@ -4,7 +4,7 @@ title: Een contact naar een nieuwe sjabloonversie verplaatsen
 description: Verplaats een contact naar een nieuwere sjabloonversie als je wilt dat de pagina de nieuwe secties en velden toont.
 slug: een-nieuwe-versie-toepassen
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Een contact naar een nieuwe sjabloonversie verplaatsen
@@ -31,7 +31,7 @@ Monica zegt **Rachel Green staat nu op versie 2**, en dat er niets van wat is op
 
 Om een contact op zijn versie te laten staan, hoef je niets te doen. De banner blijft staan totdat je de nieuwe versie toepast.
 
-Elk contact verhuist apart. Vanaf het web is er geen manier om alle contacten van een sjabloon in één keer te verplaatsen.
+Elk contact verhuist apart, vanaf zijn pagina. Wil je alle contacten die nog op een oudere versie staan in één keer verplaatsen, gebruik dan **Bijwerken naar v2…** bij de statistieken van de lijst, zoals @doc(templates.change-many) uitlegt.
 
 ## Wat er gebeurt met wat je schreef
 
@@ -55,7 +55,7 @@ Kies **Terugzetten** om terug te gaan, of **Op versie 2 blijven** om de huidige 
 :::
 ::::
 
-Je kunt alleen terugzetten naar een gepubliceerde versie van hetzelfde sjabloon. De verplaatsing wordt vastgelegd in de versiegeschiedenis, net als elke andere.
+Je kunt alleen terugzetten naar een gepubliceerde versie, van dit sjabloon of van een ander sjabloon dat het contact eerder gebruikte en dat nog is ingeschakeld. De verplaatsing wordt vastgelegd in de versiegeschiedenis, net als elke andere.
 
 Onder de geschiedenis staat een regel die zegt hoeveel waarden die onder andere versies zijn geschreven, verborgen zijn, met een link naar **Ongebruikte antwoorden**.
 

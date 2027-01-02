@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderHistoryTest extends TestCase
+final class ReminderHistoryTest extends TestCase
 {
     use RefreshDatabase;
 

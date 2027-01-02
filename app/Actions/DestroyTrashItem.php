@@ -35,7 +35,6 @@ use App\Models\ReminderOccurrence;
 use App\Models\ShareLink;
 use App\Models\StructureVersion;
 use App\Models\User;
-use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -49,6 +48,8 @@ use Illuminate\Support\Facades\DB;
  */
 class DestroyTrashItem
 {
+    use ReleasesValueListItems;
+
     private TrashItem $item;
 
     public function __construct(
@@ -255,23 +256,6 @@ class DestroyTrashItem
         }
 
         new DetachFile(user: $this->user, file: $file)->execute();
-    }
-
-    /** @param Builder<FieldValue> $values */
-    private function releaseTheChoicesOf(Builder $values): void
-    {
-        $taken = $values
-            ->get(['value_list_item_id', 'value_list_item_ids'])
-            ->flatMap(fn (FieldValue $value): array => [$value->value_list_item_id, ...($value->value_list_item_ids ?? [])])
-            ->filter()
-            ->countBy();
-
-        foreach ($taken as $itemId => $total) {
-            ValueListItem::query()
-                ->whereKey($itemId)
-                ->where('usage_count', '>=', $total)
-                ->decrement('usage_count', $total);
-        }
     }
 
     private function log(): void

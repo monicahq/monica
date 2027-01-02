@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RegistrationControllerTest extends TestCase
+final class RegistrationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

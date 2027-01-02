@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NoSelfServiceCapacityTest extends TestCase
+final class NoSelfServiceCapacityTest extends TestCase
 {
     use RefreshDatabase;
 

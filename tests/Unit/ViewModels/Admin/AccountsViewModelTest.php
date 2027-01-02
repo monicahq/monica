@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountsViewModelTest extends TestCase
+final class AccountsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -146,7 +146,7 @@ class AccountsViewModelTest extends TestCase
     #[Test]
     public function it_narrows_the_list_to_one_state(): void
     {
-        $jim = User::factory()->create(['first_name' => 'Jim']);
+        $jim = User::factory()->create(['first_name' => 'Jim', 'last_name' => 'Halpert', 'email' => 'jim.halpert@dundermifflin.com']);
         $toby = User::factory()->create(['is_active' => false]);
         $angela = User::factory()->create();
         $angela->delete();

@@ -5,7 +5,7 @@ Write things the way Laravel documents them; justify any deviation. The structur
 ## PHP
 
 - One class, interface, trait or enum per file, tests included.
-- PSR-12. No `final`. `?string` over `string|null`. Every property, parameter and return typed, `void` included, rather than a `@var`.
+- PSR-12. No `final`, except test classes. `?string` over `string|null`. Every property, parameter and return typed, `void` included, rather than a `@var`.
 - PascalCase classes and enum cases, camelCase methods, variables and internal string keys.
 - String interpolation over concatenation.
 - Constructor promotion when every property can be promoted, one parameter per line with a trailing comma.
@@ -32,13 +32,15 @@ None by default: a name and a signature say what the code does. A comment only e
 ```blade
 {{-- Where somebody lands after signing in: the compartments their account is divided into. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\VaultsViewModel $viewModel --}}
 ```
 
-Pint writes it into PHP files after `declare(strict_types=1);`. Views published from Laravel under `resources/views/vendor` add Taylor Otwell as holder and declare `MIT AND AGPL-3.0-or-later`. Markdown carries it as an `<!-- -->` block on its first lines or after its front matter. Declared in `REUSE.toml` instead, carrying no notice: files that cannot hold a comment or that a tool rewrites, `.claude/`, `.github/`, `.specify/`, `spec/`, `specs/`, root files, `changelog/` and `docs/portal/`. `reuse lint` fails on a file without one.
+**Every time you modify a file carrying the Monica notice, set the end year of that notice to the current calendar year, in the same edit**, whatever older year it shows: `2016-<any past year>` becomes `2016-<current year>`. A new file gets the current year too, even where an example or a neighbouring file shows an older one. When the `header` of `pint.json` shows a past year, update it first: Pint and `composer licence:year` read the year there. Change only the Monica line, never another holder's, and never touch a file only to change its year. `composer licence:year` corrects the uncommitted files you missed.
+
+Pint writes the notice into PHP files after `declare(strict_types=1);`. Views published from Laravel under `resources/views/vendor` add Taylor Otwell as holder and declare `MIT AND AGPL-3.0-or-later`. Markdown carries it as an `<!-- -->` block on its first lines or after its front matter. Declared in `REUSE.toml` instead, carrying no notice: files that cannot hold a comment or that a tool rewrites, `.claude/`, `.github/`, `.specify/`, `specs/`, root files, `changelog/` and `docs/portal/`. `reuse lint` fails on a file without one.
 
 Tests get no comment besides the notice.
 

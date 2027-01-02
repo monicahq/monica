@@ -4,7 +4,7 @@ title: Crear un recordatorio
 description: Pida a Monica que le avise sobre una persona el día y a la hora que elija, una sola vez o con una periodicidad.
 slug: crear-un-recordatorio
 section: recordatorios-y-notificaciones
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Crear un recordatorio
@@ -31,7 +31,7 @@ Para el formulario completo, elija **Todos los recordatorios de Joey** al final 
 :::
 
 :::step title="Diga de qué trata"
-En **Lo que debe decir**, escriba `Ask Joey how the audition went`. Es el texto de la notificación que recibe.
+En **Lo que debe decir** (**¿Qué quiere que le recordemos?** en el formulario corto), escriba `Ask Joey how the audition went`. Es el texto de la notificación que recibe.
 
 ::screenshot{label="El formulario Añadir un recordatorio, con Lo que debe decir, Fecha, Hora local, Con qué frecuencia y Zona horaria" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ En **Fecha**, elija el primer día en que quiere que le avisen. No puede estar e
 :::
 
 :::step title="Elija la frecuencia"
-En **Con qué frecuencia**, elija **Una sola vez**, **Cada semana**, **Cada mes** o **Cada año**. Para un recordatorio periódico, **Cada** fija el intervalo: **Cada mes** con `3` le avisa cada tres meses.
+En **Con qué frecuencia** (**Repetir** en el formulario corto), elija **Una sola vez**, **Cada semana**, **Cada mes** o **Cada año**. Para un recordatorio periódico, **Cada** fija el intervalo: **Cada mes** con `3` le avisa cada tres meses.
 :::
 
 :::step title="Elija la hora"
-En **Hora local**, elija la hora a la que quiere que se lo recuerden. Por defecto son las 9:00. En el formulario corto, elija **Cambiar** junto a **Hora del aviso** para ver la hora y la zona horaria.
+En **Hora local**, elija la hora a la que quiere que se lo recuerden. Por defecto son las 9:00. En el formulario corto, elija **Cambiar** junto a **Hora del aviso** para ver la **Hora** y la zona horaria.
 :::
 
 :::step title="Añádalo"
@@ -68,7 +68,7 @@ En la página de recordatorios del contacto, abra el menú del recordatorio y el
 Un recordatorio construido a partir de un campo de fecha no tiene una fecha propia que editar. Cambie en su lugar la fecha en la sección del contacto, o desmarque **Recordarme esta fecha** para detenerlo.
 
 :::warning
-Eliminar un recordatorio no se puede deshacer. No se envía nada más y las fechas que esperan una respuesta se descartan. Las respuestas que ya dio se conservan.
+Eliminar un recordatorio lo detiene. No se envía nada más y las fechas que esperan una respuesta se descartan. Las respuestas que ya dio se conservan. El recordatorio espera 30 días en la papelera de la bóveda, donde se puede restaurar.
 :::
 
 Para eliminarlo, abra el menú del recordatorio y elija **Eliminar**, y después **Eliminar el recordatorio**.

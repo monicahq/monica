@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SecurityControllerTest extends TestCase
+final class SecurityControllerTest extends TestCase
 {
     use RefreshDatabase;
 

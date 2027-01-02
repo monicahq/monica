@@ -49,7 +49,7 @@ class BulkTemplateChangePreview
 
         $this->fields = Field::query()
             ->whereIn('id', collect($held)->flatMap(fn (array $record): array => [...array_keys($record['values']), ...$record['rows']])->unique()->values())
-            ->with('sectionVersion.section')
+            ->with(['sectionVersion.section', 'parent'])
             ->get()
             ->keyBy('id');
 
@@ -251,7 +251,7 @@ class BulkTemplateChangePreview
 
     private function hides(Field $field): bool
     {
-        if (! $field->is_sensitive || $this->namesSensitiveFields) {
+        if (! $field->holdsSensitiveValues() || $this->namesSensitiveFields) {
             return false;
         }
 

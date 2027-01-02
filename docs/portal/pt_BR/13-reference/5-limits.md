@@ -4,7 +4,7 @@ title: Limites e padrões
 description: Consulte todos os números com que o Monica trabalha, como tamanho da senha, validade dos links e armazenamento, e quem pode alterar cada um.
 slug: limites-e-padroes
 section: referencia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Limites e padrões
@@ -15,8 +15,8 @@ Todos os números com que o Monica trabalha. **Quem pode alterar** diz se é o m
 
 | O quê | Padrão | Quem pode alterar |
 | --- | --- | --- |
-| Tamanho da senha | Pelo menos 8 caracteres | Fixo |
-| Continuar conectado | 30 dias | Administrador |
+| Senha | Pelo menos 12 caracteres, com letras maiúsculas e minúsculas, um número e um símbolo, e não pode ser uma senha conhecida por um vazamento de dados. Pelo menos 8 caracteres em uma instância que não roda em produção | Fixo |
+| Continuar conectado | 400 dias | Administrador |
 | Link de entrada | Funciona uma vez, por 5 minutos | Administrador, que também pode desativar os links |
 | Link para escolher uma nova senha | Funciona por 60 minutos, um novo link por minuto | Fixo |
 | Link para confirmar seu endereço de e-mail | Funciona por 60 minutos | Fixo |
@@ -42,7 +42,7 @@ Uma instância que alguém roda no próprio servidor não tem nenhum desses limi
 | --- | --- | --- |
 | Um arquivo | Até 10 MB | Administrador |
 | Uma foto de uma pessoa, ou a sua | JPEG, PNG ou WebP, até 5 MB | Fixo |
-| Uma foto adicionada a um campo de imagem | Mantida como foi enviada. Um administrador pode fazer com que seja reduzida a um tamanho definido e salva como WebP | Administrador |
+| Uma foto adicionada a um campo de imagem | Mantida como foi enviada. Ela pode ser reduzida a um tamanho definido e salva como WebP | Configuração da instância |
 | Um arquivo desvinculado do seu registro | Mantido por 30 dias antes de ser removido | Administrador |
 
 ## Lembretes e notificações
@@ -62,17 +62,17 @@ Uma instância que alguém roda no próprio servidor não tem nenhum desses limi
 | O quê | Padrão | Quem pode alterar |
 | --- | --- | --- |
 | Quando um link de compartilhamento deixa de funcionar | Em 7 dias, em 30 dias, em 3 meses ou nunca | Fixo |
-| Visitas a um link de compartilhamento | Mantidas para sempre | Administrador |
+| Visitas a um link de compartilhamento | Mantidas para sempre | Configuração da instância |
 
 ## Scripts, celulares e assistentes
 
 | O quê | Padrão | Quem pode alterar |
 | --- | --- | --- |
 | Solicitações da API e da sincronização do celular | 60 por minuto por pessoa, compartilhadas | Fixo |
-| Solicitações do assistente de IA | 60 por minuto por pessoa no monicahq.com, nenhum limite em uma instância administrada por outra pessoa | Fixo |
+| Solicitações do assistente de IA | 60 por minuto para cada chave de API ou assistente conectado no monicahq.com, nenhum limite em uma instância administrada por outra pessoa | Configuração da instância |
 | Itens por página na API | 25, e no máximo 100 | Administrador |
 | Chaves de API | Nunca expiram | Fixo |
 
 ## Idiomas
 
-O Monica está disponível em 31 idiomas. Veja @doc(account.preferences).
+O Monica está disponível em 33 idiomas. Veja @doc(account.preferences).

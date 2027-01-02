@@ -13,7 +13,7 @@ use App\Enums\ReminderCadenceEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderCadenceEnumTest extends TestCase
+final class ReminderCadenceEnumTest extends TestCase
 {
     #[Test]
     public function it_knows_which_cadences_come_round_again(): void

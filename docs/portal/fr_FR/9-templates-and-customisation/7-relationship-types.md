@@ -4,7 +4,7 @@ title: Ajouter vos propres types de relation
 description: Ajoutez des types de relation à vous, comme Parrain ou marraine, et classez-les dans une catégorie.
 slug: ajouter-vos-propres-types-de-relation
 section: modeles-et-personnalisation
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ajouter vos propres types de relation
@@ -52,7 +52,7 @@ Le sens d’un type reste fixé dès que des relations l’utilisent, et toujour
 ## Ne plus proposer un type, ou le supprimer
 
 - **Ne plus le proposer.** Sur le type, désactivez **Proposer ce type pour les nouvelles relations**. Il disparaît du formulaire de relation, et tout ce qui a déjà été écrit avec lui continue de se lire comme avant.
-- **Le supprimer.** Choisissez **Supprimer**, puis **Supprimer le type**. Cela ne marche que pour un type que vous avez ajouté et qu’aucune relation n’utilise. Monica refuse les autres : **Le type est venu avec votre compte et reste**, ou **Des relations sont écrites avec ce type, il reste donc**.
+- **Le supprimer.** Choisissez **Supprimer ce type**, puis **Supprimer le type**. Cela ne marche que pour un type que vous avez ajouté et qu’aucune relation n’utilise. Monica refuse les autres : **Le type est venu avec votre compte et reste**, ou **Des relations sont écrites avec ce type, il reste donc**.
 
 ## Catégories
 

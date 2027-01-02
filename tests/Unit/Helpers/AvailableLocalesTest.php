@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -17,7 +17,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AvailableLocalesTest extends TestCase
+final class AvailableLocalesTest extends TestCase
 {
     private string $langPath;
 
@@ -68,6 +68,13 @@ class AvailableLocalesTest extends TestCase
 
         $this->assertSame(['en', 'fr_FR'], AvailableLocales::codes());
         $this->assertTrue(AvailableLocales::has('en'));
+    }
+
+    #[Test]
+    public function it_names_the_digits_intl_writes_amounts_in_when_a_language_asks_for_others(): void
+    {
+        $this->assertSame('fa_IR@numbers=latn', AvailableLocales::numberLocale('fa_IR'));
+        $this->assertSame('fr_FR', AvailableLocales::numberLocale('fr_FR'));
     }
 
     #[Test]

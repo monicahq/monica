@@ -4,7 +4,7 @@ title: Cho biết tình trạng của đồ đạc
 description: Đặt các tình trạng mà một tài sản có thể ở, từ tốt nhất đến tệ nhất, mỗi tình trạng có một màu.
 slug: cho-biet-tinh-trang-cua-do-dac
 section: mau-va-tuy-chinh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Cho biết tình trạng của đồ đạc
@@ -15,7 +15,7 @@ Mở phần thiết lập của bạn, và dưới **Tài sản** chọn **Tình
 
 Tài khoản của bạn bắt đầu với sáu tình trạng, từ tốt nhất đến tệ nhất: **Mới**, **Như mới**, **Đã qua sử dụng**, **Cũ mòn**, **Bị hư hại** và **Hỏng**. Chúng được viết bằng ngôn ngữ bạn dùng khi tạo tài khoản, và bạn có thể đổi, dời hoặc xóa bất kỳ tình trạng nào.
 
-Việc gán tình trạng cho một tài sản sẽ có trong một bản phát hành sau. Hiện tại bạn chuẩn bị danh sách.
+Một tài sản chưa có tình trạng riêng. Danh sách được đưa ra khi bạn ghi tình trạng trước và sau một @doc(customise.possession-maintenance, "việc bảo trì"), và tình trạng một @doc(customise.possession-loans, "khoản cho mượn") rời đi và quay về.
 
 ## Thêm một tình trạng
 

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record the user\'s own answer for a reminder date: remembered (from that day) or forgotten (from the day after). Final; only what the user said.')]
+#[Description("Record the user's own answer for a reminder date: remembered (from that day) or forgotten (from the day after). Final; only what the user said.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,7 +52,7 @@ class AnswerReminderOccurrence extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'occurrence' => $schema->string()->description('The id from list-contact-reminder-occurrences.')->required(),
-            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description('The user\'s answer.')->required(),
+            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description("The user's answer.")->required(),
         ];
     }
 }

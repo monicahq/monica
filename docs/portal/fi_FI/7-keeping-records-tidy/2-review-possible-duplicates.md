@@ -4,7 +4,7 @@ title: Tarkista mahdolliset kaksoiskappaleet
 description: Katso, mitkä yhteystiedot Monica ehdottaa samaksi henkilöksi, miksi se ehdotti niitä, ja merkitse parit, jotka eivät ole sama henkilö.
 slug: tarkista-mahdolliset-kaksoiskappaleet
 section: tietojen-siistina-pitaminen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Tarkista mahdolliset kaksoiskappaleet
@@ -22,7 +22,7 @@ Jokaisen parin kohdalla kerrotaan, miksi sitä ehdotettiin, esimerkiksi **heidä
 
 Sinua itseäsi esittävää yhteystietoa ei koskaan ehdoteta.
 
-Monica etsii taustalla kolmena ajankohtana: pian sen jälkeen, kun lisäät yhteystiedon, joka yö koko holvista ja aina, kun pyydät sitä. Yöllinen haku huomaa myös mallin, johon on juuri tullut tunnistava kenttä. Kun tuonti kirjoittaa holviin, Monica odottaa ja hakee kyseisestä holvista kerran tuonnin päätyttyä.
+Monica etsii taustalla kolmena ajankohtana: pian sen jälkeen, kun lisäät yhteystiedon tai vaihdat hänen nimensä, joka yö koko holvista ja aina, kun pyydät sitä. Yöllinen haku huomaa myös mallin, johon on juuri tullut tunnistava kenttä. Kun tuonti kirjoittaa holviin, Monica odottaa ja hakee kyseisestä holvista kerran tuonnin päätyttyä.
 
 ## Avaa lista
 

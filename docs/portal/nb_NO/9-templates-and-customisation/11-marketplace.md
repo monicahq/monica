@@ -4,7 +4,7 @@ title: Malmarkedsplassen
 description: Bla i den offentlige katalogen over maler og seksjoner folk har bygget, og se hva du ikke kan gjøre med den ennå.
 slug: markedsplassen
 section: maler-og-tilpasning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Malmarkedsplassen
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Markedsplassen er en offentlig katalog over maler og seksjoner folk har bygget for seg selv: en profil for en hund, en mal for en terapeuts klienter, en seksjon for kontaktene til et band. Tanken er enkel: noen har som regel allerede bygget det du trenger.
 
 ## Hva du kan gjøre i dag
+
+:::note
+Markedsplassen er fortsatt under utvikling, så den slås på konto for konto. Til den er på for din, mangler **Markedsplass** øverst på skjermene, og en besøkende uten konto ser den først når den er på for alle kontoer.
+:::
 
 Du kan bla i katalogen. Velg **Markedsplass** øverst på en hvilken som helst skjerm, eller åpne den uten konto. Søk etter navn, og snevre inn listen etter type (**Maler** eller **Seksjoner**), etter kategori og etter språk, sortert etter **Nylig oppdatert**, **Nylig publisert**, **Mest installerte** eller **Navn**.
 

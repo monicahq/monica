@@ -23,7 +23,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PromotePartialContactTest extends TestCase
+final class PromotePartialContactTest extends TestCase
 {
     use RefreshDatabase;
 

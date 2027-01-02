@@ -4,7 +4,7 @@ title: Baguhin, itakda o alisin ang password mo
 description: Baguhin ang password mo kapag alam mo ito, magtakda ng isa kung wala ang account mo, o alisin ito at umasa sa ibang paraan ng pag-sign in.
 slug: baguhin-itakda-o-alisin-ang-password-mo
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Baguhin, itakda o alisin ang password mo
@@ -23,7 +23,7 @@ I-type ito sa **Kasalukuyang password**.
 :::
 
 :::step title="Ilagay ang bago"
-I-type ito sa **Bagong password** at muli sa **Kumpirmahin ang bagong password**. Kailangan nito ng hindi bababa sa 8 character.
+I-type ito sa **Bagong password** at muli sa **Kumpirmahin ang bagong password**. Kailangan nito ng hindi bababa sa 12 character, na may malalaking at maliliit na titik, isang numero at isang simbolo, at hindi ito dapat kilala mula sa isang data leak.
 :::
 
 :::step title="I-save"
@@ -33,13 +33,13 @@ Piliin ang **I-save**.
 
 Sinasabi ng Monica na **Nabago ang password mo.** Mananatili kang naka-sign in, at ang bagong password ang ita-type mo sa susunod. Ini-email ka ng Monica na may paksang **Nabago ang password mo sa Monica**. Sinasabi ng **Huling binago** sa ilalim ng form kung kailan mo ito huling binago.
 
-Hindi ka isa-sign out sa iba mong device kapag binago mo ang password mo.
+Kapag binago mo ang password mo, isa-sign out ka sa bawat ibang browser kung saan ka naka-sign in. Patuloy na gagana ang mga nakakonektang app at ang mga API key.
 
 Kung nakalimutan mo ang kasalukuyang password, sundin na lang ang @doc(signin.forgot-password).
 
 ## Magtakda ng password
 
-Ang account na ginawa gamit ang panlabas na serbisyo o passkey ay walang password. Sasabihin ng linyang **Password** na **Hindi naitakda**, at kapag binuksan, **Walang password ang account na ito.** Para magdagdag ng isa, i-type ito sa **Bagong password** at **Kumpirmahin ang bagong password**, hindi bababa sa 8 character, at piliin ang **Magtakda ng password**.
+Ang account na ginawa gamit ang panlabas na serbisyo o passkey ay walang password. Sasabihin ng linyang **Password** na **Hindi naitakda**, at kapag binuksan, **Walang password ang account na ito.** Para magdagdag ng isa, i-type ito sa **Bagong password** at **Kumpirmahin ang bagong password**, ayon sa parehong mga patakaran, at piliin ang **Magtakda ng password**.
 
 Sinasabi ng Monica na **Naitakda ang password mo.** at ini-email ka na may paksang **Naitakda ang password sa Monica account mo**.
 

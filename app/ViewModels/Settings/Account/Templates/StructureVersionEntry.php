@@ -21,6 +21,7 @@ class StructureVersionEntry
     public function __construct(
         private readonly StructureVersion $version,
         private readonly ?StructureVersion $previous = null,
+        private readonly string $timezone = 'UTC',
     ) {}
 
     public function id(): int
@@ -61,7 +62,7 @@ class StructureVersionEntry
         $published = $this->version->published_at;
 
         if ($published !== null) {
-            return __('Published :date', ['date' => $published->isoFormat('LL')]);
+            return __('Published :date', ['date' => $published->setTimezone($this->timezone)->isoFormat('LL')]);
         }
 
         return __('Saved :when', ['when' => $this->version->updated_at?->diffForHumans() ?? '']);

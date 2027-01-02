@@ -4,7 +4,7 @@ title: Afegeix una persona
 description: Anota algú en una caixa forta com a contacte complet o parcial, per tenir una pàgina on guardar el que en saps.
 slug: afegeix-una-persona
 section: persones
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Afegeix una persona
@@ -25,7 +25,7 @@ A la barra lateral de la caixa forta, tria **Persones** i després **Afegeix alg
 :::
 
 :::step title="Escriu el nom"
-Escriu `Mike` a **Nom** i `Hannigan` a **Cognom**. Només el nom és obligatori.
+Escriu `Mike` a **Nom** i `Hannigan` a **Cognom**. Amb una part del nom n’hi ha prou, així que pots deixar buida qualsevol de les dues.
 
 ::screenshot{label="El formulari Contacte nou, amb la secció Nom, els interruptors Preferit i Contacte parcial, i el botó Crea el contacte" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica diu **Mike Hannigan queda anotat** i obre la seva pàgina. La pàgina és
 
 ## Tria com es llegeix el nom
 
-**Ordre del nom** decideix si Monica escriu primer el nom de pila o el cognom, i ordena la persona així a les teves llistes. Si es deixa a **Segueix la teva preferència**, el nom de pila va primer. Tria **Cognom primer** per a algú que té el nom escrit d’aquesta manera, per exemple en japonès o en hongarès. Sota el camp, **Escrit com** mostra el nom exactament com Monica l’escriurà.
+**Es llegeix com** decideix si Monica escriu primer el nom de pila o el cognom, i ordena la persona així a les teves llistes. Si es deixa a **Segueix la meva preferència**, el nom de pila va primer. Tria **Cognom primer** per a algú que té el nom escrit d’aquesta manera, per exemple en japonès o en hongarès.
 
 ## Marca un preferit
 
@@ -73,7 +73,7 @@ Una plantilla decideix quines pestanyes i seccions té la pàgina d’un contact
 
 ## Si el formulari ho rebutja
 
-- **La caixa forta no té cap plantilla.** El formulari diu **Aquesta caixa forta no té cap plantilla de la qual parteixin els contactes nous**. Just després de registrar-te, Monica encara prepara les teves plantilles: espera un moment i torna a obrir el formulari. Si no, dona a la caixa forta una plantilla per defecte a la seva configuració.
+- **La caixa forta no té cap plantilla.** El formulari diu **Aquesta caixa forta no té cap plantilla de la qual parteixin els contactes nous**. Dona a la caixa forta una plantilla per defecte a la seva configuració.
 - **Has arribat al pla gratuït.** A monicahq.com, el pla gratuït admet un nombre fix de contactes entre totes les teves caixes fortes. Quan hi arribes, el formulari ho diu i **Crea el contacte** deixa d’estar disponible. L’accés complet n’aixeca el límit. Els contactes parcials no hi compten.
 
 ## Després de desar

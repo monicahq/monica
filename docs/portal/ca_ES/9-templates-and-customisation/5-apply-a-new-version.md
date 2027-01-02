@@ -4,7 +4,7 @@ title: Mou un contacte a una versió nova de la plantilla
 description: Mou un contacte a una versió més nova de la plantilla quan vulguis que la seva pàgina mostri les seccions i els camps nous.
 slug: mou-un-contacte-a-una-versio-nova-de-la-plantilla
 section: plantilles-i-personalitzacio
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mou un contacte a una versió nova de la plantilla
@@ -31,7 +31,7 @@ Monica diu **Ara la Rachel Green és a la versió 2**, i que no s’ha tocat res
 
 Per deixar un contacte a la seva versió, no facis res. El bàner es queda fins que apliquis la versió nova.
 
-Cada contacte es mou pel seu compte. Des del web no hi ha cap manera de moure alhora tots els contactes d’una plantilla.
+Cada contacte es mou pel seu compte, des de la seva pàgina. Per moure alhora tots els contactes que encara són en una versió més antiga, fes servir **Actualitza a la v2…** a les estadístiques de la llista, tal com explica @doc(templates.change-many).
 
 ## Què passa amb el que has escrit
 
@@ -55,7 +55,7 @@ Tria **Reverteix** per tornar enrere, o **Queda’t a la versió 2** per conserv
 :::
 ::::
 
-Només pots revertir a una versió publicada de la mateixa plantilla. El canvi queda anotat a la història de versions, com qualsevol altre.
+Només pots revertir a una versió publicada, d’aquesta plantilla o d’una altra plantilla que el contacte hagi fet servir abans i que encara estigui activada. El canvi queda anotat a la història de versions, com qualsevol altre.
 
 Sota la història, una línia diu quants valors escrits sota altres versions estan amagats, amb un enllaç a **Respostes sense usar**.
 

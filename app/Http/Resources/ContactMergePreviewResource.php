@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Models\Field;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Override;
@@ -27,7 +28,7 @@ class ContactMergePreviewResource extends JsonResource
             'attributes' => [
                 'kept' => $preview['kept'],
                 'other' => $preview['other'],
-                'conflicts' => $preview['conflicts'],
+                'conflicts' => $this->conflicts($request, $preview['conflicts']),
                 'moves' => $preview['moves'],
                 'collisions' => $preview['collisions'],
                 'set_aside' => $preview['set_aside'],
@@ -35,5 +36,29 @@ class ContactMergePreviewResource extends JsonResource
                 'fingerprint' => $preview['fingerprint'],
             ],
         ];
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $conflicts
+     * @return list<array<string, mixed>>
+     */
+    private function conflicts(Request $request, array $conflicts): array
+    {
+        if ($request->user()->reachesSensitiveFields()) {
+            return $conflicts;
+        }
+
+        $readable = Field::query()
+            ->whereKey(array_filter(array_column($conflicts, 'field_id')))
+            ->withoutSensitiveValues()
+            ->pluck('id')
+            ->all();
+
+        return array_map(
+            fn (array $conflict): array => $conflict['field_id'] === null || in_array($conflict['field_id'], $readable, true)
+                ? $conflict
+                : [...$conflict, 'kept_value' => null, 'other_value' => null],
+            $conflicts,
+        );
     }
 }

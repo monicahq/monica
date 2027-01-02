@@ -4,7 +4,7 @@ title: Tạo một loại hồ sơ
 description: Tạo một loại hồ sơ cho những thứ không phải con người, chẳng hạn cây cối hay công ty, bên cạnh Động vật có sẵn.
 slug: loai-ho-so
 section: mau-va-tuy-chinh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Tạo một loại hồ sơ
@@ -47,7 +47,7 @@ Sau khi lưu, một hồ sơ xuất hiện trong danh sách của nó và mở t
 
 - **Sắp lại thứ tự.** Kéo một dòng để đổi thứ tự các loại xuất hiện trong thanh bên của kho.
 - **Tắt.** Trên loại đó, tắt **Tạo được bản ghi mới thuộc loại này**. Không ai thêm được bản ghi mới, và các hồ sơ hiện có vẫn còn.
-- **Xóa.** Chọn **Xóa**, rồi **Xóa loại**. Cách này chỉ dùng được khi không còn hồ sơ nào thuộc loại đó. Nếu không, Monica báo **Loại này vẫn còn chứa bản ghi và ở lại.**, và gợi ý tắt nó đi thay vì xóa.
+- **Xóa.** Chọn **Xóa loại này**, rồi **Xóa loại**. Cách này chỉ dùng được khi không còn hồ sơ nào thuộc loại đó. Nếu không, Monica báo **Loại này vẫn còn chứa bản ghi và ở lại.**, và gợi ý tắt nó đi thay vì xóa.
 
 ## Các bước tiếp theo
 

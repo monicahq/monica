@@ -4,7 +4,7 @@ title: Imposta un promemoria
 description: Chiedi a Monica di avvisarti riguardo a una persona nel giorno e all’ora che scegli, una volta o con una ripetizione.
 slug: imposta-un-promemoria
 section: promemoria-e-notifiche
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Imposta un promemoria
@@ -31,7 +31,7 @@ Per il modulo completo, scegli **Tutti i promemoria di Joey** in fondo al riquad
 :::
 
 :::step title="Indica di cosa si tratta"
-In **Che cosa deve dire**, scrivi `Chiedi a Joey com’è andato il provino`. È il testo della notifica che ricevi.
+In **Che cosa deve dire** (**Di cosa dobbiamo ricordarti?** nel modulo breve), scrivi `Chiedi a Joey com’è andato il provino`. È il testo della notifica che ricevi.
 
 ::screenshot{label="Il modulo Aggiungi un promemoria, con Che cosa deve dire, Data, Ora locale, Ogni quanto e Fuso orario" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ In **Data**, scegli il primo giorno in cui vuoi ricevere l’avviso. Non può es
 :::
 
 :::step title="Scegli ogni quanto"
-In **Ogni quanto**, scegli **Una volta e basta**, **Ogni settimana**, **Ogni mese** o **Ogni anno**. Per un promemoria che si ripete, **Ogni** imposta l’intervallo: **Ogni mese** con `3` ti avvisa ogni tre mesi.
+In **Ogni quanto** (**Ripeti** nel modulo breve), scegli **Una volta e basta**, **Ogni settimana**, **Ogni mese** o **Ogni anno**. Per un promemoria che si ripete, **Ogni** imposta l’intervallo: **Ogni mese** con `3` ti avvisa ogni tre mesi.
 :::
 
 :::step title="Scegli l’ora"
-In **Ora locale**, scegli l’ora a cui vuoi essere avvisato. Quella predefinita è le 9:00. Nel modulo breve, scegli **Modifica** accanto a **Ora della notifica** per vedere l’ora e il fuso orario.
+In **Ora locale**, scegli l’ora a cui vuoi essere avvisato. Quella predefinita è le 9:00. Nel modulo breve, scegli **Modifica** accanto a **Ora della notifica** per vedere l’**Ora** e il fuso orario.
 :::
 
 :::step title="Aggiungilo"
@@ -68,7 +68,7 @@ Sulla pagina dei promemoria del contatto, apri il menu del promemoria e scegli *
 Un promemoria costruito da un campo data non ha una data propria da modificare. Cambia invece la data nella sezione del contatto, oppure deseleziona **Ricordami questa data** per fermarlo.
 
 :::warning
-Eliminare un promemoria non si può annullare. Non viene inviato più nulla, e le date ancora in attesa di una risposta vengono scartate. Le risposte che hai già dato vengono conservate.
+Eliminare un promemoria lo ferma. Non viene inviato più nulla, e le date ancora in attesa di una risposta vengono scartate. Le risposte che hai già dato vengono conservate. Il promemoria resta 30 giorni nel cestino della cassaforte, dove può essere ripristinato.
 :::
 
 Per eliminarlo, apri il menu del promemoria e scegli **Elimina**, poi **Elimina il promemoria**.

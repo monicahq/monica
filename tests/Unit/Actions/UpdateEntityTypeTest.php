@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateEntityTypeTest extends TestCase
+final class UpdateEntityTypeTest extends TestCase
 {
     use RefreshDatabase;
 

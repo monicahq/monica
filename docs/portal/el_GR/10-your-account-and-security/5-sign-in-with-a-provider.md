@@ -4,7 +4,7 @@ title: Σύνδεση με GitHub, Google, Apple, Microsoft ή Facebook
 description: Χρησιμοποιήστε έναν λογαριασμό GitHub, Google, Apple, Microsoft ή Facebook για να συνδεθείτε και συνδέστε έναν σε λογαριασμό που έχετε ήδη.
 slug: sindesi-me-github-google-apple-microsoft-i-facebook
 section: logariasmos-kai-asfaleia
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Σύνδεση με GitHub, Google, Apple, Microsoft ή Facebook
@@ -43,7 +43,7 @@ last_updated: 2026-11-20
 :::
 ::::
 
-Ο λογαριασμός σας μπορεί να συνδεθεί με μία υπηρεσία τη φορά. Για να αλλάξετε, αποσυνδέστε πρώτα την τρέχουσα.
+Ο λογαριασμός σας μπορεί να συνδεθεί με περισσότερες υπηρεσίες, από μία φορά την καθεμία. Όταν συνδέετε μία, προστίθεται ένας τρόπος εισόδου και δεν αφαιρείται κανένας.
 
 ## Αποσυνδέστε μια υπηρεσία
 

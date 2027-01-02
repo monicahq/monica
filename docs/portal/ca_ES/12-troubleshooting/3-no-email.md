@@ -4,7 +4,7 @@ title: No rebo correus electrònics
 description: Revisa la carpeta de correu brossa, l’adreça i el registre Correus enviats per saber per què no ha arribat un correu d’inici de sessió, de contrasenya o de recordatori.
 slug: no-rebo-correus
 section: resolucio-de-problemes
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # No rebo correus electrònics
@@ -31,7 +31,7 @@ Si pots iniciar la sessió, obre la configuració, tria **Registres** i mira **C
 
 Quan no surt cap correu, comprova això, per ordre:
 
-1. **Hi ha un treballador de cua en marxa, i serveix la cua `high`.** Cada correu que envia Monica espera a la cua `high`, tret del missatge de prova d’un canal de notificació. Sense un treballador que processi aquesta cua, no s’envia res.
+1. **Hi ha un treballador de cua en marxa, i serveix les cues `high` i `low`.** Cada correu que envia Monica espera a la cua `high`, tret del missatge de prova d’un canal de notificació, que surt a l’instant, i del resum diari i del correu Mantenir el contacte, que surten de la cua `low`. Sense un treballador que processi aquestes cues, no s’envia res.
 2. **Hi ha un servei de correu configurat.** Comprova la configuració de correu de la instància, a l’entorn o a la pantalla de configuració de l’administrador.
 3. **El sistema d’enviament de correu no escriu al registre.** Amb el sistema `log`, els correus s’escriuen al registre de l’aplicació en lloc d’enviar-se. Això és útil en una màquina de desenvolupament, i mai és el que vols en ús.
 

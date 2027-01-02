@@ -4,7 +4,7 @@ title: Maghanap ng mga tao sa kaban
 description: Hanapin ang mga tao sa kaban ayon sa pangalan o palayaw, i-filter ang listahan, i-sort ito, piliin kung aling mga column ang ipapakita nito at kumilos sa ilang tao nang sabay.
 slug: maghanap-ng-mga-tao-sa-kaban
 section: mga-tao
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Maghanap ng mga tao sa kaban
@@ -38,7 +38,7 @@ Nasa menu sa tabi ng **Magdagdag ng tao** ang **Estadistika** tungkol sa mga tao
 
 ## I-sort ang listahan
 
-Piliin ang heading ng column para mag-sort ayon dito: **Pangalan**, **Palayaw**, **Huling nag-usap** o **Naidagdag**, kapag ipinapakita ang mga column na iyon. Piliing muli ang parehong heading para baligtarin ang ayos. May palaso ang heading na ginamit mo sa pag-sort.
+Piliin ang heading ng column para mag-sort ayon dito: **Pangalan**, **Palayaw**, **Huling nag-usap** o **Petsa ng pagdagdag**, kapag ipinapakita ang mga column na iyon. Piliing muli ang parehong heading para baligtarin ang ayos. May palaso ang heading na ginamit mo sa pag-sort.
 
 Sinusunod ng pag-sort ayon sa **Pangalan** ang wikang ginagamit mo sa pagbabasa ng Monica. Karamihan sa mga wika ay naglilista ng mga tao ayon sa apelyido. Inilalista naman ito ng Icelandic, Sinhala, Tamil at Vietnamese ayon sa ibinigay na pangalan. Inilalagay ng Dutch, German, French, Spanish at Portuguese ang apelyidong tulad ng van Gogh o de la Cruz sa ilalim ng unang salita nito na hindi maliit na salita tulad ng van, de o la. Inilalista ng Japanese ang isang tao ayon sa bigkas ng pangalan niya, kapag nakasulat ito sa hiragana o katakana. Ipinapaliwanag ng @doc(account.preferences) kung paano palitan ang wika.
 

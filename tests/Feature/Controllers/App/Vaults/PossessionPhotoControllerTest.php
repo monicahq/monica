@@ -21,7 +21,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionPhotoControllerTest extends TestCase
+final class PossessionPhotoControllerTest extends TestCase
 {
     use RefreshDatabase;
 

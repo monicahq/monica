@@ -4,7 +4,7 @@ title: Eksportuj kontakt jako vCard
 description: Pobierz jeden kontakt jako plik .vcf, który zaimportuje każda książka adresowa, aby przekazać go jednorazowo.
 slug: eksportuj-vcard
 section: udostepnianie-eksport-i-synchronizacja
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Eksportuj kontakt jako vCard
@@ -31,15 +31,16 @@ Otwórz plik na urządzeniu lub w programie, który ma otrzymać kontakt. Więks
 
 ## Co zawiera plik
 
-Plik zawiera to, co rozumie książka adresowa: imię i nazwisko, pseudonim, urodziny, adresy e-mail, numery telefonu, adresy pocztowe, stronę internetową i zdjęcie. Wszystko inne, co zapisano w Monice, na przykład notatki, relacje i aktywności, zostaje w Monice.
+Plik zawiera to, co rozumie książka adresowa: imię i nazwisko, pseudonim, urodziny i inne coroczne daty, adresy e-mail, numery telefonu, adresy pocztowe, stronę internetową, kategorie i zdjęcie. Wszystko inne, co zapisano w Monice, na przykład notatki, relacje i aktywności, zostaje w Monice.
 
 :::warning
 Plik zawiera pola oznaczone jako wrażliwe. Każdy, kto go otrzyma, może je przeczytać. Aby udostępnić tylko niektóre szczegóły, użyj zamiast tego @doc(sharing.create-link, "linku do udostępniania").
 :::
 
-## Czego nie ma
+## Więcej niż jeden kontakt
 
-- **Tylko jeden kontakt naraz.** Z poziomu przeglądarki nie można jeszcze wyeksportować całego sejfu ani całego konta.
+- **Grupa.** Na stronie grupy otwórz menu obok **Dodaj kogoś** i wybierz **Eksportuj jako vCard**. Plik zawiera kartę samej grupy, a potem kartę każdej osoby w niej.
+- **Cały sejf albo całe konto.** **Eksportuj** w ustawieniach lub **Eksportuj ten sejf** w ustawieniach sejfu przygotowuje eksport Monica, plik `.json` zamiast vCard, który możesz pobierać przez siedem dni.
 
 Aby zaimportować plik z kontaktami, wykonaj kroki z @doc(import.vcard). Aby wczytać kontakty z telefonu albo stale synchronizować telefon i sejf, skonfiguruj [CardDAV i CalDAV](/docs/carddav). Działa w obu kierunkach.
 

@@ -4,7 +4,7 @@ title: Un rappel n’est pas arrivé
 description: Suivez les vérifications dans l’ordre, de la date et du fuseau horaire du rappel à vos canaux, pour trouver pourquoi il n’est pas arrivé.
 slug: un-rappel-n-est-pas-arrive
 section: depannage
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Un rappel n’est pas arrivé
@@ -13,7 +13,7 @@ Suivez ces vérifications dans l’ordre. Chacune dit où regarder. @doc(reminde
 
 ## 1. Le rappel existe-t-il, et est-il actif ?
 
-Ouvrez la page du contact, puis **Tous les … rappels** en bas du panneau **Rappels**. Ouvrez le rappel.
+Ouvrez la page du contact, puis **Tous les rappels sur …** en bas du panneau **Rappels**. Ouvrez le rappel.
 
 - **Sa page dit qu’il est arrêté**, par exemple **Rien n’est envoyé tant que l’enregistrement est supprimé** ou **Ce rappel n’a aucune date à suivre**. Son contact a été supprimé, ou la date qu’il lisait a été effacée ou retirée du modèle. @doc(reminders.answer) liste chaque cas et ce qu’il faut faire.
 - **La date n’est pas encore listée.** Monica planifie chaque nuit les dates des mois à venir. Un rappel que vous venez d’ajouter pour un jour lointain peut ne pas encore afficher sa date.

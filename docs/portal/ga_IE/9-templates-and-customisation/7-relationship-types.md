@@ -4,7 +4,7 @@ title: Cuir do chineálacha gaoil féin leis
 description: Cuir cineálacha gaoil de do chuid féin leis, mar Comhlóistéir, agus comhdaigh faoi chatagóir iad.
 slug: cinealacha-gaoil
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Cuir do chineálacha gaoil féin leis
@@ -52,7 +52,7 @@ Tarraingíonn **Tuismitheoir / leanbh** an crann teaghlaigh, agus cuireann **Pá
 ## Stop ag tabhairt cineáil, nó scrios é
 
 - **Stop ag tabhairt.** Ar an gcineál, múch **Tabhair an cineál seo do ghaolta nua**. Fágann sé foirm an ghaoil, agus leanann gach rud atá scríofa leis ag léamh mar a léann sé.
-- **Scrios é.** Roghnaigh **Scrios**, ansin **Scrios an cineál**. Ní oibríonn sé seo ach do chineál a chuir tú leis nach n-úsáideann aon ghaol. Diúltaíonn Monica do na cinn eile: **Tháinig an cineál le do chuntas agus fanann sé.**, nó **Tá gaolta scríofa leis an gcineál seo, mar sin fanann sé.**
+- **Scrios é.** Roghnaigh **Scrios an cineál seo**, ansin **Scrios an cineál**. Ní oibríonn sé seo ach do chineál a chuir tú leis nach n-úsáideann aon ghaol. Diúltaíonn Monica do na cinn eile: **Tháinig an cineál le do chuntas agus fanann sé.**, nó **Tá gaolta scríofa leis an gcineál seo, mar sin fanann sé.**
 
 ## Catagóirí
 

@@ -4,7 +4,7 @@ title: Die Vorlage eines Kontakts ändern
 description: Stellen Sie jemanden auf eine andere Vorlage um, sehen Sie vorher, was mit allem geschieht, was Sie über die Person geschrieben haben, und gehen Sie zurück, wenn Sie es sich anders überlegen.
 slug: die-vorlage-eines-kontakts-aendern
 section: personen
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Die Vorlage eines Kontakts ändern
@@ -122,8 +122,7 @@ Skripte und KI-Assistenten können dasselbe tun, mit denselben Regeln und densel
 
 ## Was noch nicht geht
 
-- **Die Vorlage von etwas ändern, das keine Person ist**, etwa eines Tiers. Vorerst können nur Kontakte die Vorlage wechseln.
-- **Viele Personen auf einmal ändern.** Auf dem Bildschirm ändern Sie jeweils eine Person.
+- **Die Vorlage eines einzelnen Profils ändern**, etwa eines einzelnen Tiers. Profile wechseln die Vorlage alle zusammen, von der Seite **Statistik** ihrer Liste aus, wie @doc(templates.change-many) erklärt.
 - **Eine ausgeschaltete Vorlage wählen.** Eine ausgeschaltete Vorlage wird nicht angeboten. Wer sie schon nutzt, behält sie, bis Sie die Person umstellen.
 
 ## Nächste Schritte

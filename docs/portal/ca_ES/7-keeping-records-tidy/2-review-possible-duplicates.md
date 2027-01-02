@@ -4,7 +4,7 @@ title: Revisa els duplicats possibles
 description: Mira quins contactes suggereix Monica que podrien ser la mateixa persona, per què els suggereix i marca les parelles que no ho són.
 slug: revisa-els-duplicats-possibles
 section: mantenir-els-registres-ordenats
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Revisa els duplicats possibles
@@ -22,7 +22,7 @@ Cada parella indica per què s’ha suggerit, per exemple **els seus noms s’as
 
 El contacte que et representa a tu no se suggereix mai.
 
-Monica cerca en segon pla, en tres moments: poc després d’afegir un contacte, cada nit a tota la caixa forta, i sempre que li ho demanis. La cerca de la nit és també la que s’adona que una plantilla acaba de rebre un camp que identifica. Mentre una importació escriu en una caixa forta, Monica espera, i quan la importació acaba cerca en aquesta caixa forta una sola vegada.
+Monica cerca en segon pla, en tres moments: poc després d’afegir un contacte o de canviar-ne el nom, cada nit a tota la caixa forta, i sempre que li ho demanis. La cerca de la nit és també la que s’adona que una plantilla acaba de rebre un camp que identifica. Mentre una importació escriu en una caixa forta, Monica espera, i quan la importació acaba cerca en aquesta caixa forta una sola vegada.
 
 ## Obrir la llista
 

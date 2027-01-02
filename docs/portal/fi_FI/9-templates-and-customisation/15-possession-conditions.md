@@ -4,7 +4,7 @@ title: Kerro, missä kunnossa asiasi ovat
 description: Määritä tilat, joissa omaisuuserä voi olla, parhaasta huonoimpaan, kullekin oma värinsä.
 slug: kerro-missa-kunnossa-asiasi-ovat
 section: mallit-ja-mukauttaminen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kerro, missä kunnossa asiasi ovat
@@ -15,7 +15,7 @@ Avaa asetuksesi ja valitse kohdasta **Omaisuus** **Omaisuuden kunnot**.
 
 Tililläsi on aluksi kuusi, parhaasta huonoimpaan: **Uusi**, **Kuin uusi**, **Käytetty**, **Kulunut**, **Vaurioitunut** ja **Rikki**. Ne on kirjoitettu kielellä, jota käytit tiliä luodessasi, ja voit muuttaa, siirtää tai poistaa mitä tahansa niistä.
 
-Kunnon antaminen omaisuuserälle tulee myöhemmässä julkaisussa. Toistaiseksi valmistelet vain luettelon.
+Omaisuuserällä ei vielä ole omaa kuntoa. Luettelo tarjotaan, kun kirjaat kunnon ennen @doc(customise.possession-maintenance, "huoltotyötä") ja sen jälkeen, sekä kunnon, jossa @doc(customise.possession-loans, "laina") lähti ja palasi.
 
 ## Lisää kunto
 

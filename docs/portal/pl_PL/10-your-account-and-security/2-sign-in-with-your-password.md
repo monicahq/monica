@@ -4,7 +4,7 @@ title: Logowanie hasłem
 description: Zaloguj się adresem e-mail i hasłem, zdecyduj, czy pozostać zalogowanym, i dowiedz się, co mówi Monica, gdy odmawia.
 slug: logowanie-haslem
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Logowanie hasłem
@@ -23,7 +23,7 @@ Wpisz swój **Adres e-mail** i swoje **Hasło**.
 :::
 
 :::step title="Wybierz, czy pozostać zalogowanym"
-Zaznacz **Pamiętaj mnie przez 30 dni** na komputerze, z którego korzystasz tylko ty. Ekran pokazuje liczbę dni, przez które twoja Monica utrzymuje cię zalogowanego. Na komputerze współdzielonym lub publicznym zostaw to pole niezaznaczone.
+Pole **Pamiętaj mnie przez … dni** jest domyślnie zaznaczone. Pokazuje liczbę dni, przez które twoja Monica utrzymuje cię zalogowanego, czyli 400, chyba że osoba ją prowadząca wybrała inną liczbę. Zostaw je zaznaczone na komputerze, z którego korzystasz tylko ty, a na komputerze współdzielonym lub publicznym odznacz je.
 :::
 
 :::step title="Kontynuuj"

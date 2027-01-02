@@ -4,7 +4,7 @@ title: Cuir rud atá agat leis
 description: Taifead rud atá agat i dtaisceadán, lena chineál, an áit a gcoinnítear é, a luach agus a chlibeanna.
 slug: cuir-rud-ata-agat-leis
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Cuir rud atá agat leis
@@ -27,7 +27,7 @@ Roghnaigh sealúchas i **Gach sealúchas** chun a leathanach a oscailt. Tugann b
 
 Taispeánann **Forbhreathnú** a chur síos, agus ansin faoi **Sonraí** réimsí a chineáil a líon tú isteach, sna grúpaí a shainmhíníonn an cineál. Ní thaispeántar réimsí a fágadh folamh. In aice leo, tugann **An luach measta reatha** a @doc(customise.possession-valuations, "luacháil") is déanaí, as a dtagann sí agus conas a bhog sí ón gceann roimhe, nó a luach fógartha fad is nach bhfuil aon luacháil air. Tugann liosta gearr a chineál, an áit a gcoinnítear é, a stádas, conas agus cathain a fuair tú é agus cé uaidh (an dá rud léite óna @doc(customise.possession-transactions, "idirbhearta")), cé a árachaíonn é agus ar cé mhéad (léite óna @doc(customise.possession-insurance, "árachas")), agus cé mhéad atá agat nuair is mó ná ceann amháin é.
 
-Taifeadann **Idirbhearta** an t-airgead agus an úinéireacht ag athrú lámh dó, taifeadann **Árachas** conas atá sé árachaithe, taifead amháin in aghaidh gach tréimhse polasaí, taifeadann **Luachálacha** cad is fiú é thar na blianta, taifeadann **Bunús** @doc(customise.possession-provenance, "an áit as a dtagann sé") agus cé a bhí aige, taifeadann **Cothabháil** an @doc(customise.possession-maintenance, "obair a rinneadh air"), taifead amháin in aghaidh gach jab, taifeadann **Iasachtaí** @doc(customise.possession-loans, "cé aige a bhfuil sé") nuair a fhágann sé do lámha gan athrú úinéara, agus taifeadann **Suíomhanna** @doc(customise.possession-locations, "an áit a gcoinnítear é") anois agus gach áit a raibh sé. Liostaítear an rannán deireanach den leathanach, **Doiciméid**, ach tagann sé i scaoileadh níos déanaí.
+Cruinníonn **Amlíne** gach rud atá taifeadta sna rannáin eile in aon liosta amháin, mar a thaispeánann @doc(customise.possession-timeline). Taifeadann **Idirbhearta** an t-airgead agus an úinéireacht ag athrú lámh dó, taifeadann **Árachas** conas atá sé árachaithe, taifead amháin in aghaidh gach tréimhse polasaí, taifeadann **Luachálacha** cad is fiú é thar na blianta, taifeadann **Bunús** @doc(customise.possession-provenance, "an áit as a dtagann sé") agus cé a bhí aige, taifeadann **Cothabháil** an @doc(customise.possession-maintenance, "obair a rinneadh air"), taifead amháin in aghaidh gach jab, taifeadann **Iasachtaí** @doc(customise.possession-loans, "cé aige a bhfuil sé") nuair a fhágann sé do lámha gan athrú úinéara, agus taifeadann **Suíomhanna** @doc(customise.possession-locations, "an áit a gcoinnítear é") anois agus gach áit a raibh sé. Liostaítear an rannán deireanach den leathanach, **Doiciméid**, ach tagann sé i scaoileadh níos déanaí.
 
 Osclaíonn **Cuir in eagar** an fhoirm a chuir tú an sealúchas leis, líonta leis an méid a choinníonn sé: a ainm, a chur síos, réimsí a chineáil, an áit a gcoinnítear é, a luach fógartha, a chlibeanna agus an bhfuil sé chun tosaigh. Athraigh an méid is gá agus roghnaigh **Sábháil na hathruithe**. Ní féidir a chineál a athrú. Má fhágann tú réimse folamh, baintear an méid a choinníodh sé.
 

@@ -4,7 +4,7 @@ title: Limites et valeurs par défaut
 description: Retrouvez chaque chiffre avec lequel Monica travaille, comme la longueur du mot de passe, la durée des liens et le stockage, et qui peut changer chacun.
 slug: limites-et-valeurs-par-defaut
 section: reference
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Limites et valeurs par défaut
@@ -15,8 +15,8 @@ Chaque chiffre avec lequel Monica travaille. **Qui peut le changer** indique s�
 
 | Quoi | Par défaut | Qui peut le changer |
 | --- | --- | --- |
-| Longueur du mot de passe | Au moins 8 caractères | Fixe |
-| Se souvenir de moi | 30 jours | Administrateur |
+| Mot de passe | Au moins 12 caractères, avec des majuscules et des minuscules, un chiffre et un symbole, et pas un mot de passe connu à la suite d’une fuite de données. Au moins 8 caractères sur une instance qui ne tourne pas en production | Fixe |
+| Se souvenir de moi | 400 jours | Administrateur |
 | Lien de connexion | Fonctionne une seule fois, pendant 5 minutes | Administrateur, qui peut aussi désactiver les liens |
 | Lien pour choisir un nouveau mot de passe | Fonctionne pendant 60 minutes, un nouveau lien par minute | Fixe |
 | Lien pour confirmer votre adresse e-mail | Fonctionne pendant 60 minutes | Fixe |
@@ -42,7 +42,7 @@ Une instance que quelqu’un gère sur son propre serveur n’a aucune de ces li
 | --- | --- | --- |
 | Un fichier | Jusqu’à 10 Mo | Administrateur |
 | La photo d’une personne, ou la vôtre | JPEG, PNG ou WebP, jusqu’à 5 Mo | Fixe |
-| Une photo ajoutée à un champ image | Gardée telle qu’envoyée. Un administrateur peut la faire réduire à une taille donnée et enregistrer en WebP | Administrateur |
+| Une photo ajoutée à un champ image | Gardée telle qu’envoyée. Elle peut être réduite à une taille donnée et enregistrée en WebP | Configuration de l’instance |
 | Un fichier détaché de sa fiche | Gardé 30 jours avant d’être retiré | Administrateur |
 
 ## Rappels et notifications
@@ -62,17 +62,17 @@ Une instance que quelqu’un gère sur son propre serveur n’a aucune de ces li
 | Quoi | Par défaut | Qui peut le changer |
 | --- | --- | --- |
 | Quand un lien de partage cesse de fonctionner | Dans 7 jours, dans 30 jours, dans 3 mois, ou jamais | Fixe |
-| Visites d’un lien de partage | Gardées définitivement | Administrateur |
+| Visites d’un lien de partage | Gardées définitivement | Configuration de l’instance |
 
 ## Scripts, téléphones et assistants
 
 | Quoi | Par défaut | Qui peut le changer |
 | --- | --- | --- |
 | Requêtes de l’API et de la synchronisation du téléphone | 60 par minute et par personne, partagées | Fixe |
-| Requêtes de l’assistant IA | 60 par minute et par personne sur monicahq.com, aucune limite sur une instance gérée par quelqu’un d’autre | Fixe |
+| Requêtes de l’assistant IA | 60 par minute pour chaque clé API ou assistant connecté sur monicahq.com, aucune limite sur une instance gérée par quelqu’un d’autre | Configuration de l’instance |
 | Éléments par page dans l’API | 25, et 100 au maximum | Administrateur |
 | Clés API | N’expirent jamais | Fixe |
 
 ## Langues
 
-Monica est disponible en 31 langues. Voyez @doc(account.preferences).
+Monica est disponible en 33 langues. Voyez @doc(account.preferences).

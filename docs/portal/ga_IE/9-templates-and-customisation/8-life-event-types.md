@@ -4,7 +4,7 @@ title: Cuir do chineálacha gníomhaíochta féin leis
 description: Cuir leis na cineálacha gníomhaíochta a theastaíonn uait, mar dhinnéar Lá an Altaithe, le híocón, dath agus catagóir.
 slug: cinealacha-gniomhaiochta
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Cuir do chineálacha gníomhaíochta féin leis
@@ -27,7 +27,7 @@ Roghnaigh comhartha, an t-íocón agus an dath a thaispeánann sé ar an amlíne
 :::
 
 :::step title="Cuir a réimsí leis"
-Faoi **Réimsí**, cuir leis an méid ba mhaith leat go bhfiafrófaí díot gach uair, mar `Cé a d’óstáil`, le **Téacs gearr** mar **Cineál freagra a ghlacann sé**, nó `An mhias a thug tú`, le **Liosta anuas**. Do réimse le rogha, cuir a foclaíocht faoi **Roghanna a chuirtear ar fáil**. Cuir tic i **Riachtanach** nuair a chaithfear réimse a líonadh i gcónaí. Grúpáil réimsí le **Cuir grúpa leis** nuair a bhíonn go leor ann.
+Faoi **Réimsí**, cuir leis an méid ba mhaith leat go bhfiafrófaí díot gach uair, mar `Cé a d’óstáil`, le **Téacs gearr** mar **Cineál freagra a ghlacann sé**, nó `An mhias a thug tú`, le **Liosta anuas**. Do réimse le rogha, cuir a foclaíocht faoi **Roghanna a chuirtear ar fáil**. Cuir tic i **Riachtanach** nuair a chaithfear réimse a líonadh i gcónaí. Grúpáil réimsí le **Cuir bloc leis** nuair a bhíonn go leor ann.
 :::
 
 :::step title="Cuir leis é"

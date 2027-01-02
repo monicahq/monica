@@ -4,7 +4,7 @@ title: Socraigh meabhrúchán
 description: Iarr ar Monica fiafraí díot faoi dhuine ar lá agus ag am a roghnaíonn tú, uair amháin nó ar sceideal athfhillteach.
 slug: socraigh-meabhruchan
 section: meabhruchain-agus-fograi
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Socraigh meabhrúchán
@@ -31,7 +31,7 @@ Don fhoirm iomlán, roghnaigh **Na meabhrúcháin go léir faoi Joey** ag bun an
 :::
 
 :::step title="Abair cad is ábhar dó"
-In **Cad ba cheart dó a rá**, clóscríobh `Fiafraigh de Joey conas a chuaigh an triail aisteoireachta`. Is é seo téacs an fhógra a gheobhaidh tú.
+In **Cad ba cheart dó a rá** (**Cad ba mhaith leat go gcuirfimis i gcuimhne duit?** sa fhoirm ghearr), clóscríobh `Fiafraigh de Joey conas a chuaigh an triail aisteoireachta`. Is é seo téacs an fhógra a gheobhaidh tú.
 
 ::screenshot{label="An fhoirm Cuir meabhrúchán leis, le Cad ba cheart dó a rá, Dáta, Am áitiúil, Cé chomh minic agus Crios ama" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ In **Dáta**, roghnaigh an chéad lá ar mian leat a bheith ar an eolas. Ní fé
 :::
 
 :::step title="Roghnaigh cé chomh minic"
-In **Cé chomh minic**, roghnaigh **Uair amháin agus ní níos mó**, **Gach seachtain**, **Gach mí** nó **Gach bliain**. Do mheabhrúchán athfhillteach, socraíonn **Gach uair a mhéid** an bhearna: insíonn **Gach mí** le `3` duit gach trí mhí.
+In **Cé chomh minic** (**Athdhéan** sa fhoirm ghearr), roghnaigh **Uair amháin agus ní níos mó**, **Gach seachtain**, **Gach mí** nó **Gach bliain**. Do mheabhrúchán athfhillteach, socraíonn **Gach uair a mhéid** an bhearna: insíonn **Gach mí** le `3` duit gach trí mhí.
 :::
 
 :::step title="Roghnaigh an t-am"
-In **Am áitiúil**, roghnaigh an uair ar mhaith leat é a chloisteáil. Is é 9:00 an réamhshocrú. Sa fhoirm ghearr, roghnaigh **Athraigh** in aice le **Am an fhógra** chun an t-am agus an crios ama a fheiceáil.
+In **Am áitiúil**, roghnaigh an uair ar mhaith leat é a chloisteáil. Is é 9:00 an réamhshocrú. Sa fhoirm ghearr, roghnaigh **Athraigh** in aice le **Am an fhógra** chun an **Am** agus an crios ama a fheiceáil.
 :::
 
 :::step title="Cuir leis é"
@@ -68,7 +68,7 @@ Ar leathanach meabhrúchán an teagmhálaí, oscail roghchlár an mheabhrúchái
 Níl aon dáta dá chuid féin le cur in eagar ag meabhrúchán a tógadh ó réimse dáta. Athraigh an dáta i rannán an teagmhálaí ina ionad, nó bain an tic de **Cuir an dáta seo i gcuimhne dom** chun é a stopadh.
 
 :::warning
-Ní féidir scriosadh meabhrúcháin a chur ar ceal. Ní sheoltar aon rud eile, agus scriostar dátaí atá fós ag fanacht le freagra. Coinnítear na freagraí a thug tú cheana.
+Stopann scriosadh meabhrúcháin é. Ní sheoltar aon rud eile, agus scriostar dátaí atá fós ag fanacht le freagra. Coinnítear na freagraí a thug tú cheana. Fanann an meabhrúchán 30 lá i mbruscar an taisceadáin, áit ar féidir é a athchóiriú.
 :::
 
 Chun é a scriosadh, oscail roghchlár an mheabhrúcháin agus roghnaigh **Scrios**, ansin **Scrios an meabhrúchán**.

@@ -14,7 +14,7 @@ use App\Enums\RelationshipTypeEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipTypeEnumTest extends TestCase
+final class RelationshipTypeEnumTest extends TestCase
 {
     #[Test]
     public function only_parent_child_feeds_the_family_tree(): void

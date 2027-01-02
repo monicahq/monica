@@ -4,7 +4,7 @@ title: Før en post over et kjæledyr eller noe annet
 description: Registrer et kjæledyr eller noe annet som ikke er en person som en profil, og se hvordan den skiller seg fra en kontakt.
 slug: for-en-post-over-et-kjaeledyr
 section: personer
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Før en post over et kjæledyr eller noe annet
@@ -13,7 +13,7 @@ Ikke alt du vil huske, er en person. Ross hadde en ape som het Marcel, og du vil
 
 ## Profiler og kontakter
 
-En profil er en post om noe som ikke er en person. Hver profil hører til en type profil, og Monica gjør klar én type for deg: **Dyr**. Du kan opprette andre typer i kontoinnstillingene dine, under **Typer profiler**.
+En profil er en post om noe som ikke er en person. Hver profil hører til en type profil, og Monica gjør klar én type for deg: **Dyr**. Du kan opprette andre typer i kontoinnstillingene dine, under **Kontakter og mer**.
 
 En profil skiller seg fra en kontakt på to måter:
 
@@ -24,7 +24,7 @@ En profil skiller seg fra en kontakt på to måter:
 
 ## Legg til et kjæledyr
 
-Hver type profil har sin egen oppføring i sidefeltet til hvelvet, under **Relasjonene dine**, etter **Personer**. En type vises i hvert hvelv når den er slått på og en av malene dens er publisert.
+Hver type profil har sin egen oppføring i gruppen **Personer** i sidefeltet til hvelvet, etter **Personer**. En type vises i hvert hvelv når den er slått på og en av malene dens er publisert.
 
 ::::steps
 :::step title="Åpne listen over dyr"
@@ -85,18 +85,18 @@ Velg **Lagre**. Monica sier **Marcel er lagret.** og viser siden hans igjen.
 
 Å rette en profil flytter den aldri til en nyere versjon av malen. Hvis malen **Enkelt dyr** har fått et felt siden Marcel ble skrevet ned, spør skjemaet hans fortsatt etter det hans egen versjon spør etter.
 
-Du kan ikke slette en profil fra nettet ennå.
+For å slette en profil åpner du skjemaet **Endre** for den og velger **Slett Marcel** nederst, og bekrefter deretter. Den havner i papirkurven til hvelvet, der du kan gjenopprette den fra innstillingene til hvelvet i 30 dager.
 
 ## Når en type profil mangler i sidefeltet
 
-Typen er slått av i kontoinnstillingene dine, eller ingen av malene dens er publisert. Slå den på igjen under **Typer profiler**, og kontroller at malen, **Enkelt dyr** for dyr, er publisert og slått på. Profiler som allerede er skrevet ned, beholdes uansett, og søket finner dem fortsatt.
+Typen er slått av i kontoinnstillingene dine, eller ingen av malene dens er publisert. Slå den på igjen under **Kontakter og mer**, og kontroller at malen, **Enkelt dyr** for dyr, er publisert og slått på. Profiler som allerede er skrevet ned, beholdes uansett, og søket finner dem fortsatt.
 
 ## Når Legg til er utilgjengelig
 
 Listen over en type profil sier hvorfor du ikke kan legge til noe i den:
 
-- **Denne typen er slått av.** Typen profil er slått av i kontoinnstillingene dine. Slå den på igjen under **Typer profiler**.
-- **Ingenting kan legges til før en mal er publisert.** Ingen mal for denne typen profil er publisert og slått på. Kontroller i kontoinnstillingene dine at malen, **Enkelt dyr** for dyr, er publisert og slått på.
+- **Denne typen er slått av.** Typen profil er slått av i kontoinnstillingene dine. Slå den på igjen under **Kontakter og mer**.
+- **Ingenting kan legges til før en mal for Dyr er publisert.** Ingen mal for denne typen profil er publisert og slått på. Kontroller i kontoinnstillingene dine at malen, **Enkelt dyr** for dyr, er publisert og slått på.
 
 ## Neste steg
 

@@ -4,7 +4,7 @@ title: Importer en vCard-fil
 description: Hent kontaktene i en .vcf-fil inn i et hvelv, se først hva filen inneholder, og velg hva som skjer med personene hvelvet allerede har.
 slug: importer-en-vcard-fil
 section: deling-eksport-og-synkronisering
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importer en vCard-fil
@@ -18,7 +18,7 @@ Du kan starte importen to steder:
 
 ## Før du starter
 
-- **En måte å bekrefte at det er deg.** Importskjermene ber om passordet ditt, eller en lenke sendt til e-postadressen din, før de åpnes.
+- **En måte å bekrefte at det er deg.** Når du velger **Les denne filen**, ber Monica deg bekrefte at det er deg, med passordet ditt, en passnøkkel eller en lenke sendt til e-postadressen din.
 - **Et hvelv til kontaktene, eller plass til et nytt.** Gratisplanen begrenser hvor mange kontakter og hvelv en konto har, slik @doc(reference.limits) lister opp. Hvis filen ville overskredet en grense, nekter Monica å starte og sier hvilken.
 
 ## Importer filen til et hvelv
@@ -82,7 +82,7 @@ Hvert kort i filen er enten importert eller oppført, så ingen forsvinner i det
 
 ## Angre en import
 
-Mens importen skriver, velger du **Stopp importen** for å fjerne alt den skrev. Kontoen din blir som den var før den startet.
+Mens importen skriver, velger du **Stopp importen**, og deretter **Stopp og angre den**, for å fjerne alt den skrev. Kontoen din blir som den var før den startet.
 
 ## Neste steg
 

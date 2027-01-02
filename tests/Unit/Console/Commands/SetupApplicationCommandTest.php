@@ -3,13 +3,15 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace Tests\Unit\Console\Commands;
 
+use App\Enums\MarketplaceCategoryEnum;
 use App\Models\Contact;
+use App\Models\MarketplaceCategory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Sleep;
@@ -21,7 +23,7 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetupApplicationCommandTest extends TestCase
+final class SetupApplicationCommandTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -35,6 +37,9 @@ class SetupApplicationCommandTest extends TestCase
         $this->compiledViews = sys_get_temp_dir().'/'.uniqid('compiled-views-');
         mkdir($this->compiledViews);
         config()->set('view.compiled', $this->compiledViews);
+
+        config()->set('monica.commit', 'c0ffee');
+        DB::table('seeded_versions')->insert(['version' => 'c0ffee', 'created_at' => now(), 'updated_at' => now()]);
     }
 
     #[Override]
@@ -70,6 +75,88 @@ class SetupApplicationCommandTest extends TestCase
             ->expectsOutputToContain('Bringing the database up to date')
             ->doesntExpectOutputToContain('Clearing the application cache')
             ->assertSuccessful();
+    }
+
+    #[Test]
+    public function it_seeds_the_reference_data_of_a_first_install(): void
+    {
+        DB::table('seeded_versions')->delete();
+        $this->app->detectEnvironment(fn (): string => 'production');
+
+        $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+            ->expectsOutputToContain('Filling the reference data')
+            ->assertSuccessful();
+
+        $this->assertSame(count(MarketplaceCategoryEnum::cases()), MarketplaceCategory::query()->count());
+        $this->assertSame(['c0ffee'], DB::table('seeded_versions')->pluck('version')->all());
+    }
+
+    #[Test]
+    public function it_skips_the_seed_when_this_version_was_already_seeded(): void
+    {
+        $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+            ->expectsOutputToContain('The reference data is already up to date for this version')
+            ->doesntExpectOutputToContain('Filling the reference data')
+            ->assertSuccessful();
+
+        $this->assertSame(0, MarketplaceCategory::query()->count());
+        $this->assertSame(1, DB::table('seeded_versions')->count());
+    }
+
+    #[Test]
+    public function it_leaves_the_seed_and_the_recorded_version_alone_for_the_build(): void
+    {
+        DB::table('seeded_versions')->delete();
+
+        $this->artisan('monica:setup', ['--force' => true, '--build' => true])
+            ->doesntExpectOutputToContain('Filling the reference data')
+            ->doesntExpectOutputToContain('The reference data is already up to date for this version')
+            ->assertSuccessful();
+
+        $this->assertSame(0, DB::table('seeded_versions')->count());
+    }
+
+    #[Test]
+    public function it_seeds_again_and_records_the_version_after_an_update(): void
+    {
+        config()->set('monica.commit', 'decade');
+        $this->app->detectEnvironment(fn (): string => 'production');
+
+        $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+            ->expectsOutputToContain('Filling the reference data')
+            ->assertSuccessful();
+
+        $this->assertSame(count(MarketplaceCategoryEnum::cases()), MarketplaceCategory::query()->count());
+        $this->assertSame(['c0ffee', 'decade'], DB::table('seeded_versions')->orderBy('id')->pluck('version')->all());
+    }
+
+    #[Test]
+    public function it_records_the_release_when_no_commit_is_known(): void
+    {
+        config()->set('monica.commit', '');
+        config()->set('monica.version', 'v5.1.0');
+        $this->app->detectEnvironment(fn (): string => 'production');
+
+        $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+            ->expectsOutputToContain('Filling the reference data')
+            ->assertSuccessful();
+
+        $this->assertSame('v5.1.0', DB::table('seeded_versions')->orderByDesc('id')->value('version'));
+    }
+
+    #[Test]
+    public function it_seeds_without_recording_anything_when_the_version_is_unknown(): void
+    {
+        config()->set('monica.commit', '');
+        config()->set('monica.version', '0.0.0');
+        $this->app->detectEnvironment(fn (): string => 'production');
+
+        $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+            ->expectsOutputToContain('Filling the reference data')
+            ->assertSuccessful();
+
+        $this->assertSame(count(MarketplaceCategoryEnum::cases()), MarketplaceCategory::query()->count());
+        $this->assertSame(['c0ffee'], DB::table('seeded_versions')->pluck('version')->all());
     }
 
     #[Test]
@@ -129,6 +216,18 @@ class SetupApplicationCommandTest extends TestCase
         $this->artisan('monica:setup', ['--force' => true, '--build' => true])
             ->doesntExpectOutputToContain('Generating the keys that sign OAuth tokens')
             ->assertSuccessful();
+    }
+
+    #[Test]
+    public function it_stops_when_it_cannot_write_to_the_storage(): void
+    {
+        config()->set('view.compiled', "{$this->compiledViews}/missing");
+
+        $this->artisan('monica:setup', ['--force' => true])
+            ->expectsOutputToContain("Monica cannot write to {$this->compiledViews}/missing")
+            ->doesntExpectOutputToContain('Clearing the application cache')
+            ->doesntExpectOutputToContain('Bringing the database up to date')
+            ->assertFailed();
     }
 
     #[Test]

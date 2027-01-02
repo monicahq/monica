@@ -4,7 +4,7 @@ title: Share a template as a file
 description: Export a template or one section as a file and import it into another account or instance.
 slug: import-and-export
 section: templates-and-customisation
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Share a template as a file
@@ -25,7 +25,7 @@ Only a template with a published version can be exported.
 
 ::::steps
 :::step title="Open the share screen"
-Open the template in your settings, open the menu of **Create a new version**, and choose **Share on marketplace**. The screen **Share Friends**, with the name of your template, offers two ways to share.
+Open the template in your settings, open the menu of **Create a new version**, and choose **Share on marketplace**, which reads **Export the template** when the marketplace is not open on your account. The screen **Share Friends**, with the name of your template, offers two ways to share.
 :::
 
 :::step title="Open the file"

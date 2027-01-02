@@ -4,7 +4,7 @@ title: Ghi lại một thú cưng hoặc bất cứ thứ gì khác
 description: Ghi một thú cưng hoặc bất cứ thứ gì không phải là người thành một hồ sơ, và xem nó khác một liên hệ ra sao.
 slug: ghi-lai-mot-thu-cung
 section: moi-nguoi
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Ghi lại một thú cưng hoặc bất cứ thứ gì khác
@@ -13,7 +13,7 @@ Không phải thứ gì bạn muốn nhớ cũng là một người. Ross có m�
 
 ## Hồ sơ và liên hệ
 
-Một hồ sơ là bản ghi về một thứ không phải là người. Mỗi hồ sơ thuộc về một kiểu hồ sơ, và Monica chuẩn bị sẵn cho bạn một kiểu: **Động vật**. Bạn có thể tạo các kiểu khác trong phần cài đặt tài khoản, dưới **Các kiểu hồ sơ**.
+Một hồ sơ là bản ghi về một thứ không phải là người. Mỗi hồ sơ thuộc về một kiểu hồ sơ, và Monica chuẩn bị sẵn cho bạn một kiểu: **Động vật**. Bạn có thể tạo các kiểu khác trong phần cài đặt tài khoản, dưới **Liên hệ và hơn nữa**.
 
 Một hồ sơ khác một liên hệ ở hai điểm:
 
@@ -24,7 +24,7 @@ Một hồ sơ khác một liên hệ ở hai điểm:
 
 ## Thêm một thú cưng
 
-Mỗi kiểu hồ sơ có một mục riêng trong thanh bên của kho, dưới **Quan hệ của bạn**, sau **Người**. Một kiểu xuất hiện trong mọi kho khi nó được bật và một mẫu của nó đã được công bố.
+Mỗi kiểu hồ sơ có một mục riêng trong thanh bên của kho, trong nhóm **Người**, sau **Người**. Một kiểu xuất hiện trong mọi kho khi nó được bật và một mẫu của nó đã được công bố.
 
 ::::steps
 :::step title="Mở danh sách động vật"
@@ -85,18 +85,18 @@ Chọn **Lưu**. Monica báo **Đã lưu Marcel.** và hiện lại trang của 
 
 Sửa một hồ sơ không bao giờ chuyển nó sang bản mới hơn của mẫu. Nếu mẫu **Động vật cơ bản** có thêm một trường từ khi Marcel được ghi lại, biểu mẫu của nó vẫn hỏi những gì bản của chính nó hỏi.
 
-Hiện bạn chưa thể xóa một hồ sơ từ web.
+Để xóa một hồ sơ, mở biểu mẫu **Sửa** của nó và chọn **Xóa Marcel** ở cuối, rồi xác nhận. Nó đi vào thùng rác của kho, nơi bạn có thể khôi phục nó từ thiết lập của kho trong 30 ngày.
 
 ## Khi một kiểu hồ sơ thiếu trong thanh bên
 
-Kiểu đó đang bị tắt trong phần cài đặt tài khoản của bạn, hoặc chưa có mẫu nào của nó được công bố. Hãy bật lại dưới **Các kiểu hồ sơ**, và kiểm tra rằng mẫu của nó, **Động vật cơ bản** cho động vật, đã được công bố và đang bật. Các hồ sơ đã ghi vẫn được giữ trong cả hai trường hợp, và tìm kiếm vẫn tìm thấy chúng.
+Kiểu đó đang bị tắt trong phần cài đặt tài khoản của bạn, hoặc chưa có mẫu nào của nó được công bố. Hãy bật lại dưới **Liên hệ và hơn nữa**, và kiểm tra rằng mẫu của nó, **Động vật cơ bản** cho động vật, đã được công bố và đang bật. Các hồ sơ đã ghi vẫn được giữ trong cả hai trường hợp, và tìm kiếm vẫn tìm thấy chúng.
 
 ## Khi Thêm không dùng được
 
 Danh sách của một kiểu hồ sơ cho biết lý do khi bạn không thể thêm vào nó:
 
-- **Loại này đã bị tắt.** Kiểu hồ sơ đang bị tắt trong phần cài đặt tài khoản của bạn. Hãy bật lại dưới **Các kiểu hồ sơ**.
-- **Không thể thêm gì cho đến khi mẫu được công bố.** Chưa có mẫu nào của kiểu hồ sơ này được công bố và đang bật. Trong phần cài đặt tài khoản, hãy kiểm tra rằng mẫu, **Động vật cơ bản** cho động vật, đã được công bố và đang bật.
+- **Loại này đã bị tắt.** Kiểu hồ sơ đang bị tắt trong phần cài đặt tài khoản của bạn. Hãy bật lại dưới **Liên hệ và hơn nữa**.
+- **Không thể thêm gì cho đến khi mẫu cho Động vật được xuất bản.** Chưa có mẫu nào của kiểu hồ sơ này được công bố và đang bật. Trong phần cài đặt tài khoản, hãy kiểm tra rằng mẫu, **Động vật cơ bản** cho động vật, đã được công bố và đang bật.
 
 ## Các bước tiếp theo
 

@@ -4,7 +4,7 @@ title: Skoðaðu möguleg tvítök
 description: Sjáðu hvaða tengiliði Monica telur að gætu verið sama persónan, hvers vegna hún stakk upp á þeim og merktu pörin sem eru það ekki.
 slug: skodadu-moguleg-tvitok
 section: ad-halda-skram-snyrtilegum
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Skoðaðu möguleg tvítök
@@ -22,7 +22,7 @@ Hvert par segir hvers vegna því var stungið upp, til dæmis **nöfn þeirra e
 
 Tengiliðnum sem stendur fyrir þig er aldrei stungið upp á.
 
-Monica leitar í bakgrunni, á þremur tímum: skömmu eftir að þú bætir við tengilið, á hverri nóttu í allri hvelfingunni og hvenær sem þú biður hana um það. Næturleitin er líka sú sem tekur eftir sniðmáti sem var að fá nýjan reit sem ber kennsl á fólk. Á meðan innflutningur skrifar í hvelfingu bíður Monica og leitar í þeirri hvelfingu einu sinni þegar innflutningnum lýkur.
+Monica leitar í bakgrunni, á þremur tímum: skömmu eftir að þú bætir við tengilið eða breytir nafni hans, á hverri nóttu í allri hvelfingunni og hvenær sem þú biður hana um það. Næturleitin er líka sú sem tekur eftir sniðmáti sem var að fá nýjan reit sem ber kennsl á fólk. Á meðan innflutningur skrifar í hvelfingu bíður Monica og leitar í þeirri hvelfingu einu sinni þegar innflutningnum lýkur.
 
 ## Opnaðu listann
 

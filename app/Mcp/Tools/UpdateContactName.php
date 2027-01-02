@@ -51,11 +51,11 @@ class UpdateContactName extends Tool
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'prefix' => $schema->string()->nullable()->description('Such as Dr.'),
             'first_name' => $schema->string()->nullable()->description('Given name.'),
-            'middle_name' => $schema->string()->nullable()->description('Middle name.'),
+            'middle_name' => $schema->string()->nullable(),
             'last_name' => $schema->string()->nullable()->description('Family name.'),
             'suffix' => $schema->string()->nullable()->description('Such as Jr.'),
             'maiden_name' => $schema->string()->nullable()->description('Name before marriage.'),
-            'nickname' => $schema->string()->nullable()->description('Nickname.'),
+            'nickname' => $schema->string()->nullable(),
             'name_order' => $schema->string()->nullable()->enum(array_column(NameOrderEnum::cases(), 'value'))->description('Which part reads first.'),
         ];
     }

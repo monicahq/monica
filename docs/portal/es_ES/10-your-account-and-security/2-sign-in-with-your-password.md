@@ -4,7 +4,7 @@ title: Iniciar sesión con su contraseña
 description: Inicie sesión con su dirección de correo y su contraseña, elija si mantener la sesión abierta y entienda qué dice Monica cuando la rechaza.
 slug: iniciar-sesion-con-su-contrasena
 section: su-cuenta-y-su-seguridad
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Iniciar sesión con su contraseña
@@ -23,7 +23,7 @@ Escriba su **Dirección de correo** y su **Contraseña**.
 :::
 
 :::step title="Elija si mantener la sesión abierta"
-Marque **Recordarme durante 30 días** solo en un ordenador que solo usted utilice. La pantalla muestra el número de días que su Monica mantiene la sesión abierta. Déjelo sin marcar en un ordenador compartido o público.
+**Recordarme durante … días** viene marcada de entrada. Muestra el número de días que su Monica mantiene la sesión abierta, 400 salvo que quien la administra haya elegido otro número. Déjela marcada en un ordenador que solo usted utilice y desmárquela en un ordenador compartido o público.
 :::
 
 :::step title="Continúe"

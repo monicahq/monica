@@ -4,7 +4,7 @@ title: Het sjabloon van een contact wijzigen
 description: Verplaats iemand naar een ander sjabloon, zie vooraf wat er gebeurt met alles wat je over de persoon hebt geschreven, en ga terug als je van gedachten verandert.
 slug: het-sjabloon-van-een-contact-wijzigen
 section: personen
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Het sjabloon van een contact wijzigen
@@ -122,8 +122,7 @@ Scripts en AI-assistenten kunnen hetzelfde doen, met dezelfde regels en dezelfde
 
 ## Wat je nog niet kunt
 
-- **Het sjabloon wijzigen van iets dat geen persoon is**, zoals een dier. Voorlopig kunnen alleen contacten van sjabloon wisselen.
-- **Veel personen tegelijk wijzigen.** Op het scherm wijzig je één persoon per keer.
+- **Het sjabloon van één enkel profiel wijzigen**, zoals één dier. Profielen wisselen allemaal tegelijk van sjabloon, vanaf de pagina **Statistieken** van hun lijst, zoals @doc(templates.change-many) uitlegt.
 - **Een sjabloon kiezen dat is uitgeschakeld.** Een sjabloon dat is uitgeschakeld wordt niet aangeboden. Iemand die er al op staat, houdt het totdat je hem of haar verplaatst.
 
 ## Volgende stappen

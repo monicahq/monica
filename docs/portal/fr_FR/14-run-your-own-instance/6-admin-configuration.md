@@ -4,7 +4,7 @@ title: Modifier les paramètres de l’instance depuis l’espace d’administra
 description: Modifiez un paramètre de votre instance depuis l’espace d’administration, rétablissez la valeur du déploiement, lisez les avertissements et enregistrez le robot Telegram.
 slug: modifier-les-parametres-de-l-instance-depuis-l-espace-d-administration
 section: heberger-votre-propre-instance
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Modifier les paramètres de l’instance depuis l’espace d’administration
@@ -78,6 +78,7 @@ Quelques modifications font perdre quelque chose. Pour celles-là, le premier cl
 | --- | --- |
 | Désactiver les liens de connexion | Les liens déjà envoyés par e-mail cessent de fonctionner, et quiconque en détient un a besoin d’un autre moyen d’entrer. |
 | Ouvrir les inscriptions | Toute personne qui atteint l’instance peut créer un compte jusqu’à ce que vous les fermiez de nouveau. |
+| Désactiver les témoignages | Plus personne ne peut proposer ni modifier un témoignage. |
 | Conserver les notifications moins de mois | Les notifications plus anciennes sont supprimées au prochain nettoyage, définitivement. |
 | Conserver les fichiers non rattachés moins de jours | Les fichiers détachés depuis plus longtemps peuvent être supprimés, et restaurer une fiche ne les ramène plus. |
 | Remplacer le jeton ou le secret du robot Telegram | Telegram n’atteint plus l’instance tant que vous n’avez pas enregistré le robot de nouveau. |

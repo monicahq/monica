@@ -4,7 +4,7 @@ title: Bejelentkezés jelszóval
 description: Jelentkezz be az e-mail-címeddel és a jelszavaddal, válaszd ki, hogy bejelentkezve maradj-e, és értsd meg, mit mond a Monica, ha elutasít.
 slug: bejelentkezes-jelszoval
 section: fiok-es-biztonsag
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Bejelentkezés jelszóval
@@ -23,7 +23,7 @@ Nyisd meg a saját Monicádat, például a monicahq.com oldalt. Megnyílik az **
 :::
 
 :::step title="Válaszd ki, hogy bejelentkezve maradsz-e"
-Jelöld be az **Emlékezz rám 30 napig** négyzetet, de csak olyan számítógépen, amelyet kizárólag te használsz. A képernyő megmutatja, hány napig tart bejelentkezve a Monicád. Közös vagy nyilvános számítógépen hagyd üresen.
+Az **Emlékezz rám … napig** négyzet alapból be van jelölve. Megmutatja, hány napig tart bejelentkezve a Monicád, 400 napig, hacsak az üzemeltetője nem választott más számot. Hagyd bejelölve olyan számítógépen, amelyet kizárólag te használsz, közös vagy nyilvános számítógépen pedig szüntesd meg a jelölést.
 :::
 
 :::step title="Folytasd"

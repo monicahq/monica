@@ -4,7 +4,7 @@ title: Zbuduj własny szablon kontaktu
 description: Skopiuj Podstawowy kontakt, dodaj sekcję Jak się poznaliśmy, opublikuj swój szablon i dodaj z nim przyjaciela, krok po kroku.
 slug: zbuduj-wlasny-szablon-kontaktu
 section: szablony-i-personalizacja
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Zbuduj własny szablon kontaktu
@@ -91,7 +91,7 @@ W sejfie **Osobiste** wybierz **Osoby**, a potem **Dodaj kogoś**.
 :::
 
 :::step title="Wybierz szablon"
-W części **Od czego zaczyna się ten kontakt** wybierz **Przyjaciele** w polu **Szablon**. Lista pojawia się, bo twoje konto ma teraz więcej niż jeden szablon kontaktu.
+W części **Od czego zaczyna się ten kontakt** wybierz **Przyjaciele** w polu **Szablon**. Lista zawiera każdy opublikowany szablon kontaktu, który oferuje twoje konto.
 :::
 
 :::step title="Wpisz imię i nazwisko"
@@ -109,8 +109,8 @@ Szablon został skopiowany, zmieniony jako wersja robocza, opublikowany i użyty
 
 Jeśli któryś krok nie zgadza się z tym, co widzisz:
 
-- **Brak listy Szablon w formularzu nowego kontaktu.** Pojawia się tylko wtedy, gdy masz więcej niż jeden opublikowany szablon kontaktu. Sprawdź, czy w kroku 3 opublikowano **Przyjaciele**.
-- **Dodanie pola zostaje odrzucone.** Kreator pokazuje opublikowaną wersję. Wybierz **Utwórz nową wersję**, aby najpierw rozpocząć wersję roboczą.
+- **Przyjaciele nie ma na liście Szablon.** Lista zawiera tylko opublikowane szablony. Sprawdź, czy w kroku 3 opublikowano **Przyjaciele**.
+- **Nie ma Dodaj pole.** Kreator pokazuje opublikowaną wersję. Wybierz **Utwórz nową wersję**, aby najpierw rozpocząć wersję roboczą.
 
 ## Dalsze kroki
 

@@ -4,7 +4,7 @@ title: Find personer i en boks
 description: Søg i personerne i en boks efter navn eller kaldenavn, filtrér og sortér listen, vælg, hvilke kolonner den viser, og arbejd på flere personer på én gang.
 slug: find-personer
 section: mennesker
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Find personer i en boks
@@ -38,7 +38,7 @@ Søgningen virker inden for de filtre, du har valgt. For at finde en ufuldstænd
 
 ## Sortér listen
 
-Vælg en kolonneoverskrift for at sortere efter den: **Navn**, **Kaldenavn**, **Talte sammen sidst** eller **Tilføjet**, når de kolonner vises. Vælg den samme overskrift igen for at vende rækkefølgen. Den overskrift, du sorterede efter, er markeret med en pil.
+Vælg en kolonneoverskrift for at sortere efter den: **Navn**, **Kaldenavn**, **Talte sammen sidst** eller **Dato tilføjet**, når de kolonner vises. Vælg den samme overskrift igen for at vende rækkefølgen. Den overskrift, du sorterede efter, er markeret med en pil.
 
 Sortering efter **Navn** følger det sprog, du læser Monica på. De fleste sprog sorterer personer efter efternavn. Islandsk, singalesisk, tamil og vietnamesisk sorterer dem efter fornavn. Hollandsk, tysk, fransk, spansk og portugisisk sorterer et efternavn som van Gogh eller de la Cruz under dets første ord, der ikke er et lille ord som van, de eller la. Japansk sorterer en person efter udtalen af navnet, når det er skrevet med hiragana eller katakana. @doc(account.preferences) forklarer, hvordan du ændrer sproget.
 

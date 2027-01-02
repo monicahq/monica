@@ -4,7 +4,7 @@ title: Zmień ustawienia instancji w panelu administracyjnym
 description: Zmień ustawienie instancji w panelu administracyjnym, przywróć je do wartości wdrożenia, przeczytaj ostrzeżenia i zarejestruj bota Telegram.
 slug: zmien-ustawienia-instancji
 section: uruchom-wlasna-instancje
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Zmień ustawienia instancji w panelu administracyjnym
@@ -78,6 +78,7 @@ Kilka zmian coś odbiera. W ich przypadku pierwsze kliknięcie **Zapisz** pokazu
 | --- | --- |
 | Wyłączenie linków do logowania | Linki już wysłane e-mailem przestają działać, a kto je ma, potrzebuje innej drogi do środka. |
 | Otwarcie rejestracji | Każdy, kto dotrze do instancji, może utworzyć konto, dopóki jej ponownie nie zamkniesz. |
+| Wyłączenie opinii | Nikt nie może już udostępnić ani edytować opinii. |
 | Przechowywanie powiadomień przez mniej miesięcy | Starsze powiadomienia są usuwane przy następnym czyszczeniu, na stałe. |
 | Przechowywanie niepowiązanych plików przez mniej dni | Pliki odłączone dawniej mogą zostać usunięte, a przywrócenie rekordu nie przywraca ich już. |
 | Zastąpienie tokenu lub sekretu bota Telegram | Telegram przestaje docierać do instancji, dopóki nie zarejestrujesz bota ponownie. |

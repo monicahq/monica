@@ -4,7 +4,7 @@ title: Was ein Freigabelink zeigt
 description: Sehen Sie genau, was eine Person mit einem Freigabelink über einen Kontakt lesen kann und was sie nie sieht.
 slug: was-ein-freigabelink-zeigt
 section: teilen-export-und-synchronisierung
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Was ein Freigabelink zeigt
@@ -20,6 +20,7 @@ Alles, was eine Person mit einem Freigabelink sehen kann, und alles, was sie nie
 | Ein Abschnitt der Kontaktseite | Es sei denn, Sie entfernen den Haken. Jeder Abschnitt ist zunächst angehakt |
 | Ein Tab, dessen Abschnitte alle ausgeblendet sind | Nie. Er erscheint nicht als leerer Tab |
 | Als sensibel markierte Felder | Nur, wenn Sie **Felder, die Sie als sensibel markiert haben** einschalten. Standardmäßig aus, auch innerhalb eines geteilten Abschnitts |
+| Die Namen der Gruppen, in denen die Person heute ist | Nur, wenn Sie **Ihre Gruppen** einschalten, wo das Formular es anbietet. Standardmäßig aus. Die anderen Personen in diesen Gruppen werden nie gezeigt |
 | Ihr Name als die Person, die geteilt hat | Immer, mit den Worten **Mit Ihnen geteilt von** |
 | Das Enddatum des Links | Immer, wenn der Link eines hat |
 

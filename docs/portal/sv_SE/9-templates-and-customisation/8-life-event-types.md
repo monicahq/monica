@@ -4,7 +4,7 @@ title: Lägg till egna aktivitetstyper
 description: Lägg till de aktivitetstyper du behöver, till exempel en julmiddag, med en ikon, en färg och en kategori.
 slug: aktivitetstyper
 section: mallar-och-anpassning
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Lägg till egna aktivitetstyper
@@ -27,7 +27,7 @@ Välj ett märke, ikonen och färgen den visas med på tidslinjen. Skriv `Julmid
 :::
 
 :::step title="Lägg till dess fält"
-Lägg till det du vill bli tillfrågad om varje gång under **Fält**, till exempel `Vem som var värd`, med **Kort text** som **Sorts svar det tar emot**, eller `Rätten du tog med`, med **Rullgardinsmeny**. För ett val lägger du till dess alternativ under **Val som erbjuds**. Kryssa i **Obligatoriskt** när ett fält alltid måste fyllas i. Gruppera fält med **Lägg till en grupp** när de är många.
+Lägg till det du vill bli tillfrågad om varje gång under **Fält**, till exempel `Vem som var värd`, med **Kort text** som **Sorts svar det tar emot**, eller `Rätten du tog med`, med **Rullgardinsmeny**. För ett val lägger du till dess alternativ under **Val som erbjuds**. Kryssa i **Obligatoriskt** när ett fält alltid måste fyllas i. Gruppera fält med **Lägg till ett block** när de är många.
 :::
 
 :::step title="Lägg till den"

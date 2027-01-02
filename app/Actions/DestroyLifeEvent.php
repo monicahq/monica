@@ -40,6 +40,15 @@ class DestroyLifeEvent
         $this->validate();
 
         DB::transaction(function (): void {
+            $isStillThere = LifeEvent::query()
+                ->whereKey($this->lifeEvent->id)
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $isStillThere) {
+                throw new ModelNotFoundException('This life event is already deleted.');
+            }
+
             $this->lifeEvent->delete();
 
             StructureVersion::query()

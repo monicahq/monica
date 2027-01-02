@@ -4,7 +4,7 @@ title: Humingi ng tulong
 description: Sumulat sa mga nagpapatakbo ng Monica mo mula sa loob ng application, sundan ang sagot nila, at isara ang kahilingan kapag nalutas na.
 slug: humingi-ng-tulong
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Kapag may sira, nakalilito, o nawawala, maaari kang sumulat sa mga nagpapatakbo ng Monica mo nang hindi umaalis dito. Sa hosted na bersyon, kami iyon. Sa instance na pinapatakbo ng isang tao para sa iyo, ang nangangasiwa nito.
 
-Buksan ang menu sa ilalim ng larawan mo at piliin ang **Tulong at suporta**. Kung wala ang entry, wala pang nangangasiwa sa instance na ito, kaya walang masusulatan.
+Buksan ang menu sa ilalim ng larawan mo at piliin ang **Tulong at suporta**. Kung wala ang entry, hindi pa binubuksan ng nagpapatakbo ng instance na ito ang suporta, o wala pang nangangasiwa rito, kaya walang masusulatan.
 
 ## Magpadala ng kahilingan
 

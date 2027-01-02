@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Concerns\RunsRequestsOnOneWorker;
 use Tests\TestCase;
 
-class MarkdownIsolationTest extends TestCase
+final class MarkdownIsolationTest extends TestCase
 {
     use RefreshDatabase;
     use RunsRequestsOnOneWorker;

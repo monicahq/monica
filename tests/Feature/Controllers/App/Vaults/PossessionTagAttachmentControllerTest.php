@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTagAttachmentControllerTest extends TestCase
+final class PossessionTagAttachmentControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -101,6 +101,25 @@ class PossessionTagAttachmentControllerTest extends TestCase
 
         $this->assertSame(0, $shredder->tags()->count());
         $this->assertModelExists($toSell);
+    }
+
+    #[Test]
+    public function it_identifies_each_tag_so_that_removing_one_never_asks_to_remove_the_next(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $shredder = Possession::factory()->create(['vault_id' => $vault->id]);
+        $fragile = PossessionTag::factory()->create(['account_id' => $user->account_id, 'name' => 'Fragile']);
+        $toSell = PossessionTag::factory()->create(['account_id' => $user->account_id, 'name' => 'To sell']);
+        $shredder->tags()->attach([$fragile->id, $toSell->id]);
+
+        $response = $this->actingAs($user)->get(route('possessions.show', [$vault, $shredder]));
+
+        foreach ([$fragile, $toSell] as $tag) {
+            $response->assertSee('key="possession-tag-'.$tag->getRouteKey().'"', false);
+        }
+
+        $response->assertSee('@ajax:merged.self="$nextTick(() => document.activeElement === document.body && $refs.add.focus())"', false);
     }
 
     #[Test]

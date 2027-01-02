@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AdmitPreviewListEntryTest extends TestCase
+final class AdmitPreviewListEntryTest extends TestCase
 {
     use RefreshDatabase;
 

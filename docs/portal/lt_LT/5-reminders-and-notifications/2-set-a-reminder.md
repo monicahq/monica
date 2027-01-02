@@ -4,7 +4,7 @@ title: Nustatykite priminimą
 description: Paprašykite Monica pranešti apie žmogų jūsų pasirinktą dieną ir laiką, vieną kartą arba pagal pasikartojantį grafiką.
 slug: nustatykite-priminima
 section: priminimai-ir-pranesimai
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Nustatykite priminimą
@@ -31,7 +31,7 @@ Norėdami pilnos formos, skydelio apačioje pasirinkite **Visi priminimai apie J
 :::
 
 :::step title="Nurodykite, apie ką jis"
-Lauke **Kas jame turėtų būti parašyta** įveskite `Paklausti Joey, kaip sekėsi per perklausą`. Tai yra jūsų gaunamo pranešimo tekstas.
+Lauke **Kas jame turėtų būti parašyta** (trumpoje formoje **Apie ką tau priminti?**) įveskite `Paklausti Joey, kaip sekėsi per perklausą`. Tai yra jūsų gaunamo pranešimo tekstas.
 
 ::screenshot{label="Priminimo pridėjimo forma su laukais Kas jame turėtų būti parašyta, Data, Vietos laikas, Kaip dažnai ir Laiko juosta" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Lauke **Data** pasirinkite pirmą dieną, kai norite gauti pranešimą. Ji negal
 :::
 
 :::step title="Pasirinkite, kaip dažnai"
-Lauke **Kaip dažnai** pasirinkite **Vieną kartą ir daugiau ne**, **Kas savaitę**, **Kas mėnesį** arba **Kas metus**. Pasikartojančiam priminimui **Kas tam tikrą kiekį** nustato tarpą: **Kas mėnesį** su `3` praneša kas tris mėnesius.
+Lauke **Kaip dažnai** (trumpoje formoje **Kartoti**) pasirinkite **Vieną kartą ir daugiau ne**, **Kas savaitę**, **Kas mėnesį** arba **Kas metus**. Pasikartojančiam priminimui **Kas tam tikrą kiekį** nustato tarpą: **Kas mėnesį** su `3` praneša kas tris mėnesius.
 :::
 
 :::step title="Pasirinkite laiką"
-Lauke **Vietos laikas** pasirinkite valandą, kada norite apie tai sužinoti. Numatytasis yra 9:00. Trumpoje formoje šalia **Pranešimo laikas** pasirinkite **Pakeisti**, kad pamatytumėte laiką ir laiko juostą.
+Lauke **Vietos laikas** pasirinkite valandą, kada norite apie tai sužinoti. Numatytasis yra 9:00. Trumpoje formoje šalia **Pranešimo laikas** pasirinkite **Pakeisti**, kad pamatytumėte **Laikas** ir laiko juostą.
 :::
 
 :::step title="Pridėkite jį"
@@ -68,7 +68,7 @@ Kontakto priminimų puslapyje atidarykite priminimo meniu ir pasirinkite **Redag
 Priminimas, sukurtas iš datos lauko, neturi savo datos, kurią būtų galima redaguoti. Vietoj to pakeiskite datą kontakto skyriuje arba nuimkite **Priminti man apie šią datą**, kad jį sustabdytumėte.
 
 :::warning
-Priminimo ištrynimo atšaukti negalima. Daugiau nieko nesiunčiama, o datos, kurios dar laukia atsakymo, atmetamos. Jau duoti atsakymai išsaugomi.
+Ištrynus priminimą, jis sustoja. Daugiau nieko nesiunčiama, o datos, kurios dar laukia atsakymo, atmetamos. Jau duoti atsakymai išsaugomi. Priminimas 30 dienų laukia seifo šiukšlinėje, iš kurios jį galima atkurti.
 :::
 
 Norėdami jį ištrinti, atidarykite priminimo meniu ir pasirinkite **Ištrinti**, tada **Ištrinti priminimą**.

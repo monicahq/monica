@@ -4,7 +4,7 @@ title: Usuwanie konta
 description: Dowiedz się, co usunięcie konta kasuje na zawsze, co zachować wcześniej i jakie kroki prowadzą do usunięcia.
 slug: usuwanie-konta
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Usuwanie konta
@@ -15,7 +15,7 @@ Usunięcie konta kasuje wszystko, co w nim jest: każdy sejf, każdą osobę w n
 
 ## Zanim je usuniesz
 
-- **Zachowaj to, co chcesz zatrzymać.** Monica nie potrafi jeszcze wyeksportować całego konta. Możesz zapisywać kontakty pojedynczo, jak pokazuje @doc(export.vcard), albo wcześniej zsynchronizować je z telefonem za pomocą [CardDAV](/docs/carddav).
+- **Zachowaj to, co chcesz zatrzymać.** W ustawieniach wybierz **Eksportuj**, a potem **Przygotuj eksport**, aby pobrać jeden plik ze wszystkimi wybranymi sejfami. Możesz też zapisywać kontakty pojedynczo, jak pokazuje @doc(export.vcard), albo wcześniej zsynchronizować je z telefonem za pomocą [CardDAV](/docs/carddav).
 - **Subskrypcja się kończy.** Na monicahq.com trwająca subskrypcja kończy się w chwili, gdy konta już nie ma. Ekran mówi, co dzieje się z dniami, które już opłacono.
 
 ## Usuń je

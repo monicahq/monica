@@ -49,8 +49,8 @@ class CreateLifeEventType extends Tool
             'life_event_category_id' => $schema->string()->description('The id from list-life-event-categories.')->required(),
             'name' => $schema->string()->description('Name, such as Ran a marathon.')->required(),
             'description' => $schema->string()->nullable()->description('What it is for, in a sentence.'),
-            'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('Icon.'),
-            'colour' => $schema->string()->nullable()->enum(VaultColourEnum::values())->description('Colour.'),
+            'icon' => $schema->string()->nullable()->enum(Section::ICONS),
+            'colour' => $schema->string()->nullable()->enum(VaultColourEnum::values()),
             'updates_last_in_touch' => $schema->boolean()->description('Whether the interface ticks “I was there” by default for its life events. Default true.'),
             'is_in_person' => $schema->boolean()->nullable()->description('Whether its life events usually happen in person; null when it depends. Only a default for new ones.'),
         ];

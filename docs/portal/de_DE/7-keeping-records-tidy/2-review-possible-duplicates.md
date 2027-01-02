@@ -4,7 +4,7 @@ title: Mögliche Duplikate prüfen
 description: Sehen Sie, welche Kontakte Monica als möglicherweise dieselbe Person vorschlägt und warum, und markieren Sie die Paare, bei denen das nicht stimmt.
 slug: moegliche-duplikate-pruefen
 section: aufzeichnungen-in-ordnung-halten
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mögliche Duplikate prüfen
@@ -22,7 +22,7 @@ Zu jedem Paar steht, warum es vorgeschlagen wurde, zum Beispiel **ihre Namen äh
 
 Der Kontakt, der Sie selbst darstellt, wird nie vorgeschlagen.
 
-Monica sucht im Hintergrund, zu drei Zeitpunkten: kurz nachdem Sie einen Kontakt hinzugefügt haben, jede Nacht im ganzen Tresor und wann immer Sie darum bitten. Die nächtliche Suche bemerkt auch eine Vorlage, die gerade ein kennzeichnendes Feld bekommen hat. Solange ein Import in einen Tresor schreibt, wartet Monica und durchsucht diesen Tresor einmal, wenn der Import endet.
+Monica sucht im Hintergrund, zu drei Zeitpunkten: kurz nachdem Sie einen Kontakt hinzugefügt oder seinen Namen geändert haben, jede Nacht im ganzen Tresor und wann immer Sie darum bitten. Die nächtliche Suche bemerkt auch eine Vorlage, die gerade ein kennzeichnendes Feld bekommen hat. Solange ein Import in einen Tresor schreibt, wartet Monica und durchsucht diesen Tresor einmal, wenn der Import endet.
 
 ## Die Liste öffnen
 

@@ -4,7 +4,7 @@ title: Ein neues Passwort wählen, wenn Sie es vergessen haben
 description: Fordern Sie einen Link per E-Mail an, mit dem Sie ein neues Passwort wählen, und erfahren Sie, wie lange der Link gilt und was Monica danach tut.
 slug: passwort-vergessen
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ein neues Passwort wählen, wenn Sie es vergessen haben
@@ -25,7 +25,7 @@ Monica sagt, dass ein Link unterwegs ist, wenn die Adresse ein Konto hat. Öffne
 :::
 
 :::step title="Das neue Passwort wählen"
-Geben Sie es in **Neues Passwort** und noch einmal in **Passwort bestätigen** ein. Es braucht mindestens 8 Zeichen. Wählen Sie **Mein Passwort ändern**.
+Geben Sie es in **Neues Passwort** und noch einmal in **Passwort bestätigen** ein. Es braucht mindestens 12 Zeichen, mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen, und es darf kein Passwort sein, das aus einem Datenleck bekannt ist. Wählen Sie **Mein Passwort ändern**.
 :::
 
 :::step title="Anmelden"
@@ -39,7 +39,7 @@ Monica schickt Ihnen dann eine E-Mail mit dem Betreff **Ihr Monica-Passwort wurd
 
 - **Die Meldung ist für alle gleich.** Monica bestätigt, dass ein Link unterwegs ist, unabhängig davon, ob die Adresse ein Konto hat, damit niemand über diesen Bildschirm herausfinden kann, wer registriert ist.
 - **Ein Link pro Minute.** Wenn Sie sofort noch einmal anfordern, wird nichts Neues gesendet. Warten Sie eine Minute.
-- **Ein alter Link funktioniert nicht mehr.** Wenn Sie **Dieser Link funktioniert nicht mehr. Fordern Sie einen neuen an.** sehen, ist die Stunde vorbei oder Sie haben ihn schon benutzt.
-- **Auf anderen Geräten bleiben Sie angemeldet.** Das Ändern Ihres Passworts meldet Sie auf Ihren anderen Geräten nicht ab.
+- **Ein alter Link funktioniert nicht mehr.** Sobald die Stunde vorbei ist oder Sie ihn benutzt haben, lehnt Monica den Link ab. Fordern Sie einen neuen an.
+- **Sie werden anderswo abgemeldet.** Das Ändern Ihres Passworts meldet Sie in jedem anderen Browser ab, in dem Sie angemeldet waren. Verbundene Apps und API-Schlüssel funktionieren weiter.
 
 Wenn keine E-Mail ankommt, sehen Sie in Ihrem Spam-Ordner nach und fordern Sie sie dann erneut an.

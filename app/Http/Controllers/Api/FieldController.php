@@ -84,7 +84,7 @@ class FieldController extends TemplateScopedController
             throw ValidationException::withMessages(['version' => $e->getMessage()]);
         }
 
-        return new FieldResource($field)->response()->setStatusCode(201);
+        return new FieldResource($field->loadMissing('valueList.items'))->response()->setStatusCode(201);
     }
 
     public function update(Request $request, string $template, string $version, string $section, string $field): JsonResponse
@@ -113,6 +113,12 @@ class FieldController extends TemplateScopedController
             'repeat_max' => ['sometimes', 'nullable', 'integer', 'min:1'],
             'repetition_order' => ['sometimes', 'nullable', Rule::enum(RepetitionOrderEnum::class)],
         ]);
+
+        if (! $request->boolean('is_sensitive', true)
+            && ! $request->user()->reachesSensitiveFields()
+            && $row->sectionVersion->fields()->where('key', $key)->where('is_sensitive', true)->exists()) {
+            throw ValidationException::withMessages(['is_sensitive' => __('This field is sensitive, so changing it needs an API key with the sensitive fields scope.')]);
+        }
 
         try {
             $sectionVersion = new MakeSectionVersionEditable(user: $request->user(), row: $row)->execute();
@@ -152,7 +158,7 @@ class FieldController extends TemplateScopedController
             throw ValidationException::withMessages(['version' => $e->getMessage()]);
         }
 
-        return new FieldResource($field->refresh())->response()->setStatusCode(200);
+        return new FieldResource($field->refresh()->loadMissing('valueList.items'))->response()->setStatusCode(200);
     }
 
     public function destroy(Request $request, string $template, string $version, string $section, string $field): Response

@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: A reminder rule is stored correctly today and does nothing. No deadline is persisted, no notification is produced, no quiet hours are applied. This builds the three missing models ([041](../../spec/models/041-reminder-occurrence-done.md), [042](../../spec/models/042-notification-done.md), [043](../../spec/models/043-notification-preference-done.md)), the generation and delivery machinery, the reconciliation of deadlines with every change that already exists, and the validation fix the reminder form needs. **Out of scope by instruction**: every screen, and every webhook. Decisions and rejected alternatives are in [research.md](research.md).
+**Input**: A reminder rule is stored correctly today and does nothing. No deadline is persisted, no notification is produced, no quiet hours are applied. This builds the three missing models (spec/models/041, spec/models/042, spec/models/043), the generation and delivery machinery, the reconciliation of deadlines with every change that already exists, and the validation fix the reminder form needs. **Out of scope by instruction**: every screen, and every webhook. Decisions and rejected alternatives are in [research.md](research.md).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -126,7 +126,7 @@ Every account holds one row saying which channels are on, when not to be disturb
 | FR-042 |  | The largest amount a moment may name MUST depend on its unit rather than being one number for all three. |
 | FR-043 |  | The actions MUST validate the local time they are given, being the backstop for callers that are not the form. |
 | FR-044 |  | A refusal reached through the form MUST come back as a refused save carrying a message and never a server error, and one live rule per value MUST hold under concurrent saves. |
-| FR-045 | Keeping the written specification true | Model files [040](../../spec/models/040-reminder-in-progress.md) to [043](../../spec/models/043-notification-preference-done.md) MUST be brought in line with what is built and renamed to the status they reach, with answered questions resolved and deliberately open ones still stated, and [001-account](../../spec/models/001-account-in-progress.md) MUST record that it now carries notification preferences. |
+| FR-045 | Keeping the written specification true | Model files spec/models/040 to spec/models/043 MUST be brought in line with what is built and renamed to the status they reach, with answered questions resolved and deliberately open ones still stated, and spec/models/001-account MUST record that it now carries notification preferences. |
 | FR-046 |  | Everything deliberately left undone MUST be written down as not done rather than left to be rediscovered. |
 
 ### Key Entities

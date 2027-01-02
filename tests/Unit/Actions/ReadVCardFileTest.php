@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReadVCardFileTest extends TestCase
+final class ReadVCardFileTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -38,7 +38,7 @@ class ReadVCardFileTest extends TestCase
         $this->assertSame('Jim Halpert', $item->name);
         $this->assertSame('jim-halpert-0001', $item->source_uuid);
         $this->assertNull($item->outcome);
-        $this->assertStringContainsString('Jim Halpert', (string) base64_decode($item->payload['card']));
+        $this->assertStringContainsString('Jim Halpert', base64_decode($item->payload['card']));
         $this->assertSame(AccountImportSourceEnum::VCard, $import->source_format);
         $this->assertNull($import->me_source_uuid);
         $this->assertSame(1, $import->items_total);

@@ -4,7 +4,7 @@ title: Đổi cài đặt phiên bản từ khu quản trị
 description: Đổi một thiết lập của phiên bản từ khu quản trị, khôi phục nó về giá trị của bản triển khai, đọc các cảnh báo, và đăng ký bot Telegram.
 slug: doi-cai-dat-phien-ban
 section: tu-chay-phien-ban-rieng
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Đổi cài đặt phiên bản từ khu quản trị
@@ -78,6 +78,7 @@ Một vài thay đổi lấy đi một thứ gì đó. Với chúng, lần nhấ
 | --- | --- |
 | Tắt liên kết đăng nhập | Các liên kết đã gửi qua thư ngừng hoạt động, và ai đang giữ một liên kết cần một cách khác để vào. |
 | Mở đăng ký | Bất kỳ ai tới được phiên bản đều tạo được tài khoản cho đến khi bạn đóng lại. |
+| Tắt nhận xét | Không ai còn chia sẻ hoặc sửa được nhận xét nữa. |
 | Giữ thông báo trong ít tháng hơn | Các thông báo cũ hơn bị gỡ ở lần dọn dẹp kế tiếp, vĩnh viễn. |
 | Giữ các tệp không còn gắn trong ít ngày hơn | Các tệp đã tách ra lâu hơn thế có thể bị gỡ, và việc khôi phục một bản ghi không đưa chúng trở lại nữa. |
 | Thay token hoặc khóa bí mật của bot Telegram | Telegram ngừng liên lạc với phiên bản cho đến khi bạn đăng ký lại bot. |

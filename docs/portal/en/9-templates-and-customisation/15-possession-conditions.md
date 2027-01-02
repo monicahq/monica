@@ -4,7 +4,7 @@ title: Say what state your things are in
 description: Set the states a possession can be in, from best to worst, each with its colour.
 slug: possession-conditions
 section: templates-and-customisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Say what state your things are in
@@ -15,7 +15,7 @@ Open your settings, and under **Possessions** choose **Possession conditions**.
 
 Your account starts with six, from best to worst: **New**, **Like new**, **Used**, **Worn**, **Damaged** and **Broken**. They are written in the language you used when you created your account, and you can change, move or delete any of them.
 
-Giving a possession its condition comes in a later release. For now you prepare the list.
+A possession has no condition of its own yet. The list is offered when you record the condition before and after a @doc(customise.possession-maintenance, "maintenance job"), and the condition a @doc(customise.possession-loans, "loan") left and came back in.
 
 ## Add a condition
 

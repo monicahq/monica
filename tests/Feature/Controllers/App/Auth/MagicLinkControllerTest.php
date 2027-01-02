@@ -21,13 +21,13 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MagicLinkControllerTest extends TestCase
+final class MagicLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
+    private const string TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
 
-    private const SESSION_TOKEN = 'a-token-a-browser-would-have-sent';
+    private const string SESSION_TOKEN = 'a-token-a-browser-would-have-sent';
 
     #[Test]
     public function it_shows_the_page_that_asks_for_a_link(): void
@@ -35,6 +35,18 @@ class MagicLinkControllerTest extends TestCase
         $response = $this->get(route('auth.magicLink.new'));
 
         $response->assertStatus(200);
+    }
+
+    #[Test]
+    public function it_stops_taking_requests_after_six_in_a_minute(): void
+    {
+        Notification::fake();
+
+        for ($i = 0; $i < 6; $i++) {
+            $this->post(route('auth.magicLink.create'), ['email' => 'michael.scott@dundermifflin.com']);
+        }
+
+        $this->post(route('auth.magicLink.create'), ['email' => 'michael.scott@dundermifflin.com'])->assertTooManyRequests();
     }
 
     #[Test]

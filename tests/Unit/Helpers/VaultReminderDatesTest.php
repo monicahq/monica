@@ -31,7 +31,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultReminderDatesTest extends TestCase
+final class VaultReminderDatesTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -246,8 +246,8 @@ class VaultReminderDatesTest extends TestCase
         $hidden = $this->page(kind: VaultReminderDates::BIRTHDAYS);
         $shown = $this->page(kind: VaultReminderDates::BIRTHDAYS, reachesSensitiveFields: true);
 
-        $this->assertSame(['2026-09-07'], $this->days($hidden));
-        $this->assertNull($hidden->items()[0]->age);
+        $this->assertSame([], $this->days($hidden));
+        $this->assertSame([], $this->days($this->page()));
         $this->assertSame(['2026-09-06', '2026-09-07'], $this->days($shown));
         $this->assertSame(62, $shown->items()[1]->age);
     }

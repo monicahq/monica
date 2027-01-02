@@ -4,7 +4,7 @@ title: Aggiungi i tuoi tipi di relazione
 description: Aggiungi dei tipi di relazione tutti tuoi, come Padrino o madrina, e classificali in una categoria.
 slug: tipi-di-relazione
 section: modelli-e-personalizzazione
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Aggiungi i tuoi tipi di relazione
@@ -52,7 +52,7 @@ La direzione di un tipo resta fissa una volta che delle relazioni lo usano, e se
 ## Smetti di proporre un tipo, o eliminalo
 
 - **Smetti di proporlo.** Sul tipo, disattiva **Proponi questo tipo per le nuove relazioni**. Esce dal modulo delle relazioni, e tutto ciò che è già scritto con esso continua a leggersi com’è.
-- **Eliminalo.** Scegli **Elimina**, poi **Elimina il tipo**. Funziona solo per un tipo che hai aggiunto e che nessuna relazione usa. Monica rifiuta gli altri: **Il tipo è arrivato con il vostro account e resta**, oppure **Ci sono relazioni scritte con questo tipo, quindi resta**.
+- **Eliminalo.** Scegli **Elimina questo tipo**, poi **Elimina il tipo**. Funziona solo per un tipo che hai aggiunto e che nessuna relazione usa. Monica rifiuta gli altri: **Il tipo è arrivato con il vostro account e resta**, oppure **Ci sono relazioni scritte con questo tipo, quindi resta**.
 
 ## Categorie
 

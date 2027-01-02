@@ -108,7 +108,7 @@ return [
         'top' => 'Ouvrir dans le cadre le plus haut',
     ],
     'translate' => 'Traduire',
-    'translate_it' => 'Traduis le',
+    'translate_it' => 'Traduire',
     'unpack' => 'Déballer',
     'unsubscribe' => 'Se désabonner',
     'up' => 'Monter',

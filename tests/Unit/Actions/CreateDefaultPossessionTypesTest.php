@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateDefaultPossessionTypesTest extends TestCase
+final class CreateDefaultPossessionTypesTest extends TestCase
 {
     use RefreshDatabase;
 

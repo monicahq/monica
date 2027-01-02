@@ -21,7 +21,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldChoicesViewModelTest extends TestCase
+final class FieldChoicesViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

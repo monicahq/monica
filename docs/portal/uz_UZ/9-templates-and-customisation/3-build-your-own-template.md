@@ -4,7 +4,7 @@ title: Oʻz kontakt shabloningizni yarating
 description: Oddiy kontaktdan nusxa oling, Qanday tanishganmiz boʻlimini qoʻshing, shabloningizni eʻlon qiling va u bilan doʻst qoʻshing, qadamma-qadam.
 slug: oz-kontakt-shabloningizni-yarating
 section: shablonlar-va-moslashtirish
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Oʻz kontakt shabloningizni yarating
@@ -91,7 +91,7 @@ Qoralamani kontaktlaringiz koʻrmaydi. Eʻlon qilish uni ular ishlata oladigan v
 :::
 
 :::step title="Shablonni tanlang"
-**Bu kontakt nimadan boshlanishi** ostida **Shablon** maydonida **Doʻstlar** ni tanlang. Roʻyxat paydo boʻladi, chunki hisobingizda endi bittadan koʻp kontakt shabloni bor.
+**Bu kontakt nimadan boshlanishi** ostida **Shablon** maydonida **Doʻstlar** ni tanlang. Roʻyxatda hisobingiz taklif qiladigan har bir eʻlon qilingan kontakt shabloni bor.
 :::
 
 :::step title="Ismni kiriting"
@@ -109,8 +109,8 @@ Shablondan nusxa oldingiz, uni qoralama sifatida oʻzgartirdingiz, eʻlon qildin
 
 Agar qadam koʻrayotganingizga mos kelmasa:
 
-- **Yangi kontakt shaklida Shablon roʻyxati yoʻq.** U faqat bittadan koʻp eʻlon qilingan kontakt shabloningiz boʻlsa paydo boʻladi. 3-qadamda **Doʻstlar** ni eʻlon qilganingizni tekshiring.
-- **Maydon qoʻshish rad etildi.** Tuzgich eʻlon qilingan versiyani koʻrsatmoqda. Avval qoralama boshlash uchun **Yangi versiya yaratish** ni tanlang.
+- **Doʻstlar Shablon roʻyxatida yoʻq.** Roʻyxatda faqat eʻlon qilingan shablonlar bor. 3-qadamda **Doʻstlar** ni eʻlon qilganingizni tekshiring.
+- **Maydon qoʻshish yoʻq.** Tuzgich eʻlon qilingan versiyani koʻrsatmoqda. Avval qoralama boshlash uchun **Yangi versiya yaratish** ni tanlang.
 
 ## Keyingi qadamlar
 

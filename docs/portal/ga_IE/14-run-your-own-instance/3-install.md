@@ -4,7 +4,7 @@ title: Suiteáil Monica
 description: Suiteáil ásc de Monica le Docker Compose ón íomhá foilsithe, nó ó na foinsí ar fhreastalaí a bhainistíonn tú, agus ansin cruthaigh an chéad chuntas.
 slug: suiteail-monica
 section: rith-do-asc-fein
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Suiteáil Monica
@@ -196,6 +196,20 @@ Chun ordú de chuid Monica a rith, mar an ceann a ainmníonn riarthóir, rith sa
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Mura féidir le Monica scríobh ina stóras
+
+Ritheann Monica mar an t-úsáideoir `www-data` laistigh den choimeádán. D’úsáid íomhánna a foilsíodh roimh an 16 Nollaig 2026 úsáideoir eile, agus is leis an úsáideoir sin fós na comhaid san imleabhar `storage`. Tar éis nuashonrú ó íomhá den sórt sin, atosaíonn an coimeádán `app` arís agus arís eile, agus deir a loga nach féidir le Monica scríobh ina stóras.
+
+Tabhair na comhaid don úsáideoir nua, ansin tosaigh Monica arís:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Athraíonn sé seo úinéir na gcomhad, ní a bhfuil iontu. Déan an rud céanna tar éis duit cúltaca den imleabhar a rinneadh le híomhá níos sine a athchóiriú.
+
 ### Coinnigh Monica luchtaithe le FrankenPHP
 
 Tosaíonn an íomhá `main-apache` Monica arís do gach iarratas. Foilsíonn an tionscadal `main-octane-frankenphp` freisin, a thosaíonn Monica uair amháin, a choinníonn i gcuimhne í agus a fhreagraíonn gach iarratas as sin. Roghnaigh é más mian leat an obair athfhillteach sin a spáráil don fhreastalaí. Fan le `main-apache` mura bhfuil aon chúis agat athrú: ritheann an dá cheann an Monica chéanna.
@@ -286,11 +300,11 @@ bun run build
 Rith an dá leath den ordú socraithe, san ord seo.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Cruthaíonn an chéad cheann na táblaí. Fanann sé suas le nóiméad ar bhunachar sonraí atá fós ag tosú, agus cruthaíonn sé an comhad SQLite mura bhfuil ceann ann. Nascann an dara ceann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht.
+Nascann an chéad cheann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht. Cruthaíonn an dara ceann na táblaí agus líonann sé na sonraí tagartha, mar shampla catagóirí an mhargaidh. Fanann an dá cheann suas le nóiméad ar bhunachar sonraí atá fós ag tosú, agus cruthaíonn siad an comhad SQLite mura bhfuil ceann ann.
 :::
 
 :::step title="Tabhair na comhaid don fhreastalaí gréasáin"

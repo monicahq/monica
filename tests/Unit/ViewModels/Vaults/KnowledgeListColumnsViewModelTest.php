@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeListColumnsViewModelTest extends TestCase
+final class KnowledgeListColumnsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

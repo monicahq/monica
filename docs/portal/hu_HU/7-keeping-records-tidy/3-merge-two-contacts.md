@@ -4,26 +4,24 @@ title: Két névjegy összevonása
 description: Vond össze egy ember két rekordját eggyé, válaszd ki, mit tartasz meg ott, ahol eltérnek, és szükség esetén vond vissza az összevonást.
 slug: ket-nevjegy-osszevonasa
 section: rendezett-nyilvantartas
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Két névjegy összevonása
 
-Ha egy embernek két rekordja van, vond őket össze. Az egyik rekord megmarad, a másik beleolvad: a válaszai, a fotója, az emlékeztetői és a megosztási hivatkozásai átkerülnek. Semmi sem vész el, és az összevonást vissza tudod vonni.
+Ha egy embernek két rekordja van, vond őket össze. Az egyik rekord megmarad, a másik beleolvad: a válaszai, a fotója, az emlékeztetői, a megosztási hivatkozásai, a csoporttagságai, a kapcsolatai és a tevékenységek, amelyekben részt vesz, átkerülnek. Semmi sem vész el, és az összevonást vissza tudod vonni.
 
 Tegyük fel, hogy a telefonod szinkronizált egy második Phoebe Buffay-t a munkahelyi e-mail-címével, a kézzel beírt Phoebe mellé. A saját rekordodat megtartod, és a másikat beleolvasztod.
 
 ## Válaszd ki, melyik rekord marad
 
-Az a rekord marad meg, amelynek az oldaláról indulsz. A neve, a címe és a sablonja megmarad. Ezért a kettő közül a jobbikról indulj, általában arról, amelyet te töltöttél ki.
+Az a rekord marad meg, amelynek az oldaláról indulsz. A címe és a sablonja megmarad, és a neve is, kivéve ha ott, ahol a két név eltér, a másikat választod. Ezért a kettő közül a jobbikról indulj, általában arról, amelyet te töltöttél ki.
 
 Az a névjegy, amely téged jelent, megmaradhat, de soha nem olvasztható bele másik névjegybe.
 
-## Előbb vidd át a kapcsolatokat és a tevékenységeket
+## Kapcsolatok és tevékenységek
 
-Az összevonás átviszi azt, ami a másik rekordon le van írva, de a kapcsolatait és a tevékenységeket, amelyekben részt vesz, nem. Ezek a beolvasztott rekordnál maradnak, szem elől.
-
-Összevonás előtt nyisd meg annak a rekordnak a **Kapcsolatok** lapját, amelyik megszűnik, add hozzá újra mindegyik kapcsolatát a megmaradó rekordhoz, majd töröld őket a megszűnőről. A tevékenységeihez nyisd meg mindegyiket a megszűnő rekordról, és add hozzá a megmaradó személyt a **Kik voltak ott** alatt. A @doc(relationships.edit) és a @doc(life-events.record) megmutatja, hogyan.
+Az összevonás a másik rekord kapcsolatait és azokat a tevékenységeket is átviszi a megmaradó rekordhoz, amelyekben részt vesz. Az a kapcsolat, amely a megmaradó rekordnak már megvan, ugyanazzal a személlyel és ugyanolyan típusban, egyszer marad meg. Az a tevékenység, amelyben mindkét rekord részt vett, a személyt egyszer sorolja fel.
 
 ## Vond össze őket
 

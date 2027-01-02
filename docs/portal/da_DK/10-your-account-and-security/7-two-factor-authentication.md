@@ -4,7 +4,7 @@ title: Slå tofaktorgodkendelse til
 description: Føj en sekscifret kode fra en godkendelsesapp til dit login, så en stjålet adgangskode alene ikke kan åbne din konto.
 slug: tofaktorgodkendelse
 section: din-konto-og-sikkerhed
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Slå tofaktorgodkendelse til
@@ -62,7 +62,7 @@ En sikkerhedsnøgle tilføjer kun et trin efter din adgangskode. En adgangsnøgl
 Under **Sikkerhed og adgang**, åbn **Tofaktorgodkendelse**, vælg **Slå den fra**, og bekræft derefter.
 
 :::warning
-Når du slår den fra, glemmer Monica parringen med din app og dine gendannelseskoder. Din adgangskode alene logger dig ind igen. For at slå den til igen skal du parre din app forfra.
+Når du slår den fra, glemmer Monica parringen med din app og dine gendannelseskoder. Din adgangskode alene logger dig ind igen, medmindre du har tilføjet en sikkerhedsnøgle: den bliver ved med at spørge efter den nøgle, og dine gendannelseskoder virker stadig. For at slå den til igen skal du parre din app forfra.
 :::
 
 Monica sender ingen e-mail, når du slår tofaktorgodkendelse til eller fra.

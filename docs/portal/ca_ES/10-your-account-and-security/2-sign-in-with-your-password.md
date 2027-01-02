@@ -4,7 +4,7 @@ title: Inicia la sessió amb la contrasenya
 description: Inicia la sessió amb la teva adreça de correu i la contrasenya, tria si vols mantenir la sessió oberta i entén què diu Monica quan refusa l’accés.
 slug: inicia-la-sessio-amb-la-contrasenya
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Inicia la sessió amb la contrasenya
@@ -23,7 +23,7 @@ Escriu la teva **Adreça de correu** i la teva **Contrasenya**.
 :::
 
 :::step title="Tria si vols mantenir la sessió oberta"
-Marca **Recorda’m durant 30 dies** només en un ordinador que només facis servir tu. La pantalla mostra el nombre de dies que el teu Monica manté la sessió oberta. Deixa-ho sense marcar en un ordinador compartit o públic.
+**Recorda’m durant … dies** ja ve marcat. Mostra el nombre de dies que el teu Monica manté la sessió oberta, 400 tret que qui el gestiona hagi triat un altre nombre. Deixa’l marcat en un ordinador que només facis servir tu, i desmarca’l en un ordinador compartit o públic.
 :::
 
 :::step title="Continua"

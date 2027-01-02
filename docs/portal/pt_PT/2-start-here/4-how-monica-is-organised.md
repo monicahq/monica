@@ -4,7 +4,7 @@ title: Como o Monica está organizado
 description: Perceba como as contas, os cofres, os contactos, os perfis e os modelos se encaixam e o que pertence a quê no Monica.
 slug: como-o-monica-esta-organizado
 section: comece-aqui
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Como o Monica está organizado
@@ -21,9 +21,12 @@ Tudo o que regista fica dentro de uma conta, assim:
   - **Cofres**, um ou mais. O Monica começa por lhe dar o **Pessoal**.
     - **Contactos**: as pessoas que regista, como Rachel Green e Ross Geller.
     - **Perfis**: fichas de coisas que não são pessoas, como um animal de estimação.
-- **Modelos**, que dão a cada contacto e a cada perfil os seus separadores, secções e campos.
+    - **Bens**: coisas que tem, como uma bicicleta, com o respetivo histórico de reparações.
+    - **Conhecimento**: pastas de notas e listas. Consulte @doc(knowledge.introduction).
+  - **Locais**: sítios que pode utilizar em vários cofres, como a sua garagem.
+  - **Modelos**, que dão a cada contacto e a cada perfil os seus separadores, secções e campos.
 
-As secções abaixo tratam de cada um destes elementos, um de cada vez.
+Por exemplo, duas bicicletas em cofres diferentes podem partilhar a mesma garagem. O histórico de cada bicicleta fica no respetivo cofre.
 
 ## A sua conta é só sua
 
@@ -49,9 +52,9 @@ Um **perfil** é o registo de algo que não é uma pessoa, como um animal de est
 
 A diferença é importante nas relações. O Ross pode ser **amigo** da Rachel, porque ambos são pessoas. As relações ligam apenas contactos, por isso um perfil nunca aparece no separador **Relações** de um contacto.
 
-## Os modelos dão forma a cada página
+## Os modelos dão forma às páginas de contactos e perfis
 
-Um modelo decide o que uma página contém: que separadores tem, que secções mostra cada separador e que campos oferece cada secção. O Monica começa por lhe dar dois, **Contacto básico** para as pessoas e **Animal básico** para os animais de estimação.
+Um modelo decide o que uma página contém: que separadores tem, que secções mostra cada separador e que campos oferece cada secção. Cada novo cofre usa **Contacto básico** para as pessoas e **Animal básico** para os animais de estimação. O Monica oferece também **Essencial**, **Amigos e família**, **Rede profissional** e **Retrato completo** para as pessoas, e **Animal** para os animais de estimação, para escolher em alternativa.
 
 Quando abriu a página da Rachel em @doc(start.first-contact), os separadores **Geral** e **Formas de contactar** vinham de **Contacto básico**. Os separadores **Vista geral** e **Relações** estão sempre presentes, seja qual for o modelo.
 
@@ -61,11 +64,11 @@ Pode alterar um modelo, ou criar o seu, para guardar o que lhe importa. Uma alte
 
 Algumas ideias do Monica são fixas, porque o resto do produto depende delas: a conta, o cofre, o contacto, a relação, a atividade e o lembrete. Um contacto, por exemplo, tem sempre um nome composto pelas suas partes habituais.
 
-Tudo o resto fica ao seu critério, através dos modelos. Um aniversário ou um género não vêm incorporados: são campos comuns que **Contacto básico** por acaso fornece, e pode retirá-los ou adicionar campos seus.
+Num contacto ou perfil, escolhe os campos através dos modelos. Por exemplo, **Contacto básico** fornece os campos de aniversário e género. Pode retirá-los ou adicionar campos seus. Num bem, é o tipo que determina os campos. Numa lista do Conhecimento, escolhe as colunas.
 
 ## O contacto que o representa
 
-O Monica tem a ideia de um contacto que o representa, chamado contacto Eu. Nenhum ecrã o cria ainda, por isso não o verá no seu cofre atualmente.
+Cada cofre contém um contacto que o representa, chamado contacto Eu. O Monica cria-o com o cofre, com o seu nome, e a página dele está marcada com **Você**. Não conta para o plano gratuito em monicahq.com.
 
 ## Passos seguintes
 

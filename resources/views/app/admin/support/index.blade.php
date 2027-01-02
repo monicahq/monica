@@ -1,4 +1,4 @@
-{{-- The administrators' support queue: the requests in one view, filtered, oldest first. --}}
+{{-- The administrators' support queue: the requests in one view, filtered, newest first. --}}
 {{--
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
@@ -55,7 +55,7 @@
   <section aria-label="{{ __('Requests') }}" class="flex min-w-0 flex-col gap-2.5">
     <div class="flex justify-between gap-2 text-sm text-muted">
       <p>{{ $viewModel->countLine() }}</p>
-      <p>{{ __('Oldest first') }}</p>
+      <p>{{ __('Newest first') }}</p>
     </div>
 
     <x-list-panel

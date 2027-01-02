@@ -4,7 +4,7 @@ title: Del en skabelon som en fil
 description: Eksportér en skabelon eller ét afsnit som en fil, og importér den i en anden konto eller instans.
 slug: del-en-skabelon-som-en-fil
 section: skabeloner-og-tilpasning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Del en skabelon som en fil
@@ -25,7 +25,7 @@ Kun en skabelon med en udgivet version kan eksporteres.
 
 ::::steps
 :::step title="Åbn delingsskærmen"
-Åbn skabelonen i dine indstillinger, åbn menuen ved **Opret en ny version**, og vælg **Del på markedspladsen**. Skærmen **Del Venner**, med navnet på din skabelon, tilbyder to måder at dele på.
+Åbn skabelonen i dine indstillinger, åbn menuen ved **Opret en ny version**, og vælg **Del på markedspladsen**, som hedder **Eksporter skabelonen**, når markedspladsen ikke er åben på din konto. Skærmen **Del Venner**, med navnet på din skabelon, tilbyder to måder at dele på.
 :::
 
 :::step title="Åbn filen"
