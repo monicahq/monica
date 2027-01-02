@@ -230,7 +230,11 @@ class CreateLifeEvent
             ->where(fn (Builder $query): Builder => $query->whereNull('last_life_event_at')->orWhere('last_life_event_at', '<', $day))
             ->update(['last_life_event_at' => $day]);
 
-        if (! $this->wasThere || $day->isFuture()) {
+        $today = $this->accountsAheadOfUtc()->where('account_id', $this->vault->account_id)->exists()
+            ? CarbonImmutable::today()->addDay()
+            : CarbonImmutable::today();
+
+        if (! $this->wasThere || $day->toDateString() > $today->toDateString()) {
             return;
         }
 

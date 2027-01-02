@@ -12,6 +12,7 @@ namespace App\Actions;
 use App\Enums\DatePrecisionEnum;
 use App\Models\Contact;
 use App\Models\LifeEventParticipant;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -43,7 +44,7 @@ trait RecountsLifeEvents
 
         $lastInTouch = $this->participationsOf($contactIds)
             ->where('life_events.user_was_there', true)
-            ->whereDate('life_events.happened_on', '<=', CarbonImmutable::today())
+            ->where(fn (Builder $query) => $this->whereTheDayHasCome($query))
             ->selectRaw('life_event_participants.participant_id, max(life_events.happened_on) as latest')
             ->toBase()
             ->pluck('latest', 'participant_id');
@@ -74,6 +75,40 @@ trait RecountsLifeEvents
                 ...$seen,
             ]);
         }
+    }
+
+    /**
+     * A day has come once it has in UTC, or already has for a user of the account.
+     *
+     * @param  Builder<LifeEventParticipant>  $query
+     */
+    private function whereTheDayHasCome(Builder $query): void
+    {
+        $today = CarbonImmutable::today();
+
+        $query->whereDate('life_events.happened_on', '<=', $today)
+            ->orWhere(fn (Builder $ahead) => $ahead
+                ->whereDate('life_events.happened_on', '<=', $today->addDay())
+                ->whereIn('life_events.account_id', $this->accountsAheadOfUtc()));
+    }
+
+    /**
+     * The accounts with a user for whom it is already tomorrow, as UTC counts it.
+     *
+     * @return Builder<User>
+     */
+    private function accountsAheadOfUtc(): Builder
+    {
+        $today = CarbonImmutable::today()->toDateString();
+
+        $zones = User::query()
+            ->distinct()
+            ->pluck('timezone')
+            ->filter(fn (?string $zone): bool => CarbonImmutable::now($zone ?: 'UTC')->toDateString() > $today)
+            ->values()
+            ->all();
+
+        return User::query()->whereIn('timezone', $zones)->select('account_id');
     }
 
     /**
@@ -116,6 +151,7 @@ trait RecountsLifeEvents
     private function lastSeenOf(Collection $contacts): array
     {
         $today = CarbonImmutable::today();
+        $ahead = $this->accountsAheadOfUtc()->pluck('account_id');
         $asked = $contacts->reject(fn (Contact $contact): bool => $contact->is_me)->pluck('id')->all();
 
         $meetings = $asked === []
@@ -132,6 +168,7 @@ trait RecountsLifeEvents
                 ->get([
                     'life_event_participants.participant_id',
                     'life_events.id',
+                    'life_events.account_id',
                     'life_events.happened_on',
                     'life_events.ended_on',
                     'life_events.date_precision',
@@ -142,7 +179,8 @@ trait RecountsLifeEvents
         $seen = [];
 
         foreach ($contacts as $contact) {
-            $seen[$contact->id] = $this->latestMeeting($meetings->get($contact->id, collect()), $today);
+            $own = $meetings->get($contact->id, collect());
+            $seen[$contact->id] = $this->latestMeeting($own, $ahead->contains($own->first()?->account_id) ? $today->addDay() : $today);
         }
 
         return $seen;
