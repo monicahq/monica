@@ -43,6 +43,7 @@ return [
         'hi' => 'hi_IN',
         'hr' => 'hr_HR',
         'hu' => 'hu_HU',
+        'hy' => 'hy_AM',
         'id' => 'id_ID',
         'is' => 'is_IS',
         'it' => 'it_IT',
