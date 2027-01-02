@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]ਪਹੁੰਚ ਖ਼ਤਮ ਕਰਨ ਵਾਲੇ ਪੂਰੇ ਰਿਫ਼ੰਡ: :count",
     "[0,*]Select :count people or fewer.": "[0,*]:count ਜਾਂ ਘੱਟ ਲੋਕ ਚੁਣੋ।",
     "[0,*]Show :count more": "[0,*]:count ਹੋਰ ਦਿਖਾਓ",
+    "[0,*]View all :count upcoming": "[0,*]ਸਾਰੀਆਂ :count ਆਉਣ ਵਾਲੀਆਂ ਘਟਨਾਵਾਂ ਦੇਖੋ",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]ਅਸਫ਼ਲ ਭੁਗਤਾਨ, ਜਿਸ ਦੀ Stripe ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਿਹਾ ਹੈ, ਦੀ ਉਡੀਕ ਵਿੱਚ: :count",
     "[0,*]Writing :count of :total.": "[0,*]:total ਵਿੱਚੋਂ :count ਲਿਖ ਰਿਹਾ ਹੈ।",
     "[0,*]and :count more": "[0,*]ਅਤੇ :count ਹੋਰ",

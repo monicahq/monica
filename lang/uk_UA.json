@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]Повні повернення коштів, що припинили доступ: :count",
     "[0,*]Select :count people or fewer.": "[0,*]Виберіть людей не більше ніж :count.",
     "[0,*]Show :count more": "[0,*]Показати ще :count",
+    "[0,*]View all :count upcoming": "[0,*]Переглянути всі найближчі (:count)",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]Чекають на невдалий платіж, який Stripe повторює: :count",
     "[0,*]Writing :count of :total.": "[0,*]Записується :count із :total.",
     "[0,*]and :count more": "[0,*]та ще :count",

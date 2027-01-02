@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]Rimbursime të plota që e mbyllën qasjen: :count",
     "[0,*]Select :count people or fewer.": "[0,*]Zgjidhni :count persona ose më pak.",
     "[0,*]Show :count more": "[0,*]Shfaqni :count të tjera",
+    "[0,*]View all :count upcoming": "[0,*]Shihni të gjitha ngjarjet që po vijnë (:count)",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]Në pritje të një pagese të dështuar që Stripe po e riprovon: :count",
     "[0,*]Writing :count of :total.": "[0,*]Po shkruhet :count nga :total.",
     "[0,*]and :count more": "[0,*]dhe :count të tjera",

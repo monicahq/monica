@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]ആക്‌സസ് അവസാനിപ്പിച്ച മുഴുവൻ റീഫണ്ടുകൾ: :count",
     "[0,*]Select :count people or fewer.": "[0,*]:count ആളുകളോ അതിൽ കുറവോ തിരഞ്ഞെടുക്കുക.",
     "[0,*]Show :count more": "[0,*]:count എണ്ണം കൂടി കാണിക്കുക",
+    "[0,*]View all :count upcoming": "[0,*]വരാനിരിക്കുന്ന :count ജീവിതസംഭവങ്ങളും കാണുക",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]Stripe വീണ്ടും ശ്രമിക്കുന്ന പരാജയപ്പെട്ട പേയ്‌മെന്റിനായി കാത്തിരിക്കുന്നു: :count",
     "[0,*]Writing :count of :total.": "[0,*]ചേർക്കുന്നു: :total-ൽ :count.",
     "[0,*]and :count more": "[0,*]കൂടാതെ :count പേർ കൂടി",

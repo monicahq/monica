@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]Juurdepääsu lõpetanud täielikud tagasimaksed: :count",
     "[0,*]Select :count people or fewer.": "[0,*]Valige kuni :count inimest.",
     "[0,*]Show :count more": "[0,*]Näita veel :count",
+    "[0,*]View all :count upcoming": "[0,*]Vaata kõiki tulevasi sündmusi (:count)",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]Ootel nurjunud makse tõttu, mida Stripe uuesti proovib: :count",
     "[0,*]Writing :count of :total.": "[0,*]Kirjutamine: :count / :total.",
     "[0,*]and :count more": "[0,*]ja veel :count",

@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]Marejesho kamili ya pesa yaliyomaliza ufikiaji: :count",
     "[0,*]Select :count people or fewer.": "[0,*]Chagua watu :count au wachache zaidi.",
     "[0,*]Show :count more": "[0,*]Onyesha :count zaidi",
+    "[0,*]View all :count upcoming": "[0,*]Tazama matukio yote yanayokuja (:count)",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]Zinazosubiri malipo yaliyoshindikana ambayo Stripe inayajaribu tena: :count",
     "[0,*]Writing :count of :total.": "[0,*]Inaandika :count kati ya :total.",
     "[0,*]and :count more": "[0,*]na :count zaidi",
