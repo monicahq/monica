@@ -18,7 +18,9 @@ use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\User;
 use App\Notifications\ChannelDisabled;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -42,6 +44,56 @@ final class RecordChannelFailureTest extends TestCase
             'is_enabled' => true,
         ]);
         NotificationFacade::assertNothingSent();
+    }
+
+    #[Test]
+    public function it_counts_every_refusal_of_two_sends_running_at_once(): void
+    {
+        NotificationFacade::fake();
+        $channel = $this->channel();
+        $sameChannel = NotificationChannel::query()->findOrFail($channel->id);
+
+        new RecordChannelFailure(channel: $channel, reason: 'The room does not exist.')->execute();
+        new RecordChannelFailure(channel: $sameChannel, reason: 'The room does not exist.')->execute();
+
+        $this->assertSame(2, $channel->refresh()->consecutive_failures);
+    }
+
+    #[Test]
+    public function it_says_nothing_when_another_send_has_just_switched_the_channel_off(): void
+    {
+        NotificationFacade::fake();
+        Queue::fake();
+        $channel = $this->channel();
+        $channel->update(['consecutive_failures' => (int) config('monica.notification_channel_failure_threshold') - 1]);
+        $isSwitchedOff = false;
+        DB::listen(function (QueryExecuted $query) use ($channel, &$isSwitchedOff): void {
+            if ($isSwitchedOff || ! str_starts_with($query->sql, 'select')) {
+                return;
+            }
+
+            $isSwitchedOff = true;
+            DB::table('notification_channels')->where('id', $channel->id)->update(['is_enabled' => false, 'disabled_reason' => 'The bot was blocked.']);
+        });
+
+        new RecordChannelFailure(channel: $channel, reason: 'The room does not exist.')->execute();
+
+        $this->assertSame('The bot was blocked.', $channel->refresh()->disabled_reason);
+        Queue::assertNotPushed(LogUserAction::class);
+        NotificationFacade::assertNothingSent();
+    }
+
+    #[Test]
+    public function it_clears_a_refusal_counted_by_another_send(): void
+    {
+        NotificationFacade::fake();
+        $channel = $this->channel();
+        $sameChannel = NotificationChannel::query()->findOrFail($channel->id);
+        new RecordChannelFailure(channel: $sameChannel, reason: 'The room does not exist.')->execute();
+
+        $channel->clearFailures();
+
+        $this->assertSame(0, $channel->refresh()->consecutive_failures);
     }
 
     #[Test]
