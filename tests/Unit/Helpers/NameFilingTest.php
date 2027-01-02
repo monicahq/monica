@@ -42,6 +42,7 @@ final class NameFilingTest extends TestCase
             'fr_FR' => ['fr_FR', [['Bernard', 'Théo', null], ['Dubois', 'Sophie', null], ['Lefèvre', 'Nicolas', null], ['Martin', 'Élodie', null], ['Petit', 'Camille', null]], ['Théo', 'Sophie', 'Nicolas', 'Élodie', 'Camille']],
             'ga_IE' => ['ga_IE', [['Breathnach', 'Siobhán', null], ['Céitinn', 'Pádraig', null], ['Daltún', 'Niamh', null], ['Nuinseann', 'Ciarán', null], ['Seoighe', 'Aoife', null]], ['Siobhán', 'Pádraig', 'Niamh', 'Ciarán', 'Aoife']],
             'hi_IN' => ['hi_IN', [['गुप्ता', 'राहुल', null], ['जोशी', 'अनीता', null], ['पटेल', 'विकास', null], ['मेहता', 'कविता', null], ['शर्मा', 'दीपक', null]], ['राहुल', 'अनीता', 'विकास', 'कविता', 'दीपक']],
+            'gu_IN' => ['gu_IN', [['જોશી', 'અમિત', null], ['દેસાઈ', 'કિંજલ', null], ['પટેલ', 'રાહુલ', null], ['મહેતા', 'નેહા', null], ['શાહ', 'હેતલ', null]], ['અમિત', 'કિંજલ', 'રાહુલ', 'નેહા', 'હેતલ']],
             'he_IL' => ['he_IL', [['אברהם', 'תמר', null], ['ביטון', 'יוסף', null], ['כהן', 'נועה', null], ['לוי', 'איתי', null], ['מזרחי', 'מיכל', null]], ['תמר', 'יוסף', 'נועה', 'איתי', 'מיכל']],
             'hr_HR' => ['hr_HR', [['Šimić', 'Ivana', null], ['Horvat', 'Marko', null], ['Đurić', 'Petar', null], ['Čović', 'Lucija', null], ['Ćosić', 'Ante', null]], ['Lucija', 'Ante', 'Petar', 'Marko', 'Ivana']],
             'hu_HU' => ['hu_HU', [['Balogh', 'Zoltán', null], ['Horváth', 'Péter', null], ['Kovács', 'László', null], ['Nagy', 'Erzsébet', null], ['Tóth', 'Anna', null]], ['Zoltán', 'Péter', 'László', 'Erzsébet', 'Anna']],
