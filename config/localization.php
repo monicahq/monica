@@ -288,6 +288,21 @@ return [
             'number_format' => 'comma_dot',
             'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
         ],
+        'hr_HR' => [
+            'label' => 'Hrvatski',
+            'region' => 'Hrvatska',
+            'currency' => 'eur',
+            'date_format' => 'd. m. Y.',
+            'number_format' => 'dot_comma',
+            'flag' => 'conic-gradient(#fff 0 25%, #d52b1e 0 50%, #fff 0 75%, #d52b1e 0) 50% 50% / 30% 44% no-repeat, linear-gradient(to bottom, #d52b1e 0 33%, #fff 33% 66%, #171796 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'hu_HU' => [
             'label' => 'Magyar',
             'region' => 'Magyarország',
