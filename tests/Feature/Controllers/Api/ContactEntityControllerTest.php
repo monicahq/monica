@@ -13,17 +13,21 @@ use App\Actions\CreateEntity;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\User;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactEntityControllerTest extends TestCase
+final class ContactEntityControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -39,6 +43,46 @@ class ContactEntityControllerTest extends TestCase
         ],
         'meta' => ['page', 'per_page', 'total'],
     ];
+
+    #[Test]
+    public function it_does_not_look_up_the_choices_of_each_record_of_the_list(): void
+    {
+        [$user, $vault, $type, $owner] = $this->farmWithAnOwner();
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $item = ValueListItem::factory()->create();
+        $field = Field::factory()->create(['account_id' => $user->account_id, 'type' => FieldTypeEnum::Multiselect]);
+        $addGoats = function (int $count) use ($user, $vault, $type, $owner, $dwight, $field, $item): void {
+            foreach (range(1, $count) as $ignored) {
+                $this->goat($user, $vault, $type, $owner, 'Mose’s goat', $dwight);
+                $goat = Entity::query()->latest('id')->firstOrFail();
+                FieldValue::factory()->create([
+                    'valuable_type' => $goat->getMorphClass(),
+                    'valuable_id' => $goat->id,
+                    'account_id' => $vault->account_id,
+                    'vault_id' => $vault->id,
+                    'field_id' => $field->id,
+                    'value_string' => null,
+                    'value_list_item_ids' => [$item->id],
+                ]);
+            }
+        };
+        $countQueries = function () use ($vault, $dwight): int {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/entities")->assertOk();
+
+            return count(DB::getQueryLog());
+        };
+
+        Sanctum::actingAs($user);
+        $addGoats(1);
+        $countQueries();
+        $withOne = $countQueries();
+        $addGoats(4);
+        $withFive = $countQueries();
+
+        $this->assertSame($withOne, $withFive);
+    }
 
     #[Test]
     public function it_lists_the_records_naming_a_contact(): void

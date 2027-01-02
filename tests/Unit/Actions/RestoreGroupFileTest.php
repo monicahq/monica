@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreGroupFileTest extends TestCase
+final class RestoreGroupFileTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -21,7 +21,7 @@ class TemplateChangePreviewViewModel
     /** @var array<string, mixed>|null */
     private ?array $preview = null;
 
-    private TemplateChangeBatch $batch;
+    private readonly TemplateChangeBatch $batch;
 
     public function __construct(
         private readonly User $user,

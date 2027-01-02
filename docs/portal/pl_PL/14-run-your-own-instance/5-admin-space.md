@@ -4,7 +4,7 @@ title: Do czego służy panel administracyjny
 description: Zrozum, co administrator może robić w panelu administracyjnym, co zawiera każda część, co pozostaje poza zasięgiem i jak każde działanie jest zapisywane.
 slug: panel-administracyjny
 section: uruchom-wlasna-instancje
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Do czego służy panel administracyjny
@@ -31,6 +31,7 @@ Pozostałe części są pogrupowane według tego, co w nich robisz.
 
 - **Przegląd rynku**: szablony, które ludzie zgłosili na @doc(marketplace.overview, "rynek"), a które zatwierdzasz lub odrzucasz. Zobacz @doc(admin.moderation).
 - **Raporty agentów**: problemy, które agenci AI napotkali podczas pracy na czyimś koncie, każdy z tym, o co poproszono, i poprawką, którą proponuje agent.
+- **Lista oczekujących**: adresy, które odwiedzający zostawili, by czekać na konto, gdy rejestracja jest zamknięta. Przyjęcie jednego z nich wysyła tej osobie e-mailem link do utworzenia konta.
 
 **Osoby** zawiera to, kto jest w instancji:
 

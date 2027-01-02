@@ -1,6 +1,6 @@
 ---
 name: definition-of-done
-description: The checklist a change passes before every commit and pull request (tests, translations, PHPStan, Pint, licences, changelog, API, MCP, docs). Use also when asked whether a change is finished.
+description: The checklist a change passes before every commit and pull request (tests, translations, PHPStan, Pint, licences, changelog, API, MCP, account export, docs). Use also when asked whether a change is finished.
 ---
 
 # Definition of done
@@ -51,11 +51,12 @@ Nothing reported. Fix the code, never the baseline unless the user asks.
 ## 6. Pint and licences
 
 ```bash
+composer licence:year
 vendor/bin/pint --dirty --format agent
 uvx reuse lint
 ```
 
-If Pint changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
+`composer licence:year` gives every uncommitted file the year written in `pint.json`; stage the files it names again. If Pint changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
 
 ## 7. Changelog
 
@@ -73,7 +74,11 @@ When step 8 added or changed an endpoint or field: `/docs/api` describes it and 
 
 When step 8 added an endpoint: its tool under `app/Mcp/Tools`, per `.claude/rules/mcp.md`. When it changed one: the tool's schema and description still match.
 
-## 11. Product docs and help bubble
+## 11. Account export and import
+
+Under [principle XII](../../../.specify/memory/constitution.md#xii-personal-data-is-portable), check every new kind of personal content or field, even in an area with a documented gap. Verify that `app/Actions/WriteAccountExport.php` writes it and `app/Actions/ReadMonicaFile.php` and `app/Actions/WritesMonicaItems.php` restore it. Prove the round trip in `tests/Unit/Actions/AccountTransferRoundTripTest.php`. Skip when the change affects no personal content or only a permanent exclusion. Unrelated changes need not close existing gaps.
+
+## 12. Product docs and help bubble
 
 A new or changed screen, form, setting or concept: the guide says so (`writer` skill) and the screen has its help bubble (`help-bubbles` skill).
 

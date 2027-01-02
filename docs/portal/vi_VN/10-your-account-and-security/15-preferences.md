@@ -4,7 +4,7 @@ title: Chọn ngôn ngữ, định dạng và múi giờ
 description: Đặt ngôn ngữ, dạng giờ và ngày, dấu phân cách số, múi giờ và danh sách kho mà Monica dùng cho bạn trên mọi thiết bị.
 slug: tuy-chon
 section: tai-khoan-va-bao-mat
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Chọn ngôn ngữ, định dạng và múi giờ
@@ -15,7 +15,7 @@ Mở phần thiết lập của bạn và chọn **Tùy chọn**. Mỗi lựa ch
 
 ## Ngôn ngữ và định dạng
 
-- **Ngôn ngữ** là ngôn ngữ Monica hiển thị. Monica hỗ trợ 31 ngôn ngữ. Tên các liên hệ của bạn cũng được sắp xếp theo cách ngôn ngữ đó sắp xếp.
+- **Ngôn ngữ** là ngôn ngữ Monica hiển thị. Monica hỗ trợ 33 ngôn ngữ. Tên các liên hệ của bạn cũng được sắp xếp theo cách ngôn ngữ đó sắp xếp.
 - **Dạng giờ** là **24 giờ**, như 14:00, hoặc **12 giờ**, như 2:00 PM.
 - **Dạng ngày** quyết định thứ tự của ngày, tháng và năm. Danh sách hiện mỗi lựa chọn bằng một ngày ví dụ, chẳng hạn 21/09/2026. Lựa chọn đầu tiên theo thứ tự thông thường của ngôn ngữ bạn.
 - **Dạng số** quyết định các dấu phân cách trong một số. Danh sách hiện mỗi lựa chọn bằng một ví dụ, chẳng hạn 1,234.56. Lựa chọn đầu tiên theo ngôn ngữ của bạn.

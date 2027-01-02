@@ -4,7 +4,7 @@ title: Bættu við einhverju sem þú átt
 description: Skráðu eitthvað sem þú átt í hvelfingu, með tegund, hvar það er geymt, hvers virði það er og efnisorðum.
 slug: baettu-vid-einhverju-sem-thu-att
 section: snidmat-og-sersnid
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Bættu við einhverju sem þú átt
@@ -27,7 +27,7 @@ Veldu eign í **Allar eigur** til að opna síðu hennar. Efst á síðunni sten
 
 **Yfirlit** sýnir lýsingu hennar og síðan, undir **Upplýsingar**, þá reiti tegundar hennar sem þú fylltir út, í þeim hópum sem tegundin skilgreinir. Reitir sem eru tómir eru ekki sýndir. Við hlið þeirra gefur **Núverandi áætlað verðmæti** nýjasta @doc(customise.possession-valuations, "verðmat") hennar, hvaðan það kemur og hvernig það breyttist frá því næsta á undan, eða uppgefið verðmæti hennar meðan hún hefur ekkert verðmat. Stuttur listi gefur tegund hennar, hvar hún er geymd, stöðu hennar, hvernig og hvenær þú eignaðist hana og frá hverjum hún kom (hvort tveggja lesið úr @doc(customise.possession-transactions, "færslum") hennar), hver tryggir hana og fyrir hversu mikið (lesið úr @doc(customise.possession-insurance, "tryggingu") hennar) og hversu mörg þú átt þegar þau eru fleiri en eitt.
 
-**Færslur** skráir peningana og eignarhaldið sem skipti um hendur vegna hennar, **Trygging** skráir hvernig hún er tryggð, eina skrá fyrir hvert tryggingartímabil, **Verðmöt** skráir hvers virði hún er í áranna rás, **Uppruni** skráir @doc(customise.possession-provenance, "hvaðan hún kemur") og hver hefur átt hana, **Viðhald** skráir @doc(customise.possession-maintenance, "vinnuna sem var unnin á henni"), eina skrá fyrir hvert verk, **Lán** skráir @doc(customise.possession-loans, "hver hefur hana") þegar hún fer úr höndum þínum án þess að skipta um eiganda og **Staðsetningar** skráir @doc(customise.possession-locations, "hvar hún er geymd") núna og alls staðar þar sem hún hefur verið. Síðasti hluti síðunnar, **Skjöl**, er sýndur en kemur í síðari útgáfu.
+**Tímalína** safnar öllu sem er skráð í hinum hlutunum í einn lista, eins og @doc(customise.possession-timeline) sýnir. **Færslur** skráir peningana og eignarhaldið sem skipti um hendur vegna hennar, **Trygging** skráir hvernig hún er tryggð, eina skrá fyrir hvert tryggingartímabil, **Verðmöt** skráir hvers virði hún er í áranna rás, **Uppruni** skráir @doc(customise.possession-provenance, "hvaðan hún kemur") og hver hefur átt hana, **Viðhald** skráir @doc(customise.possession-maintenance, "vinnuna sem var unnin á henni"), eina skrá fyrir hvert verk, **Lán** skráir @doc(customise.possession-loans, "hver hefur hana") þegar hún fer úr höndum þínum án þess að skipta um eiganda og **Staðsetningar** skráir @doc(customise.possession-locations, "hvar hún er geymd") núna og alls staðar þar sem hún hefur verið. Síðasti hluti síðunnar, **Skjöl**, er sýndur en kemur í síðari útgáfu.
 
 **Breyta** opnar eyðublaðið sem þú bættir eigninni við með, útfyllt með því sem hún geymir: nafn hennar, lýsingu, reiti tegundar hennar, hvar hún er geymd, uppgefið verðmæti hennar, efnisorð hennar og hvort hún er í forgrunni. Breyttu því sem þarf og veldu **Vista breytingar**. Ekki er hægt að breyta tegund hennar. Ef þú tæmir reit er því sem hann geymdi eytt.
 

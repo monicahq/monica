@@ -4,7 +4,7 @@ title: Gennemgå mulige dubletter
 description: Se, hvilke kontakter Monica foreslår kan være samme person, hvorfor den foreslog dem, og markér de par, der ikke er det.
 slug: gennemga-mulige-dubletter
 section: hold-optegnelserne-ryddelige
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Gennemgå mulige dubletter
@@ -22,7 +22,7 @@ Hvert par fortæller, hvorfor det blev foreslået, for eksempel **deres navne li
 
 Den kontakt, der står for dig selv, bliver aldrig foreslået.
 
-Monica leder i baggrunden på tre tidspunkter: kort efter du tilføjer en kontakt, hver nat i hele boksen og hver gang, du beder den om det. Den natlige søgning er også den, der opdager en skabelon, som lige har fået et felt, der identificerer en person. Mens en import skriver til en boks, venter Monica og søger i boksen én gang, når importen er slut.
+Monica leder i baggrunden på tre tidspunkter: kort efter du tilføjer en kontakt eller ændrer vedkommendes navn, hver nat i hele boksen og hver gang, du beder den om det. Den natlige søgning er også den, der opdager en skabelon, som lige har fået et felt, der identificerer en person. Mens en import skriver til en boks, venter Monica og søger i boksen én gang, når importen er slut.
 
 ## Åbn listen
 

@@ -286,11 +286,11 @@ bun run build
 按顺序运行设置命令的两个部分。
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-第一条创建数据表。如果数据库仍在启动，它最多等待一分钟；没有 SQLite 文件时，它会创建该文件。第二条链接存储文件夹，创建为 AI 助手的令牌签名的密钥，并编译配置。
+第一条链接存储文件夹，创建为 AI 助手的令牌签名的密钥，并编译配置。第二条创建数据表，并填充参考数据，例如市场的分类。如果数据库仍在启动，两条命令都最多等待一分钟；没有 SQLite 文件时，两条命令都会创建该文件。
 :::
 
 :::step title="把文件交给网页服务器"

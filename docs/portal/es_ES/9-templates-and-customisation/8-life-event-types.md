@@ -4,7 +4,7 @@ title: Añadir sus propios tipos de actividad
 description: Añada los tipos de actividad que necesite, como una cena de Navidad, con un icono, un color y una categoría.
 slug: anadir-sus-propios-tipos-de-actividad
 section: plantillas-y-personalizacion
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Añadir sus propios tipos de actividad
@@ -27,7 +27,7 @@ Escoja un símbolo, el icono y el color con que aparece en la cronología. En **
 :::
 
 :::step title="Añada sus campos"
-En **Campos**, añada lo que quiera que se le pregunte cada vez, como `Who hosted`, con **Texto corto** como **Clase de respuesta que admite**, o `Dish you brought`, con **Desplegable**. Para una elección, añada sus textos en **Opciones ofrecidas**. Marque **Obligatorio** cuando un campo deba rellenarse siempre. Agrupe los campos con **Añadir un grupo** cuando haya muchos.
+En **Campos**, añada lo que quiera que se le pregunte cada vez, como `Who hosted`, con **Texto corto** como **Clase de respuesta que admite**, o `Dish you brought`, con **Desplegable**. Para una elección, añada sus textos en **Opciones ofrecidas**. Marque **Obligatorio** cuando un campo deba rellenarse siempre. Agrupe los campos con **Añadir un bloque** cuando haya muchos.
 :::
 
 :::step title="Añádalo"

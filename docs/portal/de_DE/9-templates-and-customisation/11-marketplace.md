@@ -4,7 +4,7 @@ title: Der Vorlagenmarktplatz
 description: Stöbern Sie im öffentlichen Katalog der Vorlagen und Abschnitte, die Menschen gebaut haben, und sehen Sie, was Sie damit noch nicht tun können.
 slug: vorlagenmarktplatz
 section: vorlagen-und-anpassung
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Der Vorlagenmarktplatz
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Der Marktplatz ist ein öffentlicher Katalog von Vorlagen und Abschnitten, die Menschen für sich gebaut haben: ein Profil für einen Hund, eine Vorlage für die Klientinnen und Klienten einer Therapeutin, ein Abschnitt für die Kontakte einer Band. Die Idee ist einfach: Meist hat schon jemand das gebaut, was Sie brauchen.
 
 ## Was Sie heute tun können
+
+:::note
+Der Marktplatz wird noch aufgebaut und deshalb Konto für Konto eingeschaltet. Solange er für Ihres nicht eingeschaltet ist, fehlt **Marktplatz** am oberen Rand der Bildschirme, und ein Besucher ohne Konto sieht ihn erst, wenn er für jedes Konto eingeschaltet ist.
+:::
 
 Sie können den Katalog durchstöbern. Wählen Sie **Marktplatz** oben auf jedem Bildschirm, oder öffnen Sie ihn ohne Konto. Suchen Sie nach Namen und grenzen Sie die Liste nach Art (**Vorlagen** oder **Abschnitte**), nach Kategorie und nach Sprache ein, sortiert nach **Kürzlich aktualisiert**, **Kürzlich veröffentlicht**, **Am häufigsten installiert** oder **Name**.
 

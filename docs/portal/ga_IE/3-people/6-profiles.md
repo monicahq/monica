@@ -4,7 +4,7 @@ title: Coinnigh taifead de pheata nó d’aon rud eile
 description: Taifead peata nó aon rud eile nach duine é mar phróifíl, agus féach conas a bhíonn sé difriúil ó theagmhálaí.
 slug: coinnigh-taifead-de-pheata
 section: daoine
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Coinnigh taifead de pheata nó d’aon rud eile
@@ -13,7 +13,7 @@ Ní daoine gach rud ba mhaith leat cuimhneamh air. Bhí moncaí darbh ainm Marce
 
 ## Próifílí agus teagmhálaithe
 
-Is taifead é próifíl ar rud nach duine é. Baineann gach próifíl le cineál próifíle, agus ullmhaíonn Monica cineál amháin duit: **Ainmhithe**. Is féidir leat cineálacha eile a chruthú i socruithe do chuntais, faoi **Cineálacha próifíle**.
+Is taifead é próifíl ar rud nach duine é. Baineann gach próifíl le cineál próifíle, agus ullmhaíonn Monica cineál amháin duit: **Ainmhithe**. Is féidir leat cineálacha eile a chruthú i socruithe do chuntais, faoi **Teagmhálaithe agus eile**.
 
 Tá próifíl difriúil ó theagmhálaí ar dhá bhealach:
 
@@ -24,7 +24,7 @@ Míníonn @doc(concepts.model) conas a oireann próifílí le taisceadáin agus 
 
 ## Cuir peata leis
 
-Tá iontráil dá chuid féin ag gach cineál próifíle sa bharra taoibh den taisceadán, faoi **Do ghaolta**, i ndiaidh **Daoine**. Feictear cineál i ngach taisceadán nuair a bhíonn sé casta air agus nuair a bhíonn ceann dá theimpléid foilsithe.
+Tá iontráil dá chuid féin ag gach cineál próifíle sa bharra taoibh den taisceadán, faoin gceannteideal **Daoine**, i ndiaidh **Daoine**. Feictear cineál i ngach taisceadán nuair a bhíonn sé casta air agus nuair a bhíonn ceann dá theimpléid foilsithe.
 
 ::::steps
 :::step title="Oscail liosta na n-ainmhithe"
@@ -85,18 +85,18 @@ Roghnaigh **Sábháil**. Deir Monica **Sábháladh Marcel** agus taispeánann s�
 
 Ní bhogann ceartú próifíle í chuig leagan níos nuaí dá teimpléad riamh. Má fuair an teimpléad **Ainmhí bunúsach** réimse ó scríobhadh Marcel síos, fiafraíonn a fhoirm den méid a iarrann a leagan féin fós.
 
-Ní féidir leat próifíl a scriosadh ón ngréasán go fóill.
+Chun próifíl a scriosadh, oscail a fhoirm **Cuir in eagar** agus roghnaigh **Scrios Marcel** ag an mbun, ansin deimhnigh. Téann sé go bruscar an taisceadáin, áit ar féidir leat é a athchóiriú ó shocruithe an taisceadáin ar feadh 30 lá.
 
 ## Nuair a bhíonn cineál próifíle ar iarraidh ón mbarra taoibh
 
-Tá an cineál múchta i socruithe do chuntais, nó níl aon cheann dá theimpléid foilsithe. Cas air arís faoi **Cineálacha próifíle**, agus seiceáil go bhfuil a theimpléad, **Ainmhí bunúsach** d’ainmhithe, foilsithe agus casta air. Coinnítear próifílí atá scríofa síos cheana ar aon chaoi, agus aimsíonn an cuardach iad fós.
+Tá an cineál múchta i socruithe do chuntais, nó níl aon cheann dá theimpléid foilsithe. Cas air arís faoi **Teagmhálaithe agus eile**, agus seiceáil go bhfuil a theimpléad, **Ainmhí bunúsach** d’ainmhithe, foilsithe agus casta air. Coinnítear próifílí atá scríofa síos cheana ar aon chaoi, agus aimsíonn an cuardach iad fós.
 
 ## Nuair a bhíonn an cnaipe Cuir leis as feidhm
 
 Insíonn liosta de chineál próifíle cén fáth nuair nach féidir leat cur leis:
 
-- **Tá an cineál seo múchta.** Tá an cineál próifíle múchta i socruithe do chuntais. Cas air arís faoi **Cineálacha próifíle**.
-- **Ní féidir aon rud a chur leis go dtí go bhfoilseofar teimpléad.** Níl aon teimpléad den chineál próifíle seo foilsithe agus casta air. I socruithe do chuntais, seiceáil go bhfuil an teimpléad, **Ainmhí bunúsach** d’ainmhithe, foilsithe agus casta air.
+- **Tá an cineál seo múchta.** Tá an cineál próifíle múchta i socruithe do chuntais. Cas air arís faoi **Teagmhálaithe agus eile**.
+- **Ní féidir aon rud a chur leis go dtí go bhfoilseofar teimpléad d’Ainmhithe.** Níl aon teimpléad den chineál próifíle seo foilsithe agus casta air. I socruithe do chuntais, seiceáil go bhfuil an teimpléad, **Ainmhí bunúsach** d’ainmhithe, foilsithe agus casta air.
 
 ## Na chéad chéimeanna eile
 

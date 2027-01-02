@@ -4,7 +4,7 @@ title: Exportar um contacto como vCard
 description: Descarregue um contacto como ficheiro .vcf que qualquer livro de endereços consegue importar, para o entregar uma só vez.
 slug: exportar-um-vcard
 section: partilha-exportacao-e-sincronizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Exportar um contacto como vCard
@@ -31,15 +31,16 @@ Abra o ficheiro no dispositivo ou no programa que deve receber o contacto. A mai
 
 ## O que o ficheiro contém
 
-O ficheiro contém o que um livro de endereços entende: o nome, a alcunha, o aniversário, os endereços de e-mail, os números de telefone, as moradas postais, o site e a fotografia. Tudo o resto que escreveu no Monica, como notas, relações e atividades, fica no Monica.
+O ficheiro contém o que um livro de endereços entende: o nome, a alcunha, o aniversário e as outras datas anuais, os endereços de e-mail, os números de telefone, as moradas postais, o site, as categorias e a fotografia. Tudo o resto que escreveu no Monica, como notas, relações e atividades, fica no Monica.
 
 :::warning
 O ficheiro inclui os campos que marcou como sensíveis. Quem o receber pode lê-los. Para partilhar apenas alguns dados, use antes @doc(sharing.create-link, "uma ligação de partilha").
 :::
 
-## O que não está disponível
+## Mais de um contacto
 
-- **Um contacto de cada vez.** Ainda não há forma de exportar um cofre inteiro ou a conta toda a partir da web.
+- **Um grupo.** Na página de um grupo, abra o menu junto a **Adicionar alguém** e escolha **Exportar como vCard**. O ficheiro contém o cartão do próprio grupo e depois um cartão para cada pessoa nele.
+- **Um cofre inteiro ou a conta toda.** **Exportar** nas suas definições, ou **Exportar este cofre** nas definições do cofre, prepara uma exportação do Monica, um ficheiro `.json` e não um vCard, que pode descarregar durante sete dias.
 
 Para trazer um ficheiro de contactos, siga @doc(import.vcard). Para trazer contactos de um telemóvel, ou manter um telemóvel e um cofre sempre em sintonia, configure [CardDAV e CalDAV](/docs/carddav). Funciona nos dois sentidos.
 

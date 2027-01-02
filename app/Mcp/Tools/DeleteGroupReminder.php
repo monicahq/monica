@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a group reminder for good (no pause). Unanswered dates go; answers stay.')]
+#[Description('Move a group reminder to the trash (no pause). Unanswered dates go; answers stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

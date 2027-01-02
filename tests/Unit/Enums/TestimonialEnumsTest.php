@@ -16,7 +16,7 @@ use App\Enums\TestimonialPublicationStatusEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TestimonialEnumsTest extends TestCase
+final class TestimonialEnumsTest extends TestCase
 {
     #[Test]
     public function it_gives_every_status_and_event_a_label_to_translate(): void

@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a group\'s name, description or dates.')]
+#[Description("Change a group's name, description or dates.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

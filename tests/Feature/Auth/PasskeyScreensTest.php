@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasskeyScreensTest extends TestCase
+final class PasskeyScreensTest extends TestCase
 {
     use RefreshDatabase;
 

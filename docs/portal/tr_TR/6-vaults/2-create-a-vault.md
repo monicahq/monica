@@ -4,7 +4,7 @@ title: Kasa oluşturun
 description: Hayatınızın başka bir kısmı için, örneğin iş için yeni bir kasa başlatın ve ücretsiz planın nelere izin verdiğini görün.
 slug: kasa-olusturun
 section: kasalar
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Kasa oluşturun
@@ -47,7 +47,7 @@ Monica **Kasa oluşturuldu** der ve onu **Kasalarınız** üzerinde gösterir. �
 
 ## Yeni kasa neyle başlar
 
-Yeni bir kasa boş başlar. Yeni kişiler için Monica’nın sizin için hazırladığı şablon olan **Temel kişi**’yi, hayvanlar için **Temel hayvan**’ı kullanır. Hesabınızda birden fazla kişi şablonu olduğunda form, **Varsayılan şablon** listesiyle birlikte **Yeni bir kişinin neyle başladığı** alanını da gösterir, böylece baştan başka bir şablon seçebilirsiniz. Bunu sonra kasanın ayarlarından değiştirebilirsiniz.
+Yeni bir kasa tek bir kişiyle başlar: sizi temsil eden kişiyle; böylece eklediğiniz insanları kendinize bağlayabilirsiniz. Yeni kişiler için Monica’nın sizin için hazırladığı şablon olan **Temel kişi**’yi, hayvanlar için **Temel hayvan**’ı kullanır. Hesabınızda birden fazla kişi şablonu olduğunda form, **Varsayılan şablon** listesiyle birlikte **Yeni bir kişinin neyle başladığı** alanını da gösterir, böylece baştan başka bir şablon seçebilirsiniz. Bunu sonra kasanın ayarlarından değiştirebilirsiniz.
 
 ## Varsayılan kasa
 

@@ -26,7 +26,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SidebarTest extends TestCase
+final class SidebarTest extends TestCase
 {
     use RefreshDatabase;
 

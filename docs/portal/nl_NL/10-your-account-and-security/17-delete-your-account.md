@@ -4,7 +4,7 @@ title: Je account verwijderen
 description: Lees wat het verwijderen van je account voorgoed wegneemt, wat je eerst moet bewaren en de stappen om het te verwijderen.
 slug: je-account-verwijderen
 section: je-account-en-beveiliging
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Je account verwijderen
@@ -15,7 +15,7 @@ Als je je account verwijdert, wordt alles erin verwijderd: elke kluis, elke pers
 
 ## Voordat je het verwijdert
 
-- **Bewaar wat je wilt.** Monica kan nog geen heel account exporteren. Je kunt contacten een voor een opslaan, zoals @doc(export.vcard) laat zien, of ze eerst synchroon houden met je telefoon, met [CardDAV](/docs/carddav).
+- **Bewaar wat je wilt.** Kies in je instellingen **Exporteren** en dan **De export voorbereiden** om één bestand te downloaden met alle kluizen die je kiest. Je kunt ook contacten een voor een opslaan, zoals @doc(export.vcard) laat zien, of ze eerst synchroon houden met je telefoon, met [CardDAV](/docs/carddav).
 - **Een abonnement stopt.** Op monicahq.com stopt een lopend abonnement op het moment dat het account weg is. Het scherm zegt wat er gebeurt met de dagen die al zijn betaald.
 
 ## Verwijder het

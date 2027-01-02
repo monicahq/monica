@@ -4,7 +4,7 @@ title: Tee oma yhteystietomalli
 description: Kopioi Perusyhteystieto, lisää osio Miten tapasimme, julkaise mallisi ja lisää sillä ystävä vaihe vaiheelta.
 slug: tee-oma-yhteystietomalli
 section: mallit-ja-mukauttaminen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Tee oma yhteystietomalli
@@ -91,7 +91,7 @@ Valitse **Henkilökohtainen**-holvissasi **Ihmiset** ja sitten **Lisää joku**.
 :::
 
 :::step title="Valitse malli"
-Valitse kohdassa **Mistä tämä yhteystieto lähtee** **Ystävät** kohdasta **Malli**. Lista ilmestyy, koska tililläsi on nyt useampi kuin yksi yhteystietomalli.
+Valitse kohdassa **Mistä tämä yhteystieto lähtee** **Ystävät** kohdasta **Malli**. Luettelossa on jokainen julkaistu yhteystietomalli, jonka tilisi tarjoaa.
 :::
 
 :::step title="Kirjoita nimi"
@@ -109,8 +109,8 @@ Kopioit mallin, muutit sitä luonnoksena, julkaisit sen ja annoit uudelle yhteys
 
 Jos jokin vaihe ei vastannut näkemääsi:
 
-- **Uuden yhteystiedon lomakkeella ei ole Malli-listaa.** Se ilmestyy vain, kun sinulla on useampi kuin yksi julkaistu yhteystietomalli. Tarkista, että julkaisit mallin **Ystävät** vaiheessa 3.
-- **Kentän lisääminen evätään.** Rakennin näyttää julkaistua versiota. Valitse ensin **Luo uusi versio** aloittaaksesi luonnoksen.
+- **Ystävät ei ole Malli-listassa.** Lista sisältää vain julkaistut mallit. Tarkista, että julkaisit mallin **Ystävät** vaiheessa 3.
+- **Kohtaa Lisää kenttä ei ole.** Rakennin näyttää julkaistua versiota. Valitse ensin **Luo uusi versio** aloittaaksesi luonnoksen.
 
 ## Seuraavat vaiheet
 

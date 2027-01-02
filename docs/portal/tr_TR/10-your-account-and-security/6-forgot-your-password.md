@@ -4,7 +4,7 @@ title: Parolanızı unuttuysanız yeni bir parola seçin
 description: Yeni bir parola seçmenizi sağlayan bir e-posta bağlantısı isteyin; bağlantının ne kadar sürdüğünü ve Monica’nın bundan sonra ne yaptığını öğrenin.
 slug: parolanizi-unuttuysaniz
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Parolanızı unuttuysanız yeni bir parola seçin
@@ -25,7 +25,7 @@ Adresin bir hesabı varsa Monica bir bağlantının yolda olduğunu söyler. **M
 :::
 
 :::step title="Yeni parolayı seçin"
-Onu **Yeni parola** alanına, sonra **Parolayı doğrulayın** alanına yazın. En az 8 karakter olmalıdır. **Parolamı değiştir** düğmesini seçin.
+Onu **Yeni parola** alanına, sonra **Parolayı doğrulayın** alanına yazın. En az 12 karakter olmalı; büyük ve küçük harf, bir rakam ve bir sembol içermeli ve bir veri sızıntısından bilinen bir parola olmamalıdır. **Parolamı değiştir** düğmesini seçin.
 :::
 
 :::step title="Oturum açın"
@@ -39,7 +39,7 @@ Ardından Monica size **Monica parolanız değiştirildi** konulu bir e-posta g�
 
 - **İleti herkes için aynıdır.** Adresin hesabı olsun ya da olmasın Monica bir bağlantının yolda olduğunu doğrular; böylece kimse bu ekranı kimin kayıtlı olduğunu öğrenmek için kullanamaz.
 - **Dakikada bir bağlantı.** Hemen yeniden istemek yeni bir şey göndermez. Bir dakika bekleyin.
-- **Eski bir bağlantı çalışmaz.** **O bağlantı artık çalışmıyor. Yenisini isteyin.** iletisini görüyorsanız bir saat geçmiştir ya da bağlantıyı zaten kullandınız.
-- **Başka yerlerde oturumunuz açık kalır.** Parolanızı değiştirmek diğer cihazlarınızdaki oturumlarınızı kapatmaz.
+- **Eski bir bağlantı çalışmaz.** Bir saat geçtikten ya da bağlantıyı kullandıktan sonra Monica bağlantıyı reddeder. Yenisini isteyin.
+- **Başka yerlerde oturumunuz kapanır.** Parolanızı değiştirmek, oturum açtığınız diğer tüm tarayıcılardaki oturumlarınızı kapatır. Bağlı uygulamalar ve API anahtarları çalışmaya devam eder.
 
 E-posta gelmezse spam klasörünüze bakın, sonra yeniden isteyin.

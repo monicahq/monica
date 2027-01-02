@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DatePrecisionEnum;
+use App\Models\Contact;
 use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\User;
@@ -73,6 +74,18 @@ class GroupMemberFormViewModel
     public function candidatesUrl(): string
     {
         return route('groups.memberCandidates.index', ['vault' => $this->vault, 'group' => $this->group]);
+    }
+
+    /** The name of the person chosen before the form came back refused. */
+    public function chosenName(): ?string
+    {
+        $chosen = old('contact');
+
+        if ($chosen === null) {
+            return null;
+        }
+
+        return Contact::query()->where('vault_id', $this->vault->id)->addressedBy($chosen)->first()?->name;
     }
 
     /** @return array{role: string, joinedOn: string, joinedPrecision: string, leftOn: string, leftPrecision: string} */

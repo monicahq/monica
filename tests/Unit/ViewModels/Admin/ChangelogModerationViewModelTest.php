@@ -20,7 +20,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogModerationViewModelTest extends TestCase
+final class ChangelogModerationViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -91,6 +91,17 @@ class ChangelogModerationViewModelTest extends TestCase
         $this->assertSame([self::FIX], array_column(new ChangelogModerationViewModel(tab: 'all', search: 'fax machine')->rows(), 'id'));
         $this->assertSame([self::FIX], array_column(new ChangelogModerationViewModel(tab: 'all', type: 'fix')->rows(), 'id'));
         $this->assertSame([self::FEATURE], array_column(new ChangelogModerationViewModel(tab: 'all', visibility: 'public')->rows(), 'id'));
+    }
+
+    #[Test]
+    public function it_searches_comments_and_their_authors_whatever_the_letter_case(): void
+    {
+        $angela = User::factory()->create(['first_name' => 'Angela', 'last_name' => 'Martin', 'email' => 'Accounting@dundermifflin.com']);
+        ChangelogComment::factory()->create(['entry_id' => self::FEATURE, 'user_id' => $angela->id, 'body' => 'Sprinkles approves.']);
+
+        foreach (['sprinkles', 'angela', 'martin', 'accounting@'] as $search) {
+            $this->assertSame([self::FEATURE], array_column(new ChangelogModerationViewModel(tab: 'all', search: $search)->rows(), 'id'), $search);
+        }
     }
 
     #[Test]

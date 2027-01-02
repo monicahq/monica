@@ -4,7 +4,7 @@ title: Gå gjennom mulige duplikater
 description: Se hvilke kontakter Monica foreslår kan være samme person, hvorfor den foreslo dem, og merk parene som ikke er det.
 slug: ga-gjennom-mulige-duplikater
 section: hold-registeret-ryddig
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Gå gjennom mulige duplikater
@@ -22,7 +22,7 @@ Hvert par oppgir hvorfor det ble foreslått, for eksempel **navnene deres ligner
 
 Kontakten som står for deg, blir aldri foreslått.
 
-Monica leter i bakgrunnen, ved tre anledninger: kort tid etter at du har lagt til en kontakt, hver natt gjennom hele hvelvet, og hver gang du ber om det. Nattesøket er også det som oppdager en mal som akkurat har fått et felt som identifiserer noen. Mens en import skriver til et hvelv, venter Monica, og søker i hvelvet én gang når importen er ferdig.
+Monica leter i bakgrunnen, ved tre anledninger: kort tid etter at du har lagt til en kontakt eller endret navnet til en kontakt, hver natt gjennom hele hvelvet, og hver gang du ber om det. Nattesøket er også det som oppdager en mal som akkurat har fått et felt som identifiserer noen. Mens en import skriver til et hvelv, venter Monica, og søker i hvelvet én gang når importen er ferdig.
 
 ## Åpne listen
 

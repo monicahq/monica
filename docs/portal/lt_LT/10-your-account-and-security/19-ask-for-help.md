@@ -4,7 +4,7 @@ title: Pagalbos paprašymas
 description: Parašykite jūsų Monica prižiūrintiems žmonėms tiesiai programoje, sekite jų atsakymą ir uždarykite užklausą, kai ji išspręsta.
 slug: pagalbos-prasymas
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Kai kas nors sugedę, painu ar trūksta, galite parašyti jūsų Monica prižiūrintiems žmonėms, jos nepalikdami. Talpinamoje versijoje tai esame mes. Egzemplioriuje, kurį jums valdo kitas žmogus, tai ją administruojantis asmuo.
 
-Atidarykite meniu po savo nuotrauka ir pasirinkite **Pagalba ir palaikymas**. Jei tokio įrašo nėra, šio egzemplioriaus dar niekas neadministruoja, todėl nėra kam rašyti.
+Atidarykite meniu po savo nuotrauka ir pasirinkite **Pagalba ir palaikymas**. Jei tokio įrašo nėra, šio egzemplioriaus valdytojas neįjungė pagalbos arba jo dar niekas neadministruoja, todėl nėra kam rašyti.
 
 ## Išsiųskite užklausą
 

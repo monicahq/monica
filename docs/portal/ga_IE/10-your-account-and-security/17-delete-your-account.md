@@ -4,7 +4,7 @@ title: Scrios do chuntas
 description: Foghlaim cad a bhaineann scriosadh do chuntais go buan, cad atá le coinneáil ar dtús, agus na céimeanna chun é a scriosadh.
 slug: scrios-do-chuntas
 section: do-chuntas-agus-slandail
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Scrios do chuntas
@@ -15,7 +15,7 @@ Scriosann scriosadh do chuntais gach rud ann: gach taisceadán, gach duine iontu
 
 ## Sula scriosann tú é
 
-- **Coinnigh an méid is mian leat.** Ní féidir le Monica cuntas iomlán a onnmhairiú go fóill. Is féidir leat teagmhálaithe a shábháil ceann ar cheann, mar a thaispeánann @doc(export.vcard), nó iad a choinneáil ar aon dul le do ghuthán ar dtús, le [CardDAV](/docs/carddav).
+- **Coinnigh an méid is mian leat.** I do shocruithe, roghnaigh **Easpórtáil**, ansin **Ullmhaigh an easpórtáil**, chun comhad amháin a íoslódáil ina bhfuil gach taisceadán a roghnaíonn tú. Is féidir leat teagmhálaithe a shábháil ceann ar cheann freisin, mar a thaispeánann @doc(export.vcard), nó iad a choinneáil ar aon dul le do ghuthán ar dtús, le [CardDAV](/docs/carddav).
 - **Stopann síntiús.** Ar monicahq.com, stopann síntiús atá ar siúl an nóiméad a bhíonn an cuntas imithe. Deir an scáileán cad a tharlaíonn do na laethanta a íocadh cheana.
 
 ## Scrios é

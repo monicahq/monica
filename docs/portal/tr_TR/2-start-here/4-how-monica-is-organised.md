@@ -4,7 +4,7 @@ title: Monica nasıl düzenlenmiştir
 description: Hesapların, kasaların, kişilerin, profillerin ve şablonların Monica’da nasıl bir araya geldiğini ve neyin neye ait olduğunu anlayın.
 slug: monica-nasil-duzenlenmistir
 section: buradan-baslayin
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Monica nasıl düzenlenmiştir
@@ -21,9 +21,12 @@ Kaydettiğiniz her şey tek bir hesabın içinde, şöyle durur:
   - Bir veya daha fazla **kasa**. Monica sizi **Kişisel** ile başlatır.
     - **Kişiler**: kaydettiğiniz kişiler, örneğin Rachel Green ve Ross Geller.
     - **Profiller**: bir evcil hayvan gibi kişi olmayan şeylerin kayıtları.
-- Her kişiye ve her profile sekmelerini, bölümlerini ve alanlarını veren **şablonlar**.
+    - **Eşyalar**: bir bisiklet gibi sahip olduğunuz şeyler, onarım geçmişleriyle birlikte.
+    - **Bilgi**: not ve liste klasörleri. @doc(knowledge.introduction) sayfasına bakın.
+  - **Konumlar**: garajınız gibi, birden fazla kasada kullanabileceğiniz yerler.
+  - Her kişiye ve her profile sekmelerini, bölümlerini ve alanlarını veren **şablonlar**.
 
-Aşağıdaki bölümler bunları sırayla ele alır.
+Örneğin farklı kasalardaki iki bisiklet aynı garajı paylaşabilir. Her bisikletin geçmişi kendi kasasında kalır.
 
 ## Hesabınız yalnızca size aittir
 
@@ -49,9 +52,9 @@ Bir **profil**, bir evcil hayvan gibi insan olmayan bir şeyin kaydıdır. Monic
 
 Fark ilişkiler açısından önemlidir. Ross, Rachel’in **arkadaşı** olabilir, çünkü ikisi de insandır. İlişkiler yalnızca kişileri bağlar, bu yüzden bir profil hiçbir zaman bir kişinin **İlişkiler** sekmesinde görünmez.
 
-## Şablonlar her sayfayı şekillendirir
+## Şablonlar kişi ve profil sayfalarını şekillendirir
 
-Bir şablon, bir sayfanın neyi tuttuğunu belirler: hangi sekmelere sahip olduğunu, her sekmenin hangi bölümleri gösterdiğini ve her bölümün hangi alanları sunduğunu. Monica sizi iki şablonla başlatır: insanlar için **Temel kişi** ve evcil hayvanlar için **Temel hayvan**.
+Bir şablon, bir sayfanın neyi tuttuğunu belirler: hangi sekmelere sahip olduğunu, her sekmenin hangi bölümleri gösterdiğini ve her bölümün hangi alanları sunduğunu. Her yeni kasa, insanlar için **Temel kişi** ve evcil hayvanlar için **Temel hayvan** şablonunu kullanır. Monica ayrıca size, ilklerin yerine seçebileceğiniz, insanlar için **Temel bilgiler**, **Arkadaşlar ve aile**, **Profesyonel ağ** ve **Tam portre**, evcil hayvanlar için **Hayvan** şablonlarını da verir.
 
 @doc(start.first-contact) sayfasında Rachel’in sayfasını açtığınızda, **Genel** ve **İletişim yolları** sekmeleri **Temel kişi** şablonundan geliyordu. **Genel bakış** ve **İlişkiler** sekmeleri, şablon ne olursa olsun her zaman vardır.
 
@@ -61,11 +64,11 @@ Bir şablon, bir sayfanın neyi tuttuğunu belirler: hangi sekmelere sahip oldu�
 
 Monica’daki bazı fikirler sabittir, çünkü ürünün geri kalanı onlara dayanır: hesap, kasa, kişi, ilişki, etkinlik ve hatırlatıcı. Örneğin bir kişinin adı her zaman olağan parçalardan oluşur.
 
-Geri kalan her şeyi şablonlar aracılığıyla şekillendirmek size kalmıştır. Doğum günü veya cinsiyet yerleşik değildir: bunlar **Temel kişi** şablonunun sağladığı sıradan alanlardır ve onları kaldırabilir ya da kendi alanlarınızı ekleyebilirsiniz.
+Bir kişide veya profilde alanları şablonlar aracılığıyla seçersiniz. Örneğin **Temel kişi**, doğum günü ve cinsiyet alanlarını sağlar. Onları kaldırabilir ya da kendi alanlarınızı ekleyebilirsiniz. Bir eşyada alanları eşyanın türü belirler. Bilgi’deki bir listede sütunları siz seçersiniz.
 
 ## Sizi temsil eden kişi
 
-Monica’da sizi temsil eden, Ben kişisi denen bir kişi fikri vardır. Henüz hiçbir ekran onu oluşturmaz, bu yüzden bugün kasanızda onu görmezsiniz.
+Her kasada sizi temsil eden, Ben kişisi denen bir kişi bulunur. Monica onu kasayla birlikte, adınızla oluşturur ve sayfası **Siz** ile işaretlenir. monicahq.com’daki ücretsiz plana sayılmaz.
 
 ## Sonraki adımlar
 

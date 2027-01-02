@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RecurringDateValueTest extends TestCase
+final class RecurringDateValueTest extends TestCase
 {
     #[Test]
     public function it_refuses_invalid_calendar_parts(): void

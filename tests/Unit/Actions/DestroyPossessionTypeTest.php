@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyPossessionTypeTest extends TestCase
+final class DestroyPossessionTypeTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -147,5 +147,30 @@ class DestroyPossessionTypeTest extends TestCase
         $this->assertModelMissing($valuation);
         $this->assertSame(0, $appraisal->refresh()->reference_count);
         $this->assertNotNull($appraisal->orphaned_at);
+    }
+
+    #[Test]
+    public function it_detaches_the_photos_of_its_possessions(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $type = PossessionType::factory()->create(['account_id' => $user->account_id]);
+        $sebring = Possession::factory()->create(['vault_id' => $vault->id, 'possession_type_id' => $type->id]);
+        $mug = Possession::factory()->create(['vault_id' => $vault->id]);
+        $front = File::factory()->image()->used(1)->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $shared = File::factory()->image()->used(2)->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $sebring->photos()->attach($front, ['is_main' => true]);
+        $sebring->photos()->attach($shared);
+        $mug->photos()->attach($shared, ['is_main' => true]);
+
+        new DestroyPossessionType(user: $user, possessionType: $type)->execute();
+
+        $this->assertModelMissing($sebring);
+        $this->assertSame(0, $front->refresh()->reference_count);
+        $this->assertNotNull($front->orphaned_at);
+        $this->assertSame(1, $shared->refresh()->reference_count);
+        $this->assertNull($shared->orphaned_at);
     }
 }

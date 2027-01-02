@@ -378,7 +378,7 @@ return [
             'flag' => 'groups',
             'returnFields' => $contactGroupsFields,
             'title' => 'List the groups of a contact',
-            'label' => 'List a contact\'s groups',
+            'label' => "List a contact's groups",
             'method' => 'GET',
             'path' => '/vaults/{vault}/contacts/{contact}/groups',
             'examplePath' => '/vaults/'.$vaultSlug.'/contacts/'.$contactSlug.'/groups',

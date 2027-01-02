@@ -21,7 +21,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventRestorationControllerTest extends TestCase
+final class LifeEventRestorationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

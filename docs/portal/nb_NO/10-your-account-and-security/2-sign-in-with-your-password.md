@@ -4,7 +4,7 @@ title: Logg inn med passordet ditt
 description: Logg inn med e-postadressen og passordet ditt, velg om du vil bli værende innlogget, og forstå hva Monica sier når den avviser deg.
 slug: logg-inn-med-passordet-ditt
 section: kontoen-din-og-sikkerhet
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Logg inn med passordet ditt
@@ -23,7 +23,7 @@ Skriv inn **E-postadresse** og **Passord**.
 :::
 
 :::step title="Velg om du vil bli værende innlogget"
-Kryss av for **Husk meg i 30 dager** på en datamaskin som bare du bruker. Skjermen viser hvor mange dager Monica holder deg innlogget. La den stå uten kryss på en delt eller offentlig datamaskin.
+**Husk meg i … dager** er avkrysset fra start. Den viser hvor mange dager Monica holder deg innlogget, 400 hvis ikke den som driver den, har valgt et annet tall. La den stå avkrysset på en datamaskin som bare du bruker, og fjern krysset på en delt eller offentlig datamaskin.
 :::
 
 :::step title="Fortsett"

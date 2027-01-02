@@ -4,7 +4,7 @@ title: Hesabınızı silin
 description: Hesabınızı silmenin neleri kalıcı olarak kaldırdığını, önce neyi saklamanız gerektiğini ve silme adımlarını öğrenin.
 slug: hesabinizi-silin
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Hesabınızı silin
@@ -15,7 +15,7 @@ Hesabınızı silmek içindeki her şeyi siler: her kasayı, içlerindeki her ki
 
 ## Silmeden önce
 
-- **İstediğinizi saklayın.** Monica henüz bir hesabın tamamını dışa aktaramaz. Kişileri tek tek kaydedebilir, bunu @doc(export.vcard) sayfası gösterir, ya da önce onları [CardDAV](/docs/carddav) ile telefonunuzla eşitleyebilirsiniz.
+- **İstediğinizi saklayın.** Ayarlarınızda **Dışa aktar**, ardından **Dışa aktarmayı hazırla** seçeneğini seçin ve seçtiğiniz tüm kasaları içeren tek bir dosya indirin. Kişileri tek tek de kaydedebilir, bunu @doc(export.vcard) sayfası gösterir, ya da önce onları [CardDAV](/docs/carddav) ile telefonunuzla eşitleyebilirsiniz.
 - **Bir abonelik durur.** monicahq.com’da süren bir abonelik, hesap gittiği anda durur. Ekran, ödemesi yapılmış günlere ne olacağını söyler.
 
 ## Silin

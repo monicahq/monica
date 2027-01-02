@@ -4,7 +4,7 @@ title: Tilføj en person
 description: Skriv nogen ned i en boks som en fuld kontakt eller en ufuldstændig, så du har en side til det, du ved om vedkommende.
 slug: tilfoj-en-person
 section: mennesker
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Tilføj en person
@@ -25,7 +25,7 @@ Vælg **Personer** i boksens sidepanel, og vælg derefter **Tilføj nogen**. Bok
 :::
 
 :::step title="Skriv navnet"
-Skriv `Mike` i **Fornavn** og `Hannigan` i **Efternavn**. Kun fornavnet er påkrævet.
+Skriv `Mike` i **Fornavn** og `Hannigan` i **Efternavn**. Ét led af navnet er nok, så du kan lade det ene stå tomt.
 
 ::screenshot{label="Formularen Ny kontakt, med afsnittet Navn, afbryderne Favorit og Ufuldstændig kontakt og knappen Opret kontakten" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica siger **Mike Hannigan er skrevet ned** og åbner hans side. Siden er tom,
 
 ## Vælg, hvordan navnet læses
 
-**Navnerækkefølge** bestemmer, om Monica skriver fornavnet eller efternavnet først, og sorterer personen i dine lister på den måde. Når den står på **Følg din egen indstilling**, kommer fornavnet først. Vælg **Efternavn først** til en person, hvis navn skrives sådan, for eksempel på japansk eller ungarsk. Under feltet viser **Skrevet som** navnet præcis, som Monica vil skrive det.
+**Læses som** bestemmer, om Monica skriver fornavnet eller efternavnet først, og sorterer personen i dine lister på den måde. Når den står på **Følg min indstilling**, kommer fornavnet først. Vælg **Efternavn først** til en person, hvis navn skrives sådan, for eksempel på japansk eller ungarsk.
 
 ## Markér en favorit
 
@@ -73,7 +73,7 @@ En skabelon bestemmer, hvilke faner og afsnit en kontakts side rummer. Hver boks
 
 ## Hvis formularen siger nej
 
-- **Boksen har ingen skabelon.** Formularen siger **Denne boks har ingen skabelon, nye kontakter kan tage udgangspunkt i**. Lige efter du har tilmeldt dig, gør Monica stadig dine skabeloner klar: vent et øjeblik og åbn formularen igen. Ellers kan du give boksen en standardskabelon i dens indstillinger.
+- **Boksen har ingen skabelon.** Formularen siger **Denne boks har ingen skabelon, nye kontakter kan tage udgangspunkt i**. Giv boksen en standardskabelon i dens indstillinger.
 - **Du har nået den gratis plan.** På monicahq.com rummer den gratis plan et bestemt antal kontakter på tværs af alle dine bokse. Når du når det, siger formularen det, og **Opret kontakten** er utilgængelig. Fuld adgang fjerner grænsen. Ufuldstændige kontakter tæller ikke med.
 
 ## Efter du har gemt

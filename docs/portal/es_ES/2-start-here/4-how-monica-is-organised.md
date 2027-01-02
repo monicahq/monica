@@ -4,7 +4,7 @@ title: Cómo está organizado Monica
 description: Entienda cómo encajan las cuentas, las bóvedas, los contactos, los perfiles y las plantillas, y qué pertenece a qué en Monica.
 slug: como-esta-organizado-monica
 section: empezar-aqui
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Cómo está organizado Monica
@@ -21,9 +21,12 @@ Todo lo que anota está dentro de una cuenta, así:
   - **Bóvedas**, una o varias. Monica le da una para empezar, **Personal**.
     - **Contactos**: las personas que anota, como Rachel Green y Ross Geller.
     - **Perfiles**: registros de cosas que no son personas, como una mascota.
-- **Plantillas**, que dan a cada contacto y a cada perfil sus pestañas, sus secciones y sus campos.
+    - **Pertenencias**: cosas que posee, como una bicicleta, con su historial de reparaciones.
+    - **Conocimiento**: carpetas de notas y listas. Consulte @doc(knowledge.introduction).
+  - **Ubicaciones**: lugares que puede usar en distintas bóvedas, como su garaje.
+  - **Plantillas**, que dan a cada contacto y a cada perfil sus pestañas, sus secciones y sus campos.
 
-Las secciones siguientes tratan cada uno de estos elementos por orden.
+Por ejemplo, dos bicicletas de bóvedas distintas pueden compartir el mismo garaje. El historial de cada bicicleta se queda en su propia bóveda.
 
 ## Su cuenta es solo suya
 
@@ -49,9 +52,9 @@ Un **perfil** es un registro de algo que no es una persona, como una mascota. Mo
 
 La diferencia importa para las relaciones. Ross puede ser **amigo** de Rachel, porque los dos son personas. Las relaciones conectan solo contactos, así que un perfil nunca aparece en la pestaña **Relaciones** de un contacto.
 
-## Las plantillas dan forma a cada página
+## Las plantillas dan forma a las páginas de contactos y perfiles
 
-Una plantilla decide qué contiene una página: qué pestañas tiene, qué secciones muestra cada pestaña y qué campos ofrece cada sección. Monica le da dos para empezar, **Contacto básico** para las personas y **Animal básico** para las mascotas.
+Una plantilla decide qué contiene una página: qué pestañas tiene, qué secciones muestra cada pestaña y qué campos ofrece cada sección. Cada bóveda nueva usa **Contacto básico** para las personas y **Animal básico** para las mascotas. Monica le da además **Esencial**, **Amigos y familia**, **Red profesional** y **Retrato completo** para las personas, y **Animal** para las mascotas, para que elija en su lugar.
 
 Cuando abrió la página de Rachel en @doc(start.first-contact), sus pestañas **General** y **Formas de contactar** venían de **Contacto básico**. Las pestañas **Resumen** y **Relaciones** siempre están, sea cual sea la plantilla.
 
@@ -61,11 +64,11 @@ Puede cambiar una plantilla, o crear la suya, para que contenga lo que le import
 
 Algunas ideas de Monica son fijas, porque el resto del producto depende de ellas: la cuenta, la bóveda, el contacto, la relación, la actividad y el recordatorio. Un contacto, por ejemplo, siempre tiene un nombre formado por sus partes habituales.
 
-Todo lo demás lo configura usted mediante plantillas. Un cumpleaños o un género no están integrados: son campos corrientes que **Contacto básico** aporta, y puede quitarlos o añadir campos propios.
+En un contacto o un perfil, usted elige los campos mediante plantillas. Por ejemplo, **Contacto básico** aporta los campos de cumpleaños y género. Puede quitarlos o añadir campos propios. En una pertenencia, su tipo determina los campos. En una lista de Conocimiento, usted elige las columnas.
 
 ## El contacto que le representa
 
-Monica tiene la idea de un contacto que le representa a usted, llamado el contacto Yo. Ninguna pantalla lo crea todavía, así que hoy no lo verá en su bóveda.
+Cada bóveda contiene un contacto que le representa a usted, llamado el contacto Yo. Monica lo crea con la bóveda, con su nombre, y su página lleva la marca **Usted**. No cuenta para el plan gratuito en monicahq.com.
 
 ## Pasos siguientes
 

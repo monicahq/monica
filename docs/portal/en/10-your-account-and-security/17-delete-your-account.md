@@ -4,7 +4,7 @@ title: Delete your account
 description: Learn what deleting your account removes for good, what to keep first, and the steps to delete it.
 slug: delete-your-account
 section: your-account-and-security
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Delete your account
@@ -15,7 +15,7 @@ Deleting your account deletes everything in it: every vault, every person in the
 
 ## Before you delete it
 
-- **Keep what you want.** Monica cannot export a whole account yet. You can save contacts one at a time, as @doc(export.vcard) shows, or keep them in step with your phone first, with [CardDAV](/docs/carddav).
+- **Keep what you want.** In your settings, choose **Export**, then **Prepare the export**, to download one file holding every vault you choose. You can also save contacts one at a time, as @doc(export.vcard) shows, or keep them in step with your phone first, with [CardDAV](/docs/carddav).
 - **A testimonial.** One you never published is deleted with the account. One that is on the website waits there, with nothing left that points to you, until an administrator takes it off.
 - **A subscription stops.** On monicahq.com, a running subscription stops the moment the account is gone. The screen says what happens to the days already paid for.
 

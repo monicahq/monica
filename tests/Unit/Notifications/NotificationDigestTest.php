@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NotificationDigestTest extends TestCase
+final class NotificationDigestTest extends TestCase
 {
     use RefreshDatabase;
 

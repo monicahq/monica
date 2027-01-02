@@ -24,6 +24,23 @@
 
   @include('app.marketplace._statistics', ['statistics' => $viewModel->statistics()])
 
+  {{-- Filtering replaces the control that asked for it: focus goes back to its copy, and the count is read out. --}}
+  <p
+    x-data="{ controlId: '' }"
+    @ajax:merge.window="if ($event.target.id === 'listings') controlId = document.activeElement.id"
+    @ajax:merged.window="
+      if ($event.target.id === 'listings') {
+        const control = document.getElementById(controlId)
+        control?.focus()
+        control?.setSelectionRange?.(control.value.length, control.value.length)
+        $el.textContent = ''
+        $nextTick(() => $el.textContent = document.getElementById('listings-count').textContent)
+      }
+    "
+    aria-live="polite"
+    class="sr-only"
+  ></p>
+
   <div id="listings" x-merge="replace" class="flex flex-col gap-8">
     <section class="flex flex-col gap-3.5">
       <form
@@ -43,12 +60,13 @@
           />
         </div>
 
-        <x-button.secondary>{{ __('Search') }}</x-button.secondary>
+        <x-button.secondary id="search">{{ __('Search') }}</x-button.secondary>
       </form>
 
       <div class="flex flex-wrap items-center gap-2">
         @foreach ($viewModel->types() as $chip)
           <x-chip
+            :id="'type-'.$chip['key']"
             :href="$chip['href']"
             :selected="$chip['isCurrent']"
             :icon="$chip['icon']"
@@ -71,6 +89,7 @@
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($viewModel->categories() as $category)
           <a
+            id="category-{{ $category['key'] }}"
             href="{{ $category['href'] }}"
             x-target="listings"
             @if ($category['isCurrent']) aria-current="true" @endif
@@ -100,7 +119,7 @@
     <section class="flex flex-col gap-3.5">
       <div class="flex flex-wrap items-end gap-x-4 gap-y-3">
         <div>
-          <h2 class="text-section-title text-ink">{{ $viewModel->resultsTitle() }}</h2>
+          <h2 id="listings-count" class="text-section-title text-ink">{{ $viewModel->resultsTitle() }}</h2>
 
           <p class="mt-0.5 text-xs text-muted">{{ $viewModel->resultsDescription() }}</p>
         </div>
@@ -136,7 +155,7 @@
             @endforeach
           </x-select>
 
-          <x-button.secondary form="marketplace-filters" size="small">{{ __('Apply') }}</x-button.secondary>
+          <x-button.secondary id="apply" form="marketplace-filters" size="small">{{ __('Apply') }}</x-button.secondary>
         </div>
       </div>
 

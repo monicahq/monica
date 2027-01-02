@@ -4,7 +4,7 @@ title: Compartilhar um contato com um link
 description: Crie um link privado, somente para leitura, de um contato, que mostra apenas o que você escolher, pode expirar e pode ser encerrado a qualquer momento.
 slug: compartilhar-um-contato
 section: compartilhamento-exportacao-e-sincronizacao
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Compartilhar um contato com um link
@@ -19,11 +19,11 @@ Só contatos podem ser compartilhados assim. Não existe link para um cofre inte
 
 ::::steps
 :::step title="Abra os links de compartilhamento"
-Na página do Joey, abra o menu ao lado de **Editar contato** e escolha **Compartilhar**. A tela lista os links que você já criou para ele.
+Na página do Joey, abra o menu ao lado de **Editar contato** e escolha **Compartilhar**. Enquanto um link para ele estiver ativo, o item diz quantos, como **Compartilhado por um link**. A tela lista os links que você já criou para ele.
 :::
 
 :::step title="Comece um novo link"
-Escolha **Criar link de compartilhamento**, ou **Crie seu primeiro link de compartilhamento** quando ainda não houver nenhum.
+Escolha **Criar link de compartilhamento**. Quando ainda não houver nenhum, a tela diz **Crie seu primeiro link de compartilhamento** acima do mesmo botão.
 
 ::screenshot{label="O formulário Compartilhar Joey Tribbiani, com Dê um nome a este link, Para quem é, Para de funcionar, Senha e as opções do que o destinatário vê" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ O Monica guarda todas as visitas. Quem administra o seu Monica pode escolher rem
 
 ## Altere o que um link mostra
 
-No link, escolha **Alterar** ou **Alterar o que For Rachel, the birthday party mostra**, ajuste as seções, a validade ou a senha e escolha **Salvar o que ele mostra**. O Monica diz **O link foi alterado**. O endereço continua o mesmo, e a Rachel vê a mudança na próxima vez que abrir uma página.
+No link, escolha **Alterar**. Em **Alterar o que For Rachel, the birthday party mostra**, ajuste as seções, a validade ou a senha e escolha **Salvar o que ele mostra**. O Monica diz **O link foi alterado**. O endereço continua o mesmo, e a Rachel vê a mudança na próxima vez que abrir uma página.
 
 Para remover a senha, marque **Parar de pedir senha**. Para manter a atual, deixe **Senha** vazio.
 

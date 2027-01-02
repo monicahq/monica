@@ -4,7 +4,7 @@ title: Per a què serveix l’espai d’administració
 description: Entén què pot fer un administrador a l’espai d’administració, què conté cada àrea, què queda fora del seu abast i com es registra cada acció.
 slug: espai-d-administracio
 section: executa-la-teva-propia-instancia
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Per a què serveix l’espai d’administració
@@ -31,6 +31,7 @@ Les altres àrees s’agrupen segons el que hi fas.
 
 - **Revisió del mercat**: les plantilles que la gent ha enviat al @doc(marketplace.overview, "mercat"), que aproves o rebutges. Mira @doc(admin.moderation).
 - **Informes dels agents**: problemes que els agents d’IA han trobat mentre treballaven al compte d’algú, cadascun amb el que es va demanar i la correcció que suggereix l’agent.
+- **Llista d’espera**: les adreces que els visitants han deixat per esperar un compte mentre el registre és tancat. Admetre’n una envia a aquesta persona un enllaç per correu per crear el compte.
 
 **Persones** conté qui hi ha a la instància:
 

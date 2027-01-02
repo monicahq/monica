@@ -4,7 +4,7 @@ title: Dire dans quel état sont vos biens
 description: Définissez les états possibles d’un bien, du meilleur au pire, chacun avec sa couleur.
 slug: dire-dans-quel-etat-sont-vos-biens
 section: modeles-et-personnalisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Dire dans quel état sont vos biens
@@ -15,7 +15,7 @@ Ouvrez vos paramètres, puis, sous **Biens**, choisissez **États de bien**.
 
 Votre compte démarre avec six états, du meilleur au pire : **Neuf**, **Comme neuf**, **D’occasion**, **Usé**, **Endommagé** et **Cassé**. Ils sont écrits dans la langue que vous utilisiez à la création de votre compte, et vous pouvez modifier, déplacer ou supprimer chacun d’eux.
 
-Attribuer un état à un bien viendra dans une prochaine version. Pour l’instant, vous préparez la liste.
+Un bien n’a pas encore d’état qui lui soit propre. La liste est proposée quand vous notez l’état avant et après une @doc(customise.possession-maintenance, "intervention d’entretien"), et l’état dans lequel un @doc(customise.possession-loans, "prêt") est parti et revenu.
 
 ## Ajouter un état
 

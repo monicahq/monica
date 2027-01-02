@@ -4,7 +4,7 @@ title: Tóg do theimpléad teagmhálaí féin
 description: Cóipeáil Teagmhálaí bunúsach, cuir rannán Conas a bhuaileamar le chéile leis, foilsigh do theimpléad agus cuir cara leis, céim ar chéim.
 slug: tog-do-theimplead-teagmhalai-fein
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Tóg do theimpléad teagmhálaí féin
@@ -91,7 +91,7 @@ I do thaisceadán **Pearsanta**, roghnaigh **Daoine**, ansin **Cuir duine leis**
 :::
 
 :::step title="Roghnaigh an teimpléad"
-Faoi **Cad as a dtosaíonn an teagmhálaí seo**, roghnaigh **Cairde** in **Teimpléad**. Tagann an liosta chun solais mar go bhfuil níos mó ná teimpléad teagmhálaí amháin ag do chuntas anois.
+Faoi **Cad as a dtosaíonn an teagmhálaí seo**, roghnaigh **Cairde** in **Teimpléad**. Coinníonn an liosta gach teimpléad teagmhálaí foilsithe a thairgeann do chuntas.
 :::
 
 :::step title="Cuir isteach an t-ainm"
@@ -109,8 +109,8 @@ Chóipeáil tú teimpléad, d’athraigh tú é mar dhréacht, d’fhoilsigh tú
 
 Mura raibh céim ag teacht leis an méid a fheiceann tú:
 
-- **Níl liosta Teimpléad ar an bhfoirm do theagmhálaí nua.** Ní thaispeántar é ach nuair atá níos mó ná teimpléad teagmhálaí foilsithe amháin agat. Seiceáil gur fhoilsigh tú **Cairde** i gCéim 3.
-- **Diúltaítear do Cuir réimse leis.** Tá an tógálaí ag taispeáint leagan foilsithe. Roghnaigh **Cruthaigh leagan nua** chun dréacht a thosú ar dtús.
+- **Níl Cairde ar an liosta Teimpléad.** Ní choinníonn an liosta ach teimpléid fhoilsithe. Seiceáil gur fhoilsigh tú **Cairde** i gCéim 3.
+- **Níl aon Cuir réimse leis ann.** Tá an tógálaí ag taispeáint leagan foilsithe. Roghnaigh **Cruthaigh leagan nua** chun dréacht a thosú ar dtús.
 
 ## Na chéad chéimeanna eile
 

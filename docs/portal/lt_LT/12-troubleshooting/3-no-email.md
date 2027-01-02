@@ -4,7 +4,7 @@ title: Negaunu el. laiškų
 description: Patikrinkite šlamšto aplanką, savo adresą ir žurnalą Išsiųsti el. laiškai, kad sužinotumėte, kodėl neatėjo prisijungimo, slaptažodžio ar priminimo laiškas.
 slug: negaunu-el-laisku
 section: triktiu-salinimas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Negaunu el. laiškų
@@ -31,7 +31,7 @@ Jei galite prisijungti, atidarykite nustatymus, pasirinkite **Žurnalai** ir pa�
 
 Kai neišeina jokie laiškai, patikrinkite tai, iš eilės:
 
-1. **Veikia eilės darbuotojas ir aptarnauja eilę `high`.** Kiekvienas Monica siunčiamas laiškas laukia eilėje `high`, išskyrus pranešimų kanalo bandomąją žinutę. Be darbuotojo, apdorojančio tą eilę, niekas nesiunčiama.
+1. **Veikia eilės darbuotojas ir aptarnauja eiles `high` ir `low`.** Kiekvienas Monica siunčiamas laiškas laukia eilėje `high`, išskyrus pranešimų kanalo bandomąją žinutę, kuri išsiunčiama iš karto, ir dienos suvestinę bei laišką „Ryšio palaikymas“, kurie išsiunčiami iš eilės `low`. Be darbuotojo, apdorojančio tas eiles, niekas nesiunčiama.
 2. **Sukonfigūruota pašto paslauga.** Patikrinkite egzemplioriaus pašto nustatymus, aplinkoje arba administratoriaus konfigūravimo ekrane.
 3. **Pašto siuntėjas nerašo į žurnalą.** Su siuntėju `log` laiškai rašomi į programos žurnalą, o ne siunčiami. Tai naudinga kūrimo kompiuteryje ir niekada nėra tai, ko norite naudojant.
 

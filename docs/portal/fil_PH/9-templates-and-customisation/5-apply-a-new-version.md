@@ -4,7 +4,7 @@ title: Ilipat ang isang contact sa bagong bersyon ng template
 description: Ilipat ang isang contact sa mas bagong bersyon ng template kapag gusto mong ipakita ng pahina nila ang mga bagong seksyon at field.
 slug: ilipat-ang-isang-contact-sa-bagong-bersyon-ng-template
 section: mga-template-at-pag-personalize
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ilipat ang isang contact sa bagong bersyon ng template
@@ -31,7 +31,7 @@ Sasabihin ng Monica na **Nasa bersyon 2 na si Rachel Green**, at na walang nagal
 
 Para iwanan ang isang contact sa bersyon niya, huwag gumawa ng anuman. Nananatili ang banner hanggang ilapat mo ang bagong bersyon.
 
-Bawat contact ay lumilipat nang mag-isa. Walang paraan sa web para ilipat ang lahat ng contact ng isang template nang sabay.
+Bawat contact ay lumilipat nang mag-isa mula sa pahina niya. Para ilipat nang sabay ang bawat contact na nasa mas lumang bersyon pa, gamitin ang **I-update sa v2…** sa estadistika ng listahan, gaya ng ipinaliliwanag ng @doc(templates.change-many).
 
 ## Ano ang nangyayari sa isinulat mo
 
@@ -55,7 +55,7 @@ Piliin ang **Ibalik** para bumalik, o **Manatili sa bersyon 2** para panatilihin
 :::
 ::::
 
-Sa nailabas na bersyon lang ng parehong template ka makakabalik. Naitatala ang paglipat sa kasaysayan ng bersyon, gaya ng iba pa.
+Sa nailabas na bersyon ka lang makakabalik, ng template na ito o ng ibang template na ginamit na ng contact noon at naka-on pa rin. Naitatala ang paglipat sa kasaysayan ng bersyon, gaya ng iba pa.
 
 Sa ilalim ng kasaysayan, may linyang nagsasabi kung ilang halagang isinulat sa ilalim ng ibang bersyon ang nakatago, na may link sa **Mga hindi nagamit na sagot**.
 

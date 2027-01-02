@@ -4,7 +4,7 @@ title: Chuyển một liên hệ sang bản mẫu mới
 description: Chuyển một liên hệ sang bản mẫu mới hơn khi bạn muốn trang của họ hiển thị các mục và trường mới.
 slug: ap-dung-mot-ban-moi
 section: mau-va-tuy-chinh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Chuyển một liên hệ sang bản mẫu mới
@@ -31,7 +31,7 @@ Monica báo **Rachel Green hiện đang ở bản 2.**, và rằng không có g�
 
 Để một liên hệ ở lại bản của họ, bạn không cần làm gì. Biểu ngữ vẫn ở đó cho đến khi bạn áp dụng bản mới.
 
-Mỗi liên hệ chuyển riêng. Trên web không có cách nào chuyển mọi liên hệ của một mẫu cùng lúc.
+Mỗi liên hệ chuyển riêng từ trang của họ. Để chuyển cùng lúc mọi liên hệ còn ở bản cũ, dùng **Cập nhật lên v2…** trong thống kê của danh sách, như @doc(templates.change-many) giải thích.
 
 ## Điều gì xảy ra với những gì bạn đã viết
 
@@ -55,7 +55,7 @@ Chọn **Quay lại** để quay về, hoặc **Giữ bản 2** để giữ bả
 :::
 ::::
 
-Bạn chỉ quay lại được một bản đã công bố của cùng mẫu. Lần chuyển này được ghi trong lịch sử các bản, như mọi lần chuyển khác.
+Bạn chỉ quay lại được một bản đã công bố, của mẫu này hoặc của một mẫu khác mà liên hệ đã dùng trước đó và vẫn đang bật. Lần chuyển này được ghi trong lịch sử các bản, như mọi lần chuyển khác.
 
 Bên dưới lịch sử, một dòng cho biết có bao nhiêu giá trị đã viết dưới các bản khác đang bị ẩn, kèm một liên kết tới **Câu trả lời bị bỏ không**.
 

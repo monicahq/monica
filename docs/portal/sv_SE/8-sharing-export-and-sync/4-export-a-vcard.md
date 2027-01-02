@@ -4,7 +4,7 @@ title: Exportera en kontakt som vCard
 description: Ladda ner en kontakt som en .vcf-fil som vilken adressbok som helst kan importera, för att lämna över den en gång.
 slug: exportera-en-vcard
 section: delning-export-och-synkronisering
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Exportera en kontakt som vCard
@@ -31,15 +31,16 @@ Ett vCard är en liten fil som slutar på `.vcf` och som vilken adressbok som he
 
 ## Vad filen innehåller
 
-Filen innehåller det en adressbok förstår: namnet, smeknamnet, födelsedagen, e-postadresserna, telefonnumren, postadresserna, webbplatsen och fotot. Allt annat du skrev i Monica, till exempel anteckningar, relationer och aktiviteter, stannar i Monica.
+Filen innehåller det en adressbok förstår: namnet, smeknamnet, födelsedagen och de andra årliga datumen, e-postadresserna, telefonnumren, postadresserna, webbplatsen, kategorierna och fotot. Allt annat du skrev i Monica, till exempel anteckningar, relationer och aktiviteter, stannar i Monica.
 
 :::warning
 Filen innehåller fält du märkt som känsliga. Alla som tar emot den kan läsa dem. För att dela bara vissa uppgifter använder du @doc(sharing.create-link, "en delningslänk") i stället.
 :::
 
-## Vad som inte finns
+## Fler än en kontakt
 
-- **En kontakt i taget.** Det går ännu inte att exportera ett helt valv eller hela ditt konto från webben.
+- **En grupp.** På en grupps sida öppnar du menyn bredvid **Lägg till någon** och väljer **Exportera som vCard**. Filen innehåller gruppens eget kort och sedan ett kort för varje person i den.
+- **Ett helt valv eller hela ditt konto.** **Exportera** i dina inställningar, eller **Exportera det här valvet** i valvets inställningar, förbereder en Monica-export, en `.json`-fil i stället för ett vCard, som du kan ladda ner i sju dagar.
 
 För att hämta in en fil med kontakter följer du @doc(import.vcard). För att hämta in kontakter från en telefon, eller hålla en telefon och ett valv i takt hela tiden, ställer du in [CardDAV och CalDAV](/docs/carddav). Det fungerar åt båda hållen.
 

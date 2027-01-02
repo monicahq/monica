@@ -13,7 +13,7 @@ use App\Enums\SupportRequestStatusEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestStatusEnumTest extends TestCase
+final class SupportRequestStatusEnumTest extends TestCase
 {
     #[Test]
     public function it_words_each_status_for_the_administrators_and_for_the_user(): void

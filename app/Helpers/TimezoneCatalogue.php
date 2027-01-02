@@ -124,7 +124,7 @@ class TimezoneCatalogue
     {
         $segments = explode('/', $timezone);
 
-        return str_replace('_', ' ', (string) end($segments));
+        return str_replace('_', ' ', end($segments));
     }
 
     private static function countryOf(string $code, string $locale): string

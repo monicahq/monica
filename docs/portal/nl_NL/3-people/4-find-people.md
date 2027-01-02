@@ -4,7 +4,7 @@ title: Personen vinden in een kluis
 description: Zoek de personen in een kluis op naam of bijnaam, filter en sorteer de lijst, kies welke kolommen hij toont en werk met meerdere personen tegelijk.
 slug: personen-vinden-in-een-kluis
 section: personen
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Personen vinden in een kluis
@@ -38,7 +38,7 @@ De **Statistieken** over de personen in de kluis staan in het menu naast **Ieman
 
 ## De lijst sorteren
 
-Kies een kolomkop om erop te sorteren: **Naam**, **Bijnaam**, **Laatste contact** of **Toegevoegd**, als die kolommen worden getoond. Kies dezelfde kop opnieuw om de volgorde om te keren. De kop waarop je hebt gesorteerd, is met een pijl gemarkeerd.
+Kies een kolomkop om erop te sorteren: **Naam**, **Bijnaam**, **Laatste contact** of **Datum toegevoegd**, als die kolommen worden getoond. Kies dezelfde kop opnieuw om de volgorde om te keren. De kop waarop je hebt gesorteerd, is met een pijl gemarkeerd.
 
 Sorteren op **Naam** volgt de taal waarin je Monica leest. De meeste talen sorteren personen op achternaam. IJslands, Singalees, Tamil en Vietnamees sorteren ze op voornaam. Nederlands, Duits, Frans, Spaans en Portugees sorteren een achternaam zoals van Gogh of de la Cruz onder het eerste woord dat geen klein woord is zoals van, de of la. Japans sorteert iemand op de uitspraak van de naam, als die in hiragana of katakana is geschreven. @doc(account.preferences) legt uit hoe je de taal wijzigt.
 

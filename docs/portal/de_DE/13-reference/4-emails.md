@@ -4,7 +4,7 @@ title: E-Mails, die Monica sendet
 description: Finden Sie jede E-Mail, die Monica Ihnen senden kann, anhand ihres Betreffs, wann sie gesendet wird und welche Seite erklärt, was Sie damit tun.
 slug: e-mails-die-monica-sendet
 section: referenz
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # E-Mails, die Monica sendet
@@ -18,6 +18,7 @@ Jede wird nach dem Senden unter **Gesendete E-Mails** aufgeführt, in Ihren Eins
 | Betreff | Gesendet, wenn | Weiterlesen |
 | --- | --- | --- |
 | Bestätigen Sie Ihre E-Mail-Adresse | Sie sich registrieren oder Ihre E-Mail-Adresse ändern | @doc(start.create-account) |
+| Willkommen bei Monica! | Einige Minuten seit der Erstellung Ihres Kontos vergangen sind | @doc(start.create-account) |
 | Ihr Anmeldelink für Monica | Sie einen Anmeldelink anfordern | @doc(signin.magic-link) |
 | Wählen Sie ein neues Passwort für Monica | Sie einen Link anfordern, um ein neues Passwort zu wählen | @doc(signin.forgot-password) |
 | Bestätigen Sie, dass Sie es sind, bei Monica | Sie einen Link anfordern, um eine Änderung Ihrer Sicherheitseinstellungen zu bestätigen | @doc(security.password) |
@@ -28,6 +29,8 @@ Jede wird nach dem Senden unter **Gesendete E-Mails** aufgeführt, in Ihren Eins
 | Eine Anmeldung von einem neuen Ort bei Ihrem Monica-Konto | Sich jemand von einer Internetadresse anmeldet, die sich von der letzten unterscheidet | @doc(security.suspicious-activity) |
 | Ihrem Monica-Konto wurde ein Passkey hinzugefügt | Ein Passkey hinzugefügt wird | @doc(security.passkeys) |
 | Aus Ihrem Monica-Konto wurde ein Passkey entfernt | Ein Passkey entfernt wird | @doc(security.passkeys) |
+| Ihrem Monica-Konto wurde ein Sicherheitsschlüssel hinzugefügt | Für die Zwei-Faktor-Authentifizierung ein Sicherheitsschlüssel hinzugefügt wird | @doc(security.two-factor) |
+| Aus Ihrem Monica-Konto wurde ein Sicherheitsschlüssel entfernt | Ein Sicherheitsschlüssel entfernt wird | @doc(security.two-factor) |
 | Für Ihr Monica-Konto wurde ein Passwort festgelegt | Für ein Konto, das keines hatte, ein Passwort festgelegt wird | @doc(security.password) |
 | Ihr Monica-Passwort wurde geändert | Das Passwort geändert oder über einen Link zurückgesetzt wird | @doc(security.password) |
 | Ihr Monica-Passwort wurde entfernt | Das Passwort entfernt wird | @doc(security.password) |
@@ -49,8 +52,31 @@ Der Test eines anderen Kanals und der Code, der eine Telefonnummer bestätigt, k
 
 | Betreff | Gesendet, wenn |
 | --- | --- |
-| Ihr Monica Konto hat jetzt den vollen Zugang | Ein Abonnement beginnt, ein Kauf durchgeht oder Ihnen der volle Zugang gewährt wird |
+| Vielen Dank, dass Sie Monica unterstützen! | Ein Abonnement beginnt oder ein Kauf durchgeht |
+| Ihr Monica Konto hat jetzt den vollen Zugang | Der volle Zugang zurückkehrt, nachdem eine Erstattung zurückgenommen oder ein Streitfall gewonnen wurde |
 | Für Ihr Monica Konto gilt wieder der kostenlose Tarif | Ein Abonnement endet, eine Zahlung mehrmals fehlschlägt oder eine Zahlung erstattet oder angefochten wird. Nichts wird gelöscht |
+
+## Exporte und Importe
+
+| Betreff | Gesendet, wenn | Weiterlesen |
+| --- | --- | --- |
+| Ihr Export ist bereit | Der Export, den Sie unter **Exportieren** in Ihren Einstellungen angefordert haben, heruntergeladen werden kann | |
+| Ihr Export ist fehlgeschlagen | Der angeforderte Export nicht erstellt werden konnte | |
+| Ihr Import ist abgeschlossen | Ein Import in Ihr Konto fertig ist | @doc(import.monica-classic) |
+| Ihr Import wurde rückgängig gemacht | Ein Import vor dem Ende abgebrochen und das, was er geschrieben hatte, entfernt wurde | @doc(import.monica-classic) |
+
+## Support, Erfahrungsberichte und Neuigkeiten
+
+| Betreff | Gesendet, wenn | Weiterlesen |
+| --- | --- | --- |
+| Wir haben Ihre Anfrage MON-482913 | Sie eine Support-Anfrage senden. Die Nummer wechselt | @doc(account.support) |
+| Antwort auf Ihre Anfrage MON-482913 | Jemand Ihre Support-Anfrage beantwortet. Die Nummer wechselt | @doc(account.support) |
+| Ihr Erfahrungsbericht wurde freigegeben | Ein Administrator Ihren Erfahrungsbericht freigibt | |
+| Ihr Erfahrungsbericht wurde nicht freigegeben | Ein Administrator Ihren Erfahrungsbericht nicht freigibt, mit der Begründung | |
+| Antwort auf Ihren Kommentar in Neuigkeiten | Ein Administrator einen privaten Kommentar beantwortet, den Sie in Neuigkeiten hinterlassen haben | |
+| Sie können jetzt Ihr Konto auf Monica erstellen | Sie Ihre Adresse auf der Warteliste hinterlassen haben und ein Administrator Sie zugelassen hat | |
+
+Wenn Sie die Instanz verwalten, schreibt Monica Ihnen auch, wenn eine Support-Anfrage oder eine Nachricht darin eingeht, wenn ein Erfahrungsbericht auf Prüfung wartet und wenn ein veröffentlichter Erfahrungsbericht von der Website entfernt werden muss.
 
 ## Der Marktplatz
 

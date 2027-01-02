@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConfirmPasswordControllerTest extends TestCase
+final class ConfirmPasswordControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -76,6 +76,22 @@ class ConfirmPasswordControllerTest extends TestCase
         $this->assertNull(session('auth.password_confirmed_at'));
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::PasswordConfirmationRefused);
+    }
+
+    #[Test]
+    public function it_refuses_the_wrong_password_in_json_for_the_dialog(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create(['password' => Hash::make('dundermifflin')]);
+
+        $response = $this->actingAs($user)->postJson(route('auth.confirmPassword.create'), [
+            'password' => 'scranton',
+        ]);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors('password');
+        $this->assertNull(session('auth.password_confirmed_at'));
     }
 
     #[Test]

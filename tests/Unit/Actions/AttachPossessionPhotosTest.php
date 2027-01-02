@@ -27,7 +27,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AttachPossessionPhotosTest extends TestCase
+final class AttachPossessionPhotosTest extends TestCase
 {
     use RefreshDatabase;
 

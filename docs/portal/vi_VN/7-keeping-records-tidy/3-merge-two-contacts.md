@@ -4,26 +4,24 @@ title: Hợp nhất hai liên hệ
 description: Hợp nhất hai bản ghi của một người thành một, chọn giữ gì khi hai bản khác nhau, và hoàn tác việc hợp nhất nếu cần.
 slug: hop-nhat-hai-lien-he
 section: giu-ho-so-gon-gang
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Hợp nhất hai liên hệ
 
-Khi một người có hai bản ghi, hãy hợp nhất chúng. Một bản ghi được giữ lại, bản còn lại được gộp vào đó: câu trả lời, ảnh, lời nhắc và liên kết chia sẻ của nó chuyển sang. Không có gì bị vứt bỏ, và bạn có thể hoàn tác việc hợp nhất.
+Khi một người có hai bản ghi, hãy hợp nhất chúng. Một bản ghi được giữ lại, bản còn lại được gộp vào đó: câu trả lời, ảnh, lời nhắc, liên kết chia sẻ, tư cách thành viên nhóm, các quan hệ và những hoạt động mà nó tham gia đều chuyển sang. Không có gì bị vứt bỏ, và bạn có thể hoàn tác việc hợp nhất.
 
 Giả sử điện thoại của bạn đã đồng bộ thêm một Phoebe Buffay thứ hai, kèm email công việc, bên cạnh Phoebe mà bạn tự nhập tay. Bạn giữ bản ghi của mình, và đưa bản kia vào đó.
 
 ## Chọn bản ghi được giữ lại
 
-Bản ghi mà bạn bắt đầu từ trang của nó là bản được giữ lại. Tên, địa chỉ và mẫu của nó được giữ nguyên. Vì vậy hãy bắt đầu từ bản tốt hơn trong hai bản, thường là bản bạn tự điền.
+Bản ghi mà bạn bắt đầu từ trang của nó là bản được giữ lại. Địa chỉ và mẫu của nó được giữ nguyên, tên cũng vậy, trừ khi bạn chọn tên của bản kia ở chỗ hai tên khác nhau. Vì vậy hãy bắt đầu từ bản tốt hơn trong hai bản, thường là bản bạn tự điền.
 
 Liên hệ đại diện cho bạn có thể được giữ lại, nhưng không bao giờ có thể bị gộp vào một liên hệ khác.
 
-## Chuyển quan hệ và hoạt động trước
+## Quan hệ và hoạt động
 
-Việc hợp nhất đưa sang những gì được viết trên bản ghi kia, nhưng không đưa sang các quan hệ của nó hay các hoạt động mà nó tham gia. Những thứ đó ở lại với bản ghi bị gộp, khuất khỏi tầm nhìn.
-
-Trước khi hợp nhất, mở tab **Quan hệ** của bản ghi sẽ mất đi, thêm lại từng quan hệ của nó vào bản ghi được giữ lại, rồi xóa chúng khỏi bản ghi sẽ mất. Với các hoạt động của nó, mở từng hoạt động từ bản ghi sẽ mất, và thêm người được giữ lại vào **Những ai có mặt**. @doc(relationships.edit) và @doc(life-events.record) chỉ cách làm.
+Việc hợp nhất cũng chuyển các quan hệ của bản ghi kia và các hoạt động nó tham gia sang bản ghi được giữ lại. Một quan hệ mà bản ghi được giữ lại đã có, với cùng người và cùng loại, chỉ được giữ một lần. Một hoạt động cả hai bản ghi cùng tham gia chỉ liệt kê người đó một lần.
 
 ## Hợp nhất chúng
 

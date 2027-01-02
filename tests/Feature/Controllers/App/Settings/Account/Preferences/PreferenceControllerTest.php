@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreferenceControllerTest extends TestCase
+final class PreferenceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

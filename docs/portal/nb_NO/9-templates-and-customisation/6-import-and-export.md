@@ -4,7 +4,7 @@ title: Del en mal som en fil
 description: Eksporter en mal eller én seksjon som en fil, og importer den til en annen konto eller instans.
 slug: del-en-mal-som-en-fil
 section: maler-og-tilpasning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Del en mal som en fil
@@ -25,7 +25,7 @@ Bare en mal med en publisert versjon kan eksporteres.
 
 ::::steps
 :::step title="Åpne delingsskjermen"
-Åpne malen i innstillingene dine, åpne menyen til **Opprett en ny versjon**, og velg **Del på markedsplassen**. Skjermen **Del Venner**, med navnet på malen din, tilbyr to måter å dele på.
+Åpne malen i innstillingene dine, åpne menyen til **Opprett en ny versjon**, og velg **Del på markedsplassen**, som heter **Eksporter malen** når markedsplassen ikke er åpen på kontoen din. Skjermen **Del Venner**, med navnet på malen din, tilbyr to måter å dele på.
 :::
 
 :::step title="Åpne filen"

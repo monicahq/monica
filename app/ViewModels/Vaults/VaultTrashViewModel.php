@@ -17,6 +17,7 @@ use App\Helpers\TrashItem;
 use App\Helpers\VaultTrash;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -150,6 +151,7 @@ class VaultTrashViewModel
         return $items->map(function (TrashItem $item) use ($dependents): array {
             $withIt = $dependents["{$item->record->getMorphClass()}:{$item->record->getKey()}"] ?? [];
             $daysLeft = $item->daysLeft();
+            $expiresAt = $item->expiresAt()->setTimezone($this->user->timezone);
             $id = "{$item->kind->value}-{$item->uuid()}";
 
             return [
@@ -164,9 +166,9 @@ class VaultTrashViewModel
                 'daysLeft' => $daysLeft,
                 'daysLeftLabel' => trans_choice(':count day left|:count days left', $daysLeft),
                 'isUrgent' => $daysLeft <= 3,
-                'tooltip' => $item->expiresAt()->isTomorrow()
-                    ? trans_choice(':count day left. Deleted for good tomorrow, on :date.|:count days left. Deleted for good tomorrow, on :date.', $daysLeft, ['date' => $this->writeDate($item->expiresAt())])
-                    : trans_choice(':count day left. Deleted for good on :date.|:count days left. Deleted for good on :date.', $daysLeft, ['date' => $this->writeDate($item->expiresAt())]),
+                'tooltip' => $expiresAt->isTomorrow()
+                    ? trans_choice(':count day left. Deleted for good tomorrow, on :date.|:count days left. Deleted for good tomorrow, on :date.', $daysLeft, ['date' => $this->writeDate($expiresAt)])
+                    : trans_choice(':count day left. Deleted for good on :date.|:count days left. Deleted for good on :date.', $daysLeft, ['date' => $this->writeDate($expiresAt)]),
                 'obstacle' => $item->obstacle(),
                 'obstacleId' => "trash-obstacle-{$id}",
                 'restoreUrl' => route('vaults.trash.restoration.update', ['vault' => $this->vault, 'kind' => $item->kind->value, 'item' => $item->uuid()]),
@@ -202,9 +204,10 @@ class VaultTrashViewModel
         return once(fn (): VaultTrash => new VaultTrash(vault: $this->vault));
     }
 
-    private function ago(CarbonInterface $deletedAt): string
+    private function ago(CarbonImmutable $deletedAt): string
     {
-        $days = (int) $deletedAt->copy()->startOfDay()->diffInDays(now()->startOfDay());
+        $today = CarbonImmutable::now($this->user->timezone)->startOfDay();
+        $days = (int) $deletedAt->setTimezone($this->user->timezone)->startOfDay()->diffInDays($today);
 
         if ($days === 0) {
             return __('Today');

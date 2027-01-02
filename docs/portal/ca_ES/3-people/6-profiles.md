@@ -4,7 +4,7 @@ title: Guarda un registre d’un animal o de qualsevol altra cosa
 description: Registra un animal de companyia o qualsevol altra cosa que no sigui una persona com a perfil, i mira en què es diferencia d’un contacte.
 slug: guarda-un-registre-dun-animal
 section: persones
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Guarda un registre d’un animal o de qualsevol altra cosa
@@ -13,7 +13,7 @@ No tot el que vols recordar és una persona. Ross tenia un mico anomenat Marcel,
 
 ## Perfils i contactes
 
-Un perfil és un registre d’alguna cosa que no és una persona. Cada perfil pertany a un tipus de perfil, i Monica en prepara un per a tu: **Animals**. Pots crear-ne d’altres a la configuració del compte, a **Tipus de perfil**.
+Un perfil és un registre d’alguna cosa que no és una persona. Cada perfil pertany a un tipus de perfil, i Monica en prepara un per a tu: **Animals**. Pots crear-ne d’altres a la configuració del compte, a **Contactes i més**.
 
 Un perfil es diferencia d’un contacte en dues coses:
 
@@ -24,7 +24,7 @@ Un perfil es diferencia d’un contacte en dues coses:
 
 ## Afegeix un animal de companyia
 
-Cada tipus de perfil té la seva pròpia entrada a la barra lateral de la caixa forta, sota **Les teves relacions**, després de **Persones**. Un tipus apareix a totes les caixes fortes quan està activat i se’n publica una plantilla.
+Cada tipus de perfil té la seva pròpia entrada al grup **Persones** de la barra lateral de la caixa forta, després de **Persones**. Un tipus apareix a totes les caixes fortes quan està activat i se’n publica una plantilla.
 
 ::::steps
 :::step title="Obre la llista d’animals"
@@ -85,18 +85,18 @@ Tria **Desar**. Monica diu **Marcel s’ha desat** i torna a mostrar la seva pà
 
 Corregir un perfil mai no el mou a una versió més nova de la seva plantilla. Si la plantilla **Animal bàsic** ha afegit un camp nou des que es va anotar Marcel, el seu formulari continua demanant el que demana la seva pròpia versió.
 
-Encara no pots esborrar un perfil des del web.
+Per esborrar un perfil, obre’n el formulari **Edita** i tria **Suprimeix Marcel** al final, i confirma. Va a la paperera de la caixa forta, d’on el pots restaurar des de la configuració de la caixa forta durant 30 dies.
 
 ## Quan un tipus de perfil falta a la barra lateral
 
-El tipus està desactivat a la configuració del teu compte, o cap de les seves plantilles està publicada. Torna’l a activar a **Tipus de perfil**, i comprova que la seva plantilla, **Animal bàsic** per als animals, estigui publicada i activada. Els perfils ja anotats es conserven en qualsevol cas, i la cerca els continua trobant.
+El tipus està desactivat a la configuració del teu compte, o cap de les seves plantilles està publicada. Torna’l a activar a **Contactes i més**, i comprova que la seva plantilla, **Animal bàsic** per als animals, estigui publicada i activada. Els perfils ja anotats es conserven en qualsevol cas, i la cerca els continua trobant.
 
 ## Quan Afegeix no està disponible
 
 La llista d’un tipus de perfil diu per què no hi pots afegir res:
 
-- **Aquest tipus està desactivat.** El tipus de perfil està desactivat a la configuració del compte. Torna’l a activar a **Tipus de perfil**.
-- **No es pot afegir res fins que es publiqui una plantilla.** No hi ha cap plantilla d’aquest tipus de perfil publicada i activada. A la configuració del compte, comprova que la plantilla, **Animal bàsic** per als animals, estigui publicada i activada.
+- **Aquest tipus està desactivat.** El tipus de perfil està desactivat a la configuració del compte. Torna’l a activar a **Contactes i més**.
+- **No es pot afegir res fins que es publiqui una plantilla per a Animals.** No hi ha cap plantilla d’aquest tipus de perfil publicada i activada. A la configuració del compte, comprova que la plantilla, **Animal bàsic** per als animals, estigui publicada i activada.
 
 ## Passos següents
 

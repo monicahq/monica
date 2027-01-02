@@ -4,7 +4,7 @@ title: Qaydlar yozish
 description: Jildda sarlavhalar, belgilar va oʻqiyotganda belgilash mumkin boʻlgan vazifalar bilan erkin matn yozing.
 slug: qaydlar
 section: bilim
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Qaydlar yozish
@@ -58,6 +58,14 @@ Qaydni oʻqiyotganda vazifa katagini belgilasangiz, u bajarilgan hisoblanadi, be
 - **MD sifatida yuklab olish** uni qayd nomi bilan atalgan `.md` fayl sifatida saqlaydi.
 
 Menyu qaydda matn paydo boʻlgach koʻrinadi.
+
+## Qaydni PDF sifatida eksport qilish
+
+Qaydni Monica ishlatmaydigan odamga berish yoki chop etish uchun PDF dan foydalaning. **Markdown** menyusi yonidagi **PDF sifatida eksport qilish** ni bosing. Brauzeringiz chop etish oynasini ochadi: u yerda PDF sifatida saqlashni tanlang yoki printerni belgilang.
+
+PDF da sarlavha va formatlangan matn boʻladi, atrofidagi jildlar va tugmalar esa boʻlmaydi. Sahifa oʻlchami hamda brauzeringiz sahifa chetlariga qoʻshadigan sana yoki manzil ham shu oynaning oʻzida sozlanadi.
+
+Tugma qaydda matn paydo boʻlgach koʻrinadi.
 
 ## Qaydni tahrirlash yoki oʻchirish
 

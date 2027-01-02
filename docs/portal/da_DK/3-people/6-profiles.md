@@ -4,7 +4,7 @@ title: Registrér et kæledyr eller andet
 description: Registrér et kæledyr eller noget andet, der ikke er et menneske, som en profil, og se, hvordan den adskiller sig fra en kontakt.
 slug: registrer-et-kaeledyr-eller-andet
 section: mennesker
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Registrér et kæledyr eller andet
@@ -13,7 +13,7 @@ Ikke alt, du vil huske, er et menneske. Ross havde en abe, der hed Marcel, og du
 
 ## Profiler og kontakter
 
-En profil er en registrering af noget, der ikke er et menneske. Hver profil hører til en slags profil, og Monica gør én slags klar til dig: **Dyr**. Du kan oprette andre slags i dine kontoindstillinger under **Slags profiler**.
+En profil er en registrering af noget, der ikke er et menneske. Hver profil hører til en slags profil, og Monica gør én slags klar til dig: **Dyr**. Du kan oprette andre slags i dine kontoindstillinger under **Kontakter og mere**.
 
 En profil adskiller sig fra en kontakt på to måder:
 
@@ -24,7 +24,7 @@ En profil adskiller sig fra en kontakt på to måder:
 
 ## Tilføj et kæledyr
 
-Hver slags profil har sit eget punkt i boksens sidepanel under **Dine relationer** efter **Personer**. En slags vises i hver boks, når den er slået til, og en af dens skabeloner er udgivet.
+Hver slags profil har sit eget punkt i gruppen **Personer** i boksens sidepanel, efter **Personer**. En slags vises i hver boks, når den er slået til, og en af dens skabeloner er udgivet.
 
 ::::steps
 :::step title="Åbn listen over dyr"
@@ -85,18 +85,18 @@ Vælg **Gem**. Monica siger **Marcel er gemt** og viser hans side igen.
 
 Når du retter en profil, flyttes den aldrig til en nyere version af sin skabelon. Hvis skabelonen **Enkelt dyr** har fået et felt, siden Marcel blev skrevet ned, spørger hans formular stadig om det, hans egen version spørger om.
 
-Du kan endnu ikke slette en profil fra nettet.
+For at slette en profil skal du åbne dens formular **Redigér** og vælge **Slet Marcel** nederst og derefter bekræfte. Den kommer i boksens papirkurv, hvor du kan genoprette den fra boksens indstillinger i 30 dage.
 
 ## Når en slags profil mangler i sidepanelet
 
-Den er slået fra i dine kontoindstillinger, eller ingen af dens skabeloner er udgivet. Slå den til igen under **Slags profiler**, og tjek, at dens skabelon, **Enkelt dyr** for dyr, er udgivet og slået til. Profiler, der allerede er skrevet ned, bliver bevaret i begge tilfælde, og søgningen finder dem stadig.
+Den er slået fra i dine kontoindstillinger, eller ingen af dens skabeloner er udgivet. Slå den til igen under **Kontakter og mere**, og tjek, at dens skabelon, **Enkelt dyr** for dyr, er udgivet og slået til. Profiler, der allerede er skrevet ned, bliver bevaret i begge tilfælde, og søgningen finder dem stadig.
 
 ## Når Tilføj er utilgængelig
 
 Listen over en slags profil siger hvorfor, når du ikke kan tilføje til den:
 
-- **Denne type er slået fra.** Denne slags profil er slået fra i dine kontoindstillinger. Slå den til igen under **Slags profiler**.
-- **Der kan ikke tilføjes noget, før en skabelon er udgivet.** Ingen skabelon af denne slags profil er udgivet og slået til. Tjek i dine kontoindstillinger, at skabelonen, **Enkelt dyr** for dyr, er udgivet og slået til.
+- **Denne type er slået fra.** Denne slags profil er slået fra i dine kontoindstillinger. Slå den til igen under **Kontakter og mere**.
+- **Der kan ikke tilføjes noget, før en skabelon til Dyr er udgivet.** Ingen skabelon af denne slags profil er udgivet og slået til. Tjek i dine kontoindstillinger, at skabelonen, **Enkelt dyr** for dyr, er udgivet og slået til.
 
 ## Næste skridt
 

@@ -53,7 +53,7 @@ class ListPossessions extends Tool
             'sort' => $schema->string()->enum(['name', 'position'])->description('position puts featured first, in order.'),
             'compact' => $schema->boolean()->description('True for name, status, type, location and current value only.'),
             'page' => $schema->integer()->description('Page, from 1.'),
-            'per_page' => $schema->integer()->description('Per page.'),
+            'per_page' => $schema->integer(),
         ];
     }
 }

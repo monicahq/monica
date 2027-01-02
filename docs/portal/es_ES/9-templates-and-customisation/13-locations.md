@@ -4,7 +4,7 @@ title: Los lugares donde guarda sus cosas
 description: Describa los lugares donde guarda sus cosas, desde una casa hasta la caja de un estante.
 slug: los-lugares-donde-guarda-sus-cosas
 section: plantillas-y-personalizacion
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Los lugares donde guarda sus cosas
@@ -49,4 +49,4 @@ Elija **Eliminar** en una ubicación. El botón permanece atenuado mientras la u
 
 ## Qué va en una ubicación
 
-Las ubicaciones son donde se guardarán las cosas que posee, cuando las cosas en sí se puedan registrar. Hasta entonces, construya los lugares que va a necesitar. Las clases de cosas, y los detalles que lleva cada clase, son los [tipos de pertenencia](possession-types).
+Las ubicaciones son donde se guardan sus @doc(customise.possessions, "pertenencias"), como muestra @doc(customise.possession-locations). Las clases de cosas, y los detalles que lleva cada clase, son los @doc(customise.possession-types, "tipos de pertenencia").

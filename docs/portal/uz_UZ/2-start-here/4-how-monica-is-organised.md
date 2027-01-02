@@ -4,7 +4,7 @@ title: Monica qanday tartiblangan
 description: Hisoblar, seyflar, kontaktlar, profillar va shablonlar bir-biriga qanday mos kelishini va Monica’da nima nimaga tegishli ekanini tushuning.
 slug: monica-qanday-tartiblangan
 section: shu-yerdan-boshlang
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Monica qanday tartiblangan
@@ -21,9 +21,12 @@ Yozgan hamma narsangiz bitta hisob ichida turadi, quyidagicha:
   - **Seyflar**, bir yoki bir nechta. Monica sizni **Shaxsiy** bilan boshlaydi.
     - **Kontaktlar**: yozgan odamlaringiz, masalan Rachel Green va Ross Geller.
     - **Profillar**: odam boʻlmagan narsalar yozuvlari, masalan uy hayvoni.
-- **Shablonlar**, ular har bir kontakt va har bir profilga yorliqlar, boʻlimlar va maydonlarni beradi.
+    - **Mol-mulk**: velosiped kabi egalik qiladigan narsalaringiz, ularning taʼmirlash tarixi bilan.
+    - **Bilim**: qaydlar va roʻyxatlar jildlari. @doc(knowledge.introduction) sahifasiga qarang.
+  - **Joylar**: garajingiz kabi, turli seyflarda ishlatishingiz mumkin boʻlgan joylar.
+  - **Shablonlar**, ular har bir kontakt va har bir profilga yorliqlar, boʻlimlar va maydonlarni beradi.
 
-Quyidagi boʻlimlar ularning har birini navbat bilan koʻrib chiqadi.
+Masalan, turli seyflardagi ikkita velosiped bitta garajda turishi mumkin. Har bir velosipedning tarixi oʻz seyfida qoladi.
 
 ## Hisobingiz faqat sizniki
 
@@ -49,9 +52,9 @@ Har bir kontakt aynan bitta seyfda turadi. Monica’da kontaktni bir seyfdan bos
 
 Farq munosabatlar uchun muhim. Ross Rachel’ning **doʻsti** boʻla oladi, chunki ikkalasi odam. Munosabatlar faqat kontaktlarni bogʻlaydi, shuning uchun profil kontaktning **Munosabatlar** yorligʻida hech qachon chiqmaydi.
 
-## Shablonlar har bir sahifani shakllantiradi
+## Shablonlar kontakt va profil sahifalarini shakllantiradi
 
-Shablon sahifada nima borligini belgilaydi: qanday yorliqlari bor, har bir yorliq qaysi boʻlimlarni koʻrsatadi va har bir boʻlim qaysi maydonlarni taklif qiladi. Monica sizni ikkitasi bilan boshlaydi: odamlar uchun **Oddiy kontakt** va uy hayvonlari uchun **Oddiy hayvon**.
+Shablon sahifada nima borligini belgilaydi: qanday yorliqlari bor, har bir yorliq qaysi boʻlimlarni koʻrsatadi va har bir boʻlim qaysi maydonlarni taklif qiladi. Har bir yangi seyf odamlar uchun **Oddiy kontakt** va uy hayvonlari uchun **Oddiy hayvon** dan foydalanadi. Monica sizga yana odamlar uchun **Muhim maʼlumotlar**, **Doʻstlar va oila**, **Kasbiy tarmoq** va **Toʻliq portret**, uy hayvonlari uchun **Hayvon** ni ham beradi, ularni birinchilarining oʻrniga tanlashingiz mumkin.
 
 @doc(start.first-contact) da Rachel sahifasini ochganingizda uning **Umumiy** va **Bogʻlanish yoʻllari** yorliqlari **Oddiy kontakt** dan kelgan. **Umumiy koʻrinish** va **Munosabatlar** yorliqlari shablondan qatʼi nazar har doim bor.
 
@@ -61,11 +64,11 @@ Shablonni oʻzgartirishingiz yoki sizga muhim narsani saqlash uchun oʻzingiznik
 
 Monica’dagi baʼzi tushunchalar qatʼiy, chunki mahsulotning qolgan qismi ularga tayanadi: hisob, seyf, kontakt, munosabat, faoliyat va eslatma. Masalan, kontaktning nomi har doim odatiy qismlardan iborat boʻladi.
 
-Qolgan hamma narsani shablonlar orqali oʻzingiz shakllantirasiz. Tugʻilgan kun yoki jins oʻrnatilgan emas: ular **Oddiy kontakt** taqdim etadigan oddiy maydonlar, ularni olib tashlashingiz yoki oʻzingizning maydonlaringizni qoʻshishingiz mumkin.
+Kontakt yoki profilda maydonlarni shablonlar orqali tanlaysiz. Masalan, **Oddiy kontakt** tugʻilgan kun va jins maydonlarini taqdim etadi. Ularni olib tashlashingiz yoki oʻzingizning maydonlaringizni qoʻshishingiz mumkin. Mol-mulk uchun maydonlarni uning turi belgilaydi. Bilimdagi roʻyxatda ustunlarni oʻzingiz tanlaysiz.
 
 ## Sizni ifodalovchi kontakt
 
-Monica’da sizni ifodalovchi kontakt tushunchasi bor, u Men kontakti deb ataladi. Uni hali hech bir ekran yaratmaydi, shuning uchun hozir seyfingizda uni koʻrmaysiz.
+Har bir seyfda sizni ifodalovchi kontakt bor, u Men kontakti deb ataladi. Monica uni seyf bilan birga, ismingiz bilan yaratadi va uning sahifasi **Siz** deb belgilanadi. U monicahq.com dagi bepul tarifga hisoblanmaydi.
 
 ## Keyingi qadamlar
 

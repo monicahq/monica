@@ -4,7 +4,7 @@ title: Ég fæ ekki tölvupósta
 description: Athugaðu ruslpóstmöppuna, heimilisfangið og annálinn Sendir tölvupóstar til að komast að því hvers vegna innskráningar-, lykilorðs- eða áminningarpóstur barst ekki.
 slug: eg-fae-ekki-tolvuposta
 section: urraedaleit
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ég fæ ekki tölvupósta
@@ -31,7 +31,7 @@ Ef þú getur skráð þig inn skaltu opna stillingarnar þínar, velja **Annál
 
 Þegar enginn tölvupóstur fer út skaltu athuga þetta, í þessari röð:
 
-1. **Biðraðarvinnsla er í gangi og þjónar biðröðinni `high`.** Hver tölvupóstur sem Monica sendir bíður í biðröðinni `high`, nema prufuskilaboð tilkynningarásar. Án vinnslu sem sinnir þeirri biðröð er ekkert sent.
+1. **Biðraðarvinnsla er í gangi og þjónar biðröðunum `high` og `low`.** Hver tölvupóstur sem Monica sendir bíður í biðröðinni `high`, nema prufuskilaboð tilkynningarásar, sem fara strax, og daglega samantektin og tölvupósturinn Halda sambandi, sem fara úr biðröðinni `low`. Án vinnslu sem sinnir þessum biðröðum er ekkert sent.
 2. **Póstþjónusta er stillt.** Athugaðu póststillingar uppsetningarinnar, í umhverfinu eða á stillingaskjá stjórnandans.
 3. **Póstsendirinn skrifar ekki í annálinn.** Með póstsendinum `log` eru tölvupóstar skrifaðir í annál forritsins í stað þess að vera sendir. Það er gagnlegt á þróunarvél og aldrei það sem þú vilt í notkun.
 

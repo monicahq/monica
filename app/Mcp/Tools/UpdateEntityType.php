@@ -48,7 +48,7 @@ class UpdateEntityType extends Tool
             'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
             'name_singular' => $schema->string()->description('Name of one record.'),
             'name_plural' => $schema->string()->description('Name of several records.'),
-            'description' => $schema->string()->nullable()->description('Description.'),
+            'description' => $schema->string()->nullable(),
             'icon' => $schema->string()->enum(EntityType::ICONS)->description('Icon of these records.'),
             'colour' => $schema->string()->enum(EntityType::COLOURS)->description('Colour of these records.'),
         ];

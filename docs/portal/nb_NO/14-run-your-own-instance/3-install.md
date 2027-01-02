@@ -286,11 +286,11 @@ bun run build
 Kjør de to halvdelene av oppsettskommandoen, i denne rekkefølgen.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Den første oppretter tabellene. Den venter opptil ett minutt på en database som fortsatt starter, og oppretter SQLite-filen hvis det ikke finnes noen. Den andre knytter lagringsmappen, oppretter nøklene som signerer tokenene til KI-assistenter, og kompilerer konfigurasjonen.
+Den første knytter lagringsmappen, oppretter nøklene som signerer tokenene til KI-assistenter, og kompilerer konfigurasjonen. Den andre oppretter tabellene og fyller ut referansedataene, for eksempel kategoriene i markedsplassen. Begge venter opptil ett minutt på en database som fortsatt starter, og oppretter SQLite-filen hvis det ikke finnes noen.
 :::
 
 :::step title="Gi filene til webserveren"

@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Features\ExampleCapability;
 use Tests\TestCase;
 
-class EnsureFlagIsOnTest extends TestCase
+final class EnsureFlagIsOnTest extends TestCase
 {
     use RefreshDatabase;
 

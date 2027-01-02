@@ -273,7 +273,7 @@ class ContactPagesResource extends JsonResource
             return [];
         }
 
-        $held = array_map('intval', array_filter([$value?->value_list_item_id, ...($value->value_list_item_ids ?? [])]));
+        $held = array_map(intval(...), array_filter([$value?->value_list_item_id, ...($value->value_list_item_ids ?? [])]));
 
         return $list->items
             ->filter(fn (ValueListItem $item): bool => $item->is_active || in_array($item->id, $held, true))

@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyContactTest extends TestCase
+final class DestroyContactTest extends TestCase
 {
     use RefreshDatabase;
 

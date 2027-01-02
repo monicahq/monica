@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SwitchTest extends TestCase
+final class SwitchTest extends TestCase
 {
     #[Test]
     public function it_is_a_checkbox_announced_as_a_switch(): void

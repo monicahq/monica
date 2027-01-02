@@ -4,7 +4,7 @@ title: Add something you own
 description: Record something you own in a vault, with its type, where it is kept, what it is worth and its tags.
 slug: possessions
 section: templates-and-customisation
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Add something you own
@@ -27,7 +27,7 @@ Choose a possession in **All possessions** to open its page. The top of the page
 
 **Overview** shows its description, then under **Details** the fields of its type you filled in, in the groups the type defines. Fields left empty are not shown. Beside them, **Current estimated value** gives its latest @doc(customise.possession-valuations, "valuation"), where it comes from and how it moved from the one before, or its declared value while it has no valuation. A short list gives its type, where it is kept, its status, how and when you got it and who it came from (both read from its @doc(customise.possession-transactions, "transactions")), who insures it and for how much (read from its @doc(customise.possession-insurance, "insurance")), and how many you have when it is more than one.
 
-**Transactions** records the money and ownership changing hands for it, **Insurance** records how it is insured, one record per policy period, **Valuations** records what it is worth over the years, **Provenance** records @doc(customise.possession-provenance, "where it comes from") and who has held it, **Maintenance** records the @doc(customise.possession-maintenance, "work done on it"), one record per job, **Loans** records @doc(customise.possession-loans, "who has it") when it leaves your hands without changing owner, and **Locations** records @doc(customise.possession-locations, "where it is kept") now and everywhere it has been. The last section of the page, **Documents**, is listed but comes in a later release.
+**Timeline** gathers everything recorded in the other sections in one list, as @doc(customise.possession-timeline) shows. **Transactions** records the money and ownership changing hands for it, **Insurance** records how it is insured, one record per policy period, **Valuations** records what it is worth over the years, **Provenance** records @doc(customise.possession-provenance, "where it comes from") and who has held it, **Maintenance** records the @doc(customise.possession-maintenance, "work done on it"), one record per job, **Loans** records @doc(customise.possession-loans, "who has it") when it leaves your hands without changing owner, and **Locations** records @doc(customise.possession-locations, "where it is kept") now and everywhere it has been. The last section of the page, **Documents**, is listed but comes in a later release.
 
 **Edit** opens the form you added the possession with, filled with what it holds: its name, its description, the fields of its type, where it is kept, its declared value, its tags and whether it is featured. Change what you need and choose **Save changes**. Its type cannot be changed. Emptying a field removes what it held.
 

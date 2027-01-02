@@ -4,7 +4,7 @@ title: Hisobingizni yarating
 description: Kirish kaliti yoki parol bilan roʻyxatdan oʻting, elektron pochta manzilingizni tasdiqlang va Monica siz uchun tayyorlagan birinchi seyfni oching.
 slug: hisobingizni-yarating
 section: shu-yerdan-boshlang
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hisobingizni yarating
@@ -21,10 +21,10 @@ monicahq.com saytiga kiring, yoki Monica’ni sizga boshqa kishi yuritayotgan bo
 
 ## Qanday kirishni tanlang
 
-Monica kirishning ikki yoʻlini taklif qiladi, shakl birinchisidan boshlanadi.
+Monica kirishning ikki yoʻlini taklif qiladi, shakl paroldan boshlanadi.
 
-- **Kirish kaliti.** Qurilmangiz uni barmoq izi, yuzingiz yoki qurilma PIN-kodi bilan ochadi. Eslab qoladigan va yozadigan hech narsa yoʻq. Kirish kaliti xavfsiz ulanishni talab qiladi: agar shakl **Kirish kalitlariga xavfsiz ulanish kerak, bu esa unday emas** desa, manzil `https` bilan boshlanmaydi va hisob oʻrniga parol bilan yaratiladi.
-- **Parol.** Kamida 8 belgi.
+- **Kirish kaliti.** Qurilmangiz uni barmoq izi, yuzingiz yoki qurilma PIN-kodi bilan ochadi. Eslab qoladigan va yozadigan hech narsa yoʻq. Kirish kaliti xavfsiz ulanishni talab qiladi: agar manzil `https` bilan boshlanmasa, shakl faqat parolni taklif qiladi.
+- **Parol.** Shakl parol maydonlari ostida nima kerakligini aytadi. monicahq.com da bu kamida 12 ta belgi, bosh va kichik harflar, raqam va belgi, Monica esa maʻlumotlar sizib chiqishidan maʻlum parolni rad etadi.
 
 Ikkinchi yoʻlni keyin **Sozlamalar** ichidagi **Xavfsizlik va huquqlar** boʻlimidan qoʻshishingiz mumkin.
 
@@ -41,8 +41,8 @@ Kirish ekranida **Monica’da yangimisiz?** ostidan **Hisob yaratish** ni tanlan
 ::screenshot{label="Kirish kaliti uchun tayyor Hisobingizni yarating shakli" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Xohlasangiz, parol tanlang"
-Kirish kaliti oʻrniga parol ishlatish uchun **Boshqa variantlar** ni tanlang, soʻng **Parol** va **Parolni tasdiqlash** ni toʻldiring. Kirish kalitiga qaytish uchun **Buning oʻrniga kirish kalitidan foydalanish** ni tanlang.
+:::step title="Parol yoki kirish kalitini tanlang"
+**Parol** va **Parolni tasdiqlash** ni toʻldiring. Parol oʻrniga kirish kalitidan foydalanish uchun **Buning oʻrniga kirish kalitidan foydalanish** ni tanlang. Parolga qaytish uchun **Buning oʻrniga parol oʻrnatish** ni tanlang.
 :::
 
 :::step title="Shartlarga rozilik bering"
@@ -50,7 +50,7 @@ Foydalanish shartlari va maxfiylik siyosatiga rozi ekanligingizni bildiruvchi ka
 :::
 
 :::step title="Hisobni yarating"
-**Kirish kaliti yaratish** ni tanlang, parol tanlagan boʻlsangiz **Keyingi qadam: elektron pochta manzilingizni tasdiqlang** ni tanlang.
+**Keyingi qadam: elektron pochta manzilingizni tasdiqlang** ni tanlang, kirish kaliti tanlagan boʻlsangiz **Kirish kaliti yaratish** ni tanlang.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Birinchi marta kirganingizda Monica bizdan qisqa xat koʻrsatadi. Uni oʻqing, s
 **Shaxsiy** ni oching. Uning boshqaruv paneli hozircha boʻsh, bu kutilgan holat: unda hali hech kim yoʻq.
 
 :::note
-Roʻyxatdan oʻtganingizdan soʻng Monica shablonlaringiz va roʻyxatlaringizni fonda tayyorlaydi. Birinchi daqiqada yangi odam shakli seyfda yangi kontaktlar boshlanadigan shablon yoʻqligini aytsa, biroz kuting va uni yana oching.
+Roʻyxatdan oʻtganingizdan soʻng Monica boshqa shablonlaringizni, munosabat turlaringizni va faoliyat turlaringizni fonda tayyorlaydi. Birinchi daqiqada biror shakl hali tanlash uchun hech narsa yoʻqligini aytsa, biroz kuting va uni yana oching.
 :::
 
 ## Boshqa xizmat orqali roʻyxatdan oʻtish

@@ -16,6 +16,7 @@ use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ReminderDates
@@ -29,7 +30,7 @@ class ReminderDates
     }
 
     /** @return LengthAwarePaginator<int, ReminderOccurrence> */
-    public static function page(User $user, Contact|Group $record, ?string $category, int $perPage, int $page): LengthAwarePaginator
+    public static function page(User $user, Contact|Group $record, ?string $category, int $perPage, int $page, bool $reachesSensitiveFields = true): LengthAwarePaginator
     {
         $today = CarbonImmutable::now($user->timezone)->startOfDay();
 
@@ -37,6 +38,7 @@ class ReminderDates
             ->where('account_id', $record->account_id)
             ->where('remindable_type', $record->getMorphClass())
             ->where('remindable_id', $record->id)
+            ->unless($reachesSensitiveFields, fn (Builder $rules): Builder => $rules->withoutSensitiveValues())
             ->with(['vault', 'field', 'fieldValue', 'remindable'])
             ->get();
 

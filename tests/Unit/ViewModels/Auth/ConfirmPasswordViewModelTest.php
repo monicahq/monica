@@ -18,7 +18,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConfirmPasswordViewModelTest extends TestCase
+final class ConfirmPasswordViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

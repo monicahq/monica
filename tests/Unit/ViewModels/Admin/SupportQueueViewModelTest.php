@@ -19,21 +19,21 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportQueueViewModelTest extends TestCase
+final class SupportQueueViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
     #[Test]
-    public function it_lists_the_oldest_request_first_and_counts_every_view(): void
+    public function it_lists_the_newest_request_first_and_counts_every_view(): void
     {
         $angela = User::factory()->create(['first_name' => 'Angela', 'last_name' => 'Martin']);
         SupportRequest::factory()->toHandle()->create(['subject' => 'Reminders not received', 'created_at' => now()->subHours(3)]);
         SupportRequest::factory()->toHandle()->create(['account_id' => $angela->account_id, 'user_id' => $angela->id, 'number' => 906545, 'subject' => 'vCard import stops at 50', 'created_at' => now()->subDays(8)]);
 
         $viewModel = new SupportQueueViewModel(queue: new SupportQueue);
-        $row = $viewModel->rows()[0];
+        $row = $viewModel->rows()[1];
 
-        $this->assertEquals(['vCard import stops at 50', 'Reminders not received'], array_column($viewModel->rows(), 'subject'));
+        $this->assertEquals(['Reminders not received', 'vCard import stops at 50'], array_column($viewModel->rows(), 'subject'));
         $this->assertEquals('MON-906545', $row['reference']);
         $this->assertEquals('Angela Martin', $row['name']);
         $this->assertEquals('Free plan', $row['access']);
@@ -86,13 +86,13 @@ class SupportQueueViewModelTest extends TestCase
 
         $viewModel = new SupportQueueViewModel(queue: new SupportQueue);
 
-        $this->assertEquals(['Toby is back from Costa Rica', 'Support: Fixed'], array_column($viewModel->rows(), 'lastLine'));
+        $this->assertEquals(['Support: Fixed', 'Toby is back from Costa Rica'], array_column($viewModel->rows(), 'lastLine'));
     }
 
     #[Test]
     public function it_says_why_the_list_is_empty(): void
     {
-        $this->assertEquals('Nothing to handle', new SupportQueueViewModel(queue: new SupportQueue)->emptyTitle());
-        $this->assertEquals('Nothing matches these filters', new SupportQueueViewModel(queue: new SupportQueue(search: 'Stamford'))->emptyTitle());
+        $this->assertSame('Nothing to handle', new SupportQueueViewModel(queue: new SupportQueue)->emptyTitle());
+        $this->assertSame('Nothing matches these filters', new SupportQueueViewModel(queue: new SupportQueue(search: 'Stamford'))->emptyTitle());
     }
 }

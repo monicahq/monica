@@ -78,8 +78,8 @@ class UpdateEntityType
         $this->entityType->save();
 
         foreach ($before as $field => $value) {
-            if ($value !== $this->entityType->$field) {
-                $this->changes[$field] = ['before' => $value, 'after' => $this->entityType->$field];
+            if ($value !== $this->entityType->{$field}) {
+                $this->changes[$field] = ['before' => $value, 'after' => $this->entityType->{$field}];
             }
         }
     }

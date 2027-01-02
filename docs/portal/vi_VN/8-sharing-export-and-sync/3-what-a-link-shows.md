@@ -4,7 +4,7 @@ title: Liên kết chia sẻ cho thấy gì
 description: Xem chính xác người cầm một liên kết chia sẻ đọc được gì về một liên hệ và họ không bao giờ thấy gì.
 slug: lien-ket-chia-se-cho-thay-gi
 section: chia-se-xuat-va-dong-bo
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Liên kết chia sẻ cho thấy gì
@@ -20,6 +20,7 @@ Mọi thứ một người cầm liên kết chia sẻ có thể thấy, và m�
 | Một mục trên trang của liên hệ | Trừ khi bạn bỏ đánh dấu. Mọi mục ban đầu đều được đánh dấu |
 | Một tab mà mọi mục của nó đều bị ẩn | Không bao giờ. Nó không xuất hiện như một tab trống |
 | Các trường được đánh dấu nhạy cảm | Chỉ khi bạn bật **Những trường bạn đánh dấu là nhạy cảm**. Mặc định tắt, ngay cả trong một mục bạn đã chia sẻ |
+| Tên của nhóm họ đang ở hôm nay | Chỉ khi bạn bật **Các nhóm của họ**, ở nơi biểu mẫu có mục đó. Mặc định tắt. Những người khác trong các nhóm đó không bao giờ được hiển thị |
 | Tên của bạn, là người đã chia sẻ | Luôn luôn, kèm cụm **chia sẻ với bạn** đứng sau tên bạn |
 | Ngày kết thúc của liên kết | Luôn luôn, khi liên kết có ngày kết thúc |
 

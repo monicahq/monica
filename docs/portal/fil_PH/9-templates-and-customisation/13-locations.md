@@ -4,7 +4,7 @@ title: Ang mga lugar na pinag-iingatan ng mga bagay mo
 description: Ilarawan ang mga lugar na pinag-iingatan ng mga bagay mo, mula sa bahay hanggang sa kahon sa isang istante.
 slug: ang-mga-lugar-na-pinag-iingatan-ng-mga-bagay-mo
 section: mga-template-at-pag-personalize
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ang mga lugar na pinag-iingatan ng mga bagay mo
@@ -49,4 +49,4 @@ Piliin ang **Tanggalin** sa isang lokasyon. Nananatiling kulay-abo ang buton hab
 
 ## Ano ang inilalagay sa isang lokasyon
 
-Ang mga lokasyon ay kung saan iingatan ang mga bagay na pag-aari mo, kapag naitatala na ang mga bagay mismo. Hanggang noon, buuin ang mga lugar na kakailanganin mo. Ang mga klase ng bagay, at ang mga detalyeng taglay ng bawat klase, ay ang [mga uri ng ari-arian](possession-types).
+Ang mga lokasyon ay kung saan iniingatan ang mga @doc(customise.possessions, "ari-arian") mo, gaya ng ipinapakita ng @doc(customise.possession-locations). Ang mga klase ng bagay, at ang mga detalyeng taglay ng bawat klase, ay ang @doc(customise.possession-types, "mga uri ng ari-arian").

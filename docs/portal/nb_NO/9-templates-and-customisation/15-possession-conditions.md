@@ -4,7 +4,7 @@ title: Si hvilken tilstand tingene dine er i
 description: Angi tilstandene en eiendel kan være i, fra best til verst, hver med sin farge.
 slug: si-hvilken-tilstand-tingene-dine-er-i
 section: maler-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Si hvilken tilstand tingene dine er i
@@ -15,7 +15,7 @@ En eiendelstilstand sier hvilken tilstand en ting er i: **Ny**, **Brukt**, **Ød
 
 Kontoen din starter med seks, fra best til verst: **Ny**, **Som ny**, **Brukt**, **Slitt**, **Skadet** og **Ødelagt**. De er skrevet på språket du brukte da du opprettet kontoen, og du kan endre, flytte eller slette hvilken som helst av dem.
 
-Å gi en eiendel en tilstand kommer i en senere utgivelse. Foreløpig forbereder du bare listen.
+En eiendel har ennå ingen tilstand av seg selv. Listen tilbys når du registrerer tilstanden før og etter en @doc(customise.possession-maintenance, "vedlikeholdsjobb"), og tilstanden et @doc(customise.possession-loans, "lån") forlot den i og kom tilbake i.
 
 ## Legg til en tilstand
 

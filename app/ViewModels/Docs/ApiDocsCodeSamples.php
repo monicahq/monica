@@ -11,7 +11,7 @@ namespace App\ViewModels\Docs;
 
 class ApiDocsCodeSamples
 {
-    private const LABELS = [
+    private const array LABELS = [
         'curl' => 'cURL',
         'javascript' => 'JavaScript',
         'php' => 'PHP',

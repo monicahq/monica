@@ -4,7 +4,7 @@ title: Crea la teva pròpia plantilla de contacte
 description: Copia Contacte bàsic, afegeix una secció Com ens vam conèixer, publica la plantilla i afegeix-hi un amic, pas a pas.
 slug: crea-la-teva-propia-plantilla-de-contacte
 section: plantilles-i-personalitzacio
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Crea la teva pròpia plantilla de contacte
@@ -91,7 +91,7 @@ A la teva caixa forta **Personal**, tria **Persones** i després **Afegeix algú
 :::
 
 :::step title="Tria la plantilla"
-A **De què parteix aquest contacte**, tria **Amics** a **Plantilla**. La llista apareix perquè el teu compte ja té més d’una plantilla de contacte.
+A **De què parteix aquest contacte**, tria **Amics** a **Plantilla**. La llista conté totes les plantilles de contacte publicades que ofereix el teu compte.
 :::
 
 :::step title="Escriu el nom"
@@ -109,8 +109,8 @@ Has copiat una plantilla, l’has canviada com a esborrany, l’has publicada i 
 
 Si un pas no coincideix amb el que veus:
 
-- **No hi ha la llista Plantilla al formulari del contacte nou.** Només apareix quan tens més d’una plantilla de contacte publicada. Comprova que has publicat **Amics** al pas 3.
-- **Es rebutja afegir un camp.** El constructor mostra una versió publicada. Tria **Crea una versió nova** per començar primer un esborrany.
+- **Amics no surt a la llista Plantilla.** La llista només conté plantilles publicades. Comprova que has publicat **Amics** al pas 3.
+- **No hi ha Afegeix un camp.** El constructor mostra una versió publicada. Tria **Crea una versió nova** per començar primer un esborrany.
 
 ## Passos següents
 

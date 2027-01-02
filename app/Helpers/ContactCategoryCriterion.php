@@ -14,6 +14,7 @@ use App\Enums\FilterOperatorEnum;
 use App\Enums\FilterValueEnum;
 use App\Enums\ValueListEnum;
 use App\Models\Contact;
+use App\Models\Field;
 use App\Models\ValueListItem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
@@ -95,7 +96,7 @@ class ContactCategoryCriterion implements FilterCriterion
                 ->where('field_values.valuable_type', new Contact()->getMorphClass())
                 ->whereColumn('field_values.valuable_id', 'contacts.id')
                 ->where('field_values.is_detached', false)
-                ->when(! $scope->reachesSensitiveFields, fn (QueryBuilder $value) => $value->where('fields.is_sensitive', false))
+                ->when(! $scope->reachesSensitiveFields, fn (QueryBuilder $value) => $value->whereIn('fields.id', Field::query()->withoutSensitiveValues()->select('id')))
                 ->when($items === null, fn (QueryBuilder $value) => $value->whereJsonLength('field_values.value_list_item_ids', '>', 0))
                 ->when($items !== null, fn (QueryBuilder $value) => $value->where(function (QueryBuilder $held) use ($items): void {
                     foreach ($items as $item) {

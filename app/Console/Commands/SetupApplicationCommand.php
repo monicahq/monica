@@ -53,6 +53,7 @@ class SetupApplicationCommand extends Command
 
         if ($this->runs('deploy')) {
             $this->migrate();
+            $this->seedReferenceData();
             $this->syncSearchIndexSettings();
         }
 
@@ -174,6 +175,32 @@ class SetupApplicationCommand extends Command
     private function migrate(): void
     {
         $this->artisan('Bringing the database up to date', 'migrate', ['--force' => true]);
+    }
+
+    /**
+     * Every seeder skips what is already there, so seeding again is harmless but slow: it runs only
+     * when the code changed since the last seed. An unknown version is never recorded, since it would
+     * match on every later run and no update would ever seed again.
+     */
+    private function seedReferenceData(): void
+    {
+        $version = config('monica.commit') ?: config('monica.version');
+
+        if (in_array($version, ['', '0.0.0'], true)) {
+            $this->artisan('Filling the reference data', 'db:seed', ['--force' => true]);
+
+            return;
+        }
+
+        if (DB::table('seeded_versions')->orderByDesc('id')->value('version') === $version) {
+            $this->components->info('The reference data is already up to date for this version');
+
+            return;
+        }
+
+        $this->artisan('Filling the reference data', 'db:seed', ['--force' => true]);
+
+        DB::table('seeded_versions')->insert(['version' => $version, 'created_at' => now(), 'updated_at' => now()]);
     }
 
     /**

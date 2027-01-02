@@ -4,7 +4,7 @@ title: Breyttu sniðmáti tengiliðs
 description: Færðu einhvern á annað sniðmát, sjáðu fyrirfram hvað verður um allt sem þú skrifaðir um viðkomandi og farðu til baka ef þú skiptir um skoðun.
 slug: breyttu-snidmati-tengilids
 section: folk
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Breyttu sniðmáti tengiliðs
@@ -122,8 +122,7 @@ Forskriftir og gervigreindaraðstoðarmenn geta gert það sama, með sömu regl
 
 ## Það sem þú getur ekki enn
 
-- **Að breyta sniðmáti einhvers sem er ekki manneskja**, eins og dýrs. Aðeins tengiliðir geta skipt um sniðmát enn sem komið er.
-- **Að breyta mörgum í einu.** Á skjánum breytirðu einni manneskju í einu.
+- **Að breyta sniðmáti einstaks prófíls**, eins og eins dýrs. Prófílar skipta um sniðmát allir saman, af síðunni **Tölfræði** á lista þeirra, eins og @doc(templates.change-many) útskýrir.
 - **Að velja sniðmát sem slökkt er á.** Sniðmát sem slökkt er á er ekki boðið. Sá sem þegar notar það heldur því þar til þú færir viðkomandi.
 
 ## Næstu skref

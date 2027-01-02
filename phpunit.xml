@@ -18,6 +18,7 @@
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
             <exclude>tests/Feature/Controllers/Api/SearchControllerTest.php</exclude>
+            <exclude>tests/Feature/Controllers/App/Vaults/SearchControllerTest.php</exclude>
         </testsuite>
         <!-- The files holding a test that calls useSearchEngine(), the only ones needing Meilisearch. -->
         <testsuite name="Search">
@@ -25,6 +26,7 @@
             <file>tests/Unit/Console/Commands/SetupApplicationCommandTest.php</file>
             <file>tests/Unit/ViewModels/Vaults/SearchViewModelTest.php</file>
             <file>tests/Feature/Controllers/Api/SearchControllerTest.php</file>
+            <file>tests/Feature/Controllers/App/Vaults/SearchControllerTest.php</file>
         </testsuite>
     </testsuites>
     <groups>

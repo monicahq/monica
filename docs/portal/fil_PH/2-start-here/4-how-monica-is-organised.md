@@ -4,7 +4,7 @@ title: Paano nakaayos ang Monica
 description: Unawain kung paano nagkakabit ang mga account, kaban, contact, profile at template, at kung ano ang bahagi ng ano sa Monica.
 slug: paano-nakaayos-ang-monica
 section: simulan-dito
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Paano nakaayos ang Monica
@@ -21,9 +21,12 @@ Nasa loob ng isang account ang lahat ng itinatala mo, ganito:
   - **Mga kaban**, isa o higit pa. Sinisimulan ka ng Monica sa **Personal**.
     - **Mga contact**: ang mga taong itinatala mo, tulad nina Rachel Green at Ross Geller.
     - **Mga profile**: mga record ng mga bagay na hindi tao, tulad ng alagang hayop.
-- **Mga template**, na nagbibigay sa bawat contact at bawat profile ng mga tab, seksyon at field nito.
+    - **Mga ari-arian**: mga bagay na pag-aari mo, tulad ng bisikleta, kasama ang kasaysayan ng pagkukumpuni ng mga ito.
+    - **Kaalaman**: mga folder ng mga tala at listahan. Tingnan ang @doc(knowledge.introduction).
+  - **Mga lokasyon**: mga lugar na magagamit mo sa iba’t ibang kaban, tulad ng garahe mo.
+  - **Mga template**, na nagbibigay sa bawat contact at bawat profile ng mga tab, seksyon at field nito.
 
-Isa-isang tinatalakay ng mga seksyon sa ibaba ang bawat isa.
+Halimbawa, maaaring iisang garahe ang gamitin ng dalawang bisikletang nasa magkaibang kaban. Nananatili sa sariling kaban ng bawat bisikleta ang kasaysayan nito.
 
 ## Sa iyo lang ang account mo
 
@@ -49,9 +52,9 @@ Ang **profile** ay record ng isang bagay na hindi tao, tulad ng alagang hayop. N
 
 Mahalaga ang pagkakaiba pagdating sa mga relasyon. Puwedeng maging **kaibigan** ni Rachel si Ross, dahil parehong tao ang dalawa. Mga contact lang ang pinag-uugnay ng mga relasyon, kaya hindi kailanman lumalabas ang isang profile sa tab na **Mga relasyon** ng contact.
 
-## Hinuhubog ng mga template ang bawat pahina
+## Hinuhubog ng mga template ang mga pahina ng contact at profile
 
-Tinutukoy ng template kung ano ang laman ng pahina: aling mga tab ang mayroon ito, aling mga seksyon ang ipinapakita ng bawat tab, at aling mga field ang iniaalok ng bawat seksyon. Sinisimulan ka ng Monica sa dalawa, ang **Payak na contact** para sa mga tao at ang **Payak na hayop** para sa mga alaga.
+Tinutukoy ng template kung ano ang laman ng pahina: aling mga tab ang mayroon ito, aling mga seksyon ang ipinapakita ng bawat tab, at aling mga field ang iniaalok ng bawat seksyon. Ginagamit ng bawat bagong kaban ang **Payak na contact** para sa mga tao at ang **Payak na hayop** para sa mga alaga. Binibigyan ka rin ng Monica ng **Mga mahalaga**, **Mga kaibigan at pamilya**, **Propesyonal na network** at **Buong larawan** para sa mga tao, at **Hayop** para sa mga alaga, na maaari mong piliin sa halip.
 
 Nang buksan mo ang pahina ni Rachel sa @doc(start.first-contact), galing sa **Payak na contact** ang mga tab nitong **Pangkalahatan** at **Mga paraan ng pagkonekta**. Laging nariyan ang mga tab na **Pangkalahatang tanaw** at **Mga relasyon**, anuman ang template.
 
@@ -61,11 +64,11 @@ Maaari mong baguhin ang template, o gumawa ng sarili mo, para maglaman ng mahala
 
 May ilang ideya sa Monica na nakapirmi, dahil umaasa rito ang iba pang bahagi ng produkto: ang account, ang kaban, ang contact, ang relasyon, ang aktibidad at ang paalala. Halimbawa, laging may pangalan ang contact na binubuo ng karaniwang mga bahagi nito.
 
-Lahat ng iba pa ay sa iyo na hubugin sa pamamagitan ng mga template. Hindi built in ang kaarawan o ang kasarian: karaniwang mga field ang mga ito na nagkataong ibinibigay ng **Payak na contact**, at maaari mo silang alisin o magdagdag ng sarili mong mga field.
+Sa isang contact o profile, pinipili mo ang mga field sa pamamagitan ng mga template. Halimbawa, ibinibigay ng **Payak na contact** ang mga field para sa kaarawan at kasarian. Maaari mo silang alisin o magdagdag ng sarili mong mga field. Para sa isang ari-arian, ang uri nito ang nagtatakda ng mga field. Sa isang listahan sa Kaalaman, ikaw ang pumipili ng mga column.
 
 ## Ang contact na kumakatawan sa iyo
 
-May ideya ang Monica ng contact na kumakatawan sa iyo, na tinatawag na Me contact. Wala pang screen na gumagawa nito, kaya hindi mo ito makikita sa kaban mo sa ngayon.
+May contact ang bawat kaban na kumakatawan sa iyo, na tinatawag na Me contact. Ginagawa ito ng Monica kasabay ng kaban, sa pangalan mo, at may markang **Ikaw** ang pahina nito. Hindi ito binibilang sa libreng plano sa monicahq.com.
 
 ## Mga susunod na hakbang
 

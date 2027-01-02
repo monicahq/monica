@@ -4,7 +4,7 @@ title: Valitse kielesi, muotosi ja aikavyöhykkeesi
 description: Aseta kieli, kellonajan ja päivämäärän muodot, lukujen erottimet, aikavyöhyke ja holvien luettelo, joita Monica käyttää sinulle kaikilla laitteilla.
 slug: asetukset
 section: tilisi-ja-turvallisuus
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Valitse kielesi, muotosi ja aikavyöhykkeesi
@@ -15,7 +15,7 @@ Avaa asetuksesi ja valitse **Asetukset**. Jokainen valinta tallentuu heti, kun t
 
 ## Kieli ja muodot
 
-- **Kieli** on kieli, jolla Monica näytetään. Monica puhuu 31 kieltä. Myös yhteystietojesi nimet järjestetään sillä tavalla kuin kyseinen kieli ne järjestää.
+- **Kieli** on kieli, jolla Monica näytetään. Monica puhuu 33 kieltä. Myös yhteystietojesi nimet järjestetään sillä tavalla kuin kyseinen kieli ne järjestää.
 - **Ajan muoto** on **24 tuntia**, kuten 14:00, tai **12 tuntia**, kuten 2:00 PM.
 - **Päivämäärän muoto** määrää päivän, kuukauden ja vuoden järjestyksen. Luettelo näyttää jokaisen vaihtoehdon esimerkkipäivämääränä, esimerkiksi 21/09/2026. Ensimmäinen noudattaa kielesi tavallista järjestystä.
 - **Lukumuoto** määrää luvun erottimet. Luettelo näyttää jokaisen vaihtoehdon esimerkkinä, esimerkiksi 1,234.56. Ensimmäinen noudattaa kieltäsi.

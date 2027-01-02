@@ -4,7 +4,7 @@ title: Roʻyxatlar yuritish
 description: Ustunlarini oʻzingiz tanlaydigan jadval yuriting, unga qoʻshib boradigan va bir qarashda solishtiradigan narsalar uchun.
 slug: royxatlar
 section: bilim
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Roʻyxatlar yuritish
@@ -35,7 +35,7 @@ Roʻyxat shaklini oʻzgartirish uchun **Ustunlarni tahrirlash** ni bosing:
 - Ustunni olib tashlash uchun uning menyusida **Olib tashlash** ni tanlang.
 
 :::warning
-Ustunni olib tashlash har bir elementning shu ustundagi mazmunini butunlay oʻchiradi.
+Ustunni olib tashlash har bir elementning shu ustundagi mazmunini butunlay oʻchiradi. Boshqa hech bir ustunda hech narsasi yoʻq element u bilan birga oʻchiriladi.
 :::
 
 Roʻyxat doim kamida bitta ustunni saqlaydi, shuning uchun oxirgisini olib tashlab boʻlmaydi.

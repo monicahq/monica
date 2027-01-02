@@ -4,7 +4,7 @@ title: Miejsca, w których przechowujesz swoje rzeczy
 description: Opisz miejsca, w których przechowujesz swoje rzeczy, od domu po pudełko na półce.
 slug: lokalizacje
 section: szablony-i-personalizacja
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Miejsca, w których przechowujesz swoje rzeczy
@@ -49,4 +49,4 @@ Wybierz **Usuń** przy lokalizacji. Przycisk pozostaje wyszarzony, dopóki lokal
 
 ## Co trafia do lokalizacji
 
-Lokalizacje to miejsca, w których będą przechowywane rzeczy, które posiadasz, gdy same rzeczy będzie można zapisywać. Do tego czasu zbuduj miejsca, których będziesz potrzebować. Rodzaje rzeczy i szczegóły, jakie niesie każdy rodzaj, to [typy mienia](possession-types).
+Lokalizacje to miejsca, w których przechowywane są twoje @doc(customise.possessions, "składniki mienia"), jak pokazuje @doc(customise.possession-locations). Rodzaje rzeczy i szczegóły, jakie niesie każdy rodzaj, to @doc(customise.possession-types, "typy mienia").

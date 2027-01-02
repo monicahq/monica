@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -61,7 +61,7 @@ return [
          * the tab is charged and left on the free offer, and without `invoice.paid` no renewal is
          * ever recorded. `cashier:webhook` would create an endpoint that looks right and opens
          * nothing. It is invisible in development, where `stripe listen` forwards everything.
-         * docs/STRIPE.md says what each event is for.
+         * docs/operations/stripe.md says what each event is for.
          */
         'events' => [
             ...WebhookCommand::DEFAULT_EVENTS,

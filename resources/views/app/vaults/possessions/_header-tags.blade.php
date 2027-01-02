@@ -21,9 +21,9 @@
     <input type="hidden" name="name" x-ref="name" />
   </x-form>
 
-  <ul id="possession-tag-chips" class="contents" aria-label="{{ __('Tags on this possession') }}">
+  <ul id="possession-tag-chips" class="contents" aria-label="{{ __('Tags on this possession') }}" @ajax:merged.self="$nextTick(() => document.activeElement === document.body && $refs.add.focus())">
     @foreach ($tags as $tag)
-      <li class="inline-flex h-7 items-center gap-1.5 rounded-full ps-2.5 pe-0.5 text-sm font-medium {{ $tag['tint'] }}">
+      <li key="possession-tag-{{ $tag['id'] }}" class="inline-flex h-7 items-center gap-1.5 rounded-full ps-2.5 pe-0.5 text-sm font-medium {{ $tag['tint'] }}">
         <span class="size-1.75 rounded-full" style="background: {{ $tag['colour'] }}" aria-hidden="true"></span>
         {{ $tag['name'] }}
 

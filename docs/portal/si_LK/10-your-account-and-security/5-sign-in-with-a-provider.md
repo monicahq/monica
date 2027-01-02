@@ -4,7 +4,7 @@ title: GitHub, Google, Apple, Microsoft හෝ Facebook මගින් පි�
 description: පිවිසීමට GitHub, Google, Apple, Microsoft හෝ Facebook ගිණුමක් භාවිත කරන්න, සහ ඔබට දැනටමත් ඇති ගිණුමකට එකක් සම්බන්ධ කරන්න.
 slug: github-google-apple-microsoft-ho-facebook-magin-piwisenna
 section: obe-ginuma-saha-arakshawa
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub, Google, Apple, Microsoft හෝ Facebook මගින් පිවිසෙන්න
@@ -43,7 +43,7 @@ Monica සෑම වාරයකම ඔබට **ඔබ Google භාවිතය
 :::
 ::::
 
-ඔබේ ගිණුමට එක වරකට සම්බන්ධ කළ හැක්කේ එක් සේවාවකට පමණි. මාරු වීමට, මුලින් වත්මන් එක විසන්ධි කරන්න.
+ඔබේ ගිණුමට සේවා කිහිපයකට සම්බන්ධ කළ හැක, එක් එක් සේවාවක් එක් වරක් පමණි. එකක් සම්බන්ධ කිරීමෙන් ඇතුළු වීමේ ක්‍රමයක් එකතු වේ, කිසිවක් ඉවත් නොවේ.
 
 ## සේවාවක් විසන්ධි කරන්න
 

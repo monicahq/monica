@@ -8,12 +8,11 @@
   $unread = $viewModel?->unreadCount() ?? 0;
 @endphp
 
-<div x-data="{ open: false, confirming: false, loaded: false }" @keydown.escape.window="if (open) { open = false; confirming = false; $refs.trigger.focus() }" class="relative">
+<div x-data="{ open: false, confirming: false, loaded: false }" @keydown.escape.window="if (open) { open = false; confirming = false; $refs.trigger.focus() }" @click.outside="open = false; confirming = false" class="relative">
   <button
     type="button"
     x-ref="trigger"
     @click="open = ! open; confirming = false; if (open && ! loaded) { loaded = true; $ajax('{{ route('notifications.index') }}', { target: 'notification-list', focus: false }) }"
-    @click.outside="open = false; confirming = false"
     :aria-expanded="open ? 'true' : 'false'"
     aria-haspopup="dialog"
     aria-controls="notification-bar-panel"
@@ -51,6 +50,7 @@
 
           <button
             type="submit"
+            x-ref="confirm"
             class="cursor-pointer rounded-md px-1.5 py-1 text-xs font-medium text-danger transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring"
           >
             {{ __('Yes, mark every one as read') }}
@@ -59,7 +59,7 @@
 
         <button
           type="button"
-          @click="confirming = true"
+          @click="confirming = true; $nextTick(() => $refs.confirm.focus())"
           x-show="! confirming"
           class="ms-auto cursor-pointer rounded-md px-1.5 py-1 text-xs text-muted transition-colors duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink focus-ring"
         >

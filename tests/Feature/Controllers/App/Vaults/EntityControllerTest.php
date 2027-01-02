@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EntityControllerTest extends TestCase
+final class EntityControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -4,26 +4,24 @@ title: Sameinaðu tvo tengiliði
 description: Sameinaðu tvær skrár sömu manneskju í eina, veldu hvað á að halda þar sem þær stangast á og afturkallaðu samrunann ef þarf.
 slug: sameinadu-tvo-tengilidi
 section: ad-halda-skram-snyrtilegum
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Sameinaðu tvo tengiliði
 
-Þegar ein manneskja á tvær skrár skaltu sameina þær. Önnur skráin helst og hin er tekin inn í hana: svör hennar, mynd, áminningar og deilitenglar færast yfir. Engu er hent og þú getur afturkallað samrunann.
+Þegar ein manneskja á tvær skrár skaltu sameina þær. Önnur skráin helst og hin er tekin inn í hana: svör hennar, mynd, áminningar, deilitenglar, aðild að hópum, tengsl og athafnirnar sem hún á hlut í færast yfir. Engu er hent og þú getur afturkallað samrunann.
 
 Segjum að síminn þinn hafi samstillt aðra Phoebe Buffay, með vinnunetfanginu hennar, við hliðina á Phoebe sem var skrifuð inn í höndunum. Þú heldur þinni eigin skrá og tekur hina inn í hana.
 
 ## Veldu hvaða skrá helst
 
-Skráin sem þú byrjar á síðunni hennar er sú sem helst. Nafn hennar, heimilisfang og sniðmát haldast. Byrjaðu því á þeirri betri af þeim tveimur, venjulega þeirri sem var fyllt út handvirkt.
+Skráin sem þú byrjar á síðunni hennar er sú sem helst. Heimilisfang hennar og sniðmát haldast, og nafnið líka, nema þú veljir hitt þar sem nöfnin tvö eru ólík. Byrjaðu því á þeirri betri af þeim tveimur, venjulega þeirri sem var fyllt út handvirkt.
 
 Tengiliðurinn sem stendur fyrir þig getur haldist, en það er aldrei hægt að taka hann inn í annan tengilið.
 
-## Færðu tengsl og athafnir fyrst
+## Tengsl og athafnir
 
-Samruni flytur yfir það sem er skrifað á hina skrána, en ekki tengsl hennar né athafnirnar sem hún á hlut í. Þau verða eftir hjá skránni sem er tekin inn, utan sjónar.
-
-Áður en þú sameinar skaltu opna flipann **Tengsl** á skránni sem fer og bæta hverju tengslum hennar aftur við á skránni sem helst, og fjarlægja þau síðan af þeirri sem fer. Fyrir athafnir hennar skaltu opna hverja og eina frá skránni sem fer og bæta manneskjunni sem helst við undir **Hverjir voru þar**. @doc(relationships.edit) og @doc(life-events.record) sýna hvernig.
+Samruni flytur líka tengsl hinnar skrárinnar og athafnirnar sem hún á hlut í yfir á skrána sem helst. Tengsl sem skráin sem helst á þegar, við sömu manneskju og af sömu gerð, eru geymd einu sinni. Athöfn sem báðar skrárnar tóku þátt í sýnir manneskjuna einu sinni.
 
 ## Sameinaðu þau
 

@@ -4,7 +4,7 @@ title: Forbind to personer
 description: Registrér, hvordan to personer hænger sammen, så hver side viser den anden, også selvom du endnu ikke kender den andens navn.
 slug: forbind-to-personer
 section: relationer-og-aktiviteter
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Forbind to personer
@@ -58,7 +58,7 @@ Med de to sidste muligheder tilbyder formularen også **Opret en kontakt for den
 
 ## Familierelationer og slægtstræet
 
-Forældre, børn og partnere vises også uden for fanen **Relationer**. Fanen **Overblik** viser **Nærmeste familie**, med børn og den nuværende partner, og fanen **Relationer** tegner et **Slægtstræ** med forældre, partnere og børn. Venner, kolleger og andre relationer vises kun på listen.
+Forældre, børn og partnere vises også uden for fanen **Relationer**. Fanen **Overblik** viser **Nærmeste familie**, med forældre, børn og den nuværende partner, og fanen **Relationer** tegner et **Slægtstræ** med forældre, partnere og børn. Venner, kolleger og andre relationer vises kun på listen.
 
 ## Hvis formularen siger nej
 

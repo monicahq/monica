@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Helpers\ShareLinkSummary;
 use App\Models\Contact;
 use App\Models\Section;
 use App\Models\SectionVersion;
@@ -24,7 +25,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ShareLinkFormViewModelTest extends TestCase
+final class ShareLinkFormViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -88,6 +89,21 @@ class ShareLinkFormViewModelTest extends TestCase
         $this->assertSame('keep', $options[0]['value']);
         $this->assertTrue($options[0]['isSelected']);
         $this->assertStringContainsString(now()->addDays(4)->isoFormat('LL'), $options[0]['label']);
+    }
+
+    #[Test]
+    public function an_existing_end_date_is_written_in_the_time_zone_of_the_user(): void
+    {
+        $this->travelTo('2026-03-01 12:00:00');
+
+        $user = User::factory()->create(['timezone' => 'America/New_York']);
+        $contact = $this->contactOf($user);
+        $link = ShareLink::factory()->for($contact, 'shareable')->create(['expires_at' => '2026-03-06 02:30:00']);
+
+        $options = new ShareLinkFormViewModel(user: $user, vault: $contact->vault, contact: $contact, shareLink: $link)->expiryOptions();
+
+        $this->assertSame('Leave it at March 5, 2026', $options[0]['label']);
+        $this->assertStringStartsWith('March 5, 2026', ShareLinkSummary::endsLine($link, $user));
     }
 
     #[Test]

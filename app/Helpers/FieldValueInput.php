@@ -65,14 +65,14 @@ class FieldValueInput
             FieldTypeEnum::Boolean => $value->value_boolean,
             FieldTypeEnum::Date, FieldTypeEnum::RecurringDate => $value->value_date?->format('Y-m-d'),
             FieldTypeEnum::Select, FieldTypeEnum::Radio => $value->value_list_item_id,
-            FieldTypeEnum::Multiselect => array_map('intval', $value->value_list_item_ids ?? []),
+            FieldTypeEnum::Multiselect => array_map(intval(...), $value->value_list_item_ids ?? []),
             FieldTypeEnum::Address => self::address($value->value_json ?? []),
             FieldTypeEnum::Relation => $value->relatedContact->uuid ?? $value->relatedEntity?->uuid,
             default => $value->value_string,
         };
     }
 
-    private static function number(?string $stored): int|float|null
+    private static function number(int|float|string|null $stored): int|float|null
     {
         if ($stored === null) {
             return null;

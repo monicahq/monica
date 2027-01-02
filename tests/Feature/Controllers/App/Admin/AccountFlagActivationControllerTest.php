@@ -17,7 +17,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountFlagActivationControllerTest extends TestCase
+final class AccountFlagActivationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

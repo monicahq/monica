@@ -286,11 +286,11 @@ bun run build
 설정 명령의 두 부분을 이 순서대로 실행하세요.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-첫 번째 명령은 테이블을 만듭니다. 이 명령은 아직 시작 중인 데이터베이스를 최대 1분 기다리고, SQLite 파일이 없으면 만듭니다. 두 번째 명령은 저장 폴더를 연결하고, AI 어시스턴트의 토큰에 서명하는 키를 만들고, 구성을 컴파일합니다.
+첫 번째 명령은 저장 폴더를 연결하고, AI 어시스턴트의 토큰에 서명하는 키를 만들고, 구성을 컴파일합니다. 두 번째 명령은 테이블을 만들고, 마켓플레이스 카테고리 같은 참조 데이터를 채웁니다. 두 명령 모두 아직 시작 중인 데이터베이스를 최대 1분 기다리고, SQLite 파일이 없으면 만듭니다.
 :::
 
 :::step title="웹 서버에 파일 권한 주기"

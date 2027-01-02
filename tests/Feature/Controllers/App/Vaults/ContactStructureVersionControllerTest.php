@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactStructureVersionControllerTest extends TestCase
+final class ContactStructureVersionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

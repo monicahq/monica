@@ -4,7 +4,7 @@ title: A fiókod törlése
 description: Tudd meg, mit töröl végleg a fiókod törlése, mit érdemes előbb megőrizni, és milyen lépésekkel törölheted.
 slug: fiok-torlese
 section: fiok-es-biztonsag
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # A fiókod törlése
@@ -15,7 +15,7 @@ A fiókod törlése mindent töröl benne: minden széfet, minden személyt benn
 
 ## Mielőtt törölnéd
 
-- **Tartsd meg, amit szeretnél.** A Monica még nem tud egy teljes fiókot exportálni. A névjegyeket egyenként elmentheted, ahogy a @doc(export.vcard) megmutatja, vagy előbb szinkronizálhatod őket a telefonoddal a [CardDAV](/docs/carddav) segítségével.
+- **Tartsd meg, amit szeretnél.** A beállításaidban válaszd az **Exportálás**, majd az **Az exportálás előkészítése** lehetőséget, hogy letölts egyetlen fájlt, amely az összes általad kiválasztott széfet tartalmazza. A névjegyeket egyenként is elmentheted, ahogy a @doc(export.vcard) megmutatja, vagy előbb szinkronizálhatod őket a telefonoddal a [CardDAV](/docs/carddav) segítségével.
 - **Az előfizetés megszűnik.** A monicahq.com oldalon a futó előfizetés abban a pillanatban megszűnik, amikor a fiók eltűnik. A képernyő megmondja, mi lesz a már kifizetett napokkal.
 
 ## Törlés

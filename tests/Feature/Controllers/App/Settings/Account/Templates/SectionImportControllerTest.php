@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SectionImportControllerTest extends TestCase
+final class SectionImportControllerTest extends TestCase
 {
     use RefreshDatabase;
 

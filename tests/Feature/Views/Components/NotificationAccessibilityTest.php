@@ -21,7 +21,7 @@ use Tests\TestCase;
  * WCAG 2.2 AA on the two screens this feature adds, checked the way the passkey
  * screens are checked: on the markup that reaches the reader.
  */
-class NotificationAccessibilityTest extends TestCase
+final class NotificationAccessibilityTest extends TestCase
 {
     use RefreshDatabase;
 

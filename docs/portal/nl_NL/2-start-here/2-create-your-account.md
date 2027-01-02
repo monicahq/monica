@@ -4,7 +4,7 @@ title: Je account aanmaken
 description: Maak een account aan met een passkey of een wachtwoord, bevestig je e-mailadres en open de eerste kluis die Monica voor je klaarzet.
 slug: je-account-aanmaken
 section: begin-hier
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Je account aanmaken
@@ -21,10 +21,10 @@ Ga naar monicahq.com, of naar het adres van de instantie die je gebruikt als iem
 
 ## Kies hoe je je aanmeldt
 
-Monica biedt twee manieren om je aan te melden, en het formulier begint met de eerste.
+Monica biedt twee manieren om je aan te melden, en het formulier begint met een wachtwoord.
 
-- **Een passkey.** Je apparaat ontgrendelt hem met je vingerafdruk, je gezicht of de pincode van je apparaat. Je hoeft niets te onthouden en niets te typen. Een passkey heeft een beveiligde verbinding nodig: als het formulier **Passkeys hebben een veilige verbinding nodig** meldt, begint het adres niet met `https` en wordt het account in plaats daarvan met een wachtwoord aangemaakt.
-- **Een wachtwoord.** Minstens 8 tekens.
+- **Een passkey.** Je apparaat ontgrendelt hem met je vingerafdruk, je gezicht of de pincode van je apparaat. Je hoeft niets te onthouden en niets te typen. Een passkey heeft een beveiligde verbinding nodig: als het adres niet met `https` begint, biedt het formulier alleen een wachtwoord aan.
+- **Een wachtwoord.** Het formulier zegt onder de wachtwoordvelden wat het nodig heeft. Op monicahq.com is dat minstens 12 tekens met hoofdletters en kleine letters, een cijfer en een symbool, en Monica weigert een wachtwoord dat bekend is uit een datalek.
 
 Je kunt de andere manier later toevoegen, bij **Instellingen**, onder **Beveiliging en toegang**.
 
@@ -41,8 +41,8 @@ Vul **Voornaam**, **Achternaam** en **E-mailadres** in. Monica weigert adressen 
 ::screenshot{label="Het formulier Je account aanmaken, klaar voor een passkey" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Kies een wachtwoord, als je dat wilt"
-Wil je een wachtwoord gebruiken in plaats van een passkey, kies dan **Andere opties** en vul **Wachtwoord** en **Bevestig het wachtwoord** in. Wil je terug naar een passkey, kies dan **In plaats daarvan een passkey gebruiken**.
+:::step title="Kies een wachtwoord of een passkey"
+Vul **Wachtwoord** en **Bevestig het wachtwoord** in. Wil je een passkey gebruiken in plaats van een wachtwoord, kies dan **In plaats daarvan een passkey gebruiken**. Wil je terug naar een wachtwoord, kies dan **Een wachtwoord instellen**.
 :::
 
 :::step title="Ga akkoord met de voorwaarden"
@@ -50,7 +50,7 @@ Vink het vakje aan waarmee je akkoord gaat met de gebruiksvoorwaarden en het pri
 :::
 
 :::step title="Maak het account aan"
-Kies **Een passkey maken**, of **Volgende stap: bevestig je e-mailadres** als je een wachtwoord hebt gekozen.
+Kies **Volgende stap: bevestig je e-mailadres**, of **Een passkey maken** als je een passkey hebt gekozen.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Je komt terecht op **Je kluizen**. Monica heeft al één kluis voor je aangemaak
 Open **Persoonlijk**. Het dashboard is voorlopig leeg, en dat klopt: er staat nog niemand in.
 
 :::note
-Direct nadat je een account hebt aangemaakt, zet Monica je sjablonen en lijsten op de achtergrond klaar. Meldt het formulier voor een nieuwe persoon in de eerste minuut dat de kluis geen sjabloon heeft om nieuwe contacten mee te beginnen, wacht dan even en open het opnieuw.
+Direct nadat je een account hebt aangemaakt, zet Monica je andere sjablonen, je relatiesoorten en je activiteittypen op de achtergrond klaar. Meldt een formulier in de eerste minuut dat er nog niets te kiezen is, wacht dan even en open het opnieuw.
 :::
 
 ## Een account aanmaken via een andere dienst

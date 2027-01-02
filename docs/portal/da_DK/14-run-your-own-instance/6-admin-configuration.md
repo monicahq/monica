@@ -4,7 +4,7 @@ title: Ændr instansindstillinger fra administratorområdet
 description: Ændr en indstilling på din instans fra administratorområdet, gendan den til installationens værdi, læs advarslerne, og registrér Telegram-botten.
 slug: andr-instansindstillinger
 section: kor-din-egen-instans
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Ændr instansindstillinger fra administratorområdet
@@ -78,6 +78,7 @@ Nogle få ændringer tager noget væk. For dem viser det første klik på **Gem*
 | --- | --- |
 | At slå login-links fra | Links, der allerede er sendt på e-mail, holder op med at virke, og den, der har et, har brug for en anden vej ind. |
 | At åbne registrering | Enhver, der kan nå instansen, kan oprette en konto, indtil du lukker den igen. |
+| At slå udtalelser fra | Ingen kan længere dele eller redigere en udtalelse. |
 | At beholde notifikationer i færre måneder | Ældre notifikationer fjernes ved næste oprydning, for altid. |
 | At beholde ikke-tilknyttede filer i færre dage | Filer, der blev frigjort for længere tid siden, kan fjernes, og at gendanne en post henter dem ikke længere tilbage. |
 | At udskifte Telegram-bottens token eller hemmelighed | Telegram holder op med at nå instansen, indtil du registrerer botten igen. |

@@ -6,7 +6,7 @@
 
 ## Context
 
-Group is one of the nine fixed concepts (constitution VII, spec 3.2 and 8.2): a set of contacts that exists apart from their relationships, such as a household, a couple, a family, a team or a circle of friends. Nothing implements it yet. The entities, their fields and their rules are already designed in [032 Group](../../spec/models/032-group-not-yet.md) and [033 GroupMember](../../spec/models/033-group-member-not-yet.md), and are not repeated here. [031 GroupType](../../spec/models/031-group-type-not-yet.md) is not built: a group has no kind.
+Group is one of the nine fixed concepts (constitution VII, spec 3.2 and 8.2): a set of contacts that exists apart from their relationships, such as a household, a couple, a family, a team or a circle of friends. Nothing implements it yet. The entities, their fields and their rules are already designed in spec/models/032 Group and spec/models/033 GroupMember, and are not repeated here. spec/models/031 GroupType is not built: a group has no kind.
 
 ## Clarifications
 

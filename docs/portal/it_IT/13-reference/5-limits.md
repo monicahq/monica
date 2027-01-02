@@ -4,7 +4,7 @@ title: Limiti e valori predefiniti
 description: Consulta ogni numero con cui lavora Monica, come la lunghezza della password, la durata dei link e lo spazio di archiviazione, e chi può cambiarlo.
 slug: limiti
 section: riferimento
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Limiti e valori predefiniti
@@ -15,8 +15,8 @@ Ogni numero con cui lavora Monica. **Chi può cambiarlo** dice se è lo stesso o
 
 | Cosa | Predefinito | Chi può cambiarlo |
 | --- | --- | --- |
-| Lunghezza della password | Almeno 8 caratteri | Fisso |
-| Ricordami | 30 giorni | Amministratore |
+| Password | Almeno 12 caratteri, con lettere maiuscole e minuscole, un numero e un simbolo, e non una nota da una fuga di dati. Almeno 8 caratteri su un’istanza che non gira in produzione | Fisso |
+| Ricordami | 400 giorni | Amministratore |
 | Link di accesso | Funziona una volta, per 5 minuti | Amministratore, che può anche disattivare i link |
 | Link per scegliere una nuova password | Funziona per 60 minuti, un nuovo link al minuto | Fisso |
 | Link per confermare il tuo indirizzo email | Funziona per 60 minuti | Fisso |
@@ -42,7 +42,7 @@ Un’istanza che qualcuno gestisce sul proprio server non ha nessuno di questi l
 | --- | --- | --- |
 | Un file | Fino a 10 MB | Amministratore |
 | La foto di una persona, o la tua | JPEG, PNG o WebP, fino a 5 MB | Fisso |
-| Una foto aggiunta a un campo immagine | Conservata come caricata. Un amministratore può farla ridurre a una dimensione stabilita e salvare come WebP | Amministratore |
+| Una foto aggiunta a un campo immagine | Conservata come caricata. Può essere ridotta a una dimensione stabilita e salvata come WebP | Configurazione dell’istanza |
 | Un file staccato dalla sua scheda | Conservato 30 giorni prima di essere rimosso | Amministratore |
 
 ## Promemoria e notifiche
@@ -62,17 +62,17 @@ Un’istanza che qualcuno gestisce sul proprio server non ha nessuno di questi l
 | Cosa | Predefinito | Chi può cambiarlo |
 | --- | --- | --- |
 | Quando un link di condivisione smette di funzionare | Fra 7 giorni, fra 30 giorni, fra 3 mesi, o mai | Fisso |
-| Visite di un link di condivisione | Conservate per sempre | Amministratore |
+| Visite di un link di condivisione | Conservate per sempre | Configurazione dell’istanza |
 
 ## Script, telefoni e assistenti
 
 | Cosa | Predefinito | Chi può cambiarlo |
 | --- | --- | --- |
 | Richieste all’API e di sincronizzazione del telefono | 60 al minuto per persona, condivise | Fisso |
-| Richieste degli assistenti IA | 60 al minuto per persona su monicahq.com, nessuna su un’istanza gestita da qualcun altro | Fisso |
+| Richieste degli assistenti IA | 60 al minuto per ogni chiave API o assistente collegato su monicahq.com, nessuna su un’istanza gestita da qualcun altro | Configurazione dell’istanza |
 | Elementi per pagina nell’API | 25, e al massimo 100 | Amministratore |
 | Chiavi API | Non scadono mai | Fisso |
 
 ## Lingue
 
-Monica è disponibile in 31 lingue. Vedi @doc(account.preferences).
+Monica è disponibile in 33 lingue. Vedi @doc(account.preferences).

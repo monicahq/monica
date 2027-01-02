@@ -4,7 +4,7 @@ title: Listák vezetése
 description: Vezess olyan táblázatot, amelynek te választod az oszlopait, olyan dolgokhoz, amelyekhez egyre többet adsz hozzá, és egy pillantással összehasonlítasz.
 slug: listak-vezetese
 section: tudastar
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Listák vezetése
@@ -35,7 +35,7 @@ Kattints az **Oszlopok szerkesztése** gombra a lista alakjának módosításáh
 - Válaszd az **Eltávolítás** lehetőséget egy oszlop menüjében az eltávolításához.
 
 :::warning
-Egy oszlop eltávolítása véglegesen törli azt, amit minden tétel tartalmaz az adott oszlopban.
+Egy oszlop eltávolítása véglegesen törli azt, amit minden tétel tartalmaz az adott oszlopban. Az a tétel, amelyik semmilyen más oszlopban nem tartalmaz semmit, vele együtt törlődik.
 :::
 
 A lista mindig megtart legalább egy oszlopot, ezért az utolsót nem lehet eltávolítani.

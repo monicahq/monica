@@ -35,7 +35,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CreateVaultTest extends TestCase
+final class CreateVaultTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -350,7 +350,7 @@ class CreateVaultTest extends TestCase
         });
 
         try {
-            DB::transaction(function () use ($user): void {
+            DB::transaction(function () use ($user): never {
                 new CreateVault(user: $user, name: 'Dunder Mifflin')->execute();
 
                 throw new RuntimeException('The branch was closed before anybody moved in.');

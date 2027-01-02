@@ -28,6 +28,7 @@ use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
@@ -55,7 +56,19 @@ class UndoContactMerge
         $this->validate();
 
         DB::transaction(function (): void {
+            $stillStands = ContactMerge::query()
+                ->whereKey($this->merge->id)
+                ->whereNull('undone_at')
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $stillStands) {
+                throw new ContactMergeCannotBeUndone('This merge has already been undone.');
+            }
+
             $this->absorbed->restore();
+
+            Vault::query()->whereKey($this->absorbed->vault_id)->increment('contact_count');
 
             foreach (array_reverse($this->merge->ledger) as $entry) {
                 $this->reverse($entry);
@@ -124,6 +137,8 @@ class UndoContactMerge
             'name_representation_moved' => $this->giveTheNameBack($entry),
             'display_name_replaced' => $this->showTheOldNameAgain($entry),
             'partial_cleared' => $this->makeItPartialAgain(),
+            'rhythm_moved' => $this->kept->rhythm()->whereKey($entry['id'])->update(['contact_id' => $this->absorbed->id]),
+            'favourite_set' => $this->stopBeingAFavourite(),
             default => null,
         };
     }
@@ -310,6 +325,12 @@ class UndoContactMerge
     private function makeItPartialAgain(): void
     {
         $this->kept->is_partial = true;
+        $this->kept->save();
+    }
+
+    private function stopBeingAFavourite(): void
+    {
+        $this->kept->is_favourite = false;
         $this->kept->save();
     }
 

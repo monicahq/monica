@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -13,7 +13,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TooltipTest extends TestCase
+final class TooltipTest extends TestCase
 {
     #[Test]
     public function the_bubble_waits_for_the_pointer(): void
@@ -64,6 +64,14 @@ class TooltipTest extends TestCase
         $this->render()
             ->assertDontSee('<button', escape: false)
             ->assertDontSee('role="tooltip"', escape: false);
+    }
+
+    #[Test]
+    public function its_bubble_sits_above_the_mark_where_no_panel_can_hide_it(): void
+    {
+        $this->render()
+            ->assertSee('x-ref="trigger"', escape: false)
+            ->assertSee('x-anchor.fixed.top.offset.6="shown && $refs.trigger"', escape: false);
     }
 
     private function render(): TestView

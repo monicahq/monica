@@ -4,7 +4,7 @@ title: What a sharing link shows
 description: See exactly what a person holding a sharing link can read about a contact and what they never see.
 slug: what-a-link-shows
 section: sharing-export-and-sync
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # What a sharing link shows
@@ -20,6 +20,7 @@ Everything a person holding a sharing link can see, and everything they never se
 | A section of the contact’s page | Unless you untick it. Every section starts ticked |
 | A tab whose sections are all hidden | Never. It does not appear as an empty tab |
 | Fields marked sensitive | Only when you turn on **Fields you marked sensitive**. Off by default, even inside a section you shared |
+| The names of the groups they are in today | Only when you turn on **Their groups**, where the form offers it. Off by default. The other people in those groups are never shown |
 | Your name, as the person who shared it | Always, with the words **Shared with you by** |
 | The end date of the link | Always, when the link has one |
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -367,7 +367,7 @@ class BillingViewModel
             return null;
         }
 
-        return Cashier::formatAmount($saving, $monthly['currency'], app()->getLocale());
+        return Cashier::formatAmount($saving, $monthly['currency'], AvailableLocales::numberLocale(app()->getLocale()));
     }
 
     /**
@@ -454,7 +454,7 @@ class BillingViewModel
     {
         $amount = $this->amountOf($offer);
 
-        return Cashier::formatAmount($amount['amount'], $amount['currency'], app()->getLocale());
+        return Cashier::formatAmount($amount['amount'], $amount['currency'], AvailableLocales::numberLocale(app()->getLocale()));
     }
 
     /**

@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SearchableListTest extends TestCase
+final class SearchableListTest extends TestCase
 {
     #[Test]
     public function it_is_a_button_unfolding_a_searchable_list_in_named_groups(): void

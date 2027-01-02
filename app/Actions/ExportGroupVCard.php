@@ -39,9 +39,10 @@ class ExportGroupVCard
         $this->validate();
 
         $groupCard = new GroupVCard($this->group);
-        $merger = new VCardMerger(reachesSensitiveFields: $this->reachesSensitiveFields);
+        $merger = new VCardMerger(reachesSensitiveFields: $this->reachesSensitiveFields, preloaded: true);
 
         $cards = $groupCard->members()
+            ->load(VCardMerger::relations())
             ->map(fn (Contact $contact): string => $merger->merge($contact))
             ->prepend($groupCard->serialize());
 

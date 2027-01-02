@@ -4,7 +4,7 @@ title: 使用 GitHub、Google、Apple、Microsoft 或 Facebook 登录
 description: 用 GitHub、Google、Apple、Microsoft 或 Facebook 账户登录，并把其中一个连接到你已有的账户。
 slug: shiyong-github-google-apple-microsoft-facebook-denglu
 section: ni-de-zhanghu-yu-anquan
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # 使用 GitHub、Google、Apple、Microsoft 或 Facebook 登录
@@ -43,7 +43,7 @@ Monica 也可以提供 Keycloak、Auth0、Okta，或某个组织的身份提供�
 :::
 ::::
 
-你的账户一次只能连接一个服务。要更换，请先断开当前的服务。
+你的账户可以连接多个服务，每个服务只能连接一次。连接一个服务会增加一种登录方式，不会减少任何一种。
 
 ## 断开服务
 

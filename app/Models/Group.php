@@ -205,6 +205,15 @@ class Group extends Model
     }
 
     /**
+     * Send the search engine again every life event recorded on the group's page, whose document
+     * names it.
+     */
+    public function resendTheLifeEventsRecordedOnIt(): void
+    {
+        LifeEvent::sendToSearch(LifeEvent::query()->where('group_id', $this->id));
+    }
+
+    /**
      * Get the reminders written about the group.
      *
      * @return MorphMany<Reminder, $this>

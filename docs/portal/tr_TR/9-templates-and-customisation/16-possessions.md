@@ -4,7 +4,7 @@ title: Sahip olduğunuz bir şeyi ekleyin
 description: Sahip olduğunuz bir şeyi türü, saklandığı yer, değeri ve anahtar kelimeleriyle bir kasaya kaydedin.
 slug: sahip-oldugunuz-bir-seyi-ekleyin
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Sahip olduğunuz bir şeyi ekleyin
@@ -27,7 +27,7 @@ Sayfasını açmak için **Tüm eşyalar** içinde bir eşya seçin. Sayfanın �
 
 **Genel bakış** önce açıklamasını, ardından **Detaylar** altında türünün doldurduğunuz alanlarını, türün tanımladığı gruplar içinde gösterir. Boş bırakılan alanlar gösterilmez. Onların yanında **Güncel tahmini değer**, en son @doc(customise.possession-valuations, "değerlemeyi"), nereden geldiğini ve bir öncekine göre nasıl değiştiğini ya da hiç değerleme yoksa beyan edilen değeri verir. Kısa bir liste türünü, saklandığı yeri, durumunu, nasıl ve ne zaman edindiğinizi ve kimden geldiğini (ikisi de @doc(customise.possession-transactions, "işlemlerinden") okunur), onu kimin ve ne kadar için sigortaladığını (@doc(customise.possession-insurance, "sigortasından") okunur) ve birden fazlaysa kaç tane olduğunu verir.
 
-**İşlemler**, onun için el değiştiren parayı ve mülkiyeti kaydeder, **Sigorta** nasıl sigortalandığını kaydeder (poliçe dönemi başına bir kayıt), **Değerlemeler** yıllar içinde değerinin ne olduğunu kaydeder, **Menşei** @doc(customise.possession-provenance, "nereden geldiğini") ve onu kimlerin elinde tuttuğunu kaydeder, **Bakım** @doc(customise.possession-maintenance, "üzerinde yapılan işleri") kaydeder (iş başına bir kayıt), **Ödünç verilenler** mülkiyet değişmeden elinizden çıktığında @doc(customise.possession-loans, "kimde olduğunu") kaydeder ve **Konumlar** @doc(customise.possession-locations, "şimdi nerede saklandığını") ve bulunduğu her yeri kaydeder. Sayfanın son bölümü olan **Belgeler** listelenir, ancak sonraki bir sürümde gelecek.
+**Zaman çizelgesi**, diğer bölümlerde kaydedilen her şeyi tek bir listede toplar, bunu @doc(customise.possession-timeline) gösterir. **İşlemler**, onun için el değiştiren parayı ve mülkiyeti kaydeder, **Sigorta** nasıl sigortalandığını kaydeder (poliçe dönemi başına bir kayıt), **Değerlemeler** yıllar içinde değerinin ne olduğunu kaydeder, **Menşei** @doc(customise.possession-provenance, "nereden geldiğini") ve onu kimlerin elinde tuttuğunu kaydeder, **Bakım** @doc(customise.possession-maintenance, "üzerinde yapılan işleri") kaydeder (iş başına bir kayıt), **Ödünç verilenler** mülkiyet değişmeden elinizden çıktığında @doc(customise.possession-loans, "kimde olduğunu") kaydeder ve **Konumlar** @doc(customise.possession-locations, "şimdi nerede saklandığını") ve bulunduğu her yeri kaydeder. Sayfanın son bölümü olan **Belgeler** listelenir, ancak sonraki bir sürümde gelecek.
 
 **Düzenle**, eşyayı eklediğiniz formu içeriğiyle dolu olarak açar: adı, açıklaması, türünün alanları, saklandığı yer, beyan edilen değeri, anahtar kelimeleri ve öne çıkarılıp çıkarılmadığı. İhtiyacınız olanı değiştirin ve **Değişiklikleri kaydet** seçeneğini seçin. Türü değiştirilemez. Bir alanı boşaltmak, içerdiğini kaldırır.
 

@@ -4,7 +4,7 @@ title: Lägg till egna relationstyper
 description: Lägg till egna relationstyper, till exempel Gudförälder, och sortera in dem under en kategori.
 slug: relationstyper
 section: mallar-och-anpassning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Lägg till egna relationstyper
@@ -52,7 +52,7 @@ En typs riktning ligger fast när relationer använder den, och alltid för en l
 ## Sluta erbjuda en typ, eller radera den
 
 - **Sluta erbjuda den.** Stäng av **Erbjud den här typen för nya relationer** på typen. Den försvinner från relationsformuläret, och allt som redan är skrivet med den läses som förut.
-- **Radera den.** Välj **Radera** och sedan **Radera typen**. Det fungerar bara för en typ som du lagt till och som ingen relation använder. Monica vägrar de andra: **Typen följde med ditt konto och blir kvar.** eller **Relationer är skrivna med den här typen, så den blir kvar.**
+- **Radera den.** Välj **Radera den här typen** och sedan **Radera typen**. Det fungerar bara för en typ som du lagt till och som ingen relation använder. Monica vägrar de andra: **Typen följde med ditt konto och blir kvar.** eller **Relationer är skrivna med den här typen, så den blir kvar.**
 
 ## Kategorier
 

@@ -29,7 +29,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionLoanTest extends TestCase
+final class UpdatePossessionLoanTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeListColumnPolicyTest extends TestCase
+final class KnowledgeListColumnPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -4,7 +4,7 @@ title: Add a person
 description: Write somebody down in a vault as a full contact or a partial one, so you have a page to keep what you know about them.
 slug: add-a-person
 section: people
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Add a person
@@ -25,7 +25,7 @@ In the vault’s sidebar, choose **People**, then **Add somebody**. The dashboar
 :::
 
 :::step title="Enter the name"
-Type `Mike` in **First name** and `Hannigan` in **Last name**. Only the first name is required.
+Type `Mike` in **First name** and `Hannigan` in **Last name**. One part of the name is enough, so you can leave either of them empty.
 
 ::screenshot{label="The New contact form, with the Name section, the Favourite and Partial contact switches, and the Create the contact button" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica says **Mike Hannigan is written down** and opens his page. The page is em
 
 ## Choose how the name reads
 
-**Name order** decides whether Monica writes the given name or the family name first, and sorts the person in your lists that way. Left on **Follow your own preference**, the given name comes first. Choose **Family name first** for somebody whose name is written that way, for example in Japanese or Hungarian. Below the field, **Written as** shows the name exactly as Monica will write it.
+**Reads as** decides whether Monica writes the given name or the family name first, and sorts the person in your lists that way. Left on **Follow my preference**, the given name comes first. Choose **Family name first** for somebody whose name is written that way, for example in Japanese or Hungarian.
 
 ## Mark a favourite
 
@@ -73,7 +73,7 @@ A template decides which tabs and sections a contact’s page holds. Every vault
 
 ## If the form refuses
 
-- **The vault has no template.** The form says **This vault has no template for new contacts to start from**. Right after you sign up, Monica is still preparing your templates: wait a moment and open the form again. Otherwise, give the vault a default template in its settings.
+- **The vault has no template.** The form says **This vault has no template for new contacts to start from**. Give the vault a default template in its settings.
 - **You reached the free plan.** On monicahq.com, the free plan holds a set number of contacts across all your vaults. When you reach it, the form says so and **Create the contact** stays unavailable. Full access lifts the limit. Partial contacts do not count toward it.
 
 ## After you save

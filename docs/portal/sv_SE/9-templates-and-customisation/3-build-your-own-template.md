@@ -4,7 +4,7 @@ title: Bygg din egen kontaktmall
 description: Kopiera Enkel kontakt, lägg till ett avsnitt Hur vi träffades, publicera din mall och lägg till en vän med den, steg för steg.
 slug: bygg-din-egen-kontaktmall
 section: mallar-och-anpassning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bygg din egen kontaktmall
@@ -91,7 +91,7 @@ Välj **Personer** i ditt valv **Privat** och sedan **Lägg till någon**.
 :::
 
 :::step title="Välj mallen"
-Under **Vad den här kontakten utgår från** väljer du **Vänner** i **Mall**. Listan visas eftersom ditt konto nu har fler än en kontaktmall.
+Under **Vad den här kontakten utgår från** väljer du **Vänner** i **Mall**. Listan innehåller varje publicerad kontaktmall som ditt konto erbjuder.
 :::
 
 :::step title="Ange namnet"
@@ -109,8 +109,8 @@ Du kopierade en mall, ändrade den som utkast, publicerade den och gav en ny kon
 
 Om ett steg inte stämde med det du ser:
 
-- **Ingen lista Mall i formuläret för en ny kontakt.** Den visas bara när du har mer än en publicerad kontaktmall. Kontrollera att du publicerade **Vänner** i steg 3.
-- **Lägg till ett fält avvisas.** Byggaren visar en publicerad version. Välj **Skapa en ny version** för att starta ett utkast först.
+- **Vänner finns inte i listan Mall.** Listan innehåller bara publicerade mallar. Kontrollera att du publicerade **Vänner** i steg 3.
+- **Det finns inget Lägg till ett fält.** Byggaren visar en publicerad version. Välj **Skapa en ny version** för att starta ett utkast först.
 
 ## Nästa steg
 

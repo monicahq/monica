@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultLifeEventCandidateControllerTest extends TestCase
+final class VaultLifeEventCandidateControllerTest extends TestCase
 {
     use RefreshDatabase;
 

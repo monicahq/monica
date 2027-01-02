@@ -11,10 +11,13 @@ namespace App\Actions;
 
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
+use App\Models\NotificationPreference;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 /**
- * Change the time zone a user reads dates in.
+ * Change the time zone a user reads dates in. The account's notification time zone, which the daily
+ * summary, the Keep in touch email and quiet hours are read in, follows it unless it was set apart.
  */
 class UpdateTimezone
 {
@@ -33,8 +36,15 @@ class UpdateTimezone
 
     private function update(): void
     {
-        $this->user->timezone = $this->timezone;
-        $this->user->save();
+        DB::transaction(function (): void {
+            NotificationPreference::query()
+                ->where('account_id', $this->user->account_id)
+                ->where('timezone', $this->user->timezone)
+                ->update(['timezone' => $this->timezone]);
+
+            $this->user->timezone = $this->timezone;
+            $this->user->save();
+        });
     }
 
     private function log(): void

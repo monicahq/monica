@@ -4,7 +4,7 @@ title: Supprimer votre compte
 description: Découvrez ce que la suppression de votre compte efface définitivement, ce qu’il faut garder d’abord, et les étapes pour le supprimer.
 slug: supprimer-votre-compte
 section: votre-compte-et-securite
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Supprimer votre compte
@@ -15,7 +15,7 @@ Supprimer votre compte supprime tout ce qu’il contient : chaque coffre, chaqu
 
 ## Avant de le supprimer
 
-- **Gardez ce que vous voulez.** Monica ne peut pas encore exporter un compte entier. Vous pouvez enregistrer les contacts un par un, comme l’explique @doc(export.vcard), ou les garder d’abord synchronisés avec votre téléphone, avec [CardDAV](/docs/carddav).
+- **Gardez ce que vous voulez.** Dans vos paramètres, choisissez **Exporter**, puis **Préparer l’export**, pour télécharger un fichier contenant chaque coffre que vous choisissez. Vous pouvez aussi enregistrer les contacts un par un, comme l’explique @doc(export.vcard), ou les garder d’abord synchronisés avec votre téléphone, avec [CardDAV](/docs/carddav).
 - **Un abonnement s’arrête.** Sur monicahq.com, un abonnement en cours s’arrête dès que le compte disparaît. L’écran indique ce qu’il advient des jours déjà payés.
 
 ## Le supprimer

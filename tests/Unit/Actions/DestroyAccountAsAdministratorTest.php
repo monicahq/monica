@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class DestroyAccountAsAdministratorTest extends TestCase
+final class DestroyAccountAsAdministratorTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -51,7 +51,7 @@ class DestroyAccountAsAdministratorTest extends TestCase
 
         Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::AccountDestroyed
             && $job->administrator->is($michael)
-            && $job->account === null
+            && ! $job->account instanceof Account
             && $job->parameters === ['account' => $accountId]);
     }
 

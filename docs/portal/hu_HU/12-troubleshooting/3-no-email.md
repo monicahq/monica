@@ -4,7 +4,7 @@ title: Nem kapok e-maileket
 description: Ellenőrizd a levélszemét mappát, a címedet és az Elküldött e-mailek naplót, hogy kiderüljön, miért nem érkezett meg egy bejelentkezési, jelszó- vagy emlékeztető e-mail.
 slug: nem-kapok-e-maileket
 section: hibaelharitas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Nem kapok e-maileket
@@ -31,7 +31,7 @@ Ha be tudsz jelentkezni, nyisd meg a beállításaidat, válaszd a **Naplók** l
 
 Ha egyáltalán nem megy ki e-mail, ellenőrizd ezeket, sorrendben:
 
-1. **Fut egy sorfeldolgozó, és a `high` sort szolgálja ki.** Minden e-mail, amelyet a Monica küld, a `high` soron vár, kivéve egy értesítési csatorna tesztüzenetét. Ha semmi nem dolgozza fel azt a sort, semmi nem megy ki.
+1. **Fut egy sorfeldolgozó, és a `high` és a `low` sort szolgálja ki.** Minden e-mail, amelyet a Monica küld, a `high` soron vár, kivéve egy értesítési csatorna tesztüzenetét, amely azonnal kimegy, valamint a napi összefoglalót és a Kapcsolattartás e-mailt, amelyek a `low` sorból mennek ki. Ha semmi nem dolgozza fel ezeket a sorokat, semmi nem megy ki.
 2. **Be van állítva egy levelezőszolgáltatás.** Ellenőrizd a példány levelezési beállításait, a környezetben vagy a rendszergazdai konfigurációs képernyőn.
 3. **A levélküldő nem a naplóba ír.** A `log` levélküldővel az e-mailek elküldés helyett az alkalmazásnaplóba íródnak. Ez fejlesztői gépen hasznos, éles használatban soha nem az, amit akarsz.
 

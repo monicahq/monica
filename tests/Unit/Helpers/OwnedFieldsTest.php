@@ -16,7 +16,7 @@ use App\Models\Field;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OwnedFieldsTest extends TestCase
+final class OwnedFieldsTest extends TestCase
 {
     #[Test]
     public function it_keeps_the_links_of_gift_and_outing_ideas_off_the_card(): void

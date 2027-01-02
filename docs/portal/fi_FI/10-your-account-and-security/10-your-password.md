@@ -4,7 +4,7 @@ title: Vaihda, aseta tai poista salasanasi
 description: Vaihda salasanasi, kun tiedät sen, aseta sellainen, jos tililläsi ei ole, tai poista se ja luota muihin kirjautumistapoihin.
 slug: salasanasi
 section: tilisi-ja-turvallisuus
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Vaihda, aseta tai poista salasanasi
@@ -23,7 +23,7 @@ Kirjoita se kenttään **Nykyinen salasana**.
 :::
 
 :::step title="Anna uusi"
-Kirjoita se kenttään **Uusi salasana** ja uudelleen kenttään **Vahvista uusi salasana**. Siinä on oltava vähintään 8 merkkiä.
+Kirjoita se kenttään **Uusi salasana** ja uudelleen kenttään **Vahvista uusi salasana**. Siinä on oltava vähintään 12 merkkiä, isoja ja pieniä kirjaimia, numero ja symboli, eikä se saa olla tietovuodosta tuttu salasana.
 :::
 
 :::step title="Tallenna"
@@ -33,13 +33,13 @@ Valitse **Tallenna**.
 
 Monica sanoo **Salasanasi on vaihdettu.** Pysyt kirjautuneena, ja uusi salasana on se, jonka kirjoitat ensi kerralla. Monica lähettää sinulle sähköpostia aiheella **Salasanasi palvelussa Monica vaihdettiin**. Lomakkeen alla oleva **Viimeksi muutettu** kertoo, milloin viimeksi vaihdoit sen.
 
-Salasanan vaihtaminen ei kirjaa sinua ulos muilta laitteiltasi.
+Salasanan vaihtaminen kirjaa sinut ulos kaikista muista selaimista, joissa olit kirjautuneena. Yhdistetyt sovellukset ja API-avaimet toimivat edelleen.
 
 Jos unohdit nykyisen salasanan, seuraa sen sijaan ohjetta @doc(signin.forgot-password).
 
 ## Aseta salasana
 
-Ulkoisella palvelulla tai avainkoodilla luodulla tilillä ei ole salasanaa. **Salasana**-rivi sanoo silloin **Ei asetettu**, ja avattuna **Tällä tilillä ei ole salasanaa.** Lisätäksesi sellaisen kirjoita se kenttiin **Uusi salasana** ja **Vahvista uusi salasana**, vähintään 8 merkkiä, ja valitse **Aseta salasana**.
+Ulkoisella palvelulla tai avainkoodilla luodulla tilillä ei ole salasanaa. **Salasana**-rivi sanoo silloin **Ei asetettu**, ja avattuna **Tällä tilillä ei ole salasanaa.** Lisätäksesi sellaisen kirjoita se kenttiin **Uusi salasana** ja **Vahvista uusi salasana**, samojen sääntöjen mukaan, ja valitse **Aseta salasana**.
 
 Monica sanoo **Salasanasi on asetettu.** ja lähettää sinulle sähköpostia aiheella **Monica-tilillesi asetettiin salasana**.
 

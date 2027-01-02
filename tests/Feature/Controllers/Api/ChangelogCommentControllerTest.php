@@ -19,7 +19,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogCommentControllerTest extends TestCase
+final class ChangelogCommentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -4,7 +4,7 @@ title: Bendrinkite kontaktą nuoroda
 description: Sukurkite privačią tik skaitymui skirtą nuorodą į vieną kontaktą, rodančią tik tai, ką pasirinkote, kuri gali baigtis ir kurią bet kada galima sustabdyti.
 slug: bendrinkite-kontakta-nuoroda
 section: bendrinimas-eksportas-ir-sinchronizavimas
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Bendrinkite kontaktą nuoroda
@@ -19,11 +19,11 @@ Taip galima bendrinti tik kontaktus. Nuorodos į visą seifą nėra.
 
 ::::steps
 :::step title="Atidarykite bendrinimo nuorodas"
-Joey lape atidarykite meniu šalia **Redaguoti kontaktą** ir pasirinkite **Bendrinti**. Ekrane išvardytos nuorodos, kurias jam jau sukūrėte.
+Joey lape atidarykite meniu šalia **Redaguoti kontaktą** ir pasirinkite **Bendrinti**. Kol jam yra galiojanti nuoroda, vietoj to įraše nurodoma, kiek jų, pavyzdžiui, **Bendrinama viena nuoroda**. Ekrane išvardytos nuorodos, kurias jam jau sukūrėte.
 :::
 
 :::step title="Pradėkite naują nuorodą"
-Pasirinkite **Sukurti bendrinimo nuorodą**, o kai jų dar nėra, **Sukurkite pirmąją bendrinimo nuorodą**.
+Pasirinkite **Sukurti bendrinimo nuorodą**. Kai jų dar nėra, ekranas virš to paties mygtuko rodo **Sukurkite pirmąją bendrinimo nuorodą**.
 
 ::screenshot{label="Forma „Bendrinti Joey Tribbiani“ su laukais „Pavadinkite šią nuorodą“, „Kam tai skirta“, „Nustoja veikti“, „Slaptažodis“ ir pasirinkimais, ką mato gavėjas" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica saugo kiekvieną apsilankymą. Tas, kas prižiūri jūsų Monica, gali nu
 
 ## Pakeiskite, ką nuoroda rodo
 
-Prie nuorodos pasirinkite **Pakeisti** arba **Pakeisti, ką rodo Rachel, gimtadienio vakarėlis**, pakoreguokite skyrius, pabaigos datą ar slaptažodį, tada pasirinkite **Išsaugoti tai, ką jis rodo**. Monica pasako **Nuoroda pakeista.** Adresas lieka tas pats, o Rachel pakeitimą pamato kitą kartą atidariusi lapą.
+Prie nuorodos pasirinkite **Pakeisti**. Ekrane **Pakeisti, ką rodo Rachel, gimtadienio vakarėlis** pakoreguokite skyrius, pabaigos datą ar slaptažodį, tada pasirinkite **Išsaugoti tai, ką jis rodo**. Monica pasako **Nuoroda pakeista.** Adresas lieka tas pats, o Rachel pakeitimą pamato kitą kartą atidariusi lapą.
 
 Kad slaptažodis būtų pašalintas, pažymėkite **Nustoti prašyti slaptažodžio**. Kad liktų dabartinis, palikite lauką **Slaptažodis** tuščią.
 

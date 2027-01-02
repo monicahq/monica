@@ -4,7 +4,7 @@ title: Eşyalarınızın tutulduğu yerler
 description: Eşyalarınızın tutulduğu yerleri, bir evden bir raftaki kutuya kadar tanımlayın.
 slug: konumlar
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Eşyalarınızın tutulduğu yerler
@@ -49,4 +49,4 @@ Bir konum üzerinde **Sil**’i seçin. Konum başkalarını tutarken düğme gr
 
 ## Bir konumda neler bulunur
 
-Konumlar, sahip olduğunuz şeylerin, şeylerin kendileri kaydedilebilir hale geldiğinde saklanacağı yerlerdir. O zamana kadar ihtiyaç duyacağınız yerleri oluşturun. Şeylerin türleri ve her türün taşıdığı ayrıntılar, [eşya türleri](possession-types) sayfasında anlatılır.
+Konumlar, @doc(customise.possessions, "eşyalarınızın") saklandığı yerlerdir; bunu @doc(customise.possession-locations) gösterir. Şeylerin türleri ve her türün taşıdığı ayrıntılar @doc(customise.possession-types, "eşya türleri") sayfasında anlatılır.

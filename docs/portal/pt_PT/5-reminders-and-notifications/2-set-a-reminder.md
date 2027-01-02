@@ -4,7 +4,7 @@ title: Definir um lembrete
 description: Peça ao Monica para lhe falar de uma pessoa num dia e hora à sua escolha, uma só vez ou de forma repetida.
 slug: definir-um-lembrete
 section: lembretes-e-notificacoes
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Definir um lembrete
@@ -31,7 +31,7 @@ Para o formulário completo, escolha **Todos os lembretes sobre Joey** no fim do
 :::
 
 :::step title="Dizer do que se trata"
-Em **O que deve dizer**, escreva `Perguntar ao Joey como correu a audição`. Este é o texto da notificação que recebe.
+Em **O que deve dizer** (**De que devemos lembrá-lo?** no formulário curto), escreva `Perguntar ao Joey como correu a audição`. Este é o texto da notificação que recebe.
 
 ::screenshot{label="O formulário Adicionar um lembrete, com O que deve dizer, Data, Hora local, Com que frequência e Fuso horário" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Em **Data**, escolha o primeiro dia em que quer ser avisado. Não pode ser no pa
 :::
 
 :::step title="Escolher a frequência"
-Em **Com que frequência**, escolha **Uma só vez**, **Todas as semanas**, **Todos os meses** ou **Todos os anos**. Para um lembrete repetido, **A cada** define o intervalo: **Todos os meses** com `3` avisa-o de três em três meses.
+Em **Com que frequência** (**Repetir** no formulário curto), escolha **Uma só vez**, **Todas as semanas**, **Todos os meses** ou **Todos os anos**. Para um lembrete repetido, **A cada** define o intervalo: **Todos os meses** com `3` avisa-o de três em três meses.
 :::
 
 :::step title="Escolher a hora"
-Em **Hora local**, escolha a hora a que quer ser avisado. A hora predefinida é 9:00. No formulário curto, escolha **Alterar** junto a **Hora do aviso** para ver a hora e o fuso horário.
+Em **Hora local**, escolha a hora a que quer ser avisado. A hora predefinida é 9:00. No formulário curto, escolha **Alterar** junto a **Hora do aviso** para ver a **Hora** e o fuso horário.
 :::
 
 :::step title="Adicioná-lo"
@@ -68,7 +68,7 @@ Na página de lembretes do contacto, abra o menu do lembrete e escolha **Editar*
 Um lembrete construído a partir de um campo de data não tem uma data própria para editar. Altere antes a data na secção do contacto, ou desassinale **Lembrar-me desta data** para o parar.
 
 :::warning
-Eliminar um lembrete não pode ser anulado. Já não é enviado mais nada, e as datas que ainda aguardam resposta são descartadas. As respostas que já deu são mantidas.
+Eliminar um lembrete interrompe-o. Já não é enviado mais nada, e as datas que ainda aguardam resposta são descartadas. As respostas que já deu são mantidas. O lembrete espera 30 dias na Reciclagem do cofre, de onde pode ser restaurado.
 :::
 
 Para o eliminar, abra o menu do lembrete e escolha **Eliminar** e depois **Eliminar o lembrete**.

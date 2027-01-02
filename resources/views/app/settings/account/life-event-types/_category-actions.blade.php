@@ -91,7 +91,7 @@
           x-target="life-event-types"
         >
           <x-slot:trigger>
-            <button type="button" role="menuitem" @click="open = true; menuOpen = false" class="{{ $item }} text-ink">
+            <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); open = true" class="{{ $item }} text-ink">
               {{ __('Switch off') }}
             </button>
           </x-slot:trigger>
@@ -122,7 +122,7 @@
           x-target="life-event-types"
         >
           <x-slot:trigger>
-            <button type="button" role="menuitem" @click="open = true; menuOpen = false" class="{{ $item }} text-error">
+            <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); open = true" class="{{ $item }} text-error">
               {{ __('Delete this category') }}
             </button>
           </x-slot:trigger>

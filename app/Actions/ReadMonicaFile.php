@@ -42,7 +42,7 @@ class ReadMonicaFile
 
     private const array CONTACT_KEYS = [
         'created_at', 'is_partial', 'is_favourite', 'nickname', 'maiden_name', 'name_representations',
-        'structure', 'avatar_file',
+        'structure', 'avatar_file', 'keep_in_touch',
     ];
 
     private const array ENTITY_KEYS = ['created_at', 'entity_type', 'name', 'structure', 'avatar_file'];
@@ -152,7 +152,7 @@ class ReadMonicaFile
         } catch (JsonMachineException $exception) {
             Log::warning('An import file could not be read.', ['import' => $this->import->id, 'exception' => $exception->getMessage()]);
 
-            throw new ImportFileIsNotReadable(__('The file could not be read. Try again, and if it fails again, export it again from where it came from.'));
+            throw new ImportFileIsNotReadable(__('The file could not be read. Try again, and if it fails again, export it again from where it came from.'), previous: $exception);
         }
 
         if (! $this->versionRead) {

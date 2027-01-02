@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\App\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Rules\Turnstile;
 use App\ViewModels\Auth\PasswordResetViewModel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,9 +28,15 @@ class PasswordResetLinkController extends Controller
 
     public function create(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
+        $rules = [
             'email' => ['required', 'string', 'email', 'max:255'],
-        ]);
+        ];
+
+        if (config('turnstile.enabled')) {
+            $rules['cf-turnstile-response'] = ['required', new Turnstile];
+        }
+
+        $validated = $request->validate($rules);
 
         // Every outcome, the throttled one included, answers alike so the form never reveals which addresses have an account.
         Password::sendResetLink(['email' => mb_strtolower($validated['email'])]);

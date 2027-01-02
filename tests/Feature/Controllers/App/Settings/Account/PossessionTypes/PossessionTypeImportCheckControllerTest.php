@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTypeImportCheckControllerTest extends TestCase
+final class PossessionTypeImportCheckControllerTest extends TestCase
 {
     use RefreshDatabase;
 

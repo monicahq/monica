@@ -4,7 +4,7 @@ title: Thêm một thứ bạn sở hữu
 description: Ghi lại một thứ bạn sở hữu trong một kho, với loại, nơi cất giữ, giá trị và từ khóa của nó.
 slug: them-mot-thu-ban-so-huu
 section: mau-va-tuy-chinh
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Thêm một thứ bạn sở hữu
@@ -27,7 +27,7 @@ Chọn một tài sản trong **Tất cả tài sản** để mở trang của n
 
 **Tổng quan** hiện mô tả của nó, rồi dưới **Chi Tiết** là các trường của loại mà bạn đã điền, theo các nhóm mà loại đó định nghĩa. Các trường để trống không được hiện. Bên cạnh đó, **Giá trị ước tính hiện tại** cho biết @doc(customise.possession-valuations, "định giá") mới nhất của nó, nó đến từ đâu và đã thay đổi thế nào so với lần trước, hoặc giá trị khai báo của nó khi chưa có định giá. Một danh sách ngắn cho biết loại của nó, nơi nó được cất, trạng thái của nó, bạn có nó bằng cách nào và khi nào cùng nó đến từ ai (cả hai được đọc từ các @doc(customise.possession-transactions, "giao dịch") của nó), ai bảo hiểm nó và với số tiền bao nhiêu (đọc từ @doc(customise.possession-insurance, "bảo hiểm") của nó), và bạn có bao nhiêu cái khi nhiều hơn một.
 
-**Giao dịch** ghi lại tiền và quyền sở hữu đổi chủ cho nó, **Bảo hiểm** ghi cách nó được bảo hiểm, mỗi kỳ hợp đồng một bản ghi, **Định giá** ghi nó đáng giá bao nhiêu qua các năm, **Nguồn gốc** ghi @doc(customise.possession-provenance, "nó đến từ đâu") và ai đã giữ nó, **Bảo trì** ghi @doc(customise.possession-maintenance, "công việc đã làm trên nó"), mỗi việc một bản ghi, **Khoản cho mượn** ghi @doc(customise.possession-loans, "ai đang giữ nó") khi nó rời khỏi tay bạn mà không đổi chủ, và **Vị trí** ghi @doc(customise.possession-locations, "nơi nó được cất") hiện nay và mọi nơi nó đã từng ở. Mục cuối của trang, **Tài liệu**, đã được liệt kê nhưng sẽ có trong một bản phát hành sau.
+**Dòng thời gian** gom mọi thứ đã ghi ở các mục khác vào một danh sách, như @doc(customise.possession-timeline) chỉ cách làm. **Giao dịch** ghi lại tiền và quyền sở hữu đổi chủ cho nó, **Bảo hiểm** ghi cách nó được bảo hiểm, mỗi kỳ hợp đồng một bản ghi, **Định giá** ghi nó đáng giá bao nhiêu qua các năm, **Nguồn gốc** ghi @doc(customise.possession-provenance, "nó đến từ đâu") và ai đã giữ nó, **Bảo trì** ghi @doc(customise.possession-maintenance, "công việc đã làm trên nó"), mỗi việc một bản ghi, **Khoản cho mượn** ghi @doc(customise.possession-loans, "ai đang giữ nó") khi nó rời khỏi tay bạn mà không đổi chủ, và **Vị trí** ghi @doc(customise.possession-locations, "nơi nó được cất") hiện nay và mọi nơi nó đã từng ở. Mục cuối của trang, **Tài liệu**, đã được liệt kê nhưng sẽ có trong một bản phát hành sau.
 
 **Sửa** mở biểu mẫu bạn đã dùng để thêm tài sản, điền sẵn những gì nó đang có: tên, mô tả, các trường của loại, nơi cất, giá trị khai báo, các từ khóa và việc nó có nổi bật hay không. Đổi những gì cần đổi rồi chọn **Lưu thay đổi**. Loại của nó không đổi được. Xóa trống một trường sẽ bỏ đi những gì trường đó đang giữ.
 

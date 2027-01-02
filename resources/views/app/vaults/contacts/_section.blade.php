@@ -19,12 +19,13 @@
 >
   <x-slot:action>
     @if ($section['isEditing'])
-      <x-caption tone="muted">{{ __('Editing') }}</x-caption>
+      <x-caption tone="muted" tabindex="-1" x-autofocus class="rounded-xs focus-ring">{{ __('Editing') }}</x-caption>
     @elseif ($section['isEditable'])
       <x-button.secondary
         size="small"
         :href="$section['editUrl']"
         :x-target="$section['regionId']"
+        x-autofocus
       >{{ __('Edit') }}</x-button.secondary>
     @endif
   </x-slot:action>
@@ -37,6 +38,8 @@
       :x-target="$section['regionId'].' contact-facts'"
       class="flex flex-col gap-5 rounded-b-lg bg-page p-4.5"
     >
+      <input type="hidden" name="fingerprint" value="{{ $section['fingerprint'] }}" />
+
       @if ($errors->has('fields'))
         <x-notice tone="danger">{{ $errors->first('fields') }}</x-notice>
       @endif

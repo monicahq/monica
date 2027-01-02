@@ -4,7 +4,7 @@ title: Llevar listas
 description: Lleve una tabla cuyas columnas elige usted, para cosas a las que va añadiendo y que compara de un vistazo.
 slug: llevar-listas
 section: conocimiento
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Llevar listas
@@ -35,7 +35,7 @@ Haga clic en **Editar columnas** para cambiar la forma de la lista:
 - Elija **Quitar** en el menú de una columna para quitarla.
 
 :::warning
-Quitar una columna elimina para siempre lo que contiene cada elemento en esa columna.
+Quitar una columna elimina para siempre lo que contiene cada elemento en esa columna. Un elemento que no contiene nada en ninguna otra columna se elimina con ella.
 :::
 
 Una lista conserva siempre al menos una columna, así que la última no se puede quitar.

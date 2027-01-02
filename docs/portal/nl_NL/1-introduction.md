@@ -4,18 +4,20 @@ title: Welkom bij de Monica-gids
 description: Lees wat Monica is, wat het bewaart en waar je kunt beginnen, of je nu monicahq.com gebruikt of een eigen instantie.
 slug: welkom-bij-de-monica-gids
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Welkom bij de Monica-gids
 
-Monica helpt je de mensen in je leven te onthouden: wie ze zijn, hoe ze met elkaar verbonden zijn, wat er met hen gebeurd is en wanneer je contact opneemt.
+Monica is een open source persoonlijke database voor je leven. Houd bij om welke mensen je geeft, welke dingen je bezit, welke plekken je kent en wat je onderweg leert.
 
 ## Wat Monica is
 
-Monica is een open source persoonlijke relatiemanager. Zie het als een privénotitieboek over de mensen om je heen. Het is geen sociaal netwerk: de mensen over wie je schrijft horen er nooit van, en niemand anders kan je account openen.
+Zie Monica als een privénotitieboek waarin je gegevens aan elkaar kunt koppelen. Leg een etentje met Rachel Green één keer vast en vind het terug op de tijdlijn van je kluis én op Rachels pagina. Rachel krijgt geen melding als je haar als contact toevoegt.
 
-Stel dat je wilt onthouden dat Rachel Green op 5 mei jarig is en dat ze een vriendin is van Ross Geller. Je legt allebei één keer vast. Monica bewaart ze op Rachels pagina en herinnert je er elk jaar aan als ze jarig is.
+Je account is persoonlijk. Je kunt @doc(sharing.create-link, "een contact delen met een link"). Iedereen met toegang tot de link kan lezen wat je ervoor kiest te tonen, maar kan het niet bewerken. Monica biedt nog geen ruimtes waarin meerdere mensen samen gegevens kunnen bewerken.
+
+Je kunt Monica op zichzelf gebruiken. Kies je ervoor een AI-assistent te koppelen, dan kun je de toegang later weer intrekken.
 
 ## Wat Monica bewaart
 
@@ -24,8 +26,10 @@ Stel dat je wilt onthouden dat Rachel Green op 5 mei jarig is en dat ze een vrie
 - **Activiteiten.** Dingen die iemand zijn overkomen, zoals een verhuizing, een nieuwe baan of een bruiloft, in de volgorde waarin ze gebeurden.
 - **Herinneringen.** Datums waarover Monica je op de hoogte brengt, eenmalig of elk jaar.
 - **Sjablonen.** De vorm van elke pagina: welke secties een contact heeft en welke velden elke sectie bevat. Je kunt ze aanpassen aan wat je wilt bewaren.
+- **Bezittingen en locaties.** Leg een fiets vast, waar je hem bewaart en wanneer je hem voor het laatst hebt gerepareerd.
+- **Kennis.** Bewaar notities en lijsten, zoals recepten of boeken die je hebt gelezen. Zie @doc(knowledge.introduction).
 
-Alles wat je vastlegt, staat in een kluis, een apart vak dat je kunt gebruiken voor één onderdeel van je leven. @doc(concepts.model) legt uit hoe deze onderdelen in elkaar passen.
+Een kluis houdt het ene deel van je leven gescheiden van het andere. Je contacten, bezittingen en notities horen bij een kluis. Dezelfde locaties kun je in meerdere kluizen gebruiken. @doc(concepts.model) legt uit hoe deze onderdelen in elkaar passen.
 
 ## Waar Monica draait
 

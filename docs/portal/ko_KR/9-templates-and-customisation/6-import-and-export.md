@@ -4,7 +4,7 @@ title: 템플릿을 파일로 공유하기
 description: 템플릿이나 섹션 하나를 파일로 내보내고, 다른 계정이나 인스턴스로 가져오세요.
 slug: tempeullitseul-pailro-gongyuhagi
 section: tempeullitgwa-sayongja-jijeong
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # 템플릿을 파일로 공유하기
@@ -25,7 +25,7 @@ last_updated: 2026-09-29
 
 ::::steps
 :::step title="공유 화면 열기"
-설정에서 템플릿을 열고, **새 버전 만들기**의 메뉴를 열어 **마켓플레이스에 공유**를 선택합니다. 템플릿 이름이 들어간 **Friends 공유** 화면에 공유 방법이 두 가지 나옵니다.
+설정에서 템플릿을 열고, **새 버전 만들기**의 메뉴를 열어 **마켓플레이스에 공유**(마켓플레이스가 내 계정에서 열려 있지 않으면 **템플릿 내보내기**)를 선택합니다. 템플릿 이름이 들어간 **Friends 공유** 화면에 공유 방법이 두 가지 나옵니다.
 :::
 
 :::step title="파일 열기"

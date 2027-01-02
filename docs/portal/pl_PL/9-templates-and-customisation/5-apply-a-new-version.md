@@ -4,7 +4,7 @@ title: Przenieś kontakt na nową wersję szablonu
 description: Przenieś kontakt na nowszą wersję szablonu, gdy chcesz, aby jego strona pokazywała nowe sekcje i pola.
 slug: przenies-kontakt-na-nowa-wersje-szablonu
 section: szablony-i-personalizacja
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Przenieś kontakt na nową wersję szablonu
@@ -31,7 +31,7 @@ Monica wyświetla komunikat **Rachel Green jest teraz w wersji 2** i informuje, 
 
 Aby zostawić kontakt przy jego wersji, nie rób nic. Baner pozostaje, dopóki nie zastosujesz nowej wersji.
 
-Każdy kontakt przechodzi osobno. Z poziomu przeglądarki nie można przenieść naraz wszystkich kontaktów szablonu.
+Każdy kontakt przechodzi osobno, ze swojej strony. Aby przenieść naraz wszystkie kontakty, które nadal mają starszą wersję, użyj **Zaktualizuj do v2…** w statystykach listy, jak wyjaśnia @doc(templates.change-many).
 
 ## Co dzieje się z tym, co zapisano
 
@@ -55,7 +55,7 @@ Wybierz **Przywróć**, aby wrócić, albo **Zostań przy wersji 2**, aby zachow
 :::
 ::::
 
-Przywrócić można tylko opublikowaną wersję tego samego szablonu. Przeniesienie jest zapisane w historii wersji, jak każde inne.
+Przywrócić można tylko opublikowaną wersję, tego szablonu albo innego szablonu, którego kontakt używał wcześniej i który nadal jest włączony. Przeniesienie jest zapisane w historii wersji, jak każde inne.
 
 Pod historią wiersz informuje, ile wartości zapisanych w innych wersjach jest ukrytych, z linkiem do **Nieużywane odpowiedzi**.
 

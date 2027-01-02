@@ -35,7 +35,7 @@ return [
     'down' => 'Abajo',
     'duplicate' => 'Duplicar',
     'edit' => 'Editar',
-    'enable' => 'Permitir',
+    'enable' => 'Habilitar',
     'expand' => 'Expandir',
     'expand_all' => 'Expandir todo',
     'explanation' => 'Explicación',

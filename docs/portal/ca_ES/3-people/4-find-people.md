@@ -4,7 +4,7 @@ title: Troba persones en una caixa forta
 description: Cerca les persones d’una caixa forta pel nom o el sobrenom, filtra la llista, ordena-la, tria quines columnes mostra i actua sobre diverses persones alhora.
 slug: troba-persones-en-una-caixa-forta
 section: persones
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Troba persones en una caixa forta
@@ -38,7 +38,7 @@ Les **Estadístiques** sobre les persones de la caixa forta són al menú al cos
 
 ## Ordena la llista
 
-Tria l’encapçalament d’una columna per ordenar-hi: **Nom**, **Sobrenom**, **Darrera conversa** o **Afegit**, quan aquestes columnes es mostren. Torna a triar el mateix encapçalament per invertir l’ordre. L’encapçalament pel qual has ordenat es marca amb una fletxa.
+Tria l’encapçalament d’una columna per ordenar-hi: **Nom**, **Sobrenom**, **Darrera conversa** o **Data d’alta**, quan aquestes columnes es mostren. Torna a triar el mateix encapçalament per invertir l’ordre. L’encapçalament pel qual has ordenat es marca amb una fletxa.
 
 Ordenar per **Nom** segueix l’idioma en què llegeixes Monica. La majoria d’idiomes llisten les persones pel cognom. L’islandès, el singalès, el tàmil i el vietnamita les llisten pel nom de pila. El neerlandès, l’alemany, el francès, l’espanyol i el portuguès llisten un cognom com van Gogh o de la Cruz sota la seva primera paraula que no és una paraula petita com van, de o la. El japonès llista algú per la pronunciació del seu nom, quan està escrit en hiragana o katakana. @doc(account.preferences) explica com canviar l’idioma.
 

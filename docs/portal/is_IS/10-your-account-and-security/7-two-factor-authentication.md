@@ -4,7 +4,7 @@ title: Kveiktu á tveggja þátta auðkenningu
 description: Bættu sex stafa kóða úr auðkennisforriti við innskráninguna, svo stolið lykilorð eitt og sér geti ekki opnað aðganginn þinn.
 slug: kveiktu-a-tveggja-thatta-audkenningu
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kveiktu á tveggja þátta auðkenningu
@@ -62,7 +62,7 @@ Ef þú fjarlægir síðasta lykilinn og ekkert forrit er parað slokknar á tve
 Á **Öryggi og aðgangur**, opnaðu **Tveggja þátta auðkenning**, veldu **Slökkva á því** og staðfestu svo.
 
 :::warning
-Þegar slökkt er á henni gleymast pörunin við forritið og endurheimtukóðarnir. Lykilorðið eitt og sér skráir þig inn aftur. Til að kveikja á henni á ný paraðu forritið upp á nýtt frá byrjun.
+Þegar slökkt er á henni gleymast pörunin við forritið og endurheimtukóðarnir. Lykilorðið eitt og sér skráir þig inn aftur, nema þú hafir bætt við öryggislykli: þá er áfram beðið um þann lykil og endurheimtukóðarnir virka áfram. Til að kveikja á henni á ný paraðu forritið upp á nýtt frá byrjun.
 :::
 
 Monica sendir engan tölvupóst þegar kveikt eða slökkt er á tveggja þátta auðkenningu.

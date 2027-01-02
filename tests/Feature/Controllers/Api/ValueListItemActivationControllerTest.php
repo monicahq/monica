@@ -20,7 +20,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ValueListItemActivationControllerTest extends TestCase
+final class ValueListItemActivationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

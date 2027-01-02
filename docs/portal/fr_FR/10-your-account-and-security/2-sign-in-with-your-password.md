@@ -4,7 +4,7 @@ title: Se connecter avec votre mot de passe
 description: Connectez-vous avec votre adresse e-mail et votre mot de passe, choisissez de rester connecté, et comprenez ce que dit Monica quand elle refuse.
 slug: se-connecter-avec-votre-mot-de-passe
 section: votre-compte-et-securite
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Se connecter avec votre mot de passe
@@ -23,7 +23,7 @@ Saisissez votre **Adresse e-mail** et votre **Mot de passe**.
 :::
 
 :::step title="Choisir de rester connecté"
-Cochez **Se souvenir de moi pendant 30 jours** sur un ordinateur que vous seul utilisez. L’écran indique le nombre de jours pendant lesquels votre Monica vous garde connecté. Laissez la case décochée sur un ordinateur partagé ou public.
+**Se souvenir de moi pendant … jours** est coché au départ. La case indique le nombre de jours pendant lesquels votre Monica vous garde connecté, 400 sauf si la personne qui gère votre instance en a choisi un autre. Laissez-la cochée sur un ordinateur que vous seul utilisez, et décochez-la sur un ordinateur partagé ou public.
 :::
 
 :::step title="Continuer"

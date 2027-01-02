@@ -4,7 +4,7 @@ title: Sínigh isteach le do phasfhocal
 description: Sínigh isteach le do sheoladh ríomhphoist agus do phasfhocal, roghnaigh an bhfanfaidh tú sínithe isteach, agus tuig an rud a deir Monica nuair a dhiúltaíonn sí.
 slug: sinigh-isteach-le-do-phasfhocal
 section: do-chuntas-agus-slandail
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Sínigh isteach le do phasfhocal
@@ -23,7 +23,7 @@ Clóscríobh do **Seoladh ríomhphoist** agus do **Pasfhocal**.
 :::
 
 :::step title="Roghnaigh an bhfanfaidh tú sínithe isteach"
-Cuir tic i **Cuimhnigh orm ar feadh 30 lá** ar ríomhaire nach n-úsáideann ach tusa. Taispeánann an scáileán líon na laethanta a choinníonn do Monica sínithe isteach tú. Fág gan tic é ar ríomhaire comhroinnte nó poiblí.
+Tá tic sa bhosca **Cuimhnigh orm ar feadh … lá** ar dtús. Taispeánann sé líon na laethanta a choinníonn do Monica sínithe isteach tú, 400 mura roghnaigh an té a reáchtálann í líon eile. Fág an tic ann ar ríomhaire nach n-úsáideann ach tusa, agus bain an tic de ar ríomhaire comhroinnte nó poiblí.
 :::
 
 :::step title="Lean ar aghaidh"

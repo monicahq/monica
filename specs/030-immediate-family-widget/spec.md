@@ -6,7 +6,7 @@
 
 ## Overview
 
-A block on the contact overview answering one question at a glance: who are this person's children, and who is their partner right now. It reads relationships somebody wrote down explicitly, never deduces a link, and never claims an empty list means the person has no family. The rules are not invented here; they are written in [`spec/models/026` § Immediate family](../../spec/models/026-relationship-not-yet.md#immediate-family-on-a-contact-record), which this implements in full. The record and the form that writes it shipped in [029](../029-add-relationship-form/spec.md); nothing has read them back yet.
+A block on the contact overview answering one question at a glance: who are this person's children, and who is their partner right now. It reads relationships somebody wrote down explicitly, never deduces a link, and never claims an empty list means the person has no family. The rules are not invented here; they are written in `spec/models/026` § Immediate family, which this implements in full. The record and the form that writes it shipped in [029](../029-add-relationship-form/spec.md); nothing has read them back yet.
 
 Out of scope: the full relationship list, the family tree, romantic history, editing or ending a relationship from the block, the API endpoint, and any surface other than the contact overview.
 
@@ -86,7 +86,7 @@ A record with parents, siblings, cousins, colleagues, friends, ex-partners and a
 
 ### Functional Requirements
 
-- **FR-001**: Selection MUST follow [`spec/models/026` § Immediate family](../../spec/models/026-relationship-not-yet.md#immediate-family-on-a-contact-record) exactly: children by protected parentage behaviour with the viewed contact as parent, current partners by protected romantic behaviour and current state from either side; account and vault scoped; deleted excluded, partial and archived kept; each person once, distinct people counted; no traversal to a second link; membership never decided by a type's name, category or availability.
+- **FR-001**: Selection MUST follow `spec/models/026` § Immediate family exactly: children by protected parentage behaviour with the viewed contact as parent, current partners by protected romantic behaviour and current state from either side; account and vault scoped; deleted excluded, partial and archived kept; each person once, distinct people counted; no traversal to a second link; membership never decided by a type's name, category or availability.
 - **FR-002**: The selection MUST live where a future API endpoint reads the same rules, not inside a view model.
 - **FR-003**: The block MUST be drawn without loading every relationship the contact has, at a query count that does not grow with the number of people listed.
 - **FR-004**: The block MUST appear on the contact overview, titled *Immediate family*.
@@ -103,7 +103,7 @@ A record with parents, siblings, cousins, colleagues, friends, ex-partners and a
 
 ### Key Entities
 
-No new entity. The block reads [Contact](../../spec/models/019-contact-done.md), [Relationship](../../spec/models/026-relationship-not-yet.md) and [RelationshipType](../../spec/models/025-relationship-type-done.md) as they stand, plus the optional `birthday` field value for the age.
+No new entity. The block reads Contact, Relationship and RelationshipType as they stand, plus the optional `birthday` field value for the age.
 
 ## Success Criteria *(mandatory)*
 

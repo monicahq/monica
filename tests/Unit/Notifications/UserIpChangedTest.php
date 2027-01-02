@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UserIpChangedTest extends TestCase
+final class UserIpChangedTest extends TestCase
 {
     use RefreshDatabase;
 

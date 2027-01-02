@@ -4,7 +4,7 @@ title: Skapa en sorts profil
 description: Skapa en sorts profil för saker som inte är människor, till exempel växter eller företag, vid sidan av de inbyggda Djuren.
 slug: profiltyper
 section: mallar-och-anpassning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Skapa en sorts profil
@@ -47,7 +47,7 @@ När en profil är sparad visas den i sin lista och öppnas på en egen sida, d�
 
 - **Ändra ordning.** Dra en rad för att ändra i vilken ordning sorterna visas i valvets sidofält.
 - **Stäng av.** Stäng av **Nya poster av den här typen kan skapas** på sorten. Ingen kan lägga till nya, och de befintliga profilerna blir kvar.
-- **Radera.** Välj **Radera** och sedan **Radera typen**. Det fungerar bara så länge ingen profil av den sorten finns. Annars säger Monica **Typen innehåller fortfarande poster och blir kvar.** och föreslår att du stänger av den i stället.
+- **Radera.** Välj **Radera den här typen** och sedan **Radera typen**. Det fungerar bara så länge ingen profil av den sorten finns. Annars säger Monica **Typen innehåller fortfarande poster och blir kvar.** och föreslår att du stänger av den i stället.
 
 ## Nästa steg
 

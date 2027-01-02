@@ -4,26 +4,24 @@ title: Cumaisc dhá theagmhálaí
 description: Cumaisc dhá thaifead de dhuine amháin ina gceann amháin, roghnaigh cad atá le coinneáil nuair a thagann siad salach ar a chéile, agus cuir an cumasc ar ceal más gá.
 slug: cumaisc-dha-theagmhalai
 section: taifid-neata-a-choinneail
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Cumaisc dhá theagmhálaí
 
-Nuair a bhíonn dhá thaifead ag duine amháin, cumaisc iad. Fanann taifead amháin, agus ionsúitear an ceann eile ann: tagann a fhreagraí, a ghrianghraf, a mheabhrúcháin agus a naisc chomhroinnte anall. Ní chaitear aon rud amach, agus is féidir an cumasc a chur ar ceal.
+Nuair a bhíonn dhá thaifead ag duine amháin, cumaisc iad. Fanann taifead amháin, agus ionsúitear an ceann eile ann: tagann a fhreagraí, a ghrianghraf, a mheabhrúcháin, a naisc chomhroinnte, a bhallraíocht i ngrúpaí, a ghaolta agus na gníomhaíochtaí ina nglacann sé páirt anall. Ní chaitear aon rud amach, agus is féidir an cumasc a chur ar ceal.
 
 Abair gur shioncronaigh do ghuthán an dara Phoebe Buffay, lena ríomhphost oibre, in aice leis an Phoebe a scríobh tú de láimh. Coinníonn tú do thaifead féin, agus tugann tú an ceann eile isteach ann.
 
 ## Roghnaigh cén taifead a fhanann
 
-Is é an taifead a dtosaíonn tú óna leathanach an ceann a fhanann. Coinnítear a ainm, a sheoladh agus a theimpléad. Mar sin tosaigh ón gceann is fearr den dá cheann, an ceann a líon tú isteach féin de ghnáth.
+Is é an taifead a dtosaíonn tú óna leathanach an ceann a fhanann. Coinnítear a sheoladh agus a theimpléad, agus a ainm freisin, mura roghnaíonn tú an ceann eile nuair nach n-aontaíonn an dá ainm. Mar sin tosaigh ón gceann is fearr den dá cheann, an ceann a líon tú isteach féin de ghnáth.
 
 Is féidir leis an teagmhálaí a sheasann ar do shon fanacht, ach ní féidir é a ionsú i dteagmhálaí eile riamh.
 
-## Bog gaolta agus gníomhaíochtaí ar dtús
+## Gaolta agus gníomhaíochtaí
 
-Tugann cumasc anall an méid atá scríofa ar an taifead eile, ach ní a ghaolta ná na gníomhaíochtaí ina nglacann sé páirt. Fanann siad leis an taifead ionsúite, as radharc.
-
-Sula gcumaisceann tú, oscail an cluaisín **Gaolta** den taifead a imíonn, agus cuir gach gaol de arís leis ar an taifead a fhanann, ansin bain den cheann a imíonn iad. Maidir lena ghníomhaíochtaí, oscail gach ceann acu ón taifead a imíonn, agus cuir an duine a fhanann leis faoi **Cé a bhí ann**. Taispeánann @doc(relationships.edit) agus @doc(life-events.record) conas.
+Bogann cumasc freisin gaolta an taifid eile agus na gníomhaíochtaí ina nglacann sé páirt chuig an taifead a fhanann. Coinnítear uair amháin gaol atá ag an taifead a fhanann cheana, leis an duine céanna agus den chineál céanna. Liostaíonn gníomhaíocht a raibh an dá thaifead páirteach inti an duine uair amháin.
 
 ## Cumaisc iad
 

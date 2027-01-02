@@ -4,7 +4,7 @@ title: Limity i wartości domyślne
 description: Sprawdź każdą liczbę, z którą pracuje Monica, taką jak długość hasła, czas życia linków i miejsce na dane, oraz kto może każdą z nich zmienić.
 slug: limity-i-wartosci-domyslne
 section: informacje-referencyjne
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Limity i wartości domyślne
@@ -15,8 +15,8 @@ Każda liczba, z którą pracuje Monica. **Kto może to zmienić** mówi, czy je
 
 | Co | Domyślnie | Kto może to zmienić |
 | --- | --- | --- |
-| Długość hasła | Co najmniej 8 znaków | Stałe |
-| Pamiętaj mnie | 30 dni | Administrator |
+| Hasło | Co najmniej 12 znaków, w tym wielkie i małe litery, cyfra i symbol, i nie takie, które jest znane z wycieku danych. Co najmniej 8 znaków na instancji, która nie działa produkcyjnie | Stałe |
+| Pamiętaj mnie | 400 dni | Administrator |
 | Link do logowania | Działa raz, przez 5 minut | Administrator, który może też wyłączyć linki |
 | Link do wybrania nowego hasła | Działa 60 minut, jeden nowy link na minutę | Stałe |
 | Link do potwierdzenia adresu e-mail | Działa 60 minut | Stałe |
@@ -42,7 +42,7 @@ Instancja, którą ktoś prowadzi na własnym serwerze, nie ma żadnego z tych l
 | --- | --- | --- |
 | Jeden plik | Do 10 MB | Administrator |
 | Zdjęcie osoby lub twoje własne | JPEG, PNG lub WebP, do 5 MB | Stałe |
-| Zdjęcie dodane do pola obrazu | Zachowywane tak, jak przesłano. Administrator może sprawić, by było zmniejszane do ustawionego rozmiaru i zapisywane jako WebP | Administrator |
+| Zdjęcie dodane do pola obrazu | Zachowywane tak, jak przesłano. Może być zmniejszone do ustawionego rozmiaru i zapisane jako WebP | Konfiguracja instancji |
 | Plik odłączony od swojego rekordu | Przechowywany 30 dni, zanim zostanie usunięty | Administrator |
 
 ## Przypomnienia i powiadomienia
@@ -62,17 +62,17 @@ Instancja, którą ktoś prowadzi na własnym serwerze, nie ma żadnego z tych l
 | Co | Domyślnie | Kto może to zmienić |
 | --- | --- | --- |
 | Kiedy link do udostępniania przestaje działać | Po 7 dniach, po 30 dniach, po 3 miesiącach albo nigdy | Stałe |
-| Otwarcia linku do udostępniania | Przechowywane na stałe | Administrator |
+| Otwarcia linku do udostępniania | Przechowywane na stałe | Konfiguracja instancji |
 
 ## Skrypty, telefony i asystenci
 
 | Co | Domyślnie | Kto może to zmienić |
 | --- | --- | --- |
 | Żądania API i synchronizacji telefonu | 60 na minutę na osobę, wspólnie | Stałe |
-| Żądania asystenta AI | 60 na minutę na osobę na monicahq.com, brak na instancji prowadzonej przez kogoś innego | Stałe |
+| Żądania asystenta AI | 60 na minutę na każdy klucz API lub połączonego asystenta na monicahq.com, brak na instancji prowadzonej przez kogoś innego | Konfiguracja instancji |
 | Elementy na stronie w API | 25, najwyżej 100 | Administrator |
 | Klucze API | Nigdy nie wygasają | Stałe |
 
 ## Języki
 
-Monica jest dostępna w 31 językach. Zobacz @doc(account.preferences).
+Monica jest dostępna w 33 językach. Zobacz @doc(account.preferences).

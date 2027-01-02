@@ -39,7 +39,7 @@ class CreateTemplate extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('Name.')->required(),
+            'name' => $schema->string()->required(),
             'applies_to' => $schema->string()->enum(array_column(StructureAppliesToEnum::cases(), 'value'))->description('What it describes.')->required(),
             'description' => $schema->string()->nullable()->description('What it is for.'),
             'entity_type_id' => $schema->string()->nullable()->description('The id from list-entity-types. Required when applies_to is entity.'),

@@ -4,7 +4,7 @@ title: Opret din konto
 description: Tilmeld dig med en adgangsnøgle eller en adgangskode, bekræft din e-mailadresse, og åbn den første boks, Monica gør klar til dig.
 slug: opret-din-konto
 section: kom-godt-i-gang
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Opret din konto
@@ -21,10 +21,10 @@ Gå til monicahq.com, eller til adressen på den instans, du bruger, hvis en and
 
 ## Vælg, hvordan du vil logge ind
 
-Monica tilbyder to måder at logge ind på, og formularen begynder med den første.
+Monica tilbyder to måder at logge ind på, og formularen begynder med en adgangskode.
 
-- **En adgangsnøgle.** Din enhed låser den op med dit fingeraftryk, dit ansigt eller enhedens pinkode. Der er intet at huske og intet at skrive. En adgangsnøgle kræver en sikker forbindelse: hvis formularen siger **Adgangsnøgler kræver en sikker forbindelse**, begynder adressen ikke med `https`, og kontoen oprettes i stedet med en adgangskode.
-- **En adgangskode.** Mindst 8 tegn.
+- **En adgangsnøgle.** Din enhed låser den op med dit fingeraftryk, dit ansigt eller enhedens pinkode. Der er intet at huske og intet at skrive. En adgangsnøgle kræver en sikker forbindelse: hvis adressen ikke begynder med `https`, tilbyder formularen kun en adgangskode.
+- **En adgangskode.** Formularen siger under adgangskodefelterne, hvad der kræves. På monicahq.com er det mindst 12 tegn med store og små bogstaver, et tal og et symbol, og Monica afviser en adgangskode, der kendes fra et databrud.
 
 Du kan tilføje den anden måde senere fra **Indstillinger** under **Sikkerhed og adgang**.
 
@@ -41,8 +41,8 @@ Udfyld **Fornavn**, **Efternavn** og **E-mailadresse**. Monica afviser adresser 
 ::screenshot{label="Formularen Opret din konto, klar til en adgangsnøgle" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Vælg en adgangskode, hvis du vil have en"
-Hvis du vil bruge en adgangskode i stedet for en adgangsnøgle, så vælg **Andre muligheder** og udfyld derefter **Adgangskode** og **Bekræft adgangskode**. For at gå tilbage til en adgangsnøgle skal du vælge **Brug en adgangsnøgle i stedet**.
+:::step title="Vælg en adgangskode eller en adgangsnøgle"
+Udfyld **Adgangskode** og **Bekræft adgangskode**. Hvis du vil bruge en adgangsnøgle i stedet for en adgangskode, så vælg **Brug en adgangsnøgle i stedet**. For at gå tilbage til en adgangskode skal du vælge **Opret en adgangskode i stedet**.
 :::
 
 :::step title="Accepter vilkårene"
@@ -50,7 +50,7 @@ Sæt flueben i feltet, der siger, at du accepterer brugsvilkårene og privatlivs
 :::
 
 :::step title="Opret kontoen"
-Vælg **Opret en adgangsnøgle**, eller **Næste skridt: bekræft din e-mailadresse**, hvis du valgte en adgangskode.
+Vælg **Næste skridt: bekræft din e-mailadresse**, eller **Opret en adgangsnøgle**, hvis du valgte en adgangsnøgle.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Du kommer til **Dine bokse**. Monica har allerede oprettet én boks til dig med 
 Åbn **Privat**. Dens oversigt er tom for nu, og det er som forventet: der er ingen i den endnu.
 
 :::note
-Lige efter du har tilmeldt dig, gør Monica dine skabeloner og lister klar i baggrunden. Hvis formularen til en ny person i det første minut siger, at boksen ikke har nogen skabelon, nye kontakter kan tage udgangspunkt i, så vent et øjeblik og åbn den igen.
+Lige efter du har tilmeldt dig, gør Monica dine andre skabeloner, dine relationstyper og dine aktivitetstyper klar i baggrunden. Hvis en formular i det første minut siger, at der endnu ikke er noget at vælge imellem, så vent et øjeblik og åbn den igen.
 :::
 
 ## Tilmeld dig med en anden tjeneste

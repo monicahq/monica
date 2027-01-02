@@ -4,7 +4,7 @@ title: Gumawa ng kaban
 description: Magsimula ng bagong kaban para sa ibang bahagi ng buhay mo, tulad ng trabaho, at tingnan kung ano ang pinapayagan ng libreng plano.
 slug: gumawa-ng-kaban
 section: mga-kaban
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Gumawa ng kaban
@@ -47,7 +47,7 @@ Sasabihin ng Monica na **Nagawa ang kaban** at ipapakita ito sa **Ang mga kaban 
 
 ## Ano ang pinagsisimulan ng bagong kaban
 
-Walang laman ang bagong kaban sa simula. Para sa mga bagong contact, ginagamit nito ang **Payak na contact**, ang template na inihanda ng Monica para sa iyo, at para sa mga hayop, ang **Payak na hayop**. Kapag mahigit isa ang contact template ng account mo, ipinapakita rin ng form ang **Ang pinagsisimulan ng bagong contact**, na may listahang **Default na template**, para makapili ka ng iba mula sa simula. Maaari mo itong palitan mamaya sa mga setting ng kaban.
+Isang contact ang laman ng bagong kaban sa simula: ang kumakatawan sa iyo, para maiugnay mo sa sarili mo ang mga taong idadagdag mo. Para sa mga bagong contact, ginagamit nito ang **Payak na contact**, ang template na inihanda ng Monica para sa iyo, at para sa mga hayop, ang **Payak na hayop**. Kapag mahigit isa ang contact template ng account mo, ipinapakita rin ng form ang **Ang pinagsisimulan ng bagong contact**, na may listahang **Default na template**, para makapili ka ng iba mula sa simula. Maaari mo itong palitan mamaya sa mga setting ng kaban.
 
 ## Ang default na kaban
 

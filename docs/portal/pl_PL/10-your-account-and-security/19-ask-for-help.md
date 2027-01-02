@@ -4,7 +4,7 @@ title: Prośba o pomoc
 description: Napisz do osób, które prowadzą twoją Monicę, z poziomu aplikacji, śledź ich odpowiedź i zamknij zgłoszenie, gdy zostanie rozwiązane.
 slug: prosba-o-pomoc
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Gdy coś jest zepsute, niejasne lub brakuje czegoś, możesz napisać do osób, które prowadzą twoją Monicę, nie opuszczając jej. W wersji hostowanej to my. Na instancji, którą ktoś prowadzi dla ciebie, to osoba, która nią administruje.
 
-Otwórz menu pod swoim zdjęciem i wybierz **Pomoc i wsparcie**. Jeśli nie ma tej pozycji, nikt jeszcze nie administruje tą instancją, więc nie ma do kogo pisać.
+Otwórz menu pod swoim zdjęciem i wybierz **Pomoc i wsparcie**. Jeśli nie ma tej pozycji, osoba prowadząca tę instancję nie włączyła wsparcia albo nikt jeszcze nią nie administruje, więc nie ma do kogo pisać.
 
 ## Wyślij zgłoszenie
 

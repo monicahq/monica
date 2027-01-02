@@ -4,7 +4,7 @@ title: Dodaj własne typy aktywności
 description: Dodaj potrzebne typy aktywności, takie jak Obiad wielkanocny, z ikoną, kolorem i kategorią.
 slug: typy-aktywnosci
 section: szablony-i-personalizacja
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Dodaj własne typy aktywności
@@ -27,7 +27,7 @@ Wybierz znak, czyli ikonę i kolor, w jakich typ pokazuje się na osi czasu. W p
 :::
 
 :::step title="Dodaj jego pola"
-W części **Pola** dodaj to, o co Monica ma pytać za każdym razem, na przykład `Kto gościł`, z typem **Krótki tekst** w polu **Rodzaj przyjmowanej odpowiedzi**, albo `Przyniesione danie`, z typem **Lista rozwijana**. Dla wyboru dodaj jego sformułowania w części **Oferowane wybory**. Zaznacz **Wymagane**, gdy pole musi być zawsze wypełnione. Gdy pól jest dużo, grupuj je przyciskiem **Dodaj grupę**.
+W części **Pola** dodaj to, o co Monica ma pytać za każdym razem, na przykład `Kto gościł`, z typem **Krótki tekst** w polu **Rodzaj przyjmowanej odpowiedzi**, albo `Przyniesione danie`, z typem **Lista rozwijana**. Dla wyboru dodaj jego sformułowania w części **Oferowane wybory**. Zaznacz **Wymagane**, gdy pole musi być zawsze wypełnione. Gdy pól jest dużo, grupuj je przyciskiem **Dodaj blok**.
 :::
 
 :::step title="Dodaj go"

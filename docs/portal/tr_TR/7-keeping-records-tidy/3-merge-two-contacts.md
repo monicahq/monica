@@ -4,26 +4,24 @@ title: İki kişiyi birleştirin
 description: Bir kişinin iki kaydını tek kayıtta birleştirin, çeliştikleri yerde neyi tutacağınızı seçin ve gerekirse birleştirmeyi geri alın.
 slug: iki-kisiyi-birlestirin
 section: kayitlari-duzenli-tutma
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # İki kişiyi birleştirin
 
-Bir kişinin iki kaydı olduğunda onları birleştirin. Bir kayıt kalır, diğeri onun içine alınır: yanıtları, fotoğrafı, hatırlatıcıları ve paylaşım bağlantıları ona geçer. Hiçbir şey atılmaz ve birleştirmeyi geri alabilirsiniz.
+Bir kişinin iki kaydı olduğunda onları birleştirin. Bir kayıt kalır, diğeri onun içine alınır: yanıtları, fotoğrafı, hatırlatıcıları, paylaşım bağlantıları, grup üyelikleri, ilişkileri ve katıldığı etkinlikler ona geçer. Hiçbir şey atılmaz ve birleştirmeyi geri alabilirsiniz.
 
 Diyelim ki telefonunuz, elle yazdığınız Phoebe’nin yanına, iş e-postasıyla ikinci bir Phoebe Buffay eşitledi. Kendi kaydınızı tutarsınız, diğerini onun içine alırsınız.
 
 ## Hangi kaydın kalacağını seçin
 
-Sayfasından başladığınız kayıt kalan kayıttır. Adı, adresi ve şablonu korunur. Bu yüzden ikisinden iyisiyle, genellikle kendi doldurduğunuzla başlayın.
+Sayfasından başladığınız kayıt kalan kayıttır. Adresi ve şablonu korunur, adı da öyle, iki ad birbirini tutmayan yerde diğerini seçmediyseniz. Bu yüzden ikisinden iyisiyle, genellikle kendi doldurduğunuzla başlayın.
 
 Sizi temsil eden kişi kalabilir, ama başka bir kişinin içine alınamaz.
 
-## Önce ilişkileri ve etkinlikleri taşıyın
+## İlişkiler ve etkinlikler
 
-Birleştirme, diğer kayıtta yazılanları getirir, ama ilişkilerini ve katıldığı etkinlikleri getirmez. Onlar, içine alınan kayıtta gözden uzak kalır.
-
-Birleştirmeden önce, gidecek kaydın **İlişkiler** sekmesini açın, her ilişkisini kalacak kayda yeniden ekleyin, sonra gidecek olandan kaldırın. Etkinlikleri için, gidecek kayıttan her birini açın ve kalacak kişiyi **Kimler oradaydı** altına ekleyin. @doc(relationships.edit) ve @doc(life-events.record) bunun nasıl yapıldığını gösterir.
+Birleştirme ayrıca diğer kaydın ilişkilerini ve katıldığı etkinlikleri kalan kayda taşır. Kalan kaydın zaten sahip olduğu, aynı kişiyle ve aynı türde bir ilişki bir kez tutulur. Her iki kaydın da katıldığı bir etkinlik kişiyi bir kez listeler.
 
 ## Birleştirin
 

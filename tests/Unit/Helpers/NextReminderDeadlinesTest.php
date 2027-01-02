@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NextReminderDeadlinesTest extends TestCase
+final class NextReminderDeadlinesTest extends TestCase
 {
     use RefreshDatabase;
 

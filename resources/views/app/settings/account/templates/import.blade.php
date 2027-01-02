@@ -58,7 +58,7 @@
         </x-panel>
 
         @if ($viewModel->isRefused())
-          <x-notice tone="danger" :title="__('This file cannot be imported')">
+          <x-notice tone="danger" :title="__('This file cannot be imported')" tabindex="-1" x-autofocus class="focus-ring">
             {{ $viewModel->refusal() }}
 
             <span class="mt-1 block text-xs text-muted">{{ __('Nothing was imported. Fix the file and check it again.') }}</span>
@@ -72,7 +72,7 @@
                 <x-icon name="check-circle" :size="18" :stroke-width="1.6" class="mt-px shrink-0 text-forest-deep" />
 
                 <div class="flex min-w-0 flex-col gap-1">
-                  <p class="text-base font-semibold text-ink">{{ __('This file can be imported') }}</p>
+                  <p tabindex="-1" x-autofocus class="rounded-md text-base font-semibold text-ink focus-ring">{{ __('This file can be imported') }}</p>
 
                   <p class="text-sm text-pretty text-ink-soft">{{ $viewModel->summary() }}</p>
                 </div>

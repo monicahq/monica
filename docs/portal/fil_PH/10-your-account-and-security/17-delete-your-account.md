@@ -4,7 +4,7 @@ title: Burahin ang account mo
 description: Alamin kung ano ang tuluyang inaalis ng pagbura sa account mo, ano ang itatabi muna, at ang mga hakbang para burahin ito.
 slug: burahin-ang-account-mo
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Burahin ang account mo
@@ -15,7 +15,7 @@ Binubura ng pagbura sa account mo ang lahat ng nasa loob nito: bawat kaban, bawa
 
 ## Bago mo ito burahin
 
-- **Itabi ang gusto mo.** Hindi pa kayang i-export ng Monica ang buong account. Maaari mong i-save ang mga contact nang isa-isa, gaya ng ipinapakita ng @doc(export.vcard), o panatilihin muna silang magkatugma sa telepono mo gamit ang [CardDAV](/docs/carddav).
+- **Itabi ang gusto mo.** Sa mga setting mo, piliin ang **I-export**, pagkatapos ay **Ihanda ang export**, para ma-download ang isang file na naglalaman ng bawat kabang pipiliin mo. Maaari mo ring i-save ang mga contact nang isa-isa, gaya ng ipinapakita ng @doc(export.vcard), o panatilihin muna silang magkatugma sa telepono mo gamit ang [CardDAV](/docs/carddav).
 - **Titigil ang subscription.** Sa monicahq.com, titigil ang tumatakbong subscription sa sandaling mawala ang account. Sinasabi ng screen kung ano ang mangyayari sa mga araw na nabayaran na.
 
 ## Burahin ito

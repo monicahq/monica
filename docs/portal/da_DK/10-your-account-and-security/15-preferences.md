@@ -4,7 +4,7 @@ title: Vælg sprog, formater og tidszone
 description: Angiv det sprog, de tids- og datoformater, de talseparatorer, den tidszone og den liste over bokse, Monica bruger for dig på alle enheder.
 slug: indstillinger
 section: din-konto-og-sikkerhed
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Vælg sprog, formater og tidszone
@@ -15,7 +15,7 @@ last_updated: 2026-12-17
 
 ## Sprog og formater
 
-- **Sprog** er det sprog, Monica vises på. Monica taler 31 sprog. Dine kontakters navne sorteres også, som det sprog sorterer dem.
+- **Sprog** er det sprog, Monica vises på. Monica taler 33 sprog. Dine kontakters navne sorteres også, som det sprog sorterer dem.
 - **Tidsformat** er **24-timers**, som i 14:00, eller **12-timers**, som i 2:00 PM.
 - **Datoformat** bestemmer rækkefølgen af dag, måned og år. Listen viser hvert valg som en eksempeldato, for eksempel 21/09/2026. Det første følger den sædvanlige rækkefølge i dit sprog.
 - **Talformat** bestemmer skilletegnene i et tal. Listen viser hvert valg som et eksempel, for eksempel 1,234.56. Det første følger dit sprog.

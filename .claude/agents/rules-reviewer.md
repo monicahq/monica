@@ -35,4 +35,4 @@ A reminder, not a substitute for reading the rules.
 
 ## Report
 
-Only what you confirmed in the code. Per finding: file and line, the rule and the file stating it, what the code should do. Breaks of a MUST first. Say plainly when you found nothing, and name the rule files you read. Edit nothing.
+Only what you confirmed in the code. Per finding: file and line, the rule and the file stating it, what the code should do. Breaks that affect data, access or behaviour first, style last. Say plainly when you found nothing, and name the rule files you read. Edit nothing.

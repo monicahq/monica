@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ResizeImageTest extends TestCase
+final class ResizeImageTest extends TestCase
 {
     #[Test]
     public function it_writes_a_webp_at_the_size_it_was_asked_for(): void
@@ -34,7 +34,7 @@ class ResizeImageTest extends TestCase
             disk: 'local',
         )->execute();
 
-        $this->assertEquals('photos/1/beets.webp', $path);
+        $this->assertSame('photos/1/beets.webp', $path);
 
         Storage::disk('local')->assertExists($path);
 
@@ -240,7 +240,7 @@ class ResizeImageTest extends TestCase
         Storage::fake('local');
 
         $startOfFrame = "\xFF\xC0\x00\x11\x08".pack('n', 8000).pack('n', 8000)."\x03\x01\x22\x00\x02\x11\x01\x03\x11\x01";
-        $limit = (string) ini_get('memory_limit');
+        $limit = ini_get('memory_limit');
 
         ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
 

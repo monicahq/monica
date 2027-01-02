@@ -15,8 +15,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ReminderOccurrenceResource;
 use App\Models\Contact;
 use App\Models\ReminderOccurrence;
+use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -29,7 +31,7 @@ class ReminderOccurrenceAnswerController extends Controller
         $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $contact = $this->contact($vault, $contact);
-        $occurrence = $this->occurrence($contact, $occurrence);
+        $occurrence = $this->occurrence($request->user(), $contact, $occurrence);
 
         $validated = $request->validate([
             'answer' => ['required', 'string', Rule::in(ReminderAnswerEnum::values())],
@@ -56,12 +58,13 @@ class ReminderOccurrenceAnswerController extends Controller
             ->firstOrFail();
     }
 
-    private function occurrence(Contact $contact, string $uuid): ReminderOccurrence
+    private function occurrence(User $user, Contact $contact, string $uuid): ReminderOccurrence
     {
         return ReminderOccurrence::query()
             ->where('account_id', $contact->account_id)
             ->where('uuid', $uuid)
             ->whereIn('reminder_id', $contact->reminders()->select('id'))
+            ->unless($user->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
             ->firstOrFail();
     }
 }

@@ -4,7 +4,7 @@ title: Khu quản trị dùng để làm gì
 description: Hiểu một người quản trị làm được gì trong khu quản trị, mỗi khu vực chứa gì, điều gì nằm ngoài tầm với, và mọi hành động được ghi lại ra sao.
 slug: khu-quan-tri
 section: tu-chay-phien-ban-rieng
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Khu quản trị dùng để làm gì
@@ -31,6 +31,7 @@ Các khu vực còn lại được gom theo việc bạn làm ở đó.
 
 - **Duyệt chợ**: các mẫu mà mọi người đã gửi lên @doc(marketplace.overview, "chợ"), để bạn duyệt hoặc từ chối. Xem @doc(admin.moderation).
 - **Báo cáo từ tác nhân**: các vấn đề mà tác nhân AI gặp khi làm việc trong tài khoản của ai đó, kèm điều đã được yêu cầu và cách sửa mà tác nhân đề xuất.
+- **Danh sách chờ**: các địa chỉ khách truy cập để lại để chờ tài khoản khi đăng ký đang đóng. Cho một người vào sẽ gửi email cho họ một liên kết để tạo tài khoản.
 
 **Người** chứa những ai đang có mặt trên phiên bản:
 

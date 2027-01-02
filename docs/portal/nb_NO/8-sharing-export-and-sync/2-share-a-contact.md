@@ -4,7 +4,7 @@ title: Del en kontakt med en lenke
 description: Lag en privat lenke med bare lesetilgang til én kontakt som viser bare det du velger, kan utløpe og kan stoppes når som helst.
 slug: del-en-kontakt
 section: deling-eksport-og-synkronisering
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Del en kontakt med en lenke
@@ -19,11 +19,11 @@ Bare kontakter kan deles på denne måten. Det finnes ingen lenke til et helt hv
 
 ::::steps
 :::step title="Åpne delingslenkene"
-På Joeys side åpner du menyen ved siden av **Rediger kontakt** og velger **Del**. Skjermen lister lenkene du allerede har laget til ham.
+På Joeys side åpner du menyen ved siden av **Rediger kontakt** og velger **Del**. Så lenge en lenke til ham er i bruk, sier valget i stedet hvor mange, for eksempel **Delt med én lenke**. Skjermen lister lenkene du allerede har laget til ham.
 :::
 
 :::step title="Start en ny lenke"
-Velg **Opprett delingslenke**, eller **Opprett din første delingslenke** når det ikke finnes noen ennå.
+Velg **Opprett delingslenke**. Når det ikke finnes noen ennå, står det **Opprett din første delingslenke** over den samme knappen.
 
 ::screenshot{label="Skjemaet Del Joey Tribbiani, med Gi denne lenken et navn, Hvem den er til, Slutter å virke, Passord og valgene for hva mottakeren ser" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica beholder alle besøk. Den som driver Monica for deg, kan velge å fjerne 
 
 ## Endre hva en lenke viser
 
-På lenken velger du **Endre** eller **Endre hva Til Rachel, bursdagsfesten viser**, justerer seksjonene, utløpet eller passordet, og velger deretter **Lagre hva den viser**. Monica sier **Lenken er endret.** Adressen forblir den samme, og Rachel ser endringen neste gang hun åpner en side.
+På lenken velger du **Endre**. I **Endre hva Til Rachel, bursdagsfesten viser** justerer du seksjonene, utløpet eller passordet, og velger deretter **Lagre hva den viser**. Monica sier **Lenken er endret.** Adressen forblir den samme, og Rachel ser endringen neste gang hun åpner en side.
 
 For å fjerne passordet krysser du av for **Slutt å be om et passord**. For å beholde det nåværende lar du **Passord** stå tomt.
 

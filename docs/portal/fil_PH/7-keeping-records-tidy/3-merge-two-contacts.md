@@ -4,26 +4,24 @@ title: Pagsamahin ang dalawang contact
 description: Pagsamahin sa isa ang dalawang record ng iisang tao, piliin ang itatago kapag magkasalungat ang mga ito, at ibalik ang pagsasama kung kailangan.
 slug: pagsamahin-ang-dalawang-contact
 section: pag-aayos-ng-mga-record
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Pagsamahin ang dalawang contact
 
-Kapag may dalawang record ang isang tao, pagsamahin ang mga ito. Isang record ang mananatili, at ang isa ay isasama rito: darating ang mga sagot, larawan, paalala at sharing link nito. Walang itatapon, at maibabalik mo ang pagsasama.
+Kapag may dalawang record ang isang tao, pagsamahin ang mga ito. Isang record ang mananatili, at ang isa ay isasama rito: darating ang mga sagot, larawan, paalala, sharing link, pagiging kasapi sa mga grupo, relasyon at mga aktibidad na kinabibilangan nito. Walang itatapon, at maibabalik mo ang pagsasama.
 
 Halimbawa, nag-sync ang telepono mo ng pangalawang Phoebe Buffay, kasama ang work email niya, katabi ng Phoebe na isinulat mo mismo. Itatago mo ang sarili mong record, at isasama mo rito ang isa pa.
 
 ## Piliin kung aling record ang mananatili
 
-Ang record na pinagmulan ng pahinang binuksan mo ang mananatili. Pananatilihin ang pangalan, address at template nito. Kaya magsimula sa mas maayos sa dalawa, kadalasan ang pinunan mo mismo.
+Ang record na pinagmulan ng pahinang binuksan mo ang mananatili. Pananatilihin ang address at template nito, at gayon din ang pangalan nito, maliban kung pipiliin mo ang isa pa kung saan magkaiba ang dalawang pangalan. Kaya magsimula sa mas maayos sa dalawa, kadalasan ang pinunan mo mismo.
 
 Maaaring manatili ang contact na kumakatawan sa iyo, pero hindi ito maaaring isama sa ibang contact.
 
-## Ilipat muna ang mga relasyon at aktibidad
+## Mga relasyon at aktibidad
 
-Dinadala ng pagsasama ang nakasulat sa kabilang record, pero hindi ang mga relasyon nito o ang mga aktibidad na kinabibilangan nito. Mananatili ang mga iyon sa isinamang record, hindi nakikita.
-
-Bago magsama, buksan ang tab na **Mga relasyon** ng record na aalis, idagdag muli ang bawat relasyon nito sa record na mananatili, saka alisin ang mga ito sa aalis. Para sa mga aktibidad nito, buksan ang bawat isa mula sa record na aalis, at idagdag ang taong mananatili sa ilalim ng **Sino ang naroon**. Ipinapakita ng @doc(relationships.edit) at @doc(life-events.record) kung paano.
+Inililipat din ng pagsasama ang mga relasyon ng kabilang record at ang mga aktibidad na kinabibilangan nito sa record na mananatili. Ang relasyong mayroon na ang record na mananatili, sa parehong tao at parehong uri, ay isang beses lang pinananatili. Ang aktibidad na kinabibilangan ng dalawang record ay isang beses lang inililista ang tao.
 
 ## Pagsamahin ang mga ito
 

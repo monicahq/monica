@@ -4,7 +4,7 @@ title: Non ricevo le email
 description: Controlla la cartella dello spam, il tuo indirizzo e il registro Email inviate per scoprire perché non è arrivata un’email di accesso, di password o di promemoria.
 slug: non-ricevo-le-email
 section: risoluzione-dei-problemi
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Non ricevo le email
@@ -31,7 +31,7 @@ Se riesci ad accedere, apri le tue impostazioni, scegli **Registro**, e guarda *
 
 Quando non esce nessuna email, controlla questi punti, in ordine:
 
-1. **Un queue worker è in esecuzione, e serve la coda `high`.** Ogni email che Monica invia attende sulla coda `high`, tranne il messaggio di prova di un canale di notifica. Senza un worker che elabori quella coda, non viene inviato nulla.
+1. **Un queue worker è in esecuzione, e serve le code `high` e `low`.** Ogni email che Monica invia attende sulla coda `high`, tranne il messaggio di prova di un canale di notifica, che parte subito, e il riepilogo giornaliero e l’email Restare in contatto, che partono dalla coda `low`. Senza un worker che elabori quelle code, non viene inviato nulla.
 2. **Un servizio di posta è configurato.** Controlla le impostazioni di posta dell’istanza, nell’ambiente o nella schermata di configurazione dell’amministratore.
 3. **Il mailer non scrive nel registro.** Con il mailer `log`, le email vengono scritte nel registro dell’applicazione invece di essere inviate. È utile su una macchina di sviluppo, e non è mai ciò che vuoi quando l’istanza è in uso.
 

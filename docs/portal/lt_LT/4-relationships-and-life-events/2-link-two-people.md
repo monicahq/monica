@@ -4,7 +4,7 @@ title: Susiekite du žmones
 description: Užrašykite, kaip susiję du žmonės, kad kiekvieno puslapyje būtų matomas kitas, net jei dar nežinote kito žmogaus vardo.
 slug: susiekite-du-zmones
 section: rysiai-ir-veiklos
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Susiekite du žmones
@@ -58,7 +58,7 @@ Pasirinkus paskutinius du variantus, forma taip pat siūlo **Sukurti šio žmoga
 
 ## Šeimos ryšiai ir giminės medis
 
-Tėvai, vaikai ir partneriai rodomi ir ne tik skirtuke **Ryšiai**. Skirtuke **Apžvalga** yra **Artimiausia šeima** su vaikais ir dabartiniu partneriu, o skirtuke **Ryšiai** nupiešiamas tėvų, partnerių ir vaikų **Giminės medis**. Draugai, kolegos ir kiti ryšiai rodomi tik sąraše.
+Tėvai, vaikai ir partneriai rodomi ir ne tik skirtuke **Ryšiai**. Skirtuke **Apžvalga** yra **Artimiausia šeima** su tėvais, vaikais ir dabartiniu partneriu, o skirtuke **Ryšiai** nupiešiamas tėvų, partnerių ir vaikų **Giminės medis**. Draugai, kolegos ir kiti ryšiai rodomi tik sąraše.
 
 ## Jei forma atsisako
 

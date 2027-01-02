@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyPossessionFieldGroupTest extends TestCase
+final class DestroyPossessionFieldGroupTest extends TestCase
 {
     use RefreshDatabase;
 

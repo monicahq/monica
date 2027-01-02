@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MePhotoControllerTest extends TestCase
+final class MePhotoControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -163,7 +163,7 @@ class MePhotoControllerTest extends TestCase
     {
         Queue::fake();
         Storage::fake('local');
-        $limit = (string) ini_get('memory_limit');
+        $limit = ini_get('memory_limit');
 
         Sanctum::actingAs(User::factory()->create());
 

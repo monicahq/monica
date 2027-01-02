@@ -4,7 +4,7 @@ title: Relacionar duas pessoas
 description: Registre como duas pessoas estão ligadas para que cada página mostre a outra, mesmo que você ainda não saiba o nome da outra pessoa.
 slug: relacionar-duas-pessoas
 section: relacoes-e-atividades
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Relacionar duas pessoas
@@ -58,7 +58,7 @@ Com as duas últimas opções, o formulário também oferece **Criar uma ficha d
 
 ## Relações familiares e árvore genealógica
 
-Pais, filhos e parceiros também aparecem fora da aba **Relações**. A aba **Vista geral** mostra **Família próxima**, com os filhos e o parceiro atual, e a aba **Relações** desenha uma **Árvore genealógica** de pais, parceiros e filhos. Amigos, colegas e outras relações aparecem apenas na lista.
+Pais, filhos e parceiros também aparecem fora da aba **Relações**. A aba **Vista geral** mostra **Família próxima**, com os pais, os filhos e o parceiro atual, e a aba **Relações** desenha uma **Árvore genealógica** de pais, parceiros e filhos. Amigos, colegas e outras relações aparecem apenas na lista.
 
 ## Se o formulário recusar
 

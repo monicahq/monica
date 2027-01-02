@@ -4,7 +4,7 @@ title: De plekken waar je spullen worden bewaard
 description: Beschrijf de plekken waar je spullen worden bewaard, van een huis tot de doos op een plank.
 slug: locaties
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # De plekken waar je spullen worden bewaard
@@ -49,4 +49,4 @@ Kies **Verwijderen** bij een locatie. De knop blijft grijs zolang de locatie and
 
 ## Wat er in een locatie komt
 
-Locaties zijn waar de dingen die je bezit worden bewaard, zodra de dingen zelf kunnen worden vastgelegd. Tot die tijd bouw je de plekken die je nodig hebt. De soorten dingen, en de gegevens die elk soort bevat, zijn de @doc(customise.possession-types, "bezittingstypen").
+Locaties zijn waar je @doc(customise.possessions, "bezittingen") worden bewaard, zoals @doc(customise.possession-locations) laat zien. De soorten dingen, en de gegevens die elk soort bevat, zijn de @doc(customise.possession-types, "bezittingstypen").

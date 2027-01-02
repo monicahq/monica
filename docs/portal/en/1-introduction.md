@@ -4,18 +4,20 @@ title: Welcome to the Monica guide
 description: Learn what Monica is, what it holds, and where to start whether you use monicahq.com or an instance of your own.
 slug: introduction
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Welcome to the Monica guide
 
-Monica helps you remember the people in your life: who they are, how they are connected, what happened to them, and when to get in touch.
+Monica is an open source personal database for your life. Keep track of the people you care about, the things you own, the places you know and what you learn along the way.
 
 ## What Monica is
 
-Monica is an open source personal relationship manager. Think of it as a private notebook about the people around you. It is not a social network: the people you write about are never told, and nobody else can open your account.
+Think of Monica as a private notebook where you can connect entries. Record a dinner with Rachel Green once and find it on the timeline of your vault and on Rachel’s page. Adding Rachel as a contact does not notify her.
 
-Say you want to remember that Rachel Green’s birthday is on 5 May, and that she is Ross Geller’s friend. You record both once. Monica keeps them on Rachel’s page and reminds you of her birthday every year.
+Your account is personal. You can @doc(sharing.create-link, "share a contact by link"). Anyone with access to the link can read what you choose to show, but cannot edit it. Monica does not yet offer spaces where several people can edit records together.
+
+You can use Monica on its own. If you choose to connect an AI assistant, you can revoke its access later.
 
 ## What Monica holds
 
@@ -24,8 +26,10 @@ Say you want to remember that Rachel Green’s birthday is on 5 May, and that sh
 - **Life events.** Things that happened to somebody, such as a move, a new job or a wedding, in the order they happened.
 - **Reminders.** Dates Monica tells you about, once or every year.
 - **Templates.** The shape of each page: which sections a contact has, and which fields each section holds. You can change them to fit what you want to keep.
+- **Possessions and locations.** Record a bicycle, where you keep it and when you last repaired it.
+- **Knowledge.** Keep notes and lists, such as recipes or books you have read. See @doc(knowledge.introduction).
 
-Everything you record lives in a vault, a compartment you can keep for one part of your life. @doc(concepts.model) explains how these pieces fit together.
+A vault keeps one part of your life separate from another. Your contacts, possessions and notes belong to a vault. You can use the same locations across vaults. @doc(concepts.model) explains how these pieces fit together.
 
 ## Where Monica runs
 

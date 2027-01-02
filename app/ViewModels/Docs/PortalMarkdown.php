@@ -21,7 +21,7 @@ class PortalMarkdown
 
     private const string SCREENSHOT = '/^::screenshot\{(.*)\}$/';
 
-    private MarkdownConverter $converter;
+    private readonly MarkdownConverter $converter;
 
     /** @var array<string, true> */
     private array $anchors = [];

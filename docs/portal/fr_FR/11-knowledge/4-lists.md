@@ -4,7 +4,7 @@ title: Tenir des listes
 description: Tenez un tableau dont vous choisissez les colonnes, pour ce que vous complétez sans cesse et voulez comparer d’un coup d’œil.
 slug: tenir-des-listes
 section: connaissances
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Tenir des listes
@@ -35,7 +35,7 @@ Cliquez sur **Éditer les colonnes** pour changer la forme de la liste :
 - Choisissez **Retirer** dans le menu d’une colonne pour la retirer.
 
 :::warning
-Retirer une colonne supprime définitivement ce que chaque élément contient dans cette colonne.
+Retirer une colonne supprime définitivement ce que chaque élément contient dans cette colonne. Un élément qui ne contient rien dans aucune autre colonne est supprimé avec elle.
 :::
 
 Une liste garde toujours au moins une colonne, donc la dernière ne peut pas être retirée.

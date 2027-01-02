@@ -46,6 +46,7 @@ class SearchResultResource extends JsonResource
             'name' => $record->searchableName(),
             'vault' => ['id' => $record->vault->uuid, 'name' => $record->vault->name],
             'archived' => ! $record instanceof LifeEvent && $record->is_archived,
+            'partial' => $record instanceof Contact && $record->is_partial,
             'date' => $record instanceof LifeEvent ? $record->happened_on->format('Y-m-d') : null,
             'matched' => $matched,
         ];

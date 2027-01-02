@@ -4,7 +4,7 @@ title: Escolher o idioma, os formatos e o fuso horário
 description: Defina o idioma, os formatos de hora e de data, os separadores dos números, o fuso horário e a lista de cofres que o Monica usa para si em todos os dispositivos.
 slug: preferencias
 section: a-sua-conta-e-a-seguranca
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Escolher o idioma, os formatos e o fuso horário
@@ -15,7 +15,7 @@ Abra as suas definições e escolha **Preferências**. Cada opção é guardada 
 
 ## Idioma e formatos
 
-- **Idioma** é o idioma em que o Monica lhe é mostrado. O Monica fala 31 idiomas. Os nomes dos seus contactos são também ordenados como esse idioma os ordena.
+- **Idioma** é o idioma em que o Monica lhe é mostrado. O Monica fala 33 idiomas. Os nomes dos seus contactos são também ordenados como esse idioma os ordena.
 - **Formato da hora** é **24 horas**, como em 14:00, ou **12 horas**, como em 2:00 PM.
 - **Formato da data** decide a ordem do dia, do mês e do ano. A lista mostra cada escolha como uma data de exemplo, como 21/09/2026. A primeira segue a ordem habitual do seu idioma.
 - **Formato dos números** decide os separadores de um número. A lista mostra cada escolha como um exemplo, como 1,234.56. A primeira segue o seu idioma.

@@ -4,7 +4,7 @@ title: Importuokite vCard failą
 description: Įkelkite .vcf failo kontaktus į seifą, pirmiausia pažiūrėkite, ką failas turi, ir pasirinkite, kas nutinka žmonėms, kuriuos seifas jau turi.
 slug: importuokite-vcard-faila
 section: bendrinimas-eksportas-ir-sinchronizavimas
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importuokite vCard failą
@@ -18,7 +18,7 @@ Importą galite pradėti dviejose vietose:
 
 ## Prieš pradedant
 
-- **Būdas patvirtinti, kad tai jūs.** Importo ekranai prieš atsidarydami paprašo jūsų slaptažodžio arba į el. paštą atsiųstos nuorodos.
+- **Būdas patvirtinti, kad tai jūs.** Pasirinkus **Perskaityti šį failą**, Monica paprašo patvirtinti, kad tai jūs, slaptažodžiu, prieigos raktu arba į el. paštą atsiųsta nuoroda.
 - **Seifas kontaktams arba vieta naujam.** Nemokamas planas riboja, kiek kontaktų ir seifų gali turėti paskyra, kaip išvardija @doc(reference.limits). Jei failas peržengtų ribą, Monica atsisako pradėti ir pasako, kurią.
 
 ## Importuokite failą į seifą
@@ -82,7 +82,7 @@ Kiekviena failo kortelė arba importuojama, arba išvardijama, todėl nė viena 
 
 ## Atšaukite importą
 
-Kol importas rašo, pasirinkite **Sustabdyti importavimą**, kad pašalintumėte viską, ką jis įrašė. Jūsų paskyra paliekama tokia, kokia buvo prieš jam prasidedant.
+Kol importas rašo, pasirinkite **Sustabdyti importavimą**, tada **Sustabdyti ir anuliuoti**, kad pašalintumėte viską, ką jis įrašė. Jūsų paskyra paliekama tokia, kokia buvo prieš jam prasidedant.
 
 ## Kiti žingsniai
 

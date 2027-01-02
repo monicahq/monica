@@ -95,8 +95,8 @@ class UpdateContactName
         )->execute();
 
         foreach ($before as $field => $value) {
-            if ($value !== $this->contact->$field) {
-                $this->changes[$field] = ['before' => $value, 'after' => $this->contact->$field];
+            if ($value !== $this->contact->{$field}) {
+                $this->changes[$field] = ['before' => $value, 'after' => $this->contact->{$field}];
             }
         }
     }

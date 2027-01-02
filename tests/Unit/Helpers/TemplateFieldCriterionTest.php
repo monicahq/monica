@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class TemplateFieldCriterionTest extends TestCase
+final class TemplateFieldCriterionTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

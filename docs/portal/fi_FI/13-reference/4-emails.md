@@ -4,7 +4,7 @@ title: Monican lähettämät sähköpostit
 description: Etsi jokainen sähköposti, jonka Monica voi sinulle lähettää, aiheen mukaan, milloin se lähetetään ja mikä sivu kertoo, mitä sen kanssa tehdään.
 slug: sahkopostit
 section: viite
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # Monican lähettämät sähköpostit
@@ -18,6 +18,7 @@ Jokainen näkyy lähettämisen jälkeen luettelossa **Lähetetyt sähköpostit**
 | Aihe | Lähetetään, kun | Lue seuraavaksi |
 | --- | --- | --- |
 | Vahvista sähköpostiosoitteesi | Rekisteröidyt tai vaihdat sähköpostiosoitteesi | @doc(start.create-account) |
+| Tervetuloa Monica-palveluun! | Muutama minuutti tilisi luomisen jälkeen | @doc(start.create-account) |
 | Kirjautumislinkkisi palveluun Monica | Pyydät kirjautumislinkin | @doc(signin.magic-link) |
 | Valitse uusi salasana palveluun Monica | Pyydät linkin uuden salasanan valitsemiseksi | @doc(signin.forgot-password) |
 | Vahvista, että se olet sinä, palvelussa Monica | Pyydät linkin turvallisuusasetustesi muutoksen vahvistamiseksi | @doc(security.password) |
@@ -28,6 +29,8 @@ Jokainen näkyy lähettämisen jälkeen luettelossa **Lähetetyt sähköpostit**
 | Kirjautuminen uudesta paikasta Monica-tilillesi | Joku kirjautuu internet-osoitteesta, joka on eri kuin edellinen | @doc(security.suspicious-activity) |
 | Monica-tilillesi lisättiin avainkoodi | Avainkoodi lisätään | @doc(security.passkeys) |
 | Monica-tililtäsi poistettiin avainkoodi | Avainkoodi poistetaan | @doc(security.passkeys) |
+| Monica-tilillesi lisättiin suojausavain | Kaksivaiheista tunnistusta varten lisätään suojausavain | @doc(security.two-factor) |
+| Monica-tililtäsi poistettiin suojausavain | Suojausavain poistetaan | @doc(security.two-factor) |
 | Monica-tilillesi asetettiin salasana | Salasana asetetaan tilille, jolla sitä ei ollut | @doc(security.password) |
 | Salasanasi palvelussa Monica vaihdettiin | Salasana vaihdetaan tai nollataan linkistä | @doc(security.password) |
 | Salasanasi palvelussa Monica poistettiin | Salasana poistetaan | @doc(security.password) |
@@ -49,8 +52,31 @@ Toisen kanavan testi ja koodi, joka todistaa puhelinnumeron, saapuvat kyseiselle
 
 | Aihe | Lähetetään, kun |
 | --- | --- |
-| Monica tililläsi on nyt täysi käyttöoikeus | Tilaus alkaa, osto menee läpi tai sinulle myönnetään täysi käyttöoikeus |
+| Kiitos, että tuet Monica-palvelua! | Tilaus alkaa, tai osto menee läpi |
+| Monica tililläsi on nyt täysi käyttöoikeus | Täysi käyttöoikeus palaa, kun hyvitys on peruttu tai kiista on voitettu |
 | Monica tilisi on takaisin ilmaisessa paketissa | Tilaus päättyy, maksu epäonnistuu useita kertoja tai maksu hyvitetään tai riitautetaan. Mitään ei poisteta |
+
+## Vienti ja tuonti
+
+| Aihe | Lähetetään, kun | Lue seuraavaksi |
+| --- | --- | --- |
+| Vientisi on valmis | Pyytämäsi vienti, jonka teit asetuksissasi kohdassa **Viedä**, voidaan ladata | |
+| Vientisi epäonnistui | Pyytämääsi vientiä ei voitu rakentaa | |
+| Tuontisi on valmis | Tiliisi tehty tuonti on valmis | @doc(import.monica-classic) |
+| Tuontisi kumottiin | Tuonti pysäytettiin ennen loppua, ja se, minkä se oli kirjoittanut, poistettiin | @doc(import.monica-classic) |
+
+## Tuki, suositukset ja Uutta
+
+| Aihe | Lähetetään, kun | Lue seuraavaksi |
+| --- | --- | --- |
+| Olemme saaneet pyyntösi MON-482913 | Lähetät tukipyynnön. Numero vaihtelee | @doc(account.support) |
+| Vastaus pyyntöösi MON-482913 | Joku vastaa tukipyyntöösi. Numero vaihtelee | @doc(account.support) |
+| Suosituksesi hyväksyttiin | Ylläpitäjä hyväksyy suosituksesi | |
+| Suositustasi ei hyväksytty | Ylläpitäjä ei hyväksy suositustasi, perustelun kanssa | |
+| Vastaus kommenttiisi Uutta-sivulla | Ylläpitäjä vastaa yksityiseen kommenttiin, jonka jätit Uutta-sivulle | |
+| Voit nyt luoda tilisi palvelussa Monica | Jätit osoitteesi jonotuslistalle, ja ylläpitäjä päästi sinut sisään | |
+
+Jos ylläpidät instanssia, Monica lähettää sinulle myös sähköpostia, kun tukipyyntö tai viesti siinä saapuu, kun suositus odottaa tarkistusta ja kun julkaistu suositus pitää poistaa verkkosivustolta.
 
 ## Markkinapaikka
 

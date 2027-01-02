@@ -15,7 +15,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CalendarOccurrenceControllerTest extends TestCase
+final class CalendarOccurrenceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

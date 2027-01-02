@@ -4,7 +4,7 @@ title: Aggiungi i tuoi tipi di attività
 description: Aggiungi i tipi di attività che ti servono, come una cena del Ringraziamento, con un’icona, un colore e una categoria.
 slug: tipi-di-attivita
 section: modelli-e-personalizzazione
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Aggiungi i tuoi tipi di attività
@@ -27,7 +27,7 @@ Scegli un simbolo: l’icona e il colore con cui appare nella cronologia. In **N
 :::
 
 :::step title="Aggiungi i suoi campi"
-Sotto **Campi**, aggiungi ciò che vuoi che ti venga chiesto ogni volta, come `Chi ha ospitato`, con **Testo breve** come **Tipo di risposta che accetta**, oppure `Piatto che hai portato`, con **Menu a tendina**. Per una scelta, aggiungi le sue formulazioni sotto **Scelte offerte**. Spunta **Obbligatorio** quando un campo deve sempre essere compilato. Raggruppa i campi con **Aggiungi un gruppo** quando sono molti.
+Sotto **Campi**, aggiungi ciò che vuoi che ti venga chiesto ogni volta, come `Chi ha ospitato`, con **Testo breve** come **Tipo di risposta che accetta**, oppure `Piatto che hai portato`, con **Menu a tendina**. Per una scelta, aggiungi le sue formulazioni sotto **Scelte offerte**. Spunta **Obbligatorio** quando un campo deve sempre essere compilato. Raggruppa i campi con **Aggiungi un blocco** quando sono molti.
 :::
 
 :::step title="Aggiungilo"

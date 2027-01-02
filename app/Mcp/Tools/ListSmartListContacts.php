@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Mcp\Tools;
 
+use App\Enums\ContactSortEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
@@ -52,7 +53,7 @@ class ListSmartListContacts extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
             'query' => $schema->string()->description('Name or nickname contains.'),
-            'sort' => $schema->string()->description('Order, as set-smart-list-view takes it.'),
+            'sort' => $schema->string()->enum(ContactSortEnum::values())->description('Order, as set-smart-list-view takes it.'),
             'direction' => $schema->string()->enum(['asc', 'desc'])->description('Sort direction.'),
             'page' => $schema->integer()->description('Page, from 1.'),
             'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
