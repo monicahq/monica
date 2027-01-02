@@ -114,6 +114,18 @@ final class AvailableLocalesTest extends TestCase
         }
     }
 
+    #[Test]
+    public function every_language_writes_dates_in_a_format_the_date_input_reads(): void
+    {
+        foreach ((array) config('localization.locales') as $locale => $details) {
+            $this->assertMatchesRegularExpression(
+                '/^(?=.*[dj])(?=.*[mn])(?=.*Y)[djmnY][^\p{L}\p{N}]+[djmnY][^\p{L}\p{N}]+[djmnY]\.?$/u',
+                $details['date_format'],
+                $locale,
+            );
+        }
+    }
+
     /** @param  list<string>  $locales */
     private function writeLocaleFiles(array $locales): void
     {

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+// SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -8,7 +8,7 @@
  * form, Alpine and the server still read year-month-day from it) and a text field in the chosen
  * format is drawn beside it.
  */
-const numericOrders = { 'd/m/Y': ['d', 'm', 'y'], 'm/d/Y': ['m', 'd', 'y'], 'Y-m-d': ['y', 'm', 'd'] };
+const dateParts = { d: 'day', j: 'day', m: 'month', n: 'month', Y: 'year' };
 
 const pad = (number) => String(number).padStart(2, '0');
 
@@ -56,10 +56,10 @@ const readerFor = (format, language) => {
         };
     }
 
-    const order = numericOrders[format] ?? numericOrders['Y-m-d'];
+    const order = format.match(/[djmnY]/g).map((letter) => dateParts[letter]);
 
     return (text) => {
-        const match = text.trim().match(/^(\d{1,4})\D+(\d{1,2})\D+(\d{1,4})$/);
+        const match = text.trim().match(/^(\d{1,4})\D+(\d{1,2})\D+(\d{1,4})\.?$/);
 
         if (! match) {
             return null;
@@ -67,7 +67,7 @@ const readerFor = (format, language) => {
 
         const parts = Object.fromEntries(order.map((key, index) => [key, Number(match[index + 1])]));
 
-        return isRealDate(parts.y, parts.m, parts.d) ? `${parts.y}-${pad(parts.m)}-${pad(parts.d)}` : null;
+        return isRealDate(parts.year, parts.month, parts.day) ? `${parts.year}-${pad(parts.month)}-${pad(parts.day)}` : null;
     };
 };
 
@@ -77,13 +77,9 @@ const writerFor = (format, language) => {
     return (iso) => {
         const [year, month, day] = iso.split('-');
 
-        if (format === 'j F Y') {
-            return `${Number(day)} ${names[Number(month) - 1]} ${year}`;
-        }
+        const written = { d: day, j: Number(day), m: month, n: Number(month), F: names[Number(month) - 1], Y: year };
 
-        const parts = { d: day, m: month, y: year };
-
-        return (numericOrders[format] ?? numericOrders['Y-m-d']).map((key) => parts[key]).join(format === 'Y-m-d' ? '-' : '/');
+        return format.replace(/[djmnFY]/g, (letter) => written[letter]);
     };
 };
 
