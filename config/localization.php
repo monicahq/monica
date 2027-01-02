@@ -422,6 +422,21 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #fdb913 0 33%, #006a44 33% 66%, #c1272d 66%)',
         ],
+        'lv_LV' => [
+            'label' => 'Latviešu',
+            'region' => 'Latvija',
+            'currency' => 'eur',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #9e3039 0 40%, #fff 40% 60%, #9e3039 60%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'mr_IN' => [
             'label' => 'मराठी',
             'region' => 'भारत',

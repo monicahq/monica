@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -25,6 +25,9 @@ class LocaleCollation
     public const string OTHER_HEADING = '#';
 
     private const string STRIP_MARKS = 'NFD; [:Nonspacing Mark:] Remove; NFC';
+
+    // Latvian files a long vowel with its short one, which ICU does or does not do depending on its version.
+    private const array LATVIAN_LONG_VOWELS = ['Ā' => 'A', 'ā' => 'a', 'Ē' => 'E', 'ē' => 'e', 'Ī' => 'I', 'ī' => 'i', 'Ū' => 'U', 'ū' => 'u'];
 
     /** @var array<string, Collator> */
     private static array $collators = [];
@@ -56,7 +59,15 @@ class LocaleCollation
 
     public static function sortKey(string $text, ?string $locale = null): string
     {
-        return substr((string) self::getCollator($locale)->getSortKey($text), 0, self::SORT_KEY_LENGTH);
+        $locale ??= App::getLocale();
+        $collator = self::getCollator($locale);
+        $key = (string) $collator->getSortKey($text);
+
+        if (self::language($locale) === 'lv') {
+            $key = $collator->getSortKey(strtr($text, self::LATVIAN_LONG_VOWELS)).$key;
+        }
+
+        return substr($key, 0, self::SORT_KEY_LENGTH);
     }
 
     public static function matchKey(string $text, ?string $locale = null): string
@@ -125,6 +136,10 @@ class LocaleCollation
 
         if ($bare === $character) {
             return $character;
+        }
+
+        if (self::language($locale) === 'lv' && array_key_exists($character, self::LATVIAN_LONG_VOWELS)) {
+            return $bare;
         }
 
         return self::primaryCollator($locale)->compare($character, $bare) === 0
