@@ -236,7 +236,7 @@ Telegram needs the `laravel-notification-channels/telegram` package and text mes
 | `MONICA_API_DEFAULT_CONTACT_SUMMARIES_PER_PAGE`, `MONICA_API_MAXIMUM_CONTACT_SUMMARIES_PER_PAGE` | `100`, `500` | The same two numbers for the list of contact summaries. | No |
 | `MONICA_INTEGRATION_CALL_RETENTION_IN_DAYS` | `90` | How many days the integration activity is kept: every request API keys, connected apps and AI assistants made. The older `MONICA_MCP_CALL_RETENTION_IN_DAYS` is still read when this one is not set. | No |
 | `LARAVELSABRE_ENABLED` | `true` | Whether phones and other apps may synchronise over CardDAV and CalDAV. | No |
-| `MONICA_CARDDAV_REQUESTS_PER_MINUTE` | `60` | How many requests the phones and other apps of one person may send in a minute to synchronise. Raise it when a phone reports too many requests. `0` sets no limit. | No |
+| `MONICA_CARDDAV_REQUESTS_PER_MINUTE` | `60` | How many requests the phones and other apps of one person may send in a minute to synchronise. Raise it when a phone reports too many requests. `0` sets no limit. An empty, negative or invalid value counts as `60`. | No |
 | `MONICA_MINIMUM_ANDROID_VERSION`, `MONICA_MINIMUM_IOS_VERSION` | None | The oldest version of each mobile app the instance accepts, such as `1.2.0`. Empty accepts every version. | No |
 
 The keys that sign the tokens of connected assistants are two files, `storage/oauth-private.key` and `storage/oauth-public.key`. `php artisan monica:setup` creates them when they are missing. To supply them through the environment instead, set `PASSPORT_PRIVATE_KEY` and `PASSPORT_PUBLIC_KEY`.

@@ -11,6 +11,7 @@ namespace Tests\Feature\Dav;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Env;
 use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -53,6 +54,28 @@ final class RateLimitTest extends TestCase
         $key = $user->createToken('Dwight’s phone')->plainTextToken;
 
         $this->synchronise($user, $key)->assertStatus(207)->assertHeaderMissing('X-RateLimit-Limit');
+    }
+
+    #[Test]
+    #[TestWith(['', 60])]
+    #[TestWith(['sixty', 60])]
+    #[TestWith(['-5', 60])]
+    #[TestWith(['0', 0])]
+    #[TestWith(['120', 120])]
+    public function it_reads_the_limit_from_the_environment_and_replaces_an_invalid_one_by_the_default(string $value, int $expected): void
+    {
+        $previous = Env::get('MONICA_CARDDAV_REQUESTS_PER_MINUTE');
+        Env::getRepository()->set('MONICA_CARDDAV_REQUESTS_PER_MINUTE', $value);
+
+        try {
+            $settings = require config_path('monica.php');
+        } finally {
+            $previous === null
+                ? Env::getRepository()->clear('MONICA_CARDDAV_REQUESTS_PER_MINUTE')
+                : Env::getRepository()->set('MONICA_CARDDAV_REQUESTS_PER_MINUTE', (string) $previous);
+        }
+
+        $this->assertSame($expected, $settings['carddav_requests_per_minute']);
     }
 
     private function synchronise(User $user, string $key): TestResponse
