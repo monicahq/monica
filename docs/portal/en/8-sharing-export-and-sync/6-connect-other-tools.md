@@ -4,7 +4,7 @@ title: Connect Monica to other tools
 description: Choose between phone sync, the API and an AI assistant to let other software reach your records.
 slug: connect-other-tools
 section: sharing-export-and-sync
-last_updated: 2026-12-26
+last_updated: 2026-12-31
 ---
 
 # Connect Monica to other tools
@@ -38,7 +38,7 @@ Follow the [MCP guide](/docs/mcp).
 
 - **They act as you.** Anything a phone, a script or an assistant does is done in your name, with the same rules as the screens you use.
 - **They reach only your account.** A key or a connection never reaches anybody else’s records.
-- **They have request limits.** The API accepts 60 requests a minute per person. On monicahq.com, CardDAV accepts another 60 requests a minute per person, and an assistant has its own limit of 60 requests a minute. An instance somebody runs on their own server sets no limit for CardDAV or assistants.
+- **They have request limits.** The API accepts 60 requests a minute per person. CardDAV accepts another 60 requests a minute per person, unless whoever runs the instance changed that number. On monicahq.com, an assistant has its own limit of 60 requests a minute. An instance somebody runs on their own server sets no limit for assistants.
 
 ## Which one to choose
 

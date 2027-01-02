@@ -325,6 +325,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | CardDAV rate limit
+    |--------------------------------------------------------------------------
+    |
+    | How many requests the phones and other apps of one person may send in a
+    | minute to synchronise over CardDAV and CalDAV, on any instance. Zero sets
+    | no limit.
+    |
+    */
+
+    'carddav_requests_per_minute' => (int) env('MONICA_CARDDAV_REQUESTS_PER_MINUTE', 60),
+
+    /*
+    |--------------------------------------------------------------------------
     | Smart list query time
     |--------------------------------------------------------------------------
     |

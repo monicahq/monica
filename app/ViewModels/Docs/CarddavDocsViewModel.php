@@ -92,7 +92,7 @@ class CarddavDocsViewModel
         ['title' => 'A contact or field is missing', 'text' => 'Check that the vault’s address book is enabled in the app. Archived and names-only contacts are excluded. Check the supported fields above and whether the key allows sensitive fields. Information saved to another account on the device will not appear in Monica.'],
         ['title' => 'Dates appear, but reminders do not', 'text' => 'Enable the vault’s reminders list as well as its dates calendar. Your app must support CalDAV tasks (VTODO); support for calendar events alone is not enough.'],
         ['title' => 'A change is refused', 'text' => 'Calendars and reminder lists are read-only. A contact needs a name, an organisation, a nickname, an email address or a phone number, and the contact representing you cannot be deleted or moved. For a version conflict, refresh the contact before editing again.'],
-        ['title' => 'Sync is delayed or reports too many requests', 'text' => 'Refresh the app and check its sync schedule. On monicahq.com, phone sync has its own limit of 60 requests per minute per user, whichever device key sends them. If the app hits it, let it retry after the limit resets. A self-hosted instance sets no limit for phone sync.'],
+        ['title' => 'Sync is delayed or reports too many requests', 'text' => 'Refresh the app and check its sync schedule. Phone sync has its own limit, 60 requests per minute per user by default, whichever device key sends them. If the app hits it, let it retry after the limit resets. On a self-hosted instance, `MONICA_CARDDAV_REQUESTS_PER_MINUTE` changes the limit, and `0` removes it.'],
     ];
 
     /** @var list<string> */

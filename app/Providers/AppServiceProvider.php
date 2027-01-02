@@ -362,9 +362,15 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(60)
             ->by($request->user()?->id ?: $request->ip()));
-        RateLimiter::for('carddav', fn (Request $request): Limit => config('monica.self_hosted')
-            ? Limit::none()
-            : Limit::perMinute(60)->by($request->user()?->id ?: $request->ip()));
+        RateLimiter::for('carddav', function (Request $request): Limit {
+            $perMinute = (int) config('monica.carddav_requests_per_minute');
+
+            if ($perMinute < 1) {
+                return Limit::none();
+            }
+
+            return Limit::perMinute($perMinute)->by($request->user()?->id ?: $request->ip());
+        });
         RateLimiter::for('mcp', function (Request $request): Limit {
             if (config('monica.self_hosted')) {
                 return Limit::none();
