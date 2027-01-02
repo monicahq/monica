@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Tilingiz, formatlaringiz va vaqt mintaqangizni tanlash
-description: Monica har bir qurilmada siz uchun ishlatadigan tilni, vaqt va sana formatlarini, son ajratgichlarini, vaqt mintaqasini va seyflar roʻyxatini sozlang.
+description: Monica har bir qurilmada siz uchun ishlatadigan tilni, vaqt va sana formatlarini, son ajratgichlarini, vaqt mintaqasini, seyflar roʻyxatini va boshlash qoʻllanmasini sozlang.
 slug: sozlamalar
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Tilingiz, formatlaringiz va vaqt mintaqangizni tanlash
@@ -49,13 +49,25 @@ Vaqt mintaqangiz sana va vaqt siz uchun qanday yozilishini belgilaydi. U allaqac
 
 ## Seyflar roʻyxati
 
-Kirganingizda Monica **Seyflaringiz** sahifasini, har bir seyfingiz uchun bittadan kartochka bilan koʻrsatadi. Hammasini bitta seyfda saqlasangiz, bu roʻyxatda har safar ochadigan bitta kartochka boʻladi.
+Kirish, logotipni bosish va sozlamalardan chiqish sizni toʻgʻridan-toʻgʻri standart seyfingizga olib boradi. Boshqa seyfni ochish uchun ekran tepasidagi seyf almashtirgichdan foydalaning, u **Yangi seyf** ni ham taklif qiladi.
 
-**Seyflar** ostida uni oʻtkazib yuborish uchun **Seyflar roʻyxatini koʻrsatish** ni oʻchiring. Kirish, logotipni bosish va sozlamalardan chiqish shunda sizni toʻgʻridan-toʻgʻri standart seyfingizga olib boradi. Boshqa seyfni ochish uchun ekran tepasidagi seyf almashtirgichdan foydalaning, u **Yangi seyf** ni ham taklif qiladi.
+Agar bir nechta seyfingiz boʻlsa va har safar birini tanlashni afzal koʻrsangiz, **Seyflar** ga oʻting va **Seyflar roʻyxatini koʻrsatish** ni yoqing. Shunda Monica oʻsha joylarda uning oʻrniga har bir seyf uchun bittadan kartochka bilan **Seyflaringiz** ni koʻrsatadi.
+
+Yangi hisobda roʻyxat oʻchiq boʻladi. Hisobingizni 2027-yil yanvaridan oldin yaratgan boʻlsangiz, siz oʻchirmaguningizcha u yoqiq qoladi.
 
 Roʻyxat oʻchiq boʻlganda standart seyfingizni oʻchirib boʻlmaydi, chunki Monica sizni shu yerga olib boradi. Uning **Bu seyfni oʻchirish** tugmasi kulrang boʻladi va sababini aytadi. Uni oʻchirish uchun avval **Seyflar roʻyxatini koʻrsatish** ni qayta yoqing. Boshqa seyflaringizni baribir oʻchirish mumkin. @doc(vaults.delete) seyfni oʻchirish nimani olib tashlashini tushuntiradi.
 
 Umuman seyfingiz boʻlmasa, Monica baribir **Seyflaringiz** ni koʻrsatadi, shunda birinchisini yarata olasiz.
+
+## Boshlash qoʻllanmasi
+
+Qoʻllanma har bir ekran burchagidagi kichik paneldir. Unda birinchi kontaktingizni qoʻshishdan tortib kontakt shablonini moslashgacha sakkiz qadam sanab oʻtiladi. Har bir qadam uni bajaradigan ekranga olib boradi va uni qaysi tartibda va qaysi ekrandan bajarsangiz ham, bajarishingiz bilan belgilanadi.
+
+Qoʻllanmani sarlavhasi va jarayoningizgacha kichraytirish uchun **Qoʻllanmani kichraytirish** ni, olib tashlash uchun esa **Qoʻllanmani yashirish** ni tanlang. Uni qaytarish uchun **Boshlash qoʻllanmasi** boʻlimida **Boshlash qoʻllanmasini koʻrsatish** ni yoqing.
+
+Qoʻllanma yashirilgan paytda jarayoningiz saqlanadi va bu orada qilganlaringiz ham hisobga olinadi. Keyinchalik yozuvni oʻchirish uning qadamini bekor qilmaydi.
+
+Yangi hisobda qoʻllanma yoqiq boʻladi. Hisobingizni 2027-yil yanvaridan oldin yaratgan boʻlsangiz, siz yoqmaguningizcha u oʻchiq turadi. Shunda Monica siz allaqachon bajarganingizni aniqlay oladigan qadamlarni belgilaydi.
 
 ## Kirish ekranidagi til
 

@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Choose your language, formats and time zone
-description: Set the language, time and date formats, number separators, time zone and the list of vaults Monica uses for you on every device.
+description: Set the language, time and date formats, number separators, time zone, the list of vaults and the getting started guide Monica uses for you on every device.
 slug: preferences
 section: your-account-and-security
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Choose your language, formats and time zone
@@ -49,13 +49,25 @@ Your time zone decides how dates and times are written for you. It does not move
 
 ## The list of vaults
 
-When you sign in, Monica shows **Your vaults**, with one card for each of your vaults. If you keep everything in one vault, that list holds a single card you open every time.
+Signing in, clicking the logo and leaving the settings take you straight to your default vault. To open another vault, use the vault switcher at the top of the screen, which also offers **New vault**.
 
-In **Vaults**, turn off **Show the list of vaults** to skip it. Signing in, clicking the logo and leaving the settings then take you straight to your default vault. To open another vault, use the vault switcher at the top of the screen, which also offers **New vault**.
+If you keep several vaults and prefer to choose one each time, go to **Vaults** and turn on **Show the list of vaults**. Monica then shows **Your vaults** in those places instead, with one card for each vault.
+
+The list is off for a new account. If you created your account before January 2027, it stays on until you turn it off.
 
 While the list is off, your default vault cannot be deleted, since it is where Monica takes you. Its **Delete this vault** button is greyed out and says why. To delete it, turn **Show the list of vaults** back on first. Your other vaults can still be deleted. @doc(vaults.delete) explains what deleting a vault removes.
 
 If you have no vault at all, Monica shows **Your vaults** anyway, so you can make your first one.
+
+## The getting started guide
+
+The guide is a small panel in the corner of every screen. It lists eight steps, from adding your first contact to customising a contact template. Each step leads to the screen where you do it, and is ticked as soon as you have done it, in any order and from any screen.
+
+Choose **Minimise the guide** to reduce it to its title and your progress, or **Hide the guide** to remove it. To bring it back, turn on **Show the getting started guide** in **Getting started guide**.
+
+Your progress is kept while the guide is hidden, and what you do in the meantime still counts. Deleting a record later does not undo its step.
+
+The guide is on for a new account. If you created your account before January 2027, it is off until you turn it on. Monica then ticks the steps it can tell you have already done.
 
 ## The language on the sign in screen
 

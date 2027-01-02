@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\ViewModels\Vaults;
 
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\StructureAppliesToEnum;
 use App\Models\Contact;
 use App\Models\StructureVersion;
@@ -27,6 +28,7 @@ class ContactFormViewModel
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
+        private readonly ?GettingStartedStepEnum $gettingStartedStep = null,
     ) {}
 
     public function vault(): Vault
@@ -42,6 +44,12 @@ class ContactFormViewModel
     public function title(): string
     {
         return __('New contact');
+    }
+
+    /** The step of the getting started guide this form was opened from, which saving returns to. */
+    public function gettingStartedStep(): ?string
+    {
+        return $this->gettingStartedStep?->value;
     }
 
     public function action(): string

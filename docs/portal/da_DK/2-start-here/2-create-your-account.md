@@ -4,7 +4,7 @@ title: Opret din konto
 description: Tilmeld dig med en adgangsnøgle eller en adgangskode, bekræft din e-mailadresse, og åbn den første boks, Monica gør klar til dig.
 slug: opret-din-konto
 section: kom-godt-i-gang
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Opret din konto
@@ -88,11 +88,13 @@ Indtil du bekræfter adressen, viser Monica bekræftelsesskærmen i stedet for d
 
 Første gang du kommer ind, viser Monica et kort brev fra os. Læs det, og vælg derefter **Lad mig komme ind**. Det vises kun én gang.
 
-## Åbn din Privat-boks
+## Opdag din Privat-boks
 
-Du kommer til **Dine bokse**. Monica har allerede oprettet én boks til dig med navnet **Privat**. En boks er et rum for én del af dit liv, og hvert menneske, du registrerer, ligger i en. @doc(concepts.model) forklarer bokse nærmere.
+Du ankommer til din første boks, som Monica allerede har oprettet til dig og kaldt **Privat**. En boks er et rum for én del af dit liv, og hvert menneske, du registrerer, ligger i en. @doc(concepts.model) forklarer bokse nærmere.
 
-Åbn **Privat**. Dens oversigt er tom for nu, og det er som forventet: der er ingen i den endnu.
+Dens oversigt er tom for nu, og det er som forventet: der er ingen i den endnu.
+
+Guiden **Kom i gang** i hjørnet af skærmen viser otte trin til at opdage Monica. Vælg et trin for at gå til den skærm, hvor du udfører det. Du kan til enhver tid minimere eller skjule guiden og @doc(account.preferences, "vise den igen fra dine indstillinger").
 
 :::note
 Lige efter du har tilmeldt dig, gør Monica dine andre skabeloner, dine relationstyper og dine aktivitetstyper klar i baggrunden. Hvis en formular i det første minut siger, at der endnu ikke er noget at vælge imellem, så vent et øjeblik og åbn den igen.

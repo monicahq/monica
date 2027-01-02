@@ -4,7 +4,7 @@ title: Luo holvi
 description: Aloita uusi holvi toiselle elämäsi osalle, kuten työlle, ja katso, mitä ilmainen paketti sallii.
 slug: luo-holvi
 section: holvit
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Luo holvi
@@ -21,7 +21,7 @@ Monicahq.comissa ilmainen paketti sisältää yhden holvin, ja **Henkilökohtain
 
 ::::steps
 :::step title="Avaa lomake"
-Mene kohtaan **Holvisi**, näyttöön, jolle päädyt kirjautumisen jälkeen, ja valitse **Uusi holvi**. **Aloita toinen holvi** holviesi vieressä avaa saman lomakkeen.
+Avaa näkymän yläreunan holvinvaihtaja ja valitse **Uusi holvi**. Jos olet ottanut holvien luettelon käyttöön, **Uusi holvi** ja **Aloita toinen holvi** kohdassa **Holvisi** avaavat saman lomakkeen.
 :::
 
 :::step title="Nimeä se"
@@ -43,7 +43,7 @@ Valitse **Luo holvi**.
 :::
 ::::
 
-Monica sanoo **Holvi on luotu.** ja näyttää sen kohdassa **Holvisi**. Avaa se aloittaaksesi ihmisten lisäämisen.
+Monica sanoo **Holvi on luotu.** ja avaa sen, jotta voit aloittaa ihmisten lisäämisen. Jos olet ottanut holvien luettelon käyttöön, Monica näyttää sen sijaan uuden holvin kohdassa **Holvisi**.
 
 ## Mistä uusi holvi alkaa
 

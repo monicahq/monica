@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -94,6 +94,8 @@ final class CreateContactTest extends TestCase
                 && $job->isAbout($contact)
                 && $job->parameters === ['name' => 'Michael Gary Scott'],
         );
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_contact']);
     }
 
     #[Test]
@@ -198,6 +200,8 @@ final class CreateContactTest extends TestCase
 
         $this->assertTrue($contact->is_partial);
         $this->assertEquals('jack', $contact->sort_name);
+
+        $this->assertDatabaseCount('getting_started_completions', 0);
     }
 
     #[Test]
@@ -218,6 +222,8 @@ final class CreateContactTest extends TestCase
         )->execute();
 
         $this->assertTrue($contact->is_me);
+
+        $this->assertDatabaseCount('getting_started_completions', 0);
     }
 
     #[Test]

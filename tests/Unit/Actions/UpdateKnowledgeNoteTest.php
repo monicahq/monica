@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -54,6 +54,8 @@ final class UpdateKnowledgeNoteTest extends TestCase
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::KnowledgeNoteUpdate
                 && $job->parameters === ['name' => 'Nashua trip'],
         );
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_knowledge_note']);
     }
 
     #[Test]
@@ -110,5 +112,23 @@ final class UpdateKnowledgeNoteTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new UpdateKnowledgeNote(user: User::factory()->create(), note: KnowledgeNote::factory()->create(), title: 'Stolen')->execute();
+    }
+
+    #[Test]
+    public function a_note_left_without_text_does_not_complete_the_getting_started_step(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $note = KnowledgeNote::factory()->create([
+            'knowledge_folder_id' => KnowledgeFolder::factory()->create(['vault_id' => $vault->id])->id,
+            'body' => null,
+        ]);
+
+        new UpdateKnowledgeNote(user: $user, note: $note, title: 'Dundies speech')->execute();
+        new UpdateKnowledgeNote(user: $user, note: $note, body: "  \n")->execute();
+
+        $this->assertDatabaseCount('getting_started_completions', 0);
     }
 }

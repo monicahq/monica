@@ -4,7 +4,7 @@ title: Cruthaigh do chuntas
 description: Cláraigh le paseochair nó le pasfhocal, deimhnigh do sheoladh ríomhphoist, agus oscail an chéad taisceadán a ullmhaíonn Monica duit.
 slug: cruthaigh-do-chuntas
 section: tosaigh-anseo
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Cruthaigh do chuntas
@@ -88,11 +88,13 @@ Go dtí go ndeimhníonn tú an seoladh, taispeánann Monica an scáileán deimhn
 
 An chéad uair a thagann tú isteach, taispeánann Monica litir ghearr uainn. Léigh í, ansin roghnaigh **Lig isteach mé**. Ní fheictear í ach uair amháin.
 
-## Oscail do thaisceadán Pearsanta
+## Cuir aithne ar do thaisceadán Pearsanta
 
-Tagann tú ar **Do thaisceadáin**. Tá taisceadán amháin cruthaithe ag Monica duit cheana, darb ainm **Pearsanta**. Is urrann é taisceadán do chuid amháin de do shaol, agus maireann gach duine a thaifeadann tú i gceann acu. Míníonn @doc(concepts.model) taisceadáin níos mine.
+Tagann tú isteach i do chéad taisceadán, atá cruthaithe ag Monica duit cheana agus ar a bhfuil **Pearsanta** mar ainm. Is urrann é taisceadán do chuid amháin de do shaol, agus maireann gach duine a thaifeadann tú i gceann acu. Míníonn @doc(concepts.model) taisceadáin níos mine.
 
-Oscail **Pearsanta**. Tá a phainéal folamh go fóill, agus is mar a bhíonn súil leis: níl aon duine ann go fóill.
+Tá a phainéal folamh go fóill, agus is mar a bhíonn súil leis: níl aon duine ann go fóill.
+
+Liostaíonn an treoir **Tosú**, i gcúinne an scáileáin, ocht gcéim chun aithne a chur ar Monica. Roghnaigh céim chun dul chuig an scáileán ina ndéanann tú í. Is féidir leat an treoir a íoslaghdú nó a fholú am ar bith, agus @doc(account.preferences, "í a thaispeáint arís ó do roghanna").
 
 :::note
 Díreach tar éis duit clárú, ullmhaíonn Monica do theimpléid eile, do chineálacha gaoil agus do chineálacha gníomhaíochta sa chúlra. Má deir foirm, sa chéad nóiméad, nach bhfuil aon rud le roghnú go fóill, fan nóiméad agus oscail í arís.

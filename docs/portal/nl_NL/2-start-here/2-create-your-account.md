@@ -4,7 +4,7 @@ title: Je account aanmaken
 description: Maak een account aan met een passkey of een wachtwoord, bevestig je e-mailadres en open de eerste kluis die Monica voor je klaarzet.
 slug: je-account-aanmaken
 section: begin-hier
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Je account aanmaken
@@ -88,11 +88,13 @@ Zolang je het adres niet bevestigt, toont Monica het bevestigingsscherm in plaat
 
 De eerste keer dat je binnenkomt, toont Monica een korte brief van ons. Lees hem en kies dan **Laat me binnen**. Hij verschijnt maar één keer.
 
-## Open je kluis Persoonlijk
+## Ontdek je kluis Persoonlijk
 
-Je komt terecht op **Je kluizen**. Monica heeft al één kluis voor je aangemaakt, met de naam **Persoonlijk**. Een kluis is een apart vak voor één onderdeel van je leven, en elke persoon die je vastlegt staat in een kluis. @doc(concepts.model) legt kluizen uitgebreider uit.
+Je komt aan in je eerste kluis, die Monica al voor je heeft aangemaakt en **Persoonlijk** heeft genoemd. Een kluis is een apart vak voor één onderdeel van je leven, en elke persoon die je vastlegt staat in een kluis. @doc(concepts.model) legt kluizen uitgebreider uit.
 
-Open **Persoonlijk**. Het dashboard is voorlopig leeg, en dat klopt: er staat nog niemand in.
+Het dashboard is voorlopig leeg, en dat klopt: er staat nog niemand in.
+
+De gids **Aan de slag**, in de hoek van het scherm, noemt acht stappen om Monica te ontdekken. Kies een stap om naar het scherm te gaan waar je hem uitvoert. Je kunt de gids op elk moment minimaliseren of verbergen, en @doc(account.preferences, "hem weer tonen via je voorkeuren").
 
 :::note
 Direct nadat je een account hebt aangemaakt, zet Monica je andere sjablonen, je relatiesoorten en je activiteittypen op de achtergrond klaar. Meldt een formulier in de eerste minuut dat er nog niets te kiezen is, wacht dan even en open het opnieuw.

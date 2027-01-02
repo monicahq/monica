@@ -4,7 +4,7 @@ title: Radera ett valv
 description: Lär dig vad som försvinner när du raderar ett valv, vad du bör kontrollera först och stegen för att radera det permanent.
 slug: radera-ett-valv
 section: valv
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Radera ett valv
@@ -49,7 +49,7 @@ Välj **Radera valvet**. För att avbryta väljer du **Behåll den**.
 :::
 ::::
 
-Monica säger **Valvet är raderat** och tar dig tillbaka till **Dina valv**.
+Monica säger **Valvet är raderat** och tar dig till ditt standardvalv, eller tillbaka till **Dina valv** om du har slagit på listan över valv.
 
 ## Om det var ditt standardvalv
 
@@ -57,11 +57,11 @@ När valvet du raderar är standard blir ett annat av dina valv standard, och ny
 
 ## Om knappen är nedtonad
 
-När du har stängt av listan över valv kan ditt standardvalv inte raderas, eftersom det är dit Monica tar dig när du loggar in. **Radera det här valvet** är nedtonad och säger det. Slå på **Visa listan över valv** igen under **Inställningar** och radera sedan valvet. @doc(account.preferences) förklarar inställningen.
+Så länge listan över valv är avstängd, som den är för ett nytt konto, kan ditt standardvalv inte raderas, eftersom det är dit Monica tar dig när du loggar in. **Radera det här valvet** är nedtonad och säger det. Slå på **Visa listan över valv** under **Inställningar** och radera sedan valvet. @doc(account.preferences) förklarar inställningen.
 
 ## Om det var ditt enda valv
 
-Du kan radera ditt sista valv. Bekräftelsen varnar dig för att ditt konto då inte innehåller något. **Dina valv** säger **Inget valv än**, och **Skapa den första** startar ett nytt valv, som blir standard.
+När listan över valv är på kan du radera ditt sista valv. Bekräftelsen varnar dig för att ditt konto då inte innehåller något. **Dina valv** säger **Inget valv än**, och **Skapa den första** startar ett nytt valv, som blir standard.
 
 ## Nästa steg
 

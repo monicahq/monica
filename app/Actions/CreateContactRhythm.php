@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Actions;
 
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\RhythmFrequencyEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\RhythmIsNotValid;
@@ -39,6 +40,7 @@ class CreateContactRhythm
         $this->validate();
         $this->create();
         $this->log();
+        $this->completeGettingStartedStep();
 
         return $this->rhythm;
     }
@@ -84,5 +86,10 @@ class CreateContactRhythm
             parameters: ['name' => $this->contact->name, 'frequency' => $this->frequency->wording($this->days ?? 1)],
             loggable: $this->contact,
         );
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::FirstKeepInTouch)->execute();
     }
 }

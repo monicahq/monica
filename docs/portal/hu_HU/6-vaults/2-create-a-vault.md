@@ -4,7 +4,7 @@ title: Széf létrehozása
 description: Indíts új széfet az életed egy másik részének, például a munkának, és nézd meg, mit enged az ingyenes csomag.
 slug: szef-letrehozasa
 section: szefek
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Széf létrehozása
@@ -21,7 +21,7 @@ A monicahq.com-on az ingyenes csomag egy széfet tartalmaz, és a **Személyes**
 
 ::::steps
 :::step title="Nyisd meg az űrlapot"
-Menj az **A széfjeid** oldalra, arra a képernyőre, ahová bejelentkezés után érkezel, és válaszd az **Új széf** gombot. Az **Újabb széf indítása**, a széfjeid mellett, ugyanezt az űrlapot nyitja meg.
+Nyisd meg a képernyő tetején lévő széfváltót, és válaszd az **Új széf** gombot. Ha bekapcsoltad a széfek listáját, **A széfjeid** oldalon az **Új széf** és az **Újabb széf indítása** ugyanezt az űrlapot nyitja meg.
 :::
 
 :::step title="Nevezd el"
@@ -43,7 +43,7 @@ Válaszd a **Széf létrehozása** gombot.
 :::
 ::::
 
-A Monica kiírja: **A széf létrehozva.**, és megmutatja **A széfjeid** között. Nyisd meg, hogy elkezdj embereket hozzáadni.
+A Monica kiírja: **A széf létrehozva.**, és megnyitja, hogy elkezdhess embereket hozzáadni. Ha bekapcsoltad a széfek listáját, a Monica ehelyett **A széfjeid** között mutatja az új széfet.
 
 ## Amivel az új széf indul
 

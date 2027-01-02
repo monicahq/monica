@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -62,6 +62,8 @@ class CreateUser
             'is_active' => true,
             'locale' => $this->locale,
             'timezone' => $this->timezone ?? config('app.timezone'),
+            'shows_vault_list' => false,
+            'shows_getting_started_guide' => true,
         ]);
 
         if ($this->ssoProvider === null || $this->ssoId === null) {

@@ -4,7 +4,7 @@ title: Széf törlése
 description: Tudd meg, mit távolít el egy széf törlése, mit érdemes előtte ellenőrizni, és a lépéseket a végleges törléshez.
 slug: szef-torlese
 section: szefek
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Széf törlése
@@ -49,7 +49,7 @@ Válaszd a **Széf törlése** gombot. A megállításhoz válaszd a **Megtartá
 :::
 ::::
 
-A Monica kiírja: **A széf törölve.**, és visszavisz **A széfjeid** oldalra.
+A Monica kiírja: **A széf törölve.**, és az alapértelmezett széfedbe visz, vagy vissza **A széfjeid** oldalra, ha bekapcsoltad a széfek listáját.
 
 ## Ha ez volt az alapértelmezett széfed
 
@@ -57,11 +57,11 @@ Ha a törölt széf az alapértelmezett, egy másik széfed lesz az alapértelme
 
 ## Ha a gomb szürke
 
-Ha kikapcsoltad a széfek listáját, az alapértelmezett széfed nem törölhető, mert oda visz a Monica, amikor bejelentkezel. Az **Ennek a széfnek a törlése** szürke, és ezt mondja. Kapcsold vissza az **A széfek listájának megjelenítése** beállítást a **Beállítások** között, aztán töröld a széfet. A @doc(account.preferences) elmagyarázza a beállítást.
+Amíg a széfek listája ki van kapcsolva, ahogy új fióknál, az alapértelmezett széfed nem törölhető, mert oda visz a Monica, amikor bejelentkezel. Az **Ennek a széfnek a törlése** szürke, és ezt mondja. Kapcsold be **A széfek listájának megjelenítése** beállítást a **Beállítások** között, aztán töröld a széfet. A @doc(account.preferences) elmagyarázza a beállítást.
 
 ## Ha ez volt az egyetlen széfed
 
-Törölheted az utolsó széfedet. A megerősítés figyelmeztet, hogy a fiókod ezután semmit sem tartalmaz. **A széfjeid** ezt írja: **Még nincs széf**, és az **Az első létrehozása** új széfet indít, amely az alapértelmezett lesz.
+Ha a széfek listája be van kapcsolva, az utolsó széfedet is törölheted. A megerősítés figyelmeztet, hogy a fiókod ezután semmit sem tartalmaz. **A széfjeid** ezt írja: **Még nincs széf**, és az **Az első létrehozása** új széfet indít, amely az alapértelmezett lesz.
 
 ## Következő lépések
 

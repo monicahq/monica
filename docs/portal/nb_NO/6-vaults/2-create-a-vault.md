@@ -4,7 +4,7 @@ title: Opprett et hvelv
 description: Start et nytt hvelv for en annen del av livet, for eksempel jobb, og se hva gratisplanen tillater.
 slug: opprett-et-hvelv
 section: hvelv
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Opprett et hvelv
@@ -21,7 +21,7 @@ På monicahq.com rommer gratisplanen ett hvelv, og ditt **Privat**-hvelv bruker 
 
 ::::steps
 :::step title="Åpne skjemaet"
-Gå til **Hvelvene dine**, skjermen du kommer til etter innlogging, og velg **Nytt hvelv**. **Start enda et hvelv**, ved siden av hvelvene dine, åpner det samme skjemaet.
+Åpne hvelvvelgeren øverst på skjermen og velg **Nytt hvelv**. Hvis du har slått på listen over hvelv, åpner **Nytt hvelv** og **Start enda et hvelv** på **Hvelvene dine** det samme skjemaet.
 :::
 
 :::step title="Gi det et navn"
@@ -43,7 +43,7 @@ Velg **Opprett hvelv**.
 :::
 ::::
 
-Monica sier **Hvelvet er opprettet.** og viser det på **Hvelvene dine**. Åpne det for å begynne å legge til personer.
+Monica sier **Hvelvet er opprettet.** og åpner det, slik at du kan begynne å legge til personer. Hvis du har slått på listen over hvelv, viser Monica i stedet det nye hvelvet på **Hvelvene dine**.
 
 ## Hva det nye hvelvet starter med
 

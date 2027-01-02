@@ -4,7 +4,7 @@ title: Create a vault
 description: Start a new vault for another part of your life, such as work, and see what the free plan allows.
 slug: create-a-vault
 section: vaults
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Create a vault
@@ -21,7 +21,7 @@ On monicahq.com, the free plan holds one vault, and your **Personal** vault alre
 
 ::::steps
 :::step title="Open the form"
-Go to **Your vaults**, the screen you land on after signing in, and choose **New vault**. **Start another vault**, next to your vaults, opens the same form.
+Open the vault switcher at the top of the screen and choose **New vault**. If you turned on the list of vaults, **New vault** and **Start another vault** on **Your vaults** open the same form.
 :::
 
 :::step title="Name it"
@@ -43,7 +43,7 @@ Choose **Create vault**.
 :::
 ::::
 
-Monica says **The vault is created** and shows it on **Your vaults**. Open it to start adding people.
+Monica says **The vault is created** and opens it, so you can start adding people. If you turned on the list of vaults, Monica shows the new vault on **Your vaults** instead.
 
 ## What the new vault starts with
 

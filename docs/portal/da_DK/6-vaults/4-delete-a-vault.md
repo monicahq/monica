@@ -4,7 +4,7 @@ title: Slet en boks
 description: Lær, hvad sletning af en boks fjerner sammen med den, hvad du bør tjekke først, og trinnene til at slette den for altid.
 slug: slet-en-boks
 section: bokse
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Slet en boks
@@ -49,7 +49,7 @@ Vælg **Slet boksen**. For at stoppe vælger du **Behold den**.
 :::
 ::::
 
-Monica siger **Boksen er slettet.** og fører dig tilbage til **Dine bokse**.
+Monica siger **Boksen er slettet.** og fører dig til din standardboks, eller tilbage til **Dine bokse**, hvis du har slået listen over bokse til.
 
 ## Hvis det var din standardboks
 
@@ -57,11 +57,11 @@ Når den boks, du sletter, er standard, bliver en anden af dine bokse standard, 
 
 ## Hvis knappen er grå
 
-Når du har slået listen over bokse fra, kan din standardboks ikke slettes, fordi det er dit udgangspunkt, når du logger ind. **Slet denne boks** er grå og siger det. Slå **Vis listen over bokse** til igen i **Indstillinger**, og slet så boksen. @doc(account.preferences) forklarer indstillingen.
+Mens listen over bokse er slået fra, som den er for en ny konto, kan din standardboks ikke slettes, fordi det er dit udgangspunkt, når du logger ind. **Slet denne boks** er grå og siger det. Slå **Vis listen over bokse** til i **Indstillinger**, og slet så boksen. @doc(account.preferences) forklarer indstillingen.
 
 ## Hvis det var din eneste boks
 
-Du kan slette din sidste boks. Bekræftelsen advarer dig om, at din konto så vil være tom. **Dine bokse** siger **Ingen boks endnu**, og **Lav den første** starter en ny boks, som bliver standard.
+Når listen over bokse er slået til, kan du slette din sidste boks. Bekræftelsen advarer dig om, at din konto så vil være tom. **Dine bokse** siger **Ingen boks endnu**, og **Lav den første** starter en ny boks, som bliver standard.
 
 ## Næste skridt
 

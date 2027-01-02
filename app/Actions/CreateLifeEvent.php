@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\DatePrecisionEnum;
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\LifeEventCannotBeInPerson;
@@ -121,6 +122,7 @@ class CreateLifeEvent
         });
 
         $this->log();
+        $this->completeGettingStartedStep();
 
         return $this->lifeEvent;
     }
@@ -269,5 +271,10 @@ class CreateLifeEvent
             ],
             loggable: $this->lifeEvent,
         );
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::FirstLifeEvent)->execute();
     }
 }

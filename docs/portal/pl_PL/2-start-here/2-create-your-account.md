@@ -4,7 +4,7 @@ title: Utwórz konto
 description: Zarejestruj się za pomocą klucza dostępu lub hasła, potwierdź swój adres e-mail i otwórz pierwszy sejf, który przygotowuje dla ciebie Monica.
 slug: utworz-konto
 section: zacznij-tutaj
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Utwórz konto
@@ -88,11 +88,13 @@ Dopóki nie potwierdzisz adresu, Monica pokazuje ekran potwierdzenia zamiast two
 
 Gdy wchodzisz po raz pierwszy, Monica pokazuje krótki list od nas. Przeczytaj go, a potem wybierz **Wpuść mnie**. Pojawia się tylko raz.
 
-## Otwórz swój sejf Osobiste
+## Poznaj swój sejf Osobiste
 
-Trafiasz na **Twoje sejfy**. Monica utworzyła już dla ciebie jeden sejf o nazwie **Osobiste**. Sejf to przegródka na jedną część twojego życia, a każda zapisana osoba znajduje się w jakimś sejfie. @doc(concepts.model) opisuje sejfy dokładniej.
+Trafiasz do swojego pierwszego sejfu, który Monica już dla ciebie utworzyła i nazwała **Osobiste**. Sejf to przegródka na jedną część twojego życia, a każda zapisana osoba znajduje się w jakimś sejfie. @doc(concepts.model) opisuje sejfy dokładniej.
 
-Otwórz **Osobiste**. Jego pulpit jest na razie pusty, i tak ma być: nikogo jeszcze w nim nie ma.
+Jego pulpit jest na razie pusty, i tak ma być: nikogo jeszcze w nim nie ma.
+
+Przewodnik **Pierwsze kroki**, w rogu ekranu, zawiera osiem kroków, dzięki którym poznasz Monicę. Wybierz krok, aby przejść na ekran, na którym się go wykonuje. Przewodnik możesz w każdej chwili zminimalizować lub ukryć, a potem @doc(account.preferences, "pokazać go ponownie w preferencjach").
 
 :::note
 Zaraz po rejestracji Monica przygotowuje w tle twoje pozostałe szablony, typy relacji i typy aktywności. Jeśli w pierwszej minucie formularz informuje, że nie ma jeszcze z czego wybierać, poczekaj chwilę i otwórz go ponownie.

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -105,5 +105,23 @@ final class CreateUserTest extends TestCase
         )->execute();
 
         $this->assertEquals(config('app.timezone'), $user->timezone);
+    }
+
+    #[Test]
+    public function a_new_user_goes_straight_to_their_vault_and_is_shown_the_getting_started_guide(): void
+    {
+        $user = new CreateUser(
+            account: Account::factory()->create(),
+            firstName: 'Erin',
+            lastName: 'Hannon',
+            email: 'erin.hannon@dundermifflin.com',
+        )->execute();
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'shows_vault_list' => false,
+            'shows_getting_started_guide' => true,
+            'is_getting_started_guide_minimized' => null,
+        ]);
     }
 }

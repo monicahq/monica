@@ -4,7 +4,7 @@ title: Gumawa ng account
 description: Mag-sign up gamit ang passkey o password, kumpirmahin ang email address mo, at buksan ang unang kaban na inihahanda ng Monica para sa iyo.
 slug: gumawa-ng-account
 section: simulan-dito
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Gumawa ng account
@@ -88,11 +88,13 @@ Hangga’t hindi mo nakukumpirma ang address, ipinapakita ng Monica ang screen n
 
 Sa unang pagpasok mo, magpapakita ang Monica ng maikling liham mula sa amin. Basahin ito, saka piliin ang **Papasukin mo ako**. Minsan lang ito lumalabas.
 
-## Buksan ang kabang Personal mo
+## Kilalanin ang kabang Personal mo
 
-Mapupunta ka sa **Ang mga kaban mo**. May isa nang kabang ginawa ang Monica para sa iyo, na may pangalang **Personal**. Ang kaban ay kompartimento para sa isang bahagi ng buhay mo, at nasa isa sa mga ito ang bawat taong itatala mo. Mas detalyadong ipinapaliwanag ng @doc(concepts.model) ang mga kaban.
+Mapupunta ka sa una mong kaban, na ginawa na ng Monica para sa iyo at pinangalanang **Personal**. Ang kaban ay kompartimento para sa isang bahagi ng buhay mo, at nasa isa sa mga ito ang bawat taong itatala mo. Mas detalyadong ipinapaliwanag ng @doc(concepts.model) ang mga kaban.
 
-Buksan ang **Personal**. Walang laman ang dashboard nito sa ngayon, at normal iyon: wala pang tao rito.
+Walang laman ang dashboard nito sa ngayon, at normal iyon: wala pang tao rito.
+
+Ang gabay na **Pagsisimula**, sa sulok ng screen, ay naglilista ng walong hakbang para makilala ang Monica. Pumili ng hakbang para pumunta sa screen kung saan mo ito gagawin. Maaari mong paliitin o itago ang gabay anumang oras, at @doc(account.preferences, "ipakita itong muli mula sa mga kagustuhan mo").
 
 :::note
 Pagkatapos mong mag-sign up, inihahanda ng Monica sa background ang iba mong template, ang mga uri ng relasyon at ang mga uri ng aktibidad. Kung sa unang minuto ay sinasabi ng isang form na wala pang mapipili, maghintay sandali at buksan ito muli.

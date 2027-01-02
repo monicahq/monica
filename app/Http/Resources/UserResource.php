@@ -3,14 +3,16 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Http\Resources;
 
 use App\Enums\DashboardSectionEnum;
+use App\Enums\GettingStartedStepEnum;
 use App\Helpers\FlagState;
+use App\Models\GettingStartedCompletion;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -44,6 +46,9 @@ class UserResource extends JsonResource
                 'uses_readable_addresses' => $this->uses_readable_addresses,
                 'uses_gravatar' => $this->uses_gravatar,
                 'shows_vault_list' => $this->shows_vault_list,
+                'shows_getting_started_guide' => $this->shows_getting_started_guide,
+                'is_getting_started_guide_minimized' => $this->is_getting_started_guide_minimized,
+                'getting_started_steps' => $this->gettingStartedSteps(),
                 'welcomed_at' => $this->welcomed_at?->timestamp,
                 'full_access_offer_dismissed_at' => $this->full_access_offer_dismissed_at?->timestamp,
                 'has_photo' => $this->hasPhoto(),
@@ -58,5 +63,21 @@ class UserResource extends JsonResource
                 'photo' => $this->hasPhoto() ? route('api.v1.me.photo.show', ['size' => User::PHOTO_SIZE]) : null,
             ],
         ];
+    }
+
+    /** @return array<string, int|null> */
+    private function gettingStartedSteps(): array
+    {
+        $completedAt = $this->gettingStartedCompletions->mapWithKeys(fn (GettingStartedCompletion $completion): array => [
+            $completion->step->value => $completion->completed_at->timestamp,
+        ]);
+
+        $steps = [];
+
+        foreach (GettingStartedStepEnum::cases() as $step) {
+            $steps[$step->value] = $completedAt->get($step->value);
+        }
+
+        return $steps;
     }
 }

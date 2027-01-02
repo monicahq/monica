@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Actions;
 
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
@@ -61,6 +62,7 @@ class CreateManualReminder
         });
 
         $this->log();
+        $this->completeGettingStartedStep();
 
         return $this->reminder;
     }
@@ -167,5 +169,10 @@ class CreateManualReminder
             parameters: ['label' => $this->wording, 'name' => $this->record->name],
             loggable: $this->reminder,
         );
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::FirstManualReminder)->execute();
     }
 }

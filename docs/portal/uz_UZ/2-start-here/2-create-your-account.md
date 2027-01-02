@@ -4,7 +4,7 @@ title: Hisobingizni yarating
 description: Kirish kaliti yoki parol bilan roʻyxatdan oʻting, elektron pochta manzilingizni tasdiqlang va Monica siz uchun tayyorlagan birinchi seyfni oching.
 slug: hisobingizni-yarating
 section: shu-yerdan-boshlang
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Hisobingizni yarating
@@ -88,11 +88,13 @@ Manzilni tasdiqlamaguningizcha Monica hisobingiz oʻrniga tasdiqlash ekranini ko
 
 Birinchi marta kirganingizda Monica bizdan qisqa xat koʻrsatadi. Uni oʻqing, soʻng **Kirish** ni tanlang. U faqat bir marta chiqadi.
 
-## Shaxsiy seyfingizni oching
+## Shaxsiy seyfingiz bilan tanishing
 
-**Seyflaringiz** sahifasiga kelasiz. Monica siz uchun bitta seyf yaratib qoʻygan, nomi **Shaxsiy**. Seyf hayotingizning bir qismi uchun boʻlma hisoblanadi va yozgan har bir odam birida turadi. Seyflar haqida batafsil @doc(concepts.model) tushuntiradi.
+Siz birinchi seyfingizga kelasiz, Monica uni siz uchun allaqachon yaratib, **Shaxsiy** deb nomlagan. Seyf hayotingizning bir qismi uchun boʻlma hisoblanadi va yozgan har bir odam birida turadi. Seyflar haqida batafsil @doc(concepts.model) tushuntiradi.
 
-**Shaxsiy** ni oching. Uning boshqaruv paneli hozircha boʻsh, bu kutilgan holat: unda hali hech kim yoʻq.
+Uning boshqaruv paneli hozircha boʻsh, bu kutilgan holat: unda hali hech kim yoʻq.
+
+Ekran burchagidagi **Boshlash** qoʻllanmasida Monica bilan tanishish uchun sakkiz qadam sanab oʻtilgan. Qadam bajariladigan ekranga oʻtish uchun oʻsha qadamni tanlang. Qoʻllanmani istalgan vaqtda kichraytirishingiz yoki yashirishingiz va @doc(account.preferences, "sozlamalaringizdan qayta koʻrsatishingiz") mumkin.
 
 :::note
 Roʻyxatdan oʻtganingizdan soʻng Monica boshqa shablonlaringizni, munosabat turlaringizni va faoliyat turlaringizni fonda tayyorlaydi. Birinchi daqiqada biror shakl hali tanlash uchun hech narsa yoʻqligini aytsa, biroz kuting va uni yana oching.

@@ -4,7 +4,7 @@ title: Crie sua conta
 description: Cadastre-se com uma chave de acesso ou uma senha, confirme seu endereço de e-mail e abra o primeiro cofre que o Monica prepara para você.
 slug: crie-sua-conta
 section: comece-aqui
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crie sua conta
@@ -88,11 +88,13 @@ Enquanto você não confirmar o endereço, o Monica mostra a tela de confirmaç�
 
 Na primeira vez que você entra, o Monica mostra uma pequena carta nossa. Leia e escolha **Entrar**. Ela aparece uma única vez.
 
-## Abra seu cofre Pessoal
+## Descubra seu cofre Pessoal
 
-Você chega a **Os seus cofres**. O Monica já criou um cofre para você, chamado **Pessoal**. Um cofre é um compartimento para uma parte da sua vida, e cada pessoa que você registra mora em um deles. @doc(concepts.model) explica os cofres com mais detalhes.
+Você chega ao seu primeiro cofre, que o Monica já criou para você e chamou de **Pessoal**. Um cofre é um compartimento para uma parte da sua vida, e cada pessoa que você registra fica em um deles. @doc(concepts.model) explica os cofres em mais detalhes.
 
-Abra **Pessoal**. O painel dele está vazio por enquanto, e isso é esperado: ainda não há ninguém nele.
+O painel dele está vazio por enquanto, o que é esperado: ainda não há ninguém nele.
+
+O guia **Primeiros passos**, no canto da tela, lista oito passos para descobrir o Monica. Escolha um passo para ir à tela onde você o faz. Você pode minimizar ou ocultar o guia a qualquer momento e @doc(account.preferences, "mostrá-lo de novo nas suas preferências").
 
 :::note
 Logo depois do cadastro, o Monica prepara seus outros modelos, seus tipos de relação e seus tipos de atividade em segundo plano. Se, no primeiro minuto, um formulário disser que ainda não há nada para escolher, espere um instante e abra-o de novo.

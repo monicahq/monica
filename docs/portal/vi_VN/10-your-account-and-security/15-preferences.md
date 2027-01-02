@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Chọn ngôn ngữ, định dạng và múi giờ
-description: Đặt ngôn ngữ, dạng giờ và ngày, dấu phân cách số, múi giờ và danh sách kho mà Monica dùng cho bạn trên mọi thiết bị.
+description: Đặt ngôn ngữ, dạng giờ và ngày, dấu phân cách số, múi giờ, danh sách kho và hướng dẫn bắt đầu mà Monica dùng cho bạn trên mọi thiết bị.
 slug: tuy-chon
 section: tai-khoan-va-bao-mat
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Chọn ngôn ngữ, định dạng và múi giờ
@@ -49,13 +49,25 @@ Múi giờ của bạn quyết định cách ngày và giờ được viết cho
 
 ## Danh sách kho
 
-Khi bạn đăng nhập, Monica hiện **Kho của bạn**, với một thẻ cho mỗi kho của bạn. Nếu bạn giữ mọi thứ trong một kho, danh sách đó chỉ có một thẻ mà bạn phải mở mỗi lần.
+Đăng nhập, bấm vào logo và rời khỏi phần thiết lập sẽ đưa bạn thẳng tới kho mặc định. Để mở một kho khác, hãy dùng bộ chuyển kho ở đầu màn hình, nơi cũng có **Kho mới**.
 
-Trong **Kho**, tắt **Hiển thị danh sách kho** để bỏ qua nó. Khi đó đăng nhập, bấm vào logo và rời khỏi phần thiết lập sẽ đưa bạn thẳng tới kho mặc định. Để mở một kho khác, hãy dùng bộ chuyển kho ở đầu màn hình, nơi cũng có **Kho mới**.
+Nếu bạn giữ nhiều kho và muốn chọn một kho mỗi lần, hãy vào **Kho** và bật **Hiển thị danh sách kho**. Khi đó, ở những lúc ấy Monica sẽ hiện **Kho của bạn**, với một thẻ cho mỗi kho.
+
+Danh sách này tắt đối với tài khoản mới. Nếu bạn đã tạo tài khoản trước tháng 1 năm 2027, nó vẫn bật cho đến khi bạn tắt.
 
 Khi danh sách đang tắt, kho mặc định của bạn không thể bị xóa, vì đó là nơi Monica đưa bạn tới. Nút **Xóa kho này** của nó bị làm mờ và nói lý do. Để xóa nó, hãy bật lại **Hiển thị danh sách kho** trước. Các kho khác của bạn vẫn xóa được. @doc(vaults.delete) giải thích việc xóa một kho sẽ xóa những gì.
 
 Nếu bạn không có kho nào cả, Monica vẫn hiện **Kho của bạn**, để bạn tạo kho đầu tiên.
+
+## Hướng dẫn bắt đầu
+
+Hướng dẫn là một bảng nhỏ ở góc của mọi màn hình. Nó liệt kê tám bước, từ thêm liên hệ đầu tiên đến tùy chỉnh một mẫu liên hệ. Mỗi bước dẫn đến màn hình nơi bạn thực hiện bước đó, và được đánh dấu ngay khi bạn làm xong, theo bất kỳ thứ tự nào và từ bất kỳ màn hình nào.
+
+Chọn **Thu nhỏ hướng dẫn** để thu nó lại chỉ còn tiêu đề và tiến độ của bạn, hoặc **Ẩn hướng dẫn** để bỏ nó đi. Để đưa nó trở lại, hãy bật **Hiển thị hướng dẫn bắt đầu** trong **Hướng dẫn bắt đầu**.
+
+Tiến độ của bạn được giữ lại khi hướng dẫn bị ẩn, và những gì bạn làm trong lúc đó vẫn được tính. Xóa một bản ghi sau này không hủy bước tương ứng.
+
+Hướng dẫn bật đối với tài khoản mới. Nếu bạn đã tạo tài khoản trước tháng 1 năm 2027, nó tắt cho đến khi bạn bật. Khi đó Monica đánh dấu những bước mà nó nhận ra bạn đã làm.
 
 ## Ngôn ngữ trên màn hình đăng nhập
 

@@ -4,7 +4,7 @@ title: Kasayı silin
 description: Bir kasayı silmenin onunla birlikte neyi kaldırdığını, önce neyi denetlemeniz gerektiğini ve onu kalıcı olarak silme adımlarını öğrenin.
 slug: kasayi-silin
 section: kasalar
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Kasayı silin
@@ -49,7 +49,7 @@ Monica kasanızın adıyla **“İş” silinsin mi?** diye sorar ve onunla birl
 :::
 ::::
 
-Monica **Kasa silindi** der ve sizi **Kasalarınız**’a geri götürür.
+Monica **Kasa silindi** der ve sizi varsayılan kasanıza, kasa listesini açtıysanız **Kasalarınız**’a geri götürür.
 
 ## Varsayılan kasanızsa
 
@@ -57,11 +57,11 @@ Sildiğiniz kasa varsayılansa kasalarınızdan bir diğeri varsayılan olur ve 
 
 ## Düğme gri görünüyorsa
 
-Kasa listesini kapattıysanız varsayılan kasanız silinemez, çünkü oturum açtığınızda Monica sizi oraya götürür. **Bu kasayı sil** gri görünür ve bunu söyler. **Tercihler** içindeki **Kasa listesini göster** seçeneğini yeniden açın, ardından kasayı silin. Ayarı @doc(account.preferences) açıklar.
+Yeni bir hesapta olduğu gibi kasa listesi kapalıyken varsayılan kasanız silinemez, çünkü oturum açtığınızda Monica sizi oraya götürür. **Bu kasayı sil** gri görünür ve bunu söyler. **Tercihler** içindeki **Kasa listesini göster** seçeneğini açın, ardından kasayı silin. Ayarı @doc(account.preferences) açıklar.
 
 ## Tek kasanızsa
 
-Son kasanızı silebilirsiniz. Onay, hesabınızın bundan sonra hiçbir şey içermeyeceği konusunda sizi uyarır. **Kasalarınız** **Henüz kasa yok** der ve **İlkini oluşturun**, varsayılan olacak yeni bir kasa başlatır.
+Kasa listesi açıldıktan sonra son kasanızı silebilirsiniz. Onay, hesabınızın bundan sonra hiçbir şey içermeyeceği konusunda sizi uyarır. **Kasalarınız** **Henüz kasa yok** der ve **İlkini oluşturun**, varsayılan olacak yeni bir kasa başlatır.
 
 ## Sonraki adımlar
 

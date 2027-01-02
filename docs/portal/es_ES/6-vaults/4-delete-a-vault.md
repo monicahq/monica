@@ -4,7 +4,7 @@ title: Eliminar una bóveda
 description: Descubra qué se elimina junto con una bóveda, qué conviene comprobar antes y los pasos para eliminarla definitivamente.
 slug: eliminar-una-boveda
 section: bovedas
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Eliminar una bóveda
@@ -49,7 +49,7 @@ Elija **Eliminar la bóveda**. Para no continuar, elija **Conservarla**.
 :::
 ::::
 
-Monica dice **La bóveda está eliminada** y le devuelve a **Sus bóvedas**.
+Monica dice **La bóveda está eliminada** y le lleva a su bóveda por defecto, o le devuelve a **Sus bóvedas** si activó la lista de bóvedas.
 
 ## Si era su bóveda por defecto
 
@@ -57,11 +57,11 @@ Cuando la bóveda que elimina es la de por defecto, otra de sus bóvedas pasa a 
 
 ## Si el botón está atenuado
 
-Cuando ha desactivado la lista de bóvedas, su bóveda por defecto no se puede eliminar, porque es adonde Monica le lleva al iniciar sesión. **Eliminar esta bóveda** está atenuado y lo dice. Vuelva a activar **Mostrar la lista de bóvedas** en **Preferencias** y después elimine la bóveda. @doc(account.preferences) explica el ajuste.
+Mientras la lista de bóvedas está desactivada, como ocurre en una cuenta nueva, su bóveda por defecto no se puede eliminar, porque es adonde Monica le lleva al iniciar sesión. **Eliminar esta bóveda** está atenuado y lo dice. Active **Mostrar la lista de bóvedas** en **Preferencias** y después elimine la bóveda. @doc(account.preferences) explica el ajuste.
 
 ## Si era su única bóveda
 
-Puede eliminar su última bóveda. La confirmación le avisa de que su cuenta no contendrá entonces nada. **Sus bóvedas** dice **Aún no hay ninguna bóveda**, y **Crear la primera** empieza una bóveda nueva, que pasa a ser la de por defecto.
+Una vez activada la lista de bóvedas, puede eliminar su última bóveda. La confirmación le avisa de que su cuenta no contendrá entonces nada. **Sus bóvedas** dice **Aún no hay ninguna bóveda**, y **Crear la primera** empieza una bóveda nueva, que pasa a ser la de por defecto.
 
 ## Pasos siguientes
 

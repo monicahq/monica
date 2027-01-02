@@ -4,7 +4,7 @@ title: Create your account
 description: Sign up with a passkey or a password, confirm your email address, and open the first vault Monica prepares for you.
 slug: create-your-account
 section: start-here
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Create your account
@@ -88,11 +88,13 @@ Until you confirm the address, Monica shows the confirmation screen instead of y
 
 The first time you come in, Monica shows a short letter from us. Read it, then choose **Let me in**. It appears only once.
 
-## Open your Personal vault
+## Discover your Personal vault
 
-You arrive on **Your vaults**. Monica has already created one vault for you, named **Personal**. A vault is a compartment for one part of your life, and every person you record lives in one. @doc(concepts.model) explains vaults in more detail.
+You arrive in your first vault, which Monica has already created for you and named **Personal**. A vault is a compartment for one part of your life, and every person you record lives in one. @doc(concepts.model) explains vaults in more detail.
 
-Open **Personal**. Its dashboard is empty for now, which is expected: nobody is in it yet.
+Its dashboard is empty for now, which is expected: nobody is in it yet.
+
+The **Getting started** guide, in the corner of the screen, lists eight steps to discover Monica. Choose a step to go to the screen where you do it. You can minimise or hide the guide at any time, and @doc(account.preferences, "show it again from your preferences").
 
 :::note
 Right after you sign up, Monica prepares your other templates, your relationship types and your life event types in the background. If, in the first minute, a form says there is nothing to choose from yet, wait a moment and open it again.

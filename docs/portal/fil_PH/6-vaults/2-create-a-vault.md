@@ -4,7 +4,7 @@ title: Gumawa ng kaban
 description: Magsimula ng bagong kaban para sa ibang bahagi ng buhay mo, tulad ng trabaho, at tingnan kung ano ang pinapayagan ng libreng plano.
 slug: gumawa-ng-kaban
 section: mga-kaban
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Gumawa ng kaban
@@ -21,7 +21,7 @@ Sa monicahq.com, isang kaban ang laman ng libreng plano, at ginagamit na ito ng 
 
 ::::steps
 :::step title="Buksan ang form"
-Pumunta sa **Ang mga kaban mo**, ang screen na bubungad pagkatapos mong mag-sign in, at piliin ang **Bagong kaban**. Bubuksan ng **Magsimula ng ibang kaban**, sa tabi ng mga kaban mo, ang parehong form.
+Buksan ang tagapagpalit ng kaban sa itaas ng screen at piliin ang **Bagong kaban**. Kung in-on mo ang listahan ng mga kaban, binubuksan ng **Bagong kaban** at **Magsimula ng ibang kaban** sa **Ang mga kaban mo** ang parehong form.
 :::
 
 :::step title="Pangalanan ito"
@@ -43,7 +43,7 @@ Piliin ang **Gawin ang kaban**.
 :::
 ::::
 
-Sasabihin ng Monica na **Nagawa ang kaban** at ipapakita ito sa **Ang mga kaban mo**. Buksan ito para magsimulang magdagdag ng mga tao.
+Sasabihin ng Monica na **Nagawa ang kaban** at bubuksan ito, para makapagsimula kang magdagdag ng mga tao. Kung in-on mo ang listahan ng mga kaban, ipapakita na lang ng Monica ang bagong kaban sa **Ang mga kaban mo**.
 
 ## Ano ang pinagsisimulan ng bagong kaban
 

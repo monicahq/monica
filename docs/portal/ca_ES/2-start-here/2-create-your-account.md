@@ -4,7 +4,7 @@ title: Crea el teu compte
 description: Registra’t amb una clau d’accés o una contrasenya, confirma la teva adreça de correu i obre la primera caixa forta que Monica et prepara.
 slug: crea-el-teu-compte
 section: comenca-aqui
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crea el teu compte
@@ -88,11 +88,13 @@ Mentre no confirmis l’adreça, Monica mostra la pantalla de confirmació en ll
 
 La primera vegada que entres, Monica mostra una breu carta nostra. Llegeix-la i tria **Deixa’m entrar**. Només apareix una vegada.
 
-## Obre la teva caixa forta Personal
+## Descobreix la teva caixa forta Personal
 
-Arribes a **Les teves caixes fortes**. Monica ja t’ha creat una caixa forta, anomenada **Personal**. Una caixa forta és un compartiment per a una part de la teva vida, i cada persona que registres viu en una. @doc(concepts.model) explica amb més detall les caixes fortes.
+Arribes a la teva primera caixa forta, que Monica ja t’ha creat i ha anomenat **Personal**. Una caixa forta és un compartiment per a una part de la teva vida, i cada persona que registres viu en una. @doc(concepts.model) explica amb més detall les caixes fortes.
 
-Obre **Personal**. El tauler és buit per ara, com és d’esperar: encara no hi ha ningú.
+El tauler és buit per ara, com és d’esperar: encara no hi ha ningú.
+
+La guia **Primers passos**, a la cantonada de la pantalla, enumera vuit passos per descobrir Monica. Tria un pas per anar a la pantalla on el fas. Pots minimitzar o amagar la guia en qualsevol moment, i @doc(account.preferences, "tornar-la a mostrar des de les preferències").
 
 :::note
 Just després de registrar-te, Monica prepara en segon pla les teves altres plantilles, els teus tipus de relació i els teus tipus d’activitat. Si, durant el primer minut, un formulari diu que encara no hi ha res per triar, espera un moment i torna’l a obrir.

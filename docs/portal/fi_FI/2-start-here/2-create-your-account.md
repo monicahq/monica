@@ -4,7 +4,7 @@ title: Luo tili
 description: Rekisteröidy avainkoodilla tai salasanalla, vahvista sähköpostiosoitteesi ja avaa ensimmäinen holvi, jonka Monica valmistelee sinulle.
 slug: luo-tili
 section: aloita-tasta
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Luo tili
@@ -88,11 +88,13 @@ Kunnes vahvistat osoitteen, Monica näyttää tilisi sijaan vahvistusnäytön. J
 
 Ensimmäisellä kerralla Monica näyttää lyhyen kirjeen meiltä. Lue se ja valitse sitten **Päästä minut sisään**. Se näkyy vain kerran.
 
-## Avaa Henkilökohtainen-holvisi
+## Tutustu Henkilökohtainen-holviisi
 
-Pääset näytölle **Holvisi**. Monica on jo luonut sinulle yhden holvin nimeltä **Henkilökohtainen**. Holvi on lokero yhdelle elämäsi osalle, ja jokainen kirjaamasi henkilö kuuluu johonkin holviin. @doc(concepts.model) kertoo holveista tarkemmin.
+Pääset ensimmäiseen holviisi, jonka Monica on jo luonut sinulle ja nimennyt **Henkilökohtainen**. Holvi on lokero yhdelle elämäsi osalle, ja jokainen kirjaamasi henkilö kuuluu johonkin holviin. @doc(concepts.model) kertoo holveista tarkemmin.
 
-Avaa **Henkilökohtainen**. Sen yleiskatsaus on toistaiseksi tyhjä, kuten kuuluukin: siinä ei ole vielä ketään.
+Sen yleiskatsaus on toistaiseksi tyhjä, kuten kuuluukin: siinä ei ole vielä ketään.
+
+**Aloitus**-opas näkymän kulmassa sisältää kahdeksan vaihetta, joiden avulla tutustut Monicaan. Valitse vaihe, niin pääset näkymään, jossa teet sen. Voit pienentää tai piilottaa oppaan milloin tahansa ja @doc(account.preferences, "näyttää sen uudelleen asetuksistasi").
 
 :::note
 Heti rekisteröitymisen jälkeen Monica valmistelee taustalla muut mallisi, suhdetyyppisi ja aktiviteettityyppisi. Jos lomake sanoo ensimmäisen minuutin aikana, ettei valittavaa ole vielä mitään, odota hetki ja avaa se uudelleen.

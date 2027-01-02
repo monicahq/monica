@@ -4,7 +4,7 @@ title: Een kluis verwijderen
 description: Leer wat het verwijderen van een kluis allemaal meeneemt, wat je eerst moet controleren en de stappen om haar definitief te verwijderen.
 slug: een-kluis-verwijderen
 section: kluizen
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Een kluis verwijderen
@@ -49,7 +49,7 @@ Kies **De kluis verwijderen**. Om te stoppen kies je **Behouden**.
 :::
 ::::
 
-Monica zegt **De kluis is verwijderd.** en brengt je terug naar **Je kluizen**.
+Monica zegt **De kluis is verwijderd.** en brengt je naar je standaardkluis, of terug naar **Je kluizen** als je de lijst met kluizen hebt aangezet.
 
 ## Als het je standaardkluis was
 
@@ -57,11 +57,11 @@ Als de kluis die je verwijdert de standaard is, wordt een andere van je kluizen 
 
 ## Als de knop grijs is
 
-Als je de lijst met kluizen hebt uitgezet, kan je standaardkluis niet worden verwijderd, omdat Monica je daarheen brengt als je je aanmeldt. **Deze kluis verwijderen** is grijs en zegt dat. Zet **Lijst met kluizen tonen** weer aan bij **Voorkeuren** en verwijder dan de kluis. @doc(account.preferences) legt de instelling uit.
+Zolang de lijst met kluizen uit staat, zoals bij een nieuw account, kan je standaardkluis niet worden verwijderd, omdat Monica je daarheen brengt als je je aanmeldt. **Deze kluis verwijderen** is grijs en zegt dat. Zet **Lijst met kluizen tonen** aan bij **Voorkeuren** en verwijder dan de kluis. @doc(account.preferences) legt de instelling uit.
 
 ## Als het je enige kluis was
 
-Je kunt je laatste kluis verwijderen. De bevestiging waarschuwt je dat je account dan niets meer bevat. **Je kluizen** zegt **Nog geen kluis**, en **Maak de eerste** begint een nieuwe kluis, die de standaard wordt.
+Zodra de lijst met kluizen aan staat, kun je je laatste kluis verwijderen. De bevestiging waarschuwt je dat je account dan niets meer bevat. **Je kluizen** zegt **Nog geen kluis**, en **Maak de eerste** begint een nieuwe kluis, die de standaard wordt.
 
 ## Volgende stappen
 

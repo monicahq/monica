@@ -4,7 +4,7 @@ title: Búðu til hvelfingu
 description: Byrjaðu nýja hvelfingu fyrir annan hluta lífs þíns, til dæmis vinnuna, og sjáðu hvað fría leiðin leyfir.
 slug: budu-til-hvelfingu
 section: hvelfingar
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Búðu til hvelfingu
@@ -21,7 +21,7 @@ Segjum að þú viljir að Monica haldi samstarfsfólki þínu aðskildu frá vi
 
 ::::steps
 :::step title="Opnaðu eyðublaðið"
-Farðu í **Hvelfingarnar þínar**, skjáinn sem þú lendir á eftir innskráningu, og veldu **Ný hvelfing**. **Byrja aðra hvelfingu**, við hliðina á hvelfingunum þínum, opnar sama eyðublað.
+Opnaðu hvelfingaskiptinn efst á skjánum og veldu **Ný hvelfing**. Ef þú hefur kveikt á listanum yfir hvelfingar opna **Ný hvelfing** og **Byrja aðra hvelfingu** í **Hvelfingarnar þínar** sama eyðublaðið.
 :::
 
 :::step title="Nefndu hana"
@@ -43,7 +43,7 @@ Veldu **Búa til hvelfingu**.
 :::
 ::::
 
-Monica segir **Hvelfingin hefur verið búin til.** og sýnir hana í **Hvelfingarnar þínar**. Opnaðu hana til að byrja að bæta fólki við.
+Monica segir **Hvelfingin hefur verið búin til.** og opnar hana, svo þú getir byrjað að bæta fólki við. Ef þú hefur kveikt á listanum yfir hvelfingar sýnir Monica nýju hvelfinguna í **Hvelfingarnar þínar** í staðinn.
 
 ## Það sem nýja hvelfingin byrjar með
 

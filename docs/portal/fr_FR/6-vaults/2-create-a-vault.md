@@ -4,7 +4,7 @@ title: Créer un coffre
 description: Commencez un nouveau coffre pour une autre partie de votre vie, comme le travail, et voyez ce que permet la formule gratuite.
 slug: creer-un-coffre
 section: coffres
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Créer un coffre
@@ -21,7 +21,7 @@ Sur monicahq.com, la formule gratuite comprend un seul coffre, et votre coffre *
 
 ::::steps
 :::step title="Ouvrir le formulaire"
-Allez sur **Vos coffres**, l’écran où vous arrivez après la connexion, et choisissez **Nouveau coffre**. **Commencer un autre coffre**, à côté de vos coffres, ouvre le même formulaire.
+Ouvrez le sélecteur de coffre en haut de l’écran et choisissez **Nouveau coffre**. Si vous avez activé la liste des coffres, **Nouveau coffre** et **Commencer un autre coffre** dans **Vos coffres** ouvrent le même formulaire.
 :::
 
 :::step title="Lui donner un nom"
@@ -43,7 +43,7 @@ Choisissez **Créer le coffre**.
 :::
 ::::
 
-Monica affiche **Le coffre est créé** et le montre dans **Vos coffres**. Ouvrez-le pour commencer à y ajouter des personnes.
+Monica affiche **Le coffre est créé** et l’ouvre, pour que vous puissiez commencer à y ajouter des personnes. Si vous avez activé la liste des coffres, Monica montre plutôt le nouveau coffre dans **Vos coffres**.
 
 ## Ce que contient un nouveau coffre au départ
 

@@ -80,6 +80,8 @@ final class CreateLifeEventTest extends TestCase
         $this->assertEquals(1, $lifeEventType->structure->publishedVersion->refresh()->record_count);
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCreation);
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_life_event']);
     }
 
     #[Test]

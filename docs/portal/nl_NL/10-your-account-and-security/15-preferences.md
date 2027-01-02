@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Je taal, notaties en tijdzone kiezen
-description: Stel de taal, de tijd- en datumnotatie, de getalscheidingstekens, de tijdzone en de lijst met kluizen in die Monica voor je gebruikt op elk apparaat.
+description: Stel de taal, de tijd- en datumnotatie, de getalscheidingstekens, de tijdzone, de lijst met kluizen en de startgids in die Monica voor je gebruikt op elk apparaat.
 slug: voorkeuren
 section: je-account-en-beveiliging
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Je taal, notaties en tijdzone kiezen
@@ -49,13 +49,25 @@ Je tijdzone bepaalt hoe datums en tijden voor jou worden geschreven. Ze verplaat
 
 ## De lijst met kluizen
 
-Wanneer je je aanmeldt, toont Monica **Je kluizen**, met één kaart voor elk van je kluizen. Als je alles in één kluis bewaart, bevat die lijst één kaart die je elke keer opent.
+Aanmelden, op het logo klikken en de instellingen verlaten brengen je rechtstreeks naar je standaardkluis. Om een andere kluis te openen gebruik je de kluiswisselaar bovenaan het scherm, die ook **Nieuwe kluis** biedt.
 
-Zet in **Kluizen** **Lijst met kluizen tonen** uit om hem over te slaan. Aanmelden, op het logo klikken en de instellingen verlaten brengen je dan rechtstreeks naar je standaardkluis. Om een andere kluis te openen gebruik je de kluiswisselaar bovenaan het scherm, die ook **Nieuwe kluis** biedt.
+Heb je meerdere kluizen en kies je er liever elke keer een, ga dan naar **Kluizen** en zet **Lijst met kluizen tonen** aan. Monica toont dan op die momenten **Je kluizen**, met één kaart voor elke kluis.
+
+Bij een nieuw account staat de lijst uit. Heb je je account vóór januari 2027 aangemaakt, dan blijft hij aan staan tot je hem uitzet.
 
 Zolang de lijst uit staat, kan je standaardkluis niet worden verwijderd, omdat Monica je daarheen brengt. De knop **Deze kluis verwijderen** is grijs en zegt waarom. Om hem te verwijderen zet je eerst **Lijst met kluizen tonen** weer aan. Je andere kluizen kunnen nog wel worden verwijderd. @doc(vaults.delete) legt uit wat het verwijderen van een kluis wegneemt.
 
 Als je helemaal geen kluis hebt, toont Monica toch **Je kluizen**, zodat je je eerste kunt maken.
+
+## De startgids
+
+De gids is een klein paneel in de hoek van elk scherm. Hij noemt acht stappen, van je eerste contact toevoegen tot een contactsjabloon aanpassen. Elke stap brengt je naar het scherm waar je hem uitvoert, en wordt afgevinkt zodra je hem hebt gedaan, in elke volgorde en vanaf elk scherm.
+
+Kies **Gids minimaliseren** om hem terug te brengen tot zijn titel en je voortgang, of **Gids verbergen** om hem weg te halen. Wil je hem terug, zet dan **Startgids tonen** aan bij **Startgids**.
+
+Je voortgang blijft bewaard zolang de gids verborgen is, en wat je in de tussentijd doet, telt nog steeds mee. Als je later een item verwijdert, wordt de bijbehorende stap niet ongedaan gemaakt.
+
+Bij een nieuw account staat de gids aan. Heb je je account vóór januari 2027 aangemaakt, dan staat hij uit tot je hem aanzet. Monica vinkt dan de stappen af waarvan ze kan zien dat je ze al hebt gedaan.
 
 ## De taal op het aanmeldscherm
 

@@ -4,7 +4,7 @@ title: Ištrinkite seifą
 description: Sužinokite, ką kartu pašalina seifo ištrynimas, ką pirmiausia patikrinti ir kaip jį ištrinti visam laikui.
 slug: istrinkite-seifa
 section: seifai
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Ištrinkite seifą
@@ -49,7 +49,7 @@ Pasirinkite **Ištrinti seifą**. Norėdami sustoti, pasirinkite **Pasilikti**.
 :::
 ::::
 
-Monica parodo **Seifas ištrintas.** ir nuveda atgal į **Jūsų seifai**.
+Monica parodo **Seifas ištrintas.** ir nuveda į jūsų numatytąjį seifą arba atgal į **Jūsų seifai**, jei įjungėte seifų sąrašą.
 
 ## Jei tai buvo jūsų numatytasis seifas
 
@@ -57,11 +57,11 @@ Kai ištrinamas numatytasis seifas, numatytuoju tampa kitas jūsų seifas, ir na
 
 ## Jei mygtukas pilkas
 
-Kai esate išjungę seifų sąrašą, numatytojo seifo ištrinti negalima, nes ten Monica nuveda jums prisijungus. **Ištrinti šį seifą** yra pilkas ir tai pasako. Vėl įjunkite **Rodyti seifų sąrašą** skiltyje **Nustatymai**, tada ištrinkite seifą. @doc(account.preferences) paaiškina nustatymą.
+Kol seifų sąrašas išjungtas, kaip yra naujoje paskyroje, numatytojo seifo ištrinti negalima, nes ten Monica nuveda jums prisijungus. **Ištrinti šį seifą** yra pilkas ir tai pasako. Skiltyje **Nustatymai** įjunkite **Rodyti seifų sąrašą**, tada ištrinkite seifą. @doc(account.preferences) paaiškina nustatymą.
 
 ## Jei tai buvo vienintelis jūsų seifas
 
-Paskutinį seifą ištrinti galite. Patvirtinime įspėjama, kad jūsų paskyroje neliks nieko. **Jūsų seifai** rodo **Seifo kol kas nėra**, o **Sukurkite pirmą** pradeda naują seifą, kuris tampa numatytuoju.
+Kai seifų sąrašas įjungtas, galite ištrinti ir paskutinį seifą. Patvirtinime įspėjama, kad jūsų paskyroje neliks nieko. **Jūsų seifai** rodo **Seifo kol kas nėra**, o **Sukurkite pirmą** pradeda naują seifą, kuris tampa numatytuoju.
 
 ## Kiti žingsniai
 

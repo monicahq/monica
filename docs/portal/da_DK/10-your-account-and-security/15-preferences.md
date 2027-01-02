@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Vælg sprog, formater og tidszone
-description: Angiv det sprog, de tids- og datoformater, de talseparatorer, den tidszone og den liste over bokse, Monica bruger for dig på alle enheder.
+description: Angiv det sprog, de tids- og datoformater, de talseparatorer, den tidszone, den liste over bokse og den Kom i gang-guide, Monica bruger for dig på alle enheder.
 slug: indstillinger
 section: din-konto-og-sikkerhed
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Vælg sprog, formater og tidszone
@@ -49,13 +49,25 @@ Din tidszone bestemmer, hvordan datoer og klokkeslæt skrives for dig. Den flytt
 
 ## Listen over bokse
 
-Når du logger ind, viser Monica **Dine bokse**, med ét kort for hver af dine bokse. Hvis du har alt i én boks, rummer listen ét enkelt kort, som du åbner hver gang.
+Når du logger ind, klikker på logoet eller forlader indstillingerne, kommer du direkte til din standardboks. For at åbne en anden boks, brug boksvælgeren øverst på skærmen, som også tilbyder **Ny boks**.
 
-I **Bokse**, slå **Vis listen over bokse** fra for at springe den over. Når du logger ind, klikker på logoet og forlader indstillingerne, kommer du så direkte til din standardboks. For at åbne en anden boks, brug boksvælgeren øverst på skærmen, som også tilbyder **Ny boks**.
+Hvis du har flere bokse og hellere vil vælge en hver gang, så gå til **Bokse** og slå **Vis listen over bokse** til. Monica viser så i stedet **Dine bokse** de steder, med ét kort for hver boks.
+
+Listen er slået fra for en ny konto. Hvis du oprettede din konto før januar 2027, forbliver den slået til, indtil du slår den fra.
 
 Mens listen er slået fra, kan din standardboks ikke slettes, da det er dér, Monica fører dig hen. Knappen **Slet denne boks** er grået ud og siger hvorfor. For at slette den, slå først **Vis listen over bokse** til igen. Dine andre bokse kan stadig slettes. @doc(vaults.delete) forklarer, hvad sletning af en boks fjerner.
 
 Hvis du slet ikke har nogen boks, viser Monica alligevel **Dine bokse**, så du kan oprette din første.
+
+## Kom i gang-guiden
+
+Guiden er et lille panel i hjørnet af hver skærm. Den viser otte trin, fra at tilføje din første kontakt til at tilpasse en kontaktskabelon. Hvert trin fører til den skærm, hvor du udfører det, og bliver hakket af, så snart du har gjort det, i vilkårlig rækkefølge og fra enhver skærm.
+
+Vælg **Minimer guiden** for at gøre den mindre, så den kun viser sin titel og dine fremskridt, eller **Skjul guiden** for at fjerne den. For at få den tilbage, slå **Vis Kom i gang-guiden** til under **Kom i gang-guide**.
+
+Dine fremskridt gemmes, mens guiden er skjult, og det, du gør i mellemtiden, tæller stadig med. Sletter du senere en post, fortrydes dens trin ikke.
+
+Guiden er slået til for en ny konto. Hvis du oprettede din konto før januar 2027, er den slået fra, indtil du slår den til. Monica hakker så de trin af, som den kan se, du allerede har udført.
 
 ## Sproget på loginskærmen
 

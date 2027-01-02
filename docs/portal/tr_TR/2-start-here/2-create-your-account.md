@@ -4,7 +4,7 @@ title: Hesabınızı oluşturun
 description: Geçiş anahtarı veya parolayla kaydolun, e-posta adresinizi doğrulayın ve Monica’nın sizin için hazırladığı ilk kasayı açın.
 slug: hesabinizi-olusturun
 section: buradan-baslayin
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Hesabınızı oluşturun
@@ -88,11 +88,13 @@ Adresi doğrulayana kadar Monica, hesabınız yerine doğrulama ekranını göst
 
 İlk girişinizde Monica, bizden size kısa bir mektup gösterir. Mektubu okuyun, ardından **Beni içeri al** seçeneğini seçin. Mektup yalnızca bir kez görünür.
 
-## Kişisel kasanızı açın
+## Kişisel kasanızı keşfedin
 
-**Kasalarınız** ekranına gelirsiniz. Monica sizin için **Kişisel** adında bir kasa oluşturmuştur. Kasa, hayatınızın bir bölümü için ayrılmış bir bölmedir ve kaydettiğiniz her kişi birinin içinde yer alır. @doc(concepts.model) kasaları daha ayrıntılı açıklar.
+Monica’nın sizin için önceden oluşturup **Kişisel** adını verdiği ilk kasanıza gelirsiniz. Kasa, hayatınızın bir bölümü için ayrılmış bir bölmedir ve kaydettiğiniz her kişi birinin içinde yer alır. @doc(concepts.model) kasaları daha ayrıntılı açıklar.
 
-**Kişisel** adlı kasayı açın. Paneli şimdilik boştur, bu beklenen bir durumdur: henüz kimse yok.
+Paneli şimdilik boştur, bu beklenen bir durumdur: henüz kimse yok.
+
+Ekranın köşesindeki **Başlarken** rehberi, Monica’yı keşfetmeniz için sekiz adım listeler. Bir adımı yapacağınız ekrana gitmek için o adımı seçin. Rehberi istediğiniz zaman küçültebilir ya da gizleyebilir ve @doc(account.preferences, "tercihlerinizden yeniden gösterebilirsiniz").
 
 :::note
 Kaydolduktan hemen sonra Monica diğer şablonlarınızı, ilişki türlerinizi ve etkinlik türlerinizi arka planda hazırlar. İlk dakika içinde bir form henüz seçilecek bir şey olmadığını söylerse biraz bekleyin ve formu yeniden açın.
