@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -78,6 +78,7 @@ final class ContactMarkdownControllerTest extends TestCase
         [$user, $vault, $contact] = $this->contactHoldingASecret();
 
         $throughTheApi = $this->withToken($user->createToken('Scoped', ['sensitive-fields'])->plainTextToken)
+            ->withHeader('Accept-Language', '')
             ->get("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/markdown")
             ->streamedContent();
 
