@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -80,8 +80,19 @@ class AvailableLocales
     }
 
     /**
-     * The direction the language is written in, `rtl` for Arabic and `ltr`
-     * for every other shipped language, for the `dir` attribute of a page.
+     * The locale intl writes amounts in. A language whose own digits differ from the ones written
+     * everywhere else in Monica names the numbering system to use, such as `latn` for Arabic.
+     */
+    public static function numberLocale(string $locale): string
+    {
+        $numbers = self::details($locale)['numbers'] ?? null;
+
+        return is_string($numbers) ? "{$locale}@numbers={$numbers}" : $locale;
+    }
+
+    /**
+     * The direction the language is written in, `rtl` for Arabic and Persian and
+     * `ltr` for every other shipped language, for the `dir` attribute of a page.
      */
     public static function direction(string $locale): string
     {

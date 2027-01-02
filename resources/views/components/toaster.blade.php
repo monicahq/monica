@@ -1,6 +1,6 @@
 {{-- What the application says back after a save, in a card that counts down and leaves. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 @php
@@ -22,7 +22,7 @@
   ])->filter(fn (array $toast): bool => filled($toast['title']));
 @endphp
 
-<div class="pointer-events-none fixed print:hidden inset-x-0 bottom-0 z-50 flex flex-col items-end p-4 sm:p-6" role="status" aria-live="polite">
+<div class="pointer-events-none fixed print:hidden inset-x-0 bottom-0 z-50 flex flex-col items-end p-4 sm:p-6" role="status" aria-live="polite" data-toaster>
   <div x-sync x-merge="replace" id="notifications" class="pointer-events-auto flex w-full max-w-sm flex-col gap-3">
     @foreach ($toasts as $toast)
       <div

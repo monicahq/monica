@@ -60,7 +60,7 @@ class ConfigurationViewModel
                 $groups[] = [
                     'key' => $group->value,
                     'label' => __($group->label()),
-                    'settings' => array_map(fn (InstanceSettingEnum $s): array => $this->setting($s), $settings),
+                    'settings' => array_map($this->setting(...), $settings),
                 ];
             }
 

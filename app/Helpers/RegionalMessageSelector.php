@@ -13,14 +13,21 @@ use Illuminate\Translation\MessageSelector;
 use Override;
 
 /**
- * Laravel lists the plural rules of each Spanish country but not of es_419, the code for Latin
- * America as a whole, and answers an unlisted code with the first wording for every number.
+ * Laravel answers a code it does not list with the first wording for every number. Two shipped
+ * codes are not listed: es_419, Latin America as a whole, which follows Spanish, and sr_Latn,
+ * Serbian written in Latin letters, which follows Serbian.
  */
 class RegionalMessageSelector extends MessageSelector
 {
+    /** @var array<string, string> */
+    private const array LISTED_CODES = [
+        'es_419' => 'es',
+        'sr_Latn' => 'sr',
+    ];
+
     #[Override]
     public function getPluralIndex(mixed $locale, mixed $number): int
     {
-        return parent::getPluralIndex($locale === 'es_419' ? 'es' : $locale, $number);
+        return parent::getPluralIndex(self::LISTED_CODES[$locale] ?? $locale, $number);
     }
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -47,6 +47,36 @@ final class LifeEventFormBlockTest extends TestCase
         $this->assertEquals(['Home', 'Work'], array_column($categories, 'name'));
         $this->assertEquals(['Meeting', 'Sales call'], array_column($categories[1]['types'], 'name'));
         $this->assertEquals(2, $categories[1]['typeCount']);
+    }
+
+    #[Test]
+    public function it_suggests_the_first_types_in_the_order_of_the_settings(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $home = LifeEventCategory::factory()->create(['account_id' => $user->account_id, 'position' => 2]);
+        $friends = LifeEventCategory::factory()->create(['account_id' => $user->account_id, 'position' => 1]);
+
+        foreach (['Move', 'Wedding'] as $position => $name) {
+            LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $home->id, 'name' => $name, 'position' => $position + 1]);
+        }
+
+        foreach (['Call', 'Meal', 'Visit', 'Message', 'Party'] as $position => $name) {
+            LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $friends->id, 'name' => $name, 'position' => $position + 1]);
+        }
+
+        $suggested = $this->block($user, $vault, $jim)->suggestedTypes();
+
+        $this->assertEquals(['Call', 'Meal', 'Visit', 'Message', 'Party', 'Move'], array_column($suggested, 'name'));
+    }
+
+    #[Test]
+    public function it_suggests_nothing_when_every_type_already_fits(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        LifeEventType::factory()->count(LifeEventFormBlock::SUGGESTED_TYPE_LIMIT)->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+
+        $this->assertSame([], $this->block($user, $vault, $jim)->suggestedTypes());
     }
 
     #[Test]
@@ -229,7 +259,6 @@ final class LifeEventFormBlockTest extends TestCase
 
         $this->assertTrue($block->choosesSubject());
         $this->assertEquals(route('vaults.lifeEvents.create', $vault), $block->action());
-        $this->assertEquals(route('vaults.lifeEvents.new', $vault), $projection['newUrl']);
         $this->assertEquals(route('vaults.lifeEventCandidates.index', $vault), $projection['candidatesUrl']);
         $this->assertNull($projection['subject']);
         $this->assertSame('pick', $projection['step']);

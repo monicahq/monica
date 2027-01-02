@@ -177,7 +177,7 @@ class StructureVersion extends Model
      */
     public function previousVersion(): BelongsTo
     {
-        return $this->belongsTo(StructureVersion::class, 'previous_version_id');
+        return $this->belongsTo(self::class, 'previous_version_id');
     }
 
     /**

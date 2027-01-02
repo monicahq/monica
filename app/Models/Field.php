@@ -261,7 +261,7 @@ class Field extends Model
      */
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(Field::class, 'parent_field_id');
+        return $this->belongsTo(self::class, 'parent_field_id');
     }
 
     /**
@@ -324,7 +324,7 @@ class Field extends Model
      */
     public function children(): HasMany
     {
-        return $this->hasMany(Field::class, 'parent_field_id')->orderBy('position');
+        return $this->hasMany(self::class, 'parent_field_id')->orderBy('position');
     }
 
     /**

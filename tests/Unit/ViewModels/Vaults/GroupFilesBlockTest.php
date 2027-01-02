@@ -42,6 +42,19 @@ final class GroupFilesBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_dates_a_file_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'America/New_York']);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $group = Group::factory()->create(['vault_id' => $vault->id]);
+        GroupFile::factory()->create(['group_id' => $group->id, 'created_at' => '2026-03-04 02:00:00']);
+
+        $files = new GroupFilesBlock(user: $user, vault: $vault, group: $group)->files();
+
+        $this->assertStringEndsWith('03/03/2026', $files[0]['meta']);
+    }
+
+    #[Test]
     public function it_keeps_the_panel_to_the_latest_few(): void
     {
         $user = User::factory()->create();
