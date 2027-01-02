@@ -68,6 +68,21 @@ return [
                 ],
             ],
         ],
+        'af_ZA' => [
+            'label' => 'Afrikaans',
+            'region' => 'Suid-Afrika',
+            'currency' => 'zar',
+            'date_format' => 'Y-m-d',
+            'number_format' => 'space_comma',
+            'flag' => 'conic-gradient(from 236deg at 30% 50%, #000 0 68deg, transparent 68deg), conic-gradient(from 236deg at 38% 50%, #ffb612 0 68deg, transparent 68deg), conic-gradient(from 236deg at 54% 50%, #007a4d 0 68deg, transparent 68deg), linear-gradient(to bottom, transparent 40%, #007a4d 40% 60%, transparent 60%), linear-gradient(to bottom, #de3831 0 33%, #fff 33% 67%, #002395 67%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'ar_SA' => [
             'label' => 'العربية',
             'region' => 'السعودية',
@@ -76,6 +91,21 @@ return [
             'direction' => 'rtl',
             'numbers' => 'latn',
             'flag' => 'linear-gradient(to bottom, transparent 66%, #fff 66% 71%, transparent 71%) 50% 0 / 60% 100% no-repeat, #006c35',
+        ],
+        'bg_BG' => [
+            'label' => 'Български',
+            'region' => 'България',
+            'currency' => 'eur',
+            'date_format' => 'j F Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #fff 0 33%, #00966e 33% 66%, #d62612 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '“',
+                ],
+            ],
         ],
         'bn_BD' => [
             'label' => 'বাংলা',
@@ -190,6 +220,21 @@ return [
                 'skipped_particles' => ['de la', 'de las', 'de los', 'del', 'de'],
             ],
         ],
+        'et_EE' => [
+            'label' => 'Eesti',
+            'region' => 'Eesti',
+            'currency' => 'eur',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #0072ce 0 33%, #000 33% 66%, #fff 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'fa_IR' => [
             'label' => 'فارسی',
             'region' => 'ایران',
@@ -272,6 +317,14 @@ return [
             'number_format' => 'comma_dot',
             'flag' => 'linear-gradient(to right, #169b62 0 33%, #fff 33% 66%, #ff883e 66%)',
         ],
+        'gu_IN' => [
+            'label' => 'ગુજરાતી',
+            'region' => 'ભારત',
+            'currency' => 'inr',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+        ],
         'he_IL' => [
             'label' => 'עברית',
             'region' => 'ישראל',
@@ -287,6 +340,21 @@ return [
             'date_format' => 'd/m/Y',
             'number_format' => 'comma_dot',
             'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+        ],
+        'hr_HR' => [
+            'label' => 'Hrvatski',
+            'region' => 'Hrvatska',
+            'currency' => 'eur',
+            'date_format' => 'd. m. Y.',
+            'number_format' => 'dot_comma',
+            'flag' => 'conic-gradient(#fff 0 25%, #d52b1e 0 50%, #fff 0 75%, #d52b1e 0) 50% 50% / 30% 44% no-repeat, linear-gradient(to bottom, #d52b1e 0 33%, #fff 33% 66%, #171796 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
+            ],
         ],
         'hu_HU' => [
             'label' => 'Magyar',
@@ -362,6 +430,16 @@ return [
             'numbers' => 'latn',
             'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
         ],
+        'ml_IN' => [
+            'label' => 'മലയാളം',
+            'region' => 'ഇന്ത്യ',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+            'name_filing' => [
+                'files_under' => 'given',
+            ],
+        ],
         'ms_MY' => [
             'label' => 'Bahasa Melayu',
             'region' => 'Malaysia',
@@ -398,6 +476,17 @@ return [
             'flag' => 'linear-gradient(to bottom, #ae1c28 0 33%, #fff 33% 66%, #21468b 66%)',
             'name_filing' => [
                 'skipped_particles' => ['af', 'aan', 'bij', 'de', 'den', 'der', 'het', "'t", "\u{2019}t", 'in', 'onder', 'op', 'over', "'s", "\u{2019}s", 'te', 'ten', 'ter', 'tot', 'uit', 'uijt', 'van', 'voor'],
+            ],
+        ],
+        'pa_IN' => [
+            'label' => 'ਪੰਜਾਬੀ',
+            'region' => 'ਭਾਰਤ',
+            'currency' => 'inr',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+            'name_filing' => [
+                'skipped_particles' => ['ਸਿੰਘ', 'ਕੌਰ', 'Singh', 'Kaur'],
             ],
         ],
         'pl_PL' => [
@@ -475,12 +564,74 @@ return [
                 'files_under' => 'given',
             ],
         ],
+        'sq_AL' => [
+            'label' => 'Shqip',
+            'region' => 'Shqipëri',
+            'currency' => 'all',
+            'date_format' => 'j.n.Y',
+            'number_format' => 'space_comma',
+            /* A black double-headed eagle on red: two heads, spread wings, the body and the tail. */
+            'flag' => 'conic-gradient(from 285deg at 100% 100%, #000 0 14deg, transparent 0 20deg, #000 0 34deg, transparent 0 40deg, #000 0 54deg, transparent 0) 26% 38% / 27% 46% no-repeat, conic-gradient(from 21deg at 0 100%, #000 0 14deg, transparent 0 20deg, #000 0 34deg, transparent 0 40deg, #000 0 54deg, transparent 0) 74% 38% / 27% 46% no-repeat, radial-gradient(ellipse 7% 24% at 50% 52%, #000 99%, transparent), conic-gradient(from 155deg at 50% 0, #000 0 50deg, transparent 0) 50% 88% / 26% 30% no-repeat, radial-gradient(circle at 45% 24%, #000 0 6%, transparent 7%), radial-gradient(circle at 55% 24%, #000 0 6%, transparent 7%), linear-gradient(#000, #000) 39.5% 22% / 6% 4% no-repeat, linear-gradient(#000, #000) 60.5% 22% / 6% 4% no-repeat, #e41e20',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+        ],
+        'sl_SI' => [
+            'label' => 'Slovenščina',
+            'region' => 'Slovenija',
+            'currency' => 'eur',
+            'date_format' => 'j. n. Y',
+            'number_format' => 'dot_comma',
+            'flag' => 'radial-gradient(circle at 50% 65%, #fff 0 25%, #005da4 30%) 22% 30% / 24% 38% no-repeat, linear-gradient(to bottom, #fff 0 33%, #005da4 33% 66%, #ed1c24 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '»',
+                    'close' => '«',
+                ],
+            ],
+        ],
+        'sk_SK' => [
+            'label' => 'Slovenčina',
+            'region' => 'Slovensko',
+            'currency' => 'eur',
+            'date_format' => 'j. n. Y',
+            'number_format' => 'space_comma',
+            /* A white double cross on a blue hill in a red shield tells it apart from the other white, blue and red flags. */
+            'flag' => 'linear-gradient(#fff, #fff) 29.2% 40.9% / 4% 34% no-repeat, linear-gradient(#fff, #fff) 27.3% 33.7% / 12% 5% no-repeat, linear-gradient(#fff, #fff) 25.6% 45.3% / 18% 5% no-repeat, radial-gradient(ellipse 50% 100% at 50% 100%, #0b4ea2 0 99%, transparent 100%) 22.2% 72.5% / 28% 20% no-repeat, linear-gradient(#ee1c25, #ee1c25) 22.2% 50% / 28% 56% no-repeat, linear-gradient(#fff, #fff) 20.6% 50% / 32% 62% no-repeat, linear-gradient(to bottom, #fff 0 33.33%, #0b4ea2 33.33% 66.66%, #ee1c25 66.66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '“',
+                ],
+            ],
+        ],
         'sv_SE' => [
             'label' => 'Svenska',
             'region' => 'Sverige',
             'date_format' => 'Y-m-d',
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, transparent 40%, #fecc00 40% 60%, transparent 60%), linear-gradient(to right, transparent 31%, #fecc00 31% 44%, transparent 44%), #006aa7',
+        ],
+        'sw_KE' => [
+            'label' => 'Kiswahili',
+            'region' => 'Kenya',
+            'currency' => 'kes',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(ellipse 12% 30% at 50% 50%, #b00 0 70%, #fff 72% 100%, transparent 102%), linear-gradient(to bottom, #000 0 30%, #fff 30% 35%, #b00 35% 65%, #fff 65% 70%, #060 70%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
         ],
         'ta_IN' => [
             'label' => 'தமிழ்',
@@ -491,6 +642,13 @@ return [
             'name_filing' => [
                 'files_under' => 'given',
             ],
+        ],
+        'te_IN' => [
+            'label' => 'తెలుగు',
+            'region' => 'భారతదేశం',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
         ],
         'th_TH' => [
             'label' => 'ไทย',
