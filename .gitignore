@@ -171,6 +171,9 @@ dist
 # End of https://www.toptal.com/developers/gitignore/api/phpunit
 
 
+# Test results and coverage reports
+/results/
+
 # Lerd writes these for the local environment of one machine
 .lerd.yaml
 .php-version
