@@ -12,6 +12,7 @@ namespace Tests\Feature\Controllers\App\Admin;
 use App\Models\Administrator;
 use App\Models\PreviewListEntry;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
@@ -32,7 +33,7 @@ final class PreviewListAdmissionControllerTest extends TestCase
 
         $response->assertRedirect(route('admin.previewList.index'));
         $response->assertSessionHas('status', 'meredith.palmer@dundermifflin.com is admitted.');
-        $this->assertNotNull($entry->refresh()->admitted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $entry->refresh()->admitted_at);
     }
 
     #[Test]

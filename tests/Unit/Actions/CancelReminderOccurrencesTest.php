@@ -14,6 +14,7 @@ use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Models\Notification;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -39,7 +40,7 @@ final class CancelReminderOccurrencesTest extends TestCase
             'id' => $ahead->id,
             'cancelled_reason' => ReminderOccurrenceCancelledReasonEnum::RuleDeleted->value,
         ]);
-        $this->assertNotNull($ahead->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $ahead->refresh()->cancelled_at);
     }
 
     #[Test]
@@ -74,8 +75,8 @@ final class CancelReminderOccurrencesTest extends TestCase
         )->execute();
 
         $this->assertSame(2, $cancelled);
-        $this->assertNotNull($today->refresh()->cancelled_at);
-        $this->assertNotNull($overdue->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $today->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $overdue->refresh()->cancelled_at);
     }
 
     #[Test]
@@ -132,7 +133,7 @@ final class CancelReminderOccurrencesTest extends TestCase
             includePast: true,
         )->execute();
 
-        $this->assertNotNull($held->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $held->refresh()->failed_at);
         $this->assertNull($held->sent_at);
     }
 

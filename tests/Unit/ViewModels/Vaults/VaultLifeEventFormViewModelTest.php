@@ -12,6 +12,7 @@ namespace Tests\Unit\ViewModels\Vaults;
 use App\Models\Contact;
 use App\Models\User;
 use App\Models\Vault;
+use App\ViewModels\Vaults\LifeEventFormBlock;
 use App\ViewModels\Vaults\VaultLifeEventFormViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
@@ -30,7 +31,7 @@ final class VaultLifeEventFormViewModelTest extends TestCase
 
         $form = new VaultLifeEventFormViewModel(user: $user, vault: $vault)->lifeEventForm();
 
-        $this->assertNotNull($form);
+        $this->assertInstanceOf(LifeEventFormBlock::class, $form);
         $this->assertTrue($form->choosesSubject());
         $this->assertTrue($form->projection()['open']);
         $this->assertNull($form->projection()['subject']);

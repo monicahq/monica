@@ -17,6 +17,7 @@ use App\Models\ShareLink;
 use App\Models\ShareLinkVisit;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -37,7 +38,7 @@ final class RevokeShareLinkTest extends TestCase
 
         new RevokeShareLink(user: $user, shareLink: $shareLink)->execute();
 
-        $this->assertNotNull($shareLink->refresh()->revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $shareLink->refresh()->revoked_at);
         $this->assertFalse($shareLink->isUsable());
 
         Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {

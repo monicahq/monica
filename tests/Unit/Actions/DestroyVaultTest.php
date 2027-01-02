@@ -23,6 +23,7 @@ use App\Models\ShareLink;
 use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -270,8 +271,8 @@ final class DestroyVaultTest extends TestCase
 
         new DestroyVault(user: $user, vault: $vault)->execute();
 
-        $this->assertNotNull($ontoTheVault->refresh()->revoked_at);
-        $this->assertNotNull($ontoTheContact->refresh()->revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $ontoTheVault->refresh()->revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $ontoTheContact->refresh()->revoked_at);
         $this->assertNull($elsewhere->refresh()->revoked_at);
     }
 

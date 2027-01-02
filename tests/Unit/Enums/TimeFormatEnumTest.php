@@ -21,7 +21,7 @@ final class TimeFormatEnumTest extends TestCase
     {
         $time = Carbon::create(2026, 7, 31, 14, 30);
 
-        $this->assertEquals('14:30', TimeFormatEnum::TwentyFourHour->format($time));
+        $this->assertSame('14:30', TimeFormatEnum::TwentyFourHour->format($time));
     }
 
     #[Test]
@@ -29,6 +29,6 @@ final class TimeFormatEnumTest extends TestCase
     {
         $time = Carbon::create(2026, 7, 31, 14, 30);
 
-        $this->assertEquals('2:30 PM', TimeFormatEnum::TwelveHour->format($time));
+        $this->assertSame('2:30 PM', TimeFormatEnum::TwelveHour->format($time));
     }
 }

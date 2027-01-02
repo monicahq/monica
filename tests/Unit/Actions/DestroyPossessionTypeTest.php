@@ -22,6 +22,7 @@ use App\Models\PossessionType;
 use App\Models\PossessionValuation;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -146,7 +147,7 @@ final class DestroyPossessionTypeTest extends TestCase
 
         $this->assertModelMissing($valuation);
         $this->assertSame(0, $appraisal->refresh()->reference_count);
-        $this->assertNotNull($appraisal->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $appraisal->orphaned_at);
     }
 
     #[Test]
@@ -169,7 +170,7 @@ final class DestroyPossessionTypeTest extends TestCase
 
         $this->assertModelMissing($sebring);
         $this->assertSame(0, $front->refresh()->reference_count);
-        $this->assertNotNull($front->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $front->orphaned_at);
         $this->assertSame(1, $shared->refresh()->reference_count);
         $this->assertNull($shared->orphaned_at);
     }

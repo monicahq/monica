@@ -17,6 +17,7 @@ use App\Models\Possession;
 use App\Models\PossessionValuation;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -43,7 +44,7 @@ final class DestroyPossessionValuationTest extends TestCase
         $this->assertModelMissing($valuation);
         $this->assertDatabaseMissing('possession_valuation_file', ['file_id' => $certificate->id]);
         $this->assertSame(0, $certificate->refresh()->reference_count);
-        $this->assertNotNull($certificate->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $certificate->orphaned_at);
 
         Queue::assertPushedOn(
             queue: 'low',

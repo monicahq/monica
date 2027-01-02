@@ -77,7 +77,7 @@ final class ContactMergeViewModelTest extends TestCase
         $this->assertCount(1, $candidates);
         $this->assertEquals($dwight->uuid, $candidates[0]['uuid']);
         $this->assertSame('dwi', $viewModel->query());
-        $this->assertEquals(route('contacts.merge.new', ['vault' => $vault, 'contact' => $michael]), $viewModel->searchUrl());
+        $this->assertSame(route('contacts.merge.new', ['vault' => $vault, 'contact' => $michael]), $viewModel->searchUrl());
     }
 
     #[Test]

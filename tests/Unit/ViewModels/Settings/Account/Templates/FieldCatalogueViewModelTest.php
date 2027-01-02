@@ -111,7 +111,7 @@ final class FieldCatalogueViewModelTest extends TestCase
 
         $this->assertCount($this->catalogue()->total(), $index);
         $this->assertStringContainsString('recurring_date', $index['recurring_date']);
-        $this->assertEquals(mb_strtolower($index['recurring_date']), $index['recurring_date']);
+        $this->assertSame(mb_strtolower($index['recurring_date']), $index['recurring_date']);
     }
 
     #[Test]

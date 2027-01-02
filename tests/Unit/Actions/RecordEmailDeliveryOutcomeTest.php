@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\RecordEmailDeliveryOutcome;
 use App\Enums\EmailDeliveryStatusEnum;
 use App\Models\EmailSent;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -119,8 +120,8 @@ final class RecordEmailDeliveryOutcomeTest extends TestCase
             outcome: EmailDeliveryStatusEnum::Bounced,
         )->execute();
 
-        $this->assertNotNull($recorded?->delivered_at);
-        $this->assertNotNull($recorded->bounced_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $recorded?->delivered_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $recorded->bounced_at);
         $this->assertSame(EmailDeliveryStatusEnum::Bounced, $recorded->fresh()?->delivery_status);
     }
 
@@ -242,7 +243,7 @@ final class RecordEmailDeliveryOutcomeTest extends TestCase
             outcome: EmailDeliveryStatusEnum::Delivered,
         )->execute();
 
-        $this->assertNotNull($recorded?->delivered_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $recorded?->delivered_at);
         $this->assertSame(EmailDeliveryStatusEnum::Delivered, $recorded->fresh()?->delivery_status);
     }
 

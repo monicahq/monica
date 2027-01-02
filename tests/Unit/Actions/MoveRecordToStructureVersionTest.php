@@ -35,6 +35,7 @@ use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\DeadlockException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Events\QueryExecuted;
@@ -280,7 +281,7 @@ final class MoveRecordToStructureVersionTest extends TestCase
         $value->refresh();
 
         $this->assertTrue($value->is_detached);
-        $this->assertNotNull($value->detached_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $value->detached_at);
         $this->assertEquals('Scranton', $value->value_string);
     }
 
@@ -390,7 +391,7 @@ final class MoveRecordToStructureVersionTest extends TestCase
             'is_active' => false,
             'inactive_reason' => ReminderInactiveReasonEnum::FieldRemoved->value,
         ]);
-        $this->assertNotNull($ahead->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $ahead->refresh()->cancelled_at);
     }
 
     #[Test]

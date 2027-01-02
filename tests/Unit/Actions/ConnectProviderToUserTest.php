@@ -15,6 +15,7 @@ use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\ProviderConnection;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
@@ -58,7 +59,7 @@ final class ConnectProviderToUserTest extends TestCase
         )->execute();
 
         $this->assertEquals($password, $user->refresh()->password);
-        $this->assertNotNull($user->password_changed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->password_changed_at);
     }
 
     #[Test]

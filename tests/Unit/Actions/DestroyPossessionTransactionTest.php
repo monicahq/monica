@@ -18,6 +18,7 @@ use App\Models\PossessionProvenanceEvent;
 use App\Models\PossessionTransaction;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -44,7 +45,7 @@ final class DestroyPossessionTransactionTest extends TestCase
         $this->assertModelMissing($transaction);
         $this->assertDatabaseMissing('possession_transaction_file', ['file_id' => $receipt->id]);
         $this->assertSame(0, $receipt->refresh()->reference_count);
-        $this->assertNotNull($receipt->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $receipt->orphaned_at);
 
         Queue::assertPushedOn(
             queue: 'low',

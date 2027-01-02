@@ -56,7 +56,7 @@ final class EnableTwoFactorAuthenticationTest extends TestCase
         $first = new EnableTwoFactorAuthentication(user: $user)->execute();
         $second = new EnableTwoFactorAuthentication(user: $user)->execute();
 
-        $this->assertNotEquals($first['secret'], $second['secret']);
+        $this->assertNotSame($first['secret'], $second['secret']);
         $this->assertEquals($second['secret'], $user->refresh()->two_factor_secret);
     }
 

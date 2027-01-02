@@ -51,7 +51,7 @@ final class ChineseCalendarTest extends TestCase
     public function it_refuses_a_leap_month_the_year_does_not_double_and_a_day_its_month_lacks(): void
     {
         $this->assertNull(new ChineseCalendar()->toGregorian(2020, 5, true, 1));
-        $this->assertNotNull(new ChineseCalendar()->toGregorian(2020, 4, true, 1));
+        $this->assertInstanceOf(CarbonImmutable::class, new ChineseCalendar()->toGregorian(2020, 4, true, 1));
         $this->assertNull(new ChineseCalendar()->toGregorian(2020, 4, true, 30));
     }
 

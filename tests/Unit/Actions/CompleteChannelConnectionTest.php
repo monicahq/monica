@@ -17,6 +17,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -37,11 +38,11 @@ final class CompleteChannelConnectionTest extends TestCase
             destination: '918273645',
         )->execute();
 
-        $this->assertNotNull($returned);
+        $this->assertInstanceOf(NotificationChannel::class, $returned);
         $channel->refresh();
 
         $this->assertSame('918273645', $channel->destination);
-        $this->assertNotNull($channel->proven_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $channel->proven_at);
         $this->assertNull($channel->verification_token_hash);
         $this->assertNull($channel->proof_expires_at);
         $this->assertTrue($channel->is_enabled);

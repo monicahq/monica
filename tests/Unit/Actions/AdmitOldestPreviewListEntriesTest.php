@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\AdmitOldestPreviewListEntries;
 use App\Models\PreviewListEntry;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -36,8 +37,8 @@ final class AdmitOldestPreviewListEntriesTest extends TestCase
         $admitted = new AdmitOldestPreviewListEntries(administrator: User::factory()->create(), count: 2)->execute();
 
         $this->assertSame(2, $admitted);
-        $this->assertNotNull($oldest->refresh()->admitted_at);
-        $this->assertNotNull($middle->refresh()->admitted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $oldest->refresh()->admitted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $middle->refresh()->admitted_at);
         $this->assertNull($newest->refresh()->admitted_at);
         $this->assertTrue($alreadyAdmitted->is(PreviewListEntry::findByAdmissionToken('a-token')));
     }
@@ -69,6 +70,6 @@ final class AdmitOldestPreviewListEntriesTest extends TestCase
 
         $this->assertSame(1, $admitted);
         $this->assertNull($taken->refresh()->admitted_at);
-        $this->assertNotNull($free->refresh()->admitted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $free->refresh()->admitted_at);
     }
 }

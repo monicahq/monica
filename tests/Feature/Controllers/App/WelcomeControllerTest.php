@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\App;
 
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -45,6 +46,6 @@ final class WelcomeControllerTest extends TestCase
         $this->actingAs($user)->put(route('welcome.update'))
             ->assertRedirect(route('home.index'));
 
-        $this->assertNotNull($user->refresh()->welcomed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->welcomed_at);
     }
 }

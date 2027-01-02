@@ -17,6 +17,7 @@ use App\Models\Notification;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -92,7 +93,7 @@ final class NotificationControllerTest extends TestCase
         $response = $this->json('PUT', route('api.v1.notifications.read.update', $notification->uuid));
 
         $response->assertOk();
-        $this->assertNotNull($notification->refresh()->read_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->read_at);
     }
 
     #[Test]
@@ -149,7 +150,7 @@ final class NotificationControllerTest extends TestCase
 
         $this->withToken($user->createToken('Dwight’s phone')->plainTextToken);
         $this->json('PUT', route('api.v1.notifications.readAll.update'))->assertOk()->assertJsonPath('data.marked', 1);
-        $this->assertNotNull($shown->refresh()->read_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $shown->refresh()->read_at);
         $this->assertNull($about->refresh()->read_at);
         $this->assertNull($summary->refresh()->read_at);
 

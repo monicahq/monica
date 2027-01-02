@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\RevokeOAuthConnection;
 use App\Models\OAuthConnection;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Client;
@@ -31,7 +32,7 @@ final class RevokeOAuthConnectionTest extends TestCase
 
         new RevokeOAuthConnection(clientId: OAuthConnection::MOBILE_CLIENT_ID, refreshToken: 'jello-stapler')->execute();
 
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
     }
 
     #[Test]
@@ -50,7 +51,7 @@ final class RevokeOAuthConnectionTest extends TestCase
 
         new RevokeOAuthConnection(clientId: (string) $assistant->id, refreshToken: 'beet-harvest')->execute();
 
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
         $this->assertNull($phone->refresh()->ended_at);
     }
 

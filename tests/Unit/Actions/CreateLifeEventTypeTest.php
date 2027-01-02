@@ -16,6 +16,7 @@ use App\Enums\VersionStatusEnum;
 use App\Jobs\LogUserAction;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
+use App\Models\StructureVersion;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -92,7 +93,7 @@ final class CreateLifeEventTypeTest extends TestCase
         $lifeEventType = new CreateLifeEventType(user: $user, lifeEventCategory: $category, name: 'Call')->execute();
         $version = $lifeEventType->structure->publishedVersion;
 
-        $this->assertNotNull($version);
+        $this->assertInstanceOf(StructureVersion::class, $version);
         $this->assertSame(VersionStatusEnum::Published, $version->status);
         $this->assertEquals(1, $version->version_number);
     }

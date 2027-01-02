@@ -44,8 +44,8 @@ final class DeliverDueNotificationsTest extends TestCase
         $this->assertSame(2, Notification::query()->where('notifiable_id', $occurrence->id)->count());
         $this->assertSame(2, Notification::query()->whereNotNull('sent_at')->count());
         NotificationFacade::assertSentTimes(ReminderDue::class, 1);
-        $this->assertNotNull($occurrence->refresh()->notifications_created_at);
-        $this->assertNotNull($occurrence->notified_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence->refresh()->notifications_created_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence->notified_at);
     }
 
     #[Test]
@@ -123,8 +123,8 @@ final class DeliverDueNotificationsTest extends TestCase
         new DeliverDueNotifications()->handle();
 
         $this->assertDatabaseHas('emails_sent', ['email_type' => EmailType::ReminderDue->value]);
-        $this->assertNotNull($occurrence->refresh()->notified_at);
-        $this->assertNotNull($occurrence->notifications_created_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence->refresh()->notified_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence->notifications_created_at);
     }
 
     #[Test]
@@ -179,7 +179,7 @@ final class DeliverDueNotificationsTest extends TestCase
         new DeliverDueNotifications()->handle();
 
         Exceptions::assertReported(RuntimeException::class);
-        $this->assertNotNull($next->refresh()->notifications_created_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $next->refresh()->notifications_created_at);
         $this->assertNull($failing->refresh()->notifications_created_at);
         $this->assertDatabaseMissing('notifications', ['notifiable_id' => $failing->id]);
         NotificationFacade::assertSentTimes(ReminderDue::class, 1);
@@ -187,7 +187,7 @@ final class DeliverDueNotificationsTest extends TestCase
         $shouldFail = false;
         new DeliverDueNotifications()->handle();
 
-        $this->assertNotNull($failing->refresh()->notifications_created_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $failing->refresh()->notifications_created_at);
         $this->assertSame(2, Notification::query()->where('notifiable_id', $failing->id)->whereNotNull('sent_at')->count());
         NotificationFacade::assertSentTimes(ReminderDue::class, 2);
     }

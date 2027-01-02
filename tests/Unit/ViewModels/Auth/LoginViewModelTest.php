@@ -41,7 +41,7 @@ final class LoginViewModelTest extends TestCase
         $viewModel = new LoginViewModel;
 
         $this->assertFalse($viewModel->passkeysAreAvailable());
-        $this->assertEquals(PasskeyAvailability::NOT_SECURE, $viewModel->passkeysUnavailableReason());
+        $this->assertSame(PasskeyAvailability::NOT_SECURE, $viewModel->passkeysUnavailableReason());
     }
 
     #[Test]

@@ -18,6 +18,7 @@ use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
 use App\Notifications\SupportReplySent;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -95,7 +96,7 @@ final class SendSupportReplyTest extends TestCase
         )->execute();
 
         $this->assertSame(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
-        $this->assertNotNull($supportRequest->solved_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $supportRequest->solved_at);
     }
 
     #[Test]

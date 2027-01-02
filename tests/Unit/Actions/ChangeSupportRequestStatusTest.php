@@ -16,6 +16,7 @@ use App\Jobs\LogAdministratorAction;
 use App\Models\Administrator;
 use App\Models\SupportRequest;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -41,7 +42,7 @@ final class ChangeSupportRequestStatusTest extends TestCase
         )->execute();
 
         $this->assertSame(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
-        $this->assertNotNull($supportRequest->solved_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $supportRequest->solved_at);
         $this->assertDatabaseHas('support_status_changes', [
             'support_request_id' => $supportRequest->id,
             'from_status' => 'to_handle',

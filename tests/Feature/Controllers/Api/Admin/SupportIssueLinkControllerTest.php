@@ -13,6 +13,7 @@ use App\Models\Administrator;
 use App\Models\SupportIssueLink;
 use App\Models\SupportRequest;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -66,7 +67,7 @@ final class SupportIssueLinkControllerTest extends TestCase
         $this->withToken($this->administratorKey())->json('DELETE', "/api/v1/admin/support-requests/{$link->supportRequest->uuid}/issue-links/{$link->uuid}")
             ->assertNoContent();
 
-        $this->assertNotNull($link->refresh()->unlinked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $link->refresh()->unlinked_at);
     }
 
     private function administratorKey(): string

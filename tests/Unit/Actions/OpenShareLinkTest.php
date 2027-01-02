@@ -16,6 +16,7 @@ use App\Exceptions\ShareLinkPasswordIsWrong;
 use App\Models\ShareLink;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -45,7 +46,7 @@ final class OpenShareLinkTest extends TestCase
         new OpenShareLink(token: (string) $shareLink->plainToken)->execute();
 
         $this->assertEquals(1, $shareLink->refresh()->view_count);
-        $this->assertNotNull($shareLink->last_viewed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $shareLink->last_viewed_at);
     }
 
     #[Test]

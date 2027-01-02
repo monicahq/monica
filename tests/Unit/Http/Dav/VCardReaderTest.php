@@ -176,7 +176,7 @@ final class VCardReaderTest extends TestCase
         $bytes = 'not really an image';
         $reader = new VCardReader("BEGIN:VCARD\r\nVERSION:4.0\r\nFN:Dwight\r\nPHOTO:data:image/webp;base64,".base64_encode($bytes)."\r\nEND:VCARD\r\n");
 
-        $this->assertEquals($bytes, $reader->photo());
+        $this->assertSame($bytes, $reader->photo());
     }
 
     #[Test]

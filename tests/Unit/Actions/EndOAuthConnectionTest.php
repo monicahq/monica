@@ -14,6 +14,7 @@ use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\OAuthConnection;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -39,7 +40,7 @@ final class EndOAuthConnectionTest extends TestCase
 
         $this->assertTrue($token->refresh()->revoked);
         $this->assertTrue($token->refreshToken->revoked);
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
 
         Queue::assertPushedOn(
             queue: 'low',
@@ -151,7 +152,7 @@ final class EndOAuthConnectionTest extends TestCase
         $this->assertTrue($second->refresh()->revoked);
         $this->assertTrue($second->refreshToken->revoked);
         $this->assertFalse($followed->refresh()->revoked);
-        $this->assertNotNull($earlier->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $earlier->refresh()->ended_at);
     }
 
     /** @return array{OAuthConnection, Token} */

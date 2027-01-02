@@ -15,6 +15,7 @@ use App\Jobs\LogAdministratorAction;
 use App\Models\Account;
 use App\Models\StripeOrder;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -37,7 +38,7 @@ final class GrantLifetimeAccessTest extends TestCase
         $account->refresh();
 
         $this->assertTrue($account->hasFullAccess());
-        $this->assertNotNull($account->access_granted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $account->access_granted_at);
         $this->assertSame(AccessKindEnum::Granted, $account->accessKind());
         $this->assertSame(0, StripeOrder::query()->count());
 

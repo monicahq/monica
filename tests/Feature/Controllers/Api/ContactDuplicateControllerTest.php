@@ -14,6 +14,7 @@ use App\Models\ContactDuplicateCandidate;
 use App\Models\Field;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
@@ -135,7 +136,7 @@ final class ContactDuplicateControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertJsonPath('data.attributes.contact_id', $candidate->contact->uuid);
-        $this->assertNotNull($candidate->fresh()->dismissed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $candidate->fresh()->dismissed_at);
     }
 
     #[Test]

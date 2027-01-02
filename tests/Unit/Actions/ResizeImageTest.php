@@ -40,9 +40,9 @@ final class ResizeImageTest extends TestCase
 
         $size = getimagesizefromstring((string) Storage::disk('local')->get($path));
 
-        $this->assertEquals(96, $size[0]);
-        $this->assertEquals(96, $size[1]);
-        $this->assertEquals('image/webp', $size['mime']);
+        $this->assertSame(96, $size[0]);
+        $this->assertSame(96, $size[1]);
+        $this->assertSame('image/webp', $size['mime']);
     }
 
     #[Test]
@@ -61,8 +61,8 @@ final class ResizeImageTest extends TestCase
 
         $size = getimagesizefromstring((string) Storage::disk('local')->get($path));
 
-        $this->assertEquals(96, $size[0]);
-        $this->assertEquals(96, $size[1]);
+        $this->assertSame(96, $size[0]);
+        $this->assertSame(96, $size[1]);
     }
 
     #[Test]
@@ -82,9 +82,9 @@ final class ResizeImageTest extends TestCase
 
         $size = getimagesizefromstring((string) Storage::disk('local')->get($path));
 
-        $this->assertEquals(400, $size[0]);
-        $this->assertEquals(100, $size[1]);
-        $this->assertEquals('image/webp', $size['mime']);
+        $this->assertSame(400, $size[0]);
+        $this->assertSame(100, $size[1]);
+        $this->assertSame('image/webp', $size['mime']);
     }
 
     #[Test]
@@ -104,9 +104,9 @@ final class ResizeImageTest extends TestCase
 
         $size = getimagesizefromstring((string) Storage::disk('local')->get($path));
 
-        $this->assertEquals(300, $size[0]);
-        $this->assertEquals(200, $size[1]);
-        $this->assertEquals('image/webp', $size['mime']);
+        $this->assertSame(300, $size[0]);
+        $this->assertSame(200, $size[1]);
+        $this->assertSame('image/webp', $size['mime']);
     }
 
     /** @return array<string, array{0: int, 1: int}> */
@@ -205,8 +205,8 @@ final class ResizeImageTest extends TestCase
         $webp = imagecreatefromstring((string) Storage::disk('local')->get($path));
 
         $this->assertNotFalse($webp);
-        $this->assertEquals(96, imagesx($webp));
-        $this->assertEquals(48, imagesy($webp));
+        $this->assertSame(96, imagesx($webp));
+        $this->assertSame(48, imagesy($webp));
         $this->assertSame($top, $this->colourAt($webp, 48, 4));
         $this->assertSame($bottom, $this->colourAt($webp, 48, 43));
     }

@@ -13,6 +13,7 @@ use App\Actions\RestoreReminderOccurrences;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -58,7 +59,7 @@ final class RestoreReminderOccurrencesTest extends TestCase
             reason: ReminderOccurrenceCancelledReasonEnum::RecordDeleted,
         )->execute();
 
-        $this->assertNotNull($cancelled->refresh()->notifications_created_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $cancelled->refresh()->notifications_created_at);
         $this->assertNull($cancelled->cancelled_at);
     }
 
@@ -75,7 +76,7 @@ final class RestoreReminderOccurrencesTest extends TestCase
         )->execute();
 
         $this->assertNull($archived->refresh()->cancelled_at);
-        $this->assertNotNull($fieldGone->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $fieldGone->refresh()->cancelled_at);
         $this->assertSame(ReminderOccurrenceCancelledReasonEnum::FieldRemoved, $fieldGone->cancelled_reason);
     }
 
@@ -91,7 +92,7 @@ final class RestoreReminderOccurrencesTest extends TestCase
         )->execute();
 
         $this->assertSame(0, $restored);
-        $this->assertNotNull($gone->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $gone->refresh()->cancelled_at);
     }
 
     #[Test]
@@ -110,9 +111,9 @@ final class RestoreReminderOccurrencesTest extends TestCase
             $this->assertSame(0, new RestoreReminderOccurrences(reminder: $reminder, reason: $reason)->execute());
         }
 
-        $this->assertNotNull($replaced->refresh()->cancelled_at);
-        $this->assertNotNull($corrected->refresh()->cancelled_at);
-        $this->assertNotNull($cleared->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $replaced->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $corrected->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $cleared->refresh()->cancelled_at);
     }
 
     private function deadline(Reminder $reminder, ReminderOccurrenceCancelledReasonEnum $reason, int $days = 7): ReminderOccurrence

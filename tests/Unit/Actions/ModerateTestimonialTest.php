@@ -24,6 +24,7 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Notifications\TestimonialApproved;
 use App\Notifications\TestimonialRejected;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -49,7 +50,7 @@ final class ModerateTestimonialTest extends TestCase
         $testimonial->refresh();
         $this->assertSame(TestimonialModerationStatusEnum::Approved, $testimonial->moderation_status);
         $this->assertSame(TestimonialPublicationStatusEnum::Unpublished, $testimonial->publication_status);
-        $this->assertNotNull($testimonial->approved_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $testimonial->approved_at);
         $this->assertSame('Jan Levinson', $testimonial->events()->first()->actor_name);
         Notification::assertSentTo($pam, TestimonialApproved::class);
         Queue::assertPushed(LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::TestimonialApproved);
@@ -129,7 +130,7 @@ final class ModerateTestimonialTest extends TestCase
 
         $testimonial->refresh();
         $this->assertSame(TestimonialPublicationStatusEnum::Published, $testimonial->publication_status);
-        $this->assertNotNull($testimonial->published_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $testimonial->published_at);
         $this->assertSame(TestimonialEventKindEnum::Published, $testimonial->events()->first()->kind);
     }
 
@@ -198,7 +199,7 @@ final class ModerateTestimonialTest extends TestCase
         $withdrawal->execute();
 
         $this->assertSame(TestimonialPublicationStatusEnum::RemovalRequested, $testimonial->refresh()->publication_status);
-        $this->assertNotNull($testimonial->consent_revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $testimonial->consent_revoked_at);
     }
 
     private function administrator(): User

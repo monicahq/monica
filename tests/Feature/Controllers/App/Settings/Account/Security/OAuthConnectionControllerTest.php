@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\App\Settings\Account\Security;
 
 use App\Models\OAuthConnection;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -33,7 +34,7 @@ final class OAuthConnectionControllerTest extends TestCase
 
         $response->assertRedirect(route('settings.security.index').'#connected-apps');
         $response->assertSessionHas('status', 'Pixel 9 is disconnected.');
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
     }
 
     #[Test]

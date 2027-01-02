@@ -1001,7 +1001,7 @@ final class SetFieldValueTest extends TestCase
         new SetFieldValue(user: $user, valuable: $contact, field: $field, file: $after)->execute();
 
         $this->assertSame(0, $before->fresh()->reference_count);
-        $this->assertNotNull($before->fresh()->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $before->fresh()->orphaned_at);
         $this->assertSame(1, $after->fresh()->reference_count);
     }
 
@@ -1316,7 +1316,7 @@ final class SetFieldValueTest extends TestCase
 
         new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '1984-05-20')->execute();
 
-        $this->assertNotNull($old->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $old->refresh()->cancelled_at);
         $this->assertDatabaseHas('reminder_occurrences', [
             'reminder_id' => $reminder->id,
             'local_date' => '2027-05-20',
@@ -1356,7 +1356,7 @@ final class SetFieldValueTest extends TestCase
             calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 5, day: 5),
         )->execute();
 
-        $this->assertNotNull($future->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $future->refresh()->cancelled_at);
         $this->assertNull($past->refresh()->cancelled_at);
         $this->assertSame(ReminderAnswerEnum::Remembered, $past->answer);
         $this->assertDatabaseHas('reminder_occurrences', [

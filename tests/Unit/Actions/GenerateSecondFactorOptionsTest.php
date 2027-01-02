@@ -48,6 +48,6 @@ final class GenerateSecondFactorOptionsTest extends TestCase
     {
         $options = new GenerateSecondFactorOptions(user: User::factory()->create())->execute();
 
-        $this->assertEquals(AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_DISCOURAGED, $options->userVerification);
+        $this->assertSame(AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_DISCOURAGED, $options->userVerification);
     }
 }

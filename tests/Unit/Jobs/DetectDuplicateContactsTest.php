@@ -23,6 +23,7 @@ use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -306,7 +307,7 @@ final class DetectDuplicateContactsTest extends TestCase
         new DetectDuplicateContacts(subject: $vault)->handle();
 
         $this->assertDatabaseCount('contact_duplicate_candidates', 1);
-        $this->assertNotNull(ContactDuplicateCandidate::query()->firstOrFail()->dismissed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, ContactDuplicateCandidate::query()->firstOrFail()->dismissed_at);
     }
 
     #[Test]
@@ -322,7 +323,7 @@ final class DetectDuplicateContactsTest extends TestCase
         $jimmy->displayNameRepresentation->update(['given_name' => 'Dwight', 'family_name' => 'Schrute']);
         new DetectDuplicateContacts(subject: $vault)->handle();
 
-        $this->assertNotNull($candidate->fresh()?->dismissed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $candidate->fresh()?->dismissed_at);
     }
 
     #[Test]

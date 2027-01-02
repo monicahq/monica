@@ -381,8 +381,8 @@ final class ReminderScheduleTest extends TestCase
 
         $day = ReminderSchedule::nextDate($reminder, CarbonImmutable::parse($from, $timezone));
 
-        $this->assertEquals($expectedDay, $day->format('Y-m-d'));
-        $this->assertEquals($expectedInstant, ReminderSchedule::instantOf($reminder, $day)->format('Y-m-d H:i'));
+        $this->assertSame($expectedDay, $day->format('Y-m-d'));
+        $this->assertSame($expectedInstant, ReminderSchedule::instantOf($reminder, $day)->format('Y-m-d H:i'));
     }
 
     #[Test]

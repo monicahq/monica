@@ -17,6 +17,7 @@ use App\Models\File;
 use App\Models\StripeOrder;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use GdImage;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -54,7 +55,7 @@ final class CreateFileTest extends TestCase
         $this->assertEquals('contract.pdf', $file->original_name);
         $this->assertEquals('application/pdf', $file->mime_type);
         $this->assertEquals(4096, $file->size_in_bytes);
-        $this->assertEquals(64, mb_strlen($file->checksum));
+        $this->assertSame(64, mb_strlen($file->checksum));
         $this->assertEquals($user->id, $file->uploaded_by_user_id);
 
         Storage::disk('local')->assertExists($file->path);
@@ -125,7 +126,7 @@ final class CreateFileTest extends TestCase
         $file = new CreateFile(user: $user, upload: UploadedFile::fake()->create('scan.pdf', 1))->execute();
 
         $this->assertEquals(0, $file->reference_count);
-        $this->assertNotNull($file->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $file->orphaned_at);
     }
 
     #[Test]

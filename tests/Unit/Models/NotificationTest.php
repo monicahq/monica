@@ -11,6 +11,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Notification;
 use App\Models\ReminderOccurrence;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -71,6 +72,6 @@ final class NotificationTest extends TestCase
         new Notification()->prunable()->delete();
 
         $this->assertModelMissing($notification);
-        $this->assertNotNull($occurrence->refresh()->notified_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence->refresh()->notified_at);
     }
 }

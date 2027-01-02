@@ -13,6 +13,7 @@ use App\Enums\SsoProviderEnum;
 use App\Models\ProviderConnection;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Route;
 use Illuminate\Routing\Router;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Auth;
@@ -260,6 +261,7 @@ final class SsoControllerTest extends TestCase
         $this->offerApple();
 
         $route = app(Router::class)->getRoutes()->getByName('auth.sso.relay');
+        $this->assertInstanceOf(Route::class, $route);
 
         $this->assertNotContains(StartSession::class, app(Router::class)->gatherRouteMiddleware($route));
         $this->post(route('auth.sso.relay', ['provider' => 'apple']), ['code' => 'c0de', 'state' => 'st4te'])

@@ -18,6 +18,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -39,7 +40,7 @@ final class ConfirmChannelProofCodeTest extends TestCase
 
         $channel->refresh();
 
-        $this->assertNotNull($channel->proven_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $channel->proven_at);
         $this->assertNull($channel->proof_code_hash);
         $this->assertNull($channel->proof_expires_at);
         $this->assertSame(0, $channel->proof_attempts);

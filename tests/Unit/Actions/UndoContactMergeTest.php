@@ -67,7 +67,7 @@ final class UndoContactMergeTest extends TestCase
             'id' => $merge->id,
             'undone_by_user_id' => $user->id,
         ]);
-        $this->assertNotNull($merge->fresh()->undone_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $merge->fresh()->undone_at);
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::ContactMergeUndone);
     }

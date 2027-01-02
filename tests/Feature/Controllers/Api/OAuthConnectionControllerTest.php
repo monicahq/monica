@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Models\OAuthConnection;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Client;
@@ -109,7 +110,7 @@ final class OAuthConnectionControllerTest extends TestCase
 
         $this->json('DELETE', "/api/v1/oauth-connections/{$connection->id}")->assertNoContent();
 
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
         $this->json('DELETE', "/api/v1/oauth-connections/{$connection->id}")->assertNotFound();
     }
 

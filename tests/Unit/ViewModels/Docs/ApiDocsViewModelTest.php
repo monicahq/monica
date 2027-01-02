@@ -69,14 +69,14 @@ final class ApiDocsViewModelTest extends TestCase
         $section = new ApiDocsViewModel()->section('me-show');
 
         $this->assertInstanceOf(ApiDocsSection::class, $section);
-        $this->assertEquals('GET', $section->method);
-        $this->assertEquals('/me', $section->path);
+        $this->assertSame('GET', $section->method);
+        $this->assertSame('/me', $section->path);
     }
 
     #[Test]
     public function it_leaves_out_an_endpoint_switched_off_for_every_account(): void
     {
-        $this->assertNotNull(new ApiDocsViewModel()->section('contacts-vcard'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('contacts-vcard'));
 
         Feature::for(null)->deactivate('vcard-export');
         Feature::flushCache();
@@ -98,13 +98,13 @@ final class ApiDocsViewModelTest extends TestCase
     #[Test]
     public function it_leaves_out_a_section_while_any_of_its_flags_is_off(): void
     {
-        $this->assertNotNull(new ApiDocsViewModel()->section('group-files-index'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('group-files-index'));
 
         Feature::for(null)->deactivate('file-upload');
         Feature::flushCache();
 
         $this->assertNull(new ApiDocsViewModel()->section('group-files-index'));
-        $this->assertNotNull(new ApiDocsViewModel()->section('group-notes-index'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('group-notes-index'));
     }
 
     #[Test]
@@ -291,7 +291,7 @@ final class ApiDocsViewModelTest extends TestCase
     #[Test]
     public function it_leaves_out_support_while_support_is_switched_off(): void
     {
-        $this->assertNotNull(new ApiDocsViewModel()->section('support-requests-index'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('support-requests-index'));
 
         config(['monica.support_enabled' => false]);
 
@@ -346,7 +346,7 @@ final class ApiDocsViewModelTest extends TestCase
     {
         $date = new ApiDocsViewModel()->lastGenerated();
 
-        $this->assertEquals(ApiDocsViewModel::LAST_GENERATED, $date->toDateString());
+        $this->assertSame(ApiDocsViewModel::LAST_GENERATED, $date->toDateString());
     }
 
     #[Test]
@@ -356,14 +356,14 @@ final class ApiDocsViewModelTest extends TestCase
         $ids = array_map(fn (ApiDocsSection $section): string => $section->id, $viewModel->sections());
         $position = array_search('group-files-index', $ids, true);
 
-        $this->assertEquals('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
+        $this->assertSame('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
 
         Feature::for(null)->deactivate('file-upload');
         Feature::flushCache();
 
         $viewModel = new ApiDocsViewModel;
 
-        $this->assertNotEquals('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
+        $this->assertNotSame('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
     }
 
     #[Test]
@@ -393,9 +393,10 @@ final class ApiDocsViewModelTest extends TestCase
         $viewModel = new ApiDocsViewModel;
 
         $section = $viewModel->section('rate-limits');
+        $this->assertInstanceOf(ApiDocsSection::class, $section);
 
-        $this->assertEquals('authentication-guide', $viewModel->previous($section)->id);
-        $this->assertEquals('pagination', $viewModel->next($section)->id);
+        $this->assertSame('authentication-guide', $viewModel->previous($section)->id);
+        $this->assertSame('pagination', $viewModel->next($section)->id);
     }
 
     #[Test]
@@ -405,7 +406,7 @@ final class ApiDocsViewModelTest extends TestCase
         $first = $viewModel->sections()[0];
 
         $this->assertNull($viewModel->previous($first));
-        $this->assertEquals('authentication-guide', $viewModel->next($first)->id);
+        $this->assertSame('authentication-guide', $viewModel->next($first)->id);
     }
 
     /** @return list<array<string, mixed>> */

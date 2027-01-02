@@ -135,7 +135,7 @@ final class VaultReminderDatesTest extends TestCase
 
         $this->assertSame(['2026-09-07'], $this->days($dates));
         $this->assertSame(62, $dates->items()[0]->age);
-        $this->assertNotNull($dates->items()[0]->occurrence);
+        $this->assertInstanceOf(ReminderOccurrence::class, $dates->items()[0]->occurrence);
     }
 
     #[Test]

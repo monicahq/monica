@@ -19,6 +19,7 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Notifications\TestimonialRemovalRequested;
 use App\Notifications\TestimonialSubmitted;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -79,7 +80,7 @@ final class ReviseTestimonialTest extends TestCase
         $this->assertNotSame($published->id, $revised->id);
         $this->assertSame('Old words.', $published->fresh()->body);
         $this->assertSame(TestimonialPublicationStatusEnum::RemovalRequested, $published->fresh()->publication_status);
-        $this->assertNotNull($published->fresh()->consent_revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $published->fresh()->consent_revoked_at);
         $this->assertSame(TestimonialModerationStatusEnum::Pending, $revised->moderation_status);
         $this->assertSame(TestimonialPublicationStatusEnum::Unpublished, $revised->publication_status);
         Notification::assertSentTo($jan, TestimonialSubmitted::class);

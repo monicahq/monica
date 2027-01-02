@@ -20,6 +20,7 @@ use App\Models\SectionVersion;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -45,7 +46,7 @@ final class PublishSectionVersionTest extends TestCase
         $version->refresh();
 
         $this->assertSame(VersionStatusEnum::Published, $version->status);
-        $this->assertNotNull($version->published_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $version->published_at);
         $this->assertEquals($version->id, $section->fresh()->published_version_id);
 
         Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {

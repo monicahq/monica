@@ -21,10 +21,10 @@ final class DateFormatEnumTest extends TestCase
     {
         $date = Carbon::create(2026, 3, 21);
 
-        $this->assertEquals('21/03/2026', DateFormatEnum::DayFirst->format($date));
-        $this->assertEquals('03/21/2026', DateFormatEnum::MonthFirst->format($date));
-        $this->assertEquals('2026-03-21', DateFormatEnum::YearFirst->format($date));
-        $this->assertEquals('21 March 2026', DateFormatEnum::MonthSpelled->format($date));
+        $this->assertSame('21/03/2026', DateFormatEnum::DayFirst->format($date));
+        $this->assertSame('03/21/2026', DateFormatEnum::MonthFirst->format($date));
+        $this->assertSame('2026-03-21', DateFormatEnum::YearFirst->format($date));
+        $this->assertSame('21 March 2026', DateFormatEnum::MonthSpelled->format($date));
     }
 
     #[Test]
@@ -34,7 +34,7 @@ final class DateFormatEnumTest extends TestCase
 
         $date = Carbon::create(2026, 3, 21);
 
-        $this->assertEquals('21 mars 2026', DateFormatEnum::MonthSpelled->format($date));
+        $this->assertSame('21 mars 2026', DateFormatEnum::MonthSpelled->format($date));
     }
 
     #[Test]
@@ -42,6 +42,6 @@ final class DateFormatEnumTest extends TestCase
     {
         $date = Carbon::create(2026, 3, 21);
 
-        $this->assertEquals('21.03.2026', DateFormatEnum::write($date, 'd.m.Y'));
+        $this->assertSame('21.03.2026', DateFormatEnum::write($date, 'd.m.Y'));
     }
 }

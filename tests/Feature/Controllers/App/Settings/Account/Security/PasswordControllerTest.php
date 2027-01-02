@@ -13,6 +13,7 @@ use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Passkey;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -218,7 +219,7 @@ final class PasswordControllerTest extends TestCase
 
         $response->assertRedirect(route('settings.security.index').'#password');
         $this->assertNotNull($user->refresh()->password);
-        $this->assertNotNull($user->refresh()->password_changed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->password_changed_at);
     }
 
     #[Test]

@@ -30,9 +30,9 @@ final class GenerateSecurityKeyOptionsTest extends TestCase
     {
         $options = new GenerateSecurityKeyOptions(user: User::factory()->create())->execute();
 
-        $this->assertEquals(AuthenticatorSelectionCriteria::RESIDENT_KEY_REQUIREMENT_DISCOURAGED, $options->authenticatorSelection?->residentKey);
-        $this->assertEquals(AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_DISCOURAGED, $options->authenticatorSelection?->userVerification);
-        $this->assertEquals(PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_NONE, $options->attestation);
+        $this->assertSame(AuthenticatorSelectionCriteria::RESIDENT_KEY_REQUIREMENT_DISCOURAGED, $options->authenticatorSelection?->residentKey);
+        $this->assertSame(AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_DISCOURAGED, $options->authenticatorSelection?->userVerification);
+        $this->assertSame(PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_NONE, $options->attestation);
     }
 
     #[Test]

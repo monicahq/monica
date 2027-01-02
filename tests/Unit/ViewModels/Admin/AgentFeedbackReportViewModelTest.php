@@ -24,8 +24,8 @@ final class AgentFeedbackReportViewModelTest extends TestCase
     public function it_lists_the_other_reports_about_the_same_tool_newest_first(): void
     {
         $report = AgentFeedbackReport::factory()->create(['tool' => 'search-records']);
-        $older = AgentFeedbackReport::factory()->create(['tool' => 'search-records', 'title' => 'Accents', 'created_at' => now()->subWeek()]);
-        $newer = AgentFeedbackReport::factory()->fixed()->create(['tool' => 'search-records', 'title' => 'Nicknames', 'created_at' => now()->subDay()]);
+        AgentFeedbackReport::factory()->create(['tool' => 'search-records', 'title' => 'Accents', 'created_at' => now()->subWeek()]);
+        AgentFeedbackReport::factory()->fixed()->create(['tool' => 'search-records', 'title' => 'Nicknames', 'created_at' => now()->subDay()]);
         AgentFeedbackReport::factory()->create(['tool' => 'list-contacts']);
 
         $sameTool = new AgentFeedbackReportViewModel(administrator: User::factory()->create(), report: $report)->sameTool();

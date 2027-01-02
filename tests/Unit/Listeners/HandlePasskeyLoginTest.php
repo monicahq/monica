@@ -19,6 +19,7 @@ use App\Listeners\HandlePasskeyLogin;
 use App\Models\Passkey;
 use App\Models\User;
 use App\Notifications\NewLoginDetected;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -39,7 +40,7 @@ final class HandlePasskeyLoginTest extends TestCase
 
         new HandlePasskeyLogin()->handle(new PasskeyVerified($user, Passkey::factory()->create(['user_id' => $user->id])));
 
-        $this->assertNotNull($user->refresh()->last_login_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->last_login_at);
         $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'passkey', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 

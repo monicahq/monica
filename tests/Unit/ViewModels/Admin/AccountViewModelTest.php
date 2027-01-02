@@ -17,6 +17,7 @@ use App\Models\StripeOrder;
 use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Admin\AccountViewModel;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
@@ -224,7 +225,7 @@ final class AccountViewModelTest extends TestCase
         $this->assertSame($order->id, $viewModel->order()?->id);
         $this->assertSame('refunded', $viewModel->order()?->stripe_status);
         $this->assertSame(AccessKindEnum::Subscription->label(), $viewModel->accessKindLabel());
-        $this->assertNotNull($viewModel->renewsAt());
+        $this->assertInstanceOf(CarbonImmutable::class, $viewModel->renewsAt());
         $this->assertNull($viewModel->endsAt());
     }
 

@@ -15,6 +15,7 @@ use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\SupportRequest;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -37,7 +38,7 @@ final class SolveSupportRequestTest extends TestCase
 
         $supportRequest->refresh();
         $this->assertSame(SupportRequestStatusEnum::Solved, $supportRequest->status);
-        $this->assertNotNull($supportRequest->solved_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $supportRequest->solved_at);
         $this->assertDatabaseHas('support_status_changes', [
             'support_request_id' => $supportRequest->id,
             'from_status' => 'waiting_on_user',

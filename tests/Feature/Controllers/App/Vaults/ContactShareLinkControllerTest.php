@@ -21,6 +21,7 @@ use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Queue;
@@ -300,7 +301,7 @@ final class ContactShareLinkControllerTest extends TestCase
 
         $link->refresh();
 
-        $this->assertNotNull($link->revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $link->revoked_at);
         $this->assertSame(3, $link->view_count);
         $this->assertDatabaseHas('share_links', ['id' => $link->id]);
     }

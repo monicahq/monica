@@ -15,6 +15,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Account;
 use App\Models\SecurityKey;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -50,12 +51,12 @@ final class ConfirmTwoFactorAuthenticationTest extends TestCase
 
         $user->refresh();
 
-        $this->assertNotNull($user->two_factor_confirmed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->two_factor_confirmed_at);
         $this->assertTrue($user->usesTwoFactorAuthentication());
         $this->assertCount(8, $user->two_factor_recovery_codes);
 
         foreach ($user->two_factor_recovery_codes as $code) {
-            $this->assertEquals(10, mb_strlen($code));
+            $this->assertSame(10, mb_strlen($code));
         }
 
         Queue::assertPushedOn(

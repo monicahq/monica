@@ -35,6 +35,7 @@ use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
@@ -94,7 +95,7 @@ final class DestroyDeletedVaultTest extends TestCase
         $this->destroyForGood($this->stamford);
 
         $this->assertSame(0, $avatar->refresh()->reference_count);
-        $this->assertNotNull($avatar->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $avatar->orphaned_at);
         $this->assertSame(1, $kept->refresh()->reference_count);
 
         $this->travel(31)->days();

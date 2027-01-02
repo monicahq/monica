@@ -13,6 +13,7 @@ use App\Enums\NotificationChannelEnum;
 use App\Models\Account;
 use App\Models\Notification;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -43,7 +44,7 @@ final class NotificationControllerTest extends TestCase
         $response = $this->put(route('notifications.read.update', $notification->uuid));
 
         $response->assertRedirect();
-        $this->assertNotNull($notification->refresh()->read_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->read_at);
     }
 
     #[Test]

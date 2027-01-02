@@ -181,7 +181,7 @@ final class RecountsLifeEventsTest extends TestCase
 
         $this->endOn($ahead, '2026-05-14');
         $this->assertNull($this->jim->refresh()->last_interaction_at);
-        $this->assertNotNull($told->refresh()->ended_on);
+        $this->assertInstanceOf(CarbonImmutable::class, $told->refresh()->ended_on);
     }
 
     #[Test]

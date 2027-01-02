@@ -12,6 +12,7 @@ namespace Tests\Feature\Controllers\App\Auth;
 use App\Helpers\LocaleResolution;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\HttpFoundation\Cookie;
 use Tests\TestCase;
 
 final class LocaleControllerTest extends TestCase
@@ -38,7 +39,7 @@ final class LocaleControllerTest extends TestCase
 
         $cookie = $response->getCookie(LocaleResolution::COOKIE_NAME);
 
-        $this->assertNotNull($cookie);
+        $this->assertInstanceOf(Cookie::class, $cookie);
         $this->assertGreaterThan(
             now()->addMonths(11)->getTimestamp(),
             $cookie->getExpiresTime(),

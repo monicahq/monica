@@ -530,7 +530,7 @@ final class WriteAccountImportItemTest extends TestCase
 
         $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
         $this->assertFalse($reminder->is_active);
-        $this->assertNotNull($reminder->deactivated_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $reminder->deactivated_at);
         $this->assertFalse($reminder->occurrences()->whereNull('cancelled_at')->exists());
     }
 
@@ -2268,7 +2268,7 @@ final class WriteAccountImportItemTest extends TestCase
         $this->assertStringNotContainsString('pam-beesly-0002', (string) $pam->vcard);
         $this->assertStringContainsString('Pam Beesly', (string) $pam->vcard);
         $this->assertNull($pam->dav_uri);
-        $this->assertNotNull($pam->avatar);
+        $this->assertInstanceOf(File::class, $pam->avatar);
         $this->assertNull($dwight->avatar);
         $this->assertSame(1, $this->writtenKept($import, $dwight));
     }

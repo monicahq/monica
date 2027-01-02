@@ -20,7 +20,7 @@ final class SsoProviderEnumTest extends TestCase
     {
         config(['services.openidconnect.name' => 'Dunder Mifflin Identity']);
 
-        $this->assertEquals('Dunder Mifflin Identity', SsoProviderEnum::OpenIdConnect->brandName());
+        $this->assertSame('Dunder Mifflin Identity', SsoProviderEnum::OpenIdConnect->brandName());
     }
 
     #[Test]
@@ -28,7 +28,7 @@ final class SsoProviderEnumTest extends TestCase
     {
         config(['services.openidconnect.name' => null]);
 
-        $this->assertEquals('OpenID Connect', SsoProviderEnum::OpenIdConnect->brandName());
+        $this->assertSame('OpenID Connect', SsoProviderEnum::OpenIdConnect->brandName());
     }
 
     #[Test]

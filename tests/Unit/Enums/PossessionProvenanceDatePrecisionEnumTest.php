@@ -68,9 +68,9 @@ final class PossessionProvenanceDatePrecisionEnumTest extends TestCase
         $this->assertNotFalse($year);
         $this->assertNotFalse($circa);
         $this->assertNotFalse($month);
-        $this->assertEquals('0975-01-01', $year?->toDateString());
-        $this->assertEquals('0975-01-01', $circa?->toDateString());
-        $this->assertEquals('0975-03-01', $month?->toDateString());
+        $this->assertSame('0975-01-01', $year?->toDateString());
+        $this->assertSame('0975-01-01', $circa?->toDateString());
+        $this->assertSame('0975-03-01', $month?->toDateString());
         $this->assertEquals('0975', PossessionProvenanceDatePrecisionEnum::Year->format($year));
     }
 

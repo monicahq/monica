@@ -18,12 +18,12 @@ final class SupportRequestStatusEnumTest extends TestCase
     #[Test]
     public function it_words_each_status_for_the_administrators_and_for_the_user(): void
     {
-        $this->assertEquals('To handle', SupportRequestStatusEnum::ToHandle->administratorLabel());
-        $this->assertEquals('Waiting for support', SupportRequestStatusEnum::ToHandle->userLabel());
-        $this->assertEquals('Waiting on the user', SupportRequestStatusEnum::WaitingOnUser->administratorLabel());
-        $this->assertEquals('Reply from support', SupportRequestStatusEnum::WaitingOnUser->userLabel());
-        $this->assertEquals('Solved', SupportRequestStatusEnum::Solved->administratorLabel());
-        $this->assertEquals('Solved', SupportRequestStatusEnum::Solved->userLabel());
+        $this->assertSame('To handle', SupportRequestStatusEnum::ToHandle->administratorLabel());
+        $this->assertSame('Waiting for support', SupportRequestStatusEnum::ToHandle->userLabel());
+        $this->assertSame('Waiting on the user', SupportRequestStatusEnum::WaitingOnUser->administratorLabel());
+        $this->assertSame('Reply from support', SupportRequestStatusEnum::WaitingOnUser->userLabel());
+        $this->assertSame('Solved', SupportRequestStatusEnum::Solved->administratorLabel());
+        $this->assertSame('Solved', SupportRequestStatusEnum::Solved->userLabel());
     }
 
     #[Test]

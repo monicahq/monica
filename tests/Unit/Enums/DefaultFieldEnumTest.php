@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Enums;
 
 use App\Enums\DefaultFieldEnum;
+use App\Enums\ValueListEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -23,7 +24,7 @@ final class DefaultFieldEnumTest extends TestCase
                 continue;
             }
 
-            $this->assertNotNull($field->valueList());
+            $this->assertInstanceOf(ValueListEnum::class, $field->valueList());
         }
     }
 }

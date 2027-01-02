@@ -21,6 +21,7 @@ use App\Models\Testimonial;
 use App\Models\TestimonialEvent;
 use App\Models\User;
 use App\Notifications\TestimonialRemovalRequested;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -70,8 +71,8 @@ final class WithdrawTestimonialTest extends TestCase
 
         $testimonial->refresh();
         $this->assertSame(TestimonialPublicationStatusEnum::RemovalRequested, $testimonial->publication_status);
-        $this->assertNotNull($testimonial->consent_revoked_at);
-        $this->assertNotNull($testimonial->withdrawn_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $testimonial->consent_revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $testimonial->withdrawn_at);
         $this->assertCount(1, $testimonial->events);
         Notification::assertSentTo($jan, TestimonialRemovalRequested::class, fn (TestimonialRemovalRequested $n): bool => ! $n->accountDeleted);
     }

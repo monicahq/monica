@@ -11,6 +11,7 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\EndReplayedOAuthConnection;
 use App\Models\OAuthConnection;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -29,7 +30,7 @@ final class EndReplayedOAuthConnectionTest extends TestCase
 
         new EndReplayedOAuthConnection(authorizationCode: 'pretzel-day')->execute();
 
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
     }
 
     #[Test]
@@ -44,7 +45,7 @@ final class EndReplayedOAuthConnectionTest extends TestCase
 
         new EndReplayedOAuthConnection(refreshToken: 'jello-stapler')->execute();
 
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
     }
 
     #[Test]

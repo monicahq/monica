@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\DetachFile;
 use App\Models\File;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
@@ -45,7 +46,7 @@ final class DetachFileTest extends TestCase
         $file->refresh();
 
         $this->assertEquals(0, $file->reference_count);
-        $this->assertNotNull($file->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $file->orphaned_at);
         $this->assertModelExists($file);
     }
 
@@ -70,7 +71,7 @@ final class DetachFileTest extends TestCase
         new DetachFile(user: $user, file: $file)->execute();
 
         $this->assertEquals(0, $file->fresh()->reference_count);
-        $this->assertNotNull($file->fresh()->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $file->fresh()->orphaned_at);
     }
 
     #[Test]

@@ -11,6 +11,7 @@ namespace Tests\Feature\OAuth;
 
 use App\Models\OAuthConnection;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Laravel\Mcp\Server\Registrar;
@@ -84,7 +85,7 @@ final class OAuthConnectionLifecycleTest extends TestCase
         $this->travel(OAuthConnection::REPLAY_GRACE_IN_SECONDS + 1)->seconds();
         $this->renew($tokens['refresh_token'])->assertStatus(400)->assertJsonPath('error', 'invalid_grant');
 
-        $this->assertNotNull(OAuthConnection::query()->sole()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, OAuthConnection::query()->sole()->ended_at);
         $this->renew($renewed['refresh_token'])->assertStatus(400);
     }
 
@@ -117,7 +118,7 @@ final class OAuthConnectionLifecycleTest extends TestCase
             'code' => $tokens['code'],
         ])->assertStatus(400);
 
-        $this->assertNotNull(OAuthConnection::query()->sole()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, OAuthConnection::query()->sole()->ended_at);
         $this->forgetTheCaller();
         $this->reaches($tokens['access_token'])->assertUnauthorized();
     }

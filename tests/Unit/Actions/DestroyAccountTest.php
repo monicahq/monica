@@ -246,8 +246,8 @@ final class DestroyAccountTest extends TestCase
         $published->refresh();
         $this->assertNull($published->user_id);
         $this->assertSame('removal_requested', $published->publication_status->value);
-        $this->assertNotNull($published->author_deleted_at);
-        $this->assertNotNull($published->consent_revoked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $published->author_deleted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $published->consent_revoked_at);
         Storage::disk('local')->assertExists($published->photo_path);
         Notification::assertSentTo($jan, TestimonialRemovalRequested::class, fn (TestimonialRemovalRequested $n): bool => $n->accountDeleted);
     }

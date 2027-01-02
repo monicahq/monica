@@ -20,6 +20,7 @@ use App\Models\MarketplaceListing;
 use App\Models\MarketplaceListingVersion;
 use App\Models\User;
 use App\Notifications\MarketplaceListingApproved;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -55,7 +56,7 @@ final class ApproveMarketplaceListingVersionTest extends TestCase
         $version->refresh();
 
         $this->assertSame(MarketplaceVersionStatusEnum::Approved, $version->status);
-        $this->assertNotNull($version->approved_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $version->approved_at);
         $this->assertTrue($version->status->isInstallable());
 
         Queue::assertPushedOn('low', LogAdministratorAction::class);
@@ -74,8 +75,8 @@ final class ApproveMarketplaceListingVersionTest extends TestCase
         $this->assertSame(MarketplaceListingStatusEnum::Published, $listing->status);
         $this->assertEquals($version->id, $listing->published_version_id);
         $this->assertEquals('Michael Scott', $listing->moderated_by);
-        $this->assertNotNull($listing->moderated_at);
-        $this->assertNotNull($listing->first_published_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $listing->moderated_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $listing->first_published_at);
     }
 
     #[Test]

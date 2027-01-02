@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\App;
 
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -28,6 +29,6 @@ final class FullAccessOfferControllerTest extends TestCase
             ->put(route('fullAccessOffer.update'));
 
         $response->assertRedirect(route('vaults.index'));
-        $this->assertNotNull($user->refresh()->full_access_offer_dismissed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->full_access_offer_dismissed_at);
     }
 }

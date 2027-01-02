@@ -17,6 +17,7 @@ use App\Models\Possession;
 use App\Models\PossessionTransaction;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -43,7 +44,7 @@ final class DetachPossessionTransactionDocumentTest extends TestCase
 
         $this->assertDatabaseMissing('possession_transaction_file', ['possession_transaction_id' => $purchase->id]);
         $this->assertSame(0, $invoice->refresh()->reference_count);
-        $this->assertNotNull($invoice->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $invoice->orphaned_at);
 
         Queue::assertPushedOn(
             queue: 'low',

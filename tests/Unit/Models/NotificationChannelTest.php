@@ -117,7 +117,7 @@ final class NotificationChannelTest extends TestCase
         $this->assertFalse($sms->mayCarry());
         $this->assertTrue($this->row($account, NotificationChannelEnum::Email)->isOffered());
         $this->assertNull(new NotificationChannel()->resolveRouteBinding('sms'));
-        $this->assertNotNull(new NotificationChannel()->resolveRouteBinding('email'));
+        $this->assertInstanceOf(NotificationChannel::class, new NotificationChannel()->resolveRouteBinding('email'));
     }
 
     #[Test]

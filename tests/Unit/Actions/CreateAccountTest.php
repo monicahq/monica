@@ -33,6 +33,7 @@ use App\Models\Template;
 use App\Models\User;
 use App\Notifications\VerifyEmail;
 use App\Notifications\Welcome;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -317,7 +318,7 @@ final class CreateAccountTest extends TestCase
         $this->assertTrue($user->hasVerifiedEmail());
 
         $entry->refresh();
-        $this->assertNotNull($entry->registered_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $entry->registered_at);
         $this->assertNull($entry->token);
         $this->assertNull($entry->token_expires_at);
 

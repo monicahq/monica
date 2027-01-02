@@ -52,7 +52,7 @@ final class StructureVersionSectionControllerTest extends TestCase
         Queue::fake();
         $user = User::factory()->create();
         $template = Template::factory()->create(['account_id' => $user->account_id]);
-        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id, 'version_number' => 1]);
+        StructureVersion::factory()->create(['structure_id' => $template->structure->id, 'version_number' => 1]);
         $section = Section::factory()->create(['account_id' => $user->account_id, 'name' => 'Address']);
         $sectionVersion = SectionVersion::factory()->published()->create(['section_id' => $section->id]);
         $section->update(['published_version_id' => $sectionVersion->id]);

@@ -14,6 +14,7 @@ use App\Helpers\Measurement;
 use App\Models\OAuthConnection;
 use App\Models\SecurityKey;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -254,7 +255,7 @@ final class LoginControllerTest extends TestCase
 
         $this->withToken($tokens['access_token'])->deleteJson('/api/v1/logout')->assertNoContent();
 
-        $this->assertNotNull(OAuthConnection::query()->sole()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, OAuthConnection::query()->sole()->ended_at);
     }
 
     #[Test]

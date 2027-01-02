@@ -18,6 +18,7 @@ use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\User;
 use App\Notifications\ChannelProofCode;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -44,7 +45,7 @@ final class SendChannelProofCodeTest extends TestCase
 
         $this->assertNotNull($channel->proof_code_hash);
         $this->assertSame(1, $channel->proof_sent_count);
-        $this->assertNotNull($channel->proof_last_sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $channel->proof_last_sent_at);
 
         NotificationFacade::assertSentTo(
             $user,
@@ -215,7 +216,7 @@ final class SendChannelProofCodeTest extends TestCase
 
         $channel->refresh();
 
-        $this->assertNotNull($channel->proven_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $channel->proven_at);
         $this->assertTrue($channel->is_enabled);
     }
 
