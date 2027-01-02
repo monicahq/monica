@@ -1,7 +1,7 @@
 {{-- The vault's life events on the dashboard, one period at a time, narrowed by the filters above it. --}}
 {{-- The overview draws the upcoming section over the past one; every other slice draws alone. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\DashboardTimelineBlock $timeline --}}
@@ -112,7 +112,7 @@
                 <span class="text-sm font-normal text-muted">{{ $upcoming['countLabel'] }}</span>
               </h2>
 
-              <div class="flex flex-col gap-2">
+              <div class="grid grid-cols-[fit-content(5.5rem)_2rem_minmax(0,1fr)] gap-x-2.5 gap-y-2 sm:gap-x-3.5">
                 @include('app.vaults._timeline-months', ['months' => $upcoming['months'], 'idPrefix' => 'dashboard-timeline-upcoming', 'page' => 1])
               </div>
 
@@ -144,7 +144,7 @@
                   :next-page-url="$timeline->nextPageUrl()"
                   :shows-end="$timeline->page() > 1"
                   :count="collect($timeline->months())->sum(fn (array $month): int => count($month['entries']))"
-                  rows-class="flex flex-col gap-2"
+                  rows-class="grid grid-cols-[fit-content(5.5rem)_2rem_minmax(0,1fr)] gap-x-2.5 gap-y-2 sm:gap-x-3.5"
                 >
                   @include('app.vaults._timeline-months', ['months' => $timeline->months(), 'idPrefix' => 'dashboard-timeline-past', 'page' => $timeline->page()])
                 </x-load-more>
@@ -172,7 +172,7 @@
             :next-page-url="$timeline->nextPageUrl()"
             :shows-end="$timeline->page() > 1"
             :count="collect($timeline->months())->sum(fn (array $month): int => count($month['entries']))"
-            rows-class="flex flex-col gap-2"
+            rows-class="grid grid-cols-[fit-content(5.5rem)_2rem_minmax(0,1fr)] gap-x-2.5 gap-y-2 sm:gap-x-3.5"
           >
             @include('app.vaults._timeline-months', ['months' => $timeline->months(), 'idPrefix' => 'dashboard-timeline', 'page' => $timeline->page()])
           </x-load-more>
