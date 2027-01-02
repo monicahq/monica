@@ -12,7 +12,7 @@ Measured on 2027-01-01 in Chromium, on the example account, with the six screens
 - **Why there**: Alpine Ajax listens on `document` and stops the event, so `window` only sees forms the browser sends itself.
   A form cancelled by its own code is skipped through `defaultPrevented`. Downloads are links or GET forms. The screen that
   authorizes an application is left out: its answer can open that application and leave the page in place.
-- **Known limit**: after the browser's Stop button, the form stays blocked until the page is reloaded.
+- **Stop button**: the browser reports the interrupted request with `navigateerror`, which releases the form. A browser without the Navigation API keeps the form blocked until the page is reloaded.
 - **Rejected**: disabling the button on click, which drops its name and value from the request; a guard in `x-form`, which
   misses the forms written without it.
 

@@ -45,6 +45,8 @@ const release = (form) => {
     sentForms.delete(form);
 };
 
+const releaseAll = () => [...sentForms.keys()].forEach(release);
+
 const formSubmission = () => {
     // A form sent by a script, after a password is confirmed for example, names no button: its first one stands for it.
     window.addEventListener(
@@ -60,7 +62,7 @@ const formSubmission = () => {
     window.addEventListener('submit', (event) => {
         const form = event.target;
 
-        if (event.defaultPrevented || form.getAttribute('method')?.toLowerCase() !== 'post' || form.hasAttribute('data-keeps-page')) {
+        if (event.defaultPrevented || form.getAttribute('method')?.toLowerCase() !== 'post' || 'keepsPage' in form.dataset) {
             return;
         }
 
@@ -74,7 +76,9 @@ const formSubmission = () => {
     });
 
     // The Back button can bring the page back as it was left, with its form still marked as sent.
-    window.addEventListener('pageshow', () => [...sentForms.keys()].forEach(release));
+    window.addEventListener('pageshow', releaseAll);
+    // The Stop button leaves the page open without an answer, so the form can be sent again.
+    window.navigation?.addEventListener('navigateerror', releaseAll);
     window.addEventListener('turbo:submit-end', (event) => release(event.target));
 
     window.addEventListener('ajax:send', (event) => {
