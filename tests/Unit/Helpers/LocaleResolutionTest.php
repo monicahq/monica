@@ -177,6 +177,8 @@ final class LocaleResolutionTest extends TestCase
             'a refused language is not announced' => ['es-MX;q=0,fr', 'fr_FR'],
             'indonesian, named' => ['id-ID', 'id_ID'],
             'indonesian with no region' => ['id', 'id_ID'],
+            'telugu, named' => ['te-IN', 'te_IN'],
+            'telugu with no region' => ['te', 'te_IN'],
             'a language not shipped' => ['kl-GL', null],
             'a bare language not shipped' => ['kl', null],
             'case is not meaning' => ['FR-fr', 'fr_FR'],

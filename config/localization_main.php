@@ -56,6 +56,7 @@ return [
         'sk' => 'sk_SK',
         'sv' => 'sv_SE',
         'ta' => 'ta_IN',
+        'te' => 'te_IN',
         'th' => 'th_TH',
         'tr' => 'tr_TR',
         'uk' => 'uk_UA',
