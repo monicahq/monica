@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -51,6 +51,7 @@ class ListContactEntities extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'entity_types' => $schema->array()->items($schema->string())->description('The ids from list-entity-types; records of any.'),
             'page' => $schema->integer()->description('Page, from 1.'),
             'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
         ];

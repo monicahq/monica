@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -64,6 +64,51 @@ final class ContactProfilesBlockTest extends TestCase
         $this->assertTrue(new ContactProfilesBlock(contact: $angela)->isEmpty());
     }
 
+    #[Test]
+    public function it_orders_the_profiles_by_type_then_by_name(): void
+    {
+        [$user, $vault] = $this->accountWithAnimals();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $giftIdeas = $this->giftIdeas($user);
+        $this->caregiver($this->animal($user, $vault, 'Sprinkles'), $angela, 'Owner');
+        $this->caregiver($this->animal($user, $vault, 'Bandit'), $angela, 'Owner');
+        $this->caregiver($this->profile($user, $vault, $giftIdeas, 'Cat calendar'), $angela, 'For');
+
+        $profiles = new ContactProfilesBlock(contact: $angela)->profiles();
+
+        $this->assertSame(['Bandit', 'Sprinkles', 'Cat calendar'], array_column($profiles, 'name'));
+    }
+
+    #[Test]
+    public function it_offers_the_types_naming_the_contact_with_their_count(): void
+    {
+        [$user, $vault] = $this->accountWithAnimals();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $giftIdeas = $this->giftIdeas($user);
+        EntityType::factory()->create(['account_id' => $user->account_id, 'name_plural' => 'Watch lists']);
+        $sprinkles = $this->animal($user, $vault, 'Sprinkles');
+        $this->caregiver($sprinkles, $angela, 'Owner');
+        $this->caregiver($this->animal($user, $vault, 'Bandit'), $angela, 'Owner');
+        $this->caregiver($this->profile($user, $vault, $giftIdeas, 'Cat calendar'), $angela, 'For');
+
+        $types = new ContactProfilesBlock(contact: $angela)->types();
+
+        $this->assertSame([
+            ['id' => $sprinkles->entityType->uuid, 'name' => $sprinkles->entityType->name_plural, 'count' => 2],
+            ['id' => $giftIdeas->uuid, 'name' => 'Gift ideas', 'count' => 1],
+        ], $types);
+    }
+
+    #[Test]
+    public function it_offers_no_type_when_every_profile_is_of_the_same_one(): void
+    {
+        [$user, $vault] = $this->accountWithAnimals();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $this->caregiver($this->animal($user, $vault, 'Sprinkles'), $angela, 'Owner');
+
+        $this->assertSame([], new ContactProfilesBlock(contact: $angela)->types());
+    }
+
     /** @return array{0: User, 1: Vault} */
     private function accountWithAnimals(): array
     {
@@ -77,12 +122,28 @@ final class ContactProfilesBlockTest extends TestCase
         return [$user, $vault];
     }
 
+    private function giftIdeas(User $user): EntityType
+    {
+        return EntityType::factory()->create([
+            'account_id' => $user->account_id,
+            'name_plural' => 'Gift ideas',
+            'position' => 50,
+        ]);
+    }
+
     private function animal(User $user, Vault $vault, string $name): Entity
+    {
+        $animals = EntityType::query()->where('account_id', $user->account_id)->orderBy('id')->firstOrFail();
+
+        return $this->profile($user, $vault, $animals, $name);
+    }
+
+    private function profile(User $user, Vault $vault, EntityType $type, string $name): Entity
     {
         return Entity::factory()->create([
             'account_id' => $user->account_id,
             'vault_id' => $vault->id,
-            'entity_type_id' => EntityType::query()->where('account_id', $user->account_id)->sole()->id,
+            'entity_type_id' => $type->id,
             'structure_version_id' => Template::query()->where('slug', DefaultTemplateEnum::Animal->value)->sole()->publishedVersion->id,
             'name' => $name,
         ]);

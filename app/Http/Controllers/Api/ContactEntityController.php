@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -17,9 +17,11 @@ use App\Models\Entity;
 use App\Models\FieldValue;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\Rule;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class ContactEntityController extends Controller
@@ -30,6 +32,15 @@ class ContactEntityController extends Controller
 
         $contact = $this->contact($vault, $contact);
 
+        $validated = $request->validate([
+            'entity_types' => ['array'],
+            'entity_types.*' => ['string', 'uuid', Rule::exists('entity_types', 'uuid')
+                ->where('account_id', $vault->account_id)
+                ->whereNull('deleted_at')],
+        ]);
+
+        $entityTypes = $validated['entity_types'] ?? [];
+
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
             (int) config('monica.api_maximum_items_per_page'),
@@ -37,6 +48,10 @@ class ContactEntityController extends Controller
 
         $entities = Entity::query()
             ->naming($contact)
+            ->when($entityTypes !== [], fn (Builder $query): Builder => $query->whereHas(
+                'entityType',
+                fn (Builder $query): Builder => $query->whereIn('uuid', $entityTypes),
+            ))
             ->with([
                 'vault',
                 'entityType',

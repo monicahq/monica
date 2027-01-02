@@ -4,7 +4,7 @@ title: Tenir une fiche pour un animal ou autre chose
 description: Enregistrez un animal ou tout ce qui n’est pas une personne sous forme de profil, et voyez en quoi il diffère d’un contact.
 slug: tenir-une-fiche-pour-un-animal-ou-autre-chose
 section: personnes
-last_updated: 2026-12-20
+last_updated: 2027-01-02
 ---
 
 # Tenir une fiche pour un animal ou autre chose
@@ -66,6 +66,8 @@ Dans la liste des **Animaux**, choisissez **Marcel**. Sa page montre tout ce qui
 - À droite, chaque section est un encadré de lignes étiquetées, comme **Espèce** et **Anniversaire** dans **Informations sur l’animal**. Un champ que personne n’a rempli reste sur sa ligne et affiche **Non renseigné**, pour que vous voyiez ce qui manque encore.
 
 Une personne que vous avez nommée pour s’en occuper est un lien vers sa page de contact, et Marcel apparaît sous **Profils** sur cette page, vous pouvez donc aller de l’un à l’autre.
+
+Quand des profils de plusieurs types nomment le même contact, des boutons au-dessus de cette liste affichent un type à la fois, ou plusieurs ensemble. Choisissez **Tous** pour tout revoir. Monica ne retient pas ce choix : à la prochaine ouverture du contact, tous les profils sont listés.
 
 ## Corriger un profil
 

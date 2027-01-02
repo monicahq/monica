@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -476,7 +476,15 @@ return [
                     'description' => 'The contact, named either by its slug or by its id.',
                 ],
             ],
-            'queryParams' => $pageParams,
+            'queryParams' => [
+                [
+                    'name' => 'entity_types[]',
+                    'type' => 'uuid',
+                    'required' => false,
+                    'description' => 'Narrow the list to the records of any of these types, by the ids List entity types gives. An id that is not one of your types answers 422.',
+                ],
+                ...$pageParams,
+            ],
             'returns' => 'A page of entity objects, and how many there are in all. A vault or a contact belonging to somebody else answers 404.',
             'response' => [
                 'data' => [$entity],
