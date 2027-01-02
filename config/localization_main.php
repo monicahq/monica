@@ -23,6 +23,7 @@ return [
 
     'aliases' => [
         'ar' => 'ar_SA',
+        'bg' => 'bg_BG',
         'bn' => 'bn_BD',
         'fr' => 'fr_FR',
         'ca' => 'ca_ES',

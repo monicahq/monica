@@ -131,6 +131,8 @@ final class LocaleResolutionTest extends TestCase
             'a region not shipped, for a language that is' => ['fr-CH', 'fr_FR'],
             'czech, named' => ['cs-CZ', 'cs_CZ'],
             'czech with no region named' => ['cs', 'cs_CZ'],
+            'bulgarian, named' => ['bg-BG', 'bg_BG'],
+            'bulgarian with no region named' => ['bg', 'bg_BG'],
             'estonian, named' => ['et-EE', 'et_EE'],
             'estonian with no region named' => ['et', 'et_EE'],
             'croatian, named' => ['hr-HR', 'hr_HR'],
