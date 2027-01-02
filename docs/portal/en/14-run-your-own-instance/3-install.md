@@ -4,12 +4,12 @@ title: Install Monica
 description: Install an instance of Monica with Docker Compose from the published image, or from the sources on a server you manage, then create the first account.
 slug: install
 section: run-your-own-instance
-last_updated: 2026-12-15
+last_updated: 2026-12-28
 ---
 
 # Install Monica
 
-This page takes you from an empty server to an instance you can sign in to. It shows three ways to get there: with Docker Compose, from the image the project publishes, from the sources, on a server you set up yourself, or through a hosting provider.
+This page takes you from an empty server to an instance you can sign in to. It shows four ways to get there: with Docker Compose, from the image the project publishes, from the sources, on a server you set up yourself, through a hosting provider, or on a managed server.
 
 *For operators of a self hosted instance.*
 
@@ -22,6 +22,7 @@ All of these give you the same Monica. They differ in what you have to look afte
 - **From a hosting provider.** Some providers offer a ready made deployment of Monica. You do not write the files yourself, but the provider, not the Monica team, maintains that setup. Providers that offer one:
   - [Weeny Cloud](https://weeny.cloud/deploy/monica) runs the Docker Compose version with its database, queue worker and scheduler, and gives you a private HTTPS address.
   - [Pethost](https://pethost.dev/templates/monica/) runs Monica with PostgreSQL, a queue worker and a scheduler. It creates your administrator account before the instance starts and keeps public registration closed.
+- **On a managed server.** You follow the Docker Compose steps of this page, and a provider keeps the server itself up to date and monitored. [Simafri](https://www.simafri.com/en/guides/self-host-monica/) publishes a guide for its own, tested with 6.0.0-preview.3.
 
 ## Before you start
 
