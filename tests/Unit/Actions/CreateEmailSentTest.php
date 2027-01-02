@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -122,5 +122,24 @@ final class CreateEmailSentTest extends TestCase
 
         $this->assertStringNotContainsString('http', $emailSent->body);
         $this->assertStringNotContainsString('beets-bears-battlestar', $emailSent->body);
+    }
+
+    #[Test]
+    public function it_keeps_the_whole_body_of_a_long_email(): void
+    {
+        $user = User::factory()->create();
+        $body = '<p>'.str_repeat('Bears, beets, Battlestar Galactica. ', 3000).'The end.</p>';
+
+        $emailSent = new CreateEmailSent(
+            account: $user->account,
+            user: $user,
+            uuid: null,
+            emailType: EmailType::KeepInTouchDigest->value,
+            emailAddress: 'dwight.schrute@dundermifflin.com',
+            subject: '300 people you might want to reconnect with today',
+            body: $body,
+        )->execute();
+
+        $this->assertSame($body, $emailSent->refresh()->body);
     }
 }
