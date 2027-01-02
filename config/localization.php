@@ -363,6 +363,21 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #ce2939 0 33%, #fff 33% 66%, #477050 66%)',
         ],
+        'hy_AM' => [
+            'label' => 'Հայերեն',
+            'region' => 'Հայաստան',
+            'currency' => 'amd',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #d90012 0 33%, #0033a0 33% 66%, #f2a800 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                ],
+            ],
+        ],
         'id_ID' => [
             'label' => 'Bahasa Indonesia',
             'region' => 'Indonesia',
