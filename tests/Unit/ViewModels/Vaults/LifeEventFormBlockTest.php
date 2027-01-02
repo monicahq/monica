@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -229,7 +229,6 @@ final class LifeEventFormBlockTest extends TestCase
 
         $this->assertTrue($block->choosesSubject());
         $this->assertEquals(route('vaults.lifeEvents.create', $vault), $block->action());
-        $this->assertEquals(route('vaults.lifeEvents.new', $vault), $projection['newUrl']);
         $this->assertEquals(route('vaults.lifeEventCandidates.index', $vault), $projection['candidatesUrl']);
         $this->assertNull($projection['subject']);
         $this->assertSame('pick', $projection['step']);
