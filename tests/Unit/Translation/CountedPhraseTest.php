@@ -47,6 +47,7 @@ final class CountedPhraseTest extends TestCase
         'is_IS' => 2,
         'it_IT' => 2,
         'ja_JP' => 1,
+        'kk_KZ' => 1,
         'ko_KR' => 1,
         'lt_LT' => 3,
         'mr_IN' => 2,

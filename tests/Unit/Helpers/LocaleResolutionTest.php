@@ -167,6 +167,8 @@ final class LocaleResolutionTest extends TestCase
             'afrikaans, named' => ['af-ZA', 'af_ZA'],
             'afrikaans with no region' => ['af', 'af_ZA'],
             'namibia, which reads afrikaans' => ['af-NA', 'af_ZA'],
+            'kazakh, named' => ['kk-KZ', 'kk_KZ'],
+            'kazakh with no region' => ['kk', 'kk_KZ'],
             'hebrew, named' => ['he-IL', 'he_IL'],
             'hebrew with no region' => ['he', 'he_IL'],
             'american english, named' => ['en-US', 'en_US'],

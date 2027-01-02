@@ -408,6 +408,21 @@ return [
                 'phonetic_scripts' => ['Hira', 'Kana'],
             ],
         ],
+        'kk_KZ' => [
+            'label' => 'Қазақ тілі',
+            'region' => 'Қазақстан',
+            'currency' => 'kzt',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'radial-gradient(circle at 50% 46%, #fec50c 0 24%, transparent 25%), #00afca',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                ],
+            ],
+        ],
         'ko_KR' => [
             'label' => '한국어',
             'region' => '대한민국',
