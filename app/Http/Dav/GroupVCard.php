@@ -9,10 +9,8 @@ declare(strict_types=1);
 
 namespace App\Http\Dav;
 
-use App\Enums\ContactGroupingEnum;
 use App\Models\Contact;
 use App\Models\Group;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Sabre\VObject\Component\VCard;
 
@@ -77,13 +75,9 @@ class GroupVCard
     /** @return Collection<int, Contact> */
     public function members(): Collection
     {
-        return Contact::query()
+        return $this->group->addressBookContacts
             ->where('vault_id', $this->group->vault_id)
-            ->inGrouping(ContactGroupingEnum::Everyone)
-            ->whereHas('groupMembers', fn (Builder $membership): Builder => $membership
-                ->where('group_id', $this->group->id)
-                ->whereNull('left_on'))
-            ->orderBy('id')
-            ->get();
+            ->unique('id')
+            ->values();
     }
 }
