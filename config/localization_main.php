@@ -22,6 +22,7 @@ return [
     */
 
     'aliases' => [
+        'af' => 'af_ZA',
         'ar' => 'ar_SA',
         'bg' => 'bg_BG',
         'bn' => 'bn_BD',

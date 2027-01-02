@@ -23,6 +23,7 @@ final class NameFilingTest extends TestCase
     {
         return [
             'en' => ['en', [['Schrute', 'Dwight', null], ['Halpert', 'Jim', null], ['Beesly', 'Pam', null], ['Scott', 'Michael', null], ['Martin', 'Angela', null]], ['Pam', 'Jim', 'Angela', 'Dwight', 'Michael']],
+            'af_ZA' => ['af_ZA', [['Van der Merwe', 'Chané', null], ['Botha', 'Pieter', null], ['Venter', 'Marié', null], ['Le Roux', 'Johan', null], ['Du Plessis', 'Anika', null]], ['Pieter', 'Anika', 'Johan', 'Chané', 'Marié']],
             'ar_SA' => ['ar_SA', [['حداد', 'ليلى', null], ['خوري', 'عمر', null], ['سعيد', 'سلمى', null], ['عباس', 'كريم', null], ['نصار', 'هدى', null]], ['ليلى', 'عمر', 'سلمى', 'كريم', 'هدى']],
             'bg_BG' => ['bg_BG', [['Ангелова', 'Мария', null], ['Георгиев', 'Иван', null], ['Димитрова', 'Елена', null], ['Петров', 'Николай', null], ['Стоянова', 'Десислава', null]], ['Мария', 'Иван', 'Елена', 'Николай', 'Десислава']],
             'bn_BD' => ['bn_BD', [['চৌধুরী', 'তানিয়া', null], ['দাস', 'অমিত', null], ['বসু', 'রিনা', null], ['রায়', 'কবির', null], ['সেন', 'নীলা', null]], ['তানিয়া', 'অমিত', 'রিনা', 'কবির', 'নীলা']],
