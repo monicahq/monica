@@ -172,7 +172,7 @@ final class SupportControllerTest extends TestCase
             ->from(route('admin.support.show', ['supportRequest' => $supportRequest->uuid]))
             ->followingRedirects()
             ->post(route('admin.support.notes.create', ['supportRequest' => $supportRequest->uuid]), ['body' => ''])
-            ->assertSee('mode: \'note\'', escape: false);
+            ->assertSee("mode: 'note'", escape: false);
     }
 
     #[Test]

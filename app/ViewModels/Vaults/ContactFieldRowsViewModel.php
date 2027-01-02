@@ -106,7 +106,7 @@ class ContactFieldRowsViewModel
     /** @return array<int, array{id: int, fields: array<int, array<string, mixed>>}> */
     public function shapedRows(): array
     {
-        return array_map(fn (FieldValueRow $row): array => $this->shapeRow($row), $this->rows()->items());
+        return array_map($this->shapeRow(...), $this->rows()->items());
     }
 
     /** @return array{id: int, fields: array<int, array<string, mixed>>} */

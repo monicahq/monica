@@ -31,7 +31,7 @@ class KnowledgeListCellFactory extends Factory
             ])->id,
             'account_id' => fn (array $attributes): int => KnowledgeListItem::query()->findOrFail($attributes['knowledge_list_item_id'])->account_id,
             'vault_id' => fn (array $attributes): int => KnowledgeListItem::query()->findOrFail($attributes['knowledge_list_item_id'])->vault_id,
-            'value' => fake()->randomElement(['Cooper\'s Seafood', 'Scranton', 'Poor Richard\'s']),
+            'value' => fake()->randomElement(["Cooper's Seafood", 'Scranton', "Poor Richard's"]),
         ];
     }
 }

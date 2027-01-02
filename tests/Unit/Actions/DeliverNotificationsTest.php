@@ -335,6 +335,23 @@ final class DeliverNotificationsTest extends TestCase
     }
 
     #[Test]
+    public function a_service_still_busy_at_the_last_attempt_is_abandoned(): void
+    {
+        config(['monica.notification_maximum_attempts' => 3]);
+        $notification = $this->notification()->state(['channel' => NotificationChannelEnum::Telegram, 'attempts' => 2])->create();
+        $this->switchOn($notification, NotificationChannelEnum::Telegram);
+        $this->refuseWith(new VonageServerException('The service is unavailable.'));
+
+        $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
+
+        $notification->refresh();
+
+        $this->assertSame(3, $notification->attempts);
+        $this->assertNotNull($notification->failed_at);
+        $this->assertSame('The service is unavailable.', $notification->failure_reason);
+    }
+
+    #[Test]
     public function a_service_that_refuses_the_request_itself_is_abandoned_at_once(): void
     {
         $notification = $this->notification()->state(['channel' => NotificationChannelEnum::Telegram])->create();

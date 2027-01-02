@@ -4,7 +4,7 @@
 
 ## Summary
 
-Three models, [AccountExport](../../spec/models/058-account-export-done.md), [AccountImport](../../spec/models/059-account-import-done.md) and [AccountImportItem](../../spec/models/060-account-import-item-done.md), and a chain of short queued jobs. An import reads its file once into item rows, waits for the person to choose the vault and Me (an Monica file of several vaults writes each into a new vault, with its own Me), writes the items 50 at a time through the actions the screens already use, and on failure deletes what its items say it created. An export streams one JSON file to the configured disk. It was built behind the `account-transfer` flag, removed once all three stories landed. Decisions in [research.md](research.md), shapes in [contracts/](contracts/).
+Three models, AccountExport, AccountImport and AccountImportItem, and a chain of short queued jobs. An import reads its file once into item rows, waits for the person to choose the vault and Me (an Monica file of several vaults writes each into a new vault, with its own Me), writes the items 50 at a time through the actions the screens already use, and on failure deletes what its items say it created. An export streams one JSON file to the configured disk. It was built behind the `account-transfer` flag, removed once all three stories landed. Decisions in [research.md](research.md), shapes in [contracts/](contracts/).
 
 ## Technical Context
 

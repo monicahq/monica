@@ -1,6 +1,6 @@
 {{-- A list of boxes to tick that unfolds under a button, the ticked ones shown beside it. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -105,7 +105,8 @@
       id="{{ $id }}-list"
       role="group"
       aria-label="{{ $label }}"
-      class="absolute top-[calc(100%+6px)] start-0 z-40 flex max-h-80 w-64 max-w-[calc(100vw-2rem)] flex-col overflow-y-auto rounded-lg border border-hairline bg-canvas p-1.5 shadow-pop"
+      x-anchor.fixed.bottom-start.offset.6="$refs.trigger"
+      class="z-70 flex max-h-80 w-64 max-w-[calc(100vw-2rem)] flex-col overflow-y-auto rounded-lg border border-hairline bg-canvas p-1.5 shadow-pop"
     >
       @foreach ($items as $item)
         <label class="{{ $row }}">

@@ -4,7 +4,7 @@ title: Instalar Monica
 description: Instale una instancia de Monica con Docker Compose a partir de la imagen publicada, o desde las fuentes en un servidor que administre, y cree después la primera cuenta.
 slug: instalar-monica
 section: ejecutar-su-propia-instancia
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Instalar Monica
@@ -195,6 +195,20 @@ Para ejecutar un comando de Monica, como el que nombra a un administrador, ejec�
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Si Monica no puede escribir en su almacenamiento
+
+Monica se ejecuta con el usuario `www-data` dentro del contenedor. Las imágenes publicadas antes del 16 de diciembre de 2026 usaban otro usuario, y los archivos del volumen `storage` todavía pertenecen a aquel. Después de actualizar desde una de esas imágenes, el contenedor `app` se reinicia una y otra vez, y su registro dice que Monica no puede escribir en su almacenamiento.
+
+Asigne los archivos al nuevo usuario y vuelva a iniciar Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Esto cambia el propietario de los archivos, no su contenido. Haga lo mismo después de restaurar una copia de seguridad del volumen hecha con una imagen anterior.
 
 ### Mantenga Monica en memoria con FrankenPHP
 

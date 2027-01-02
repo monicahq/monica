@@ -29,7 +29,7 @@ Nothing is bought through the API itself: payment is taken on the page `checkout
 
 ## Inbound
 
-`POST stripe/webhook`, Cashier's controller, signature checked with `STRIPE_WEBHOOK_SECRET`, exempt from CSRF through `stripe/*`. Which events do what is the table in [research.md](research.md).
+`POST stripe/webhook`, Cashier's controller, signature checked with `STRIPE_WEBHOOK_SECRET`, exempt from CSRF through `stripe/*`. Which events do what is the table in [research.md](../research.md).
 
 ## Capped actions
 

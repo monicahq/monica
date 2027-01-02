@@ -64,7 +64,7 @@ return [
             'path' => '/notifications',
             'description' => 'List what the application has told you, newest first.',
             'body' => [
-                'These are yours rather than the account\'s: the list is scoped to whoever the token belongs to. One record is written per channel, so a reminder that went out both in the application and by email appears twice, once for each.',
+                "These are yours rather than the account's: the list is scoped to whoever the token belongs to. One record is written per channel, so a reminder that went out both in the application and by email appears twice, once for each.",
                 'Notifications are removed automatically once they pass the retention period this instance is set to. That is a stated policy rather than a silent loss, and what a reminder itself records outlives it: the deadline still says somebody was told.',
                 'A notification about a reminder reading a sensitive field is left out, and so is a summary carrying one, unless the key holds the sensitive-fields scope.',
             ],

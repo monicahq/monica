@@ -4,7 +4,7 @@ title: I-install ang Monica
 description: Mag-install ng instance ng Monica gamit ang Docker Compose mula sa nailabas na image, o mula sa mga source sa server na ikaw ang namamahala, saka gawin ang unang account.
 slug: i-install-ang-monica
 section: patakbuhin-ang-sarili-mong-instance
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # I-install ang Monica
@@ -195,6 +195,20 @@ Para magpatakbo ng command ng Monica, gaya ng nagtatalaga ng administrator, pata
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Kung hindi makasulat ang Monica sa storage nito
+
+Tumatakbo ang Monica bilang user na `www-data` sa loob ng container. Ibang user ang ginamit ng mga image na inilathala bago ang Disyembre 16, 2026, at pag-aari pa rin ng user na iyon ang mga file sa volume na `storage`. Pagkatapos mag-update mula sa ganoong image, paulit-ulit na nagre-restart ang container na `app`, at sinasabi ng log nito na hindi makasulat ang Monica sa storage nito.
+
+Ilipat ang mga file sa bagong user, saka simulan muli ang Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Binabago nito kung sino ang may-ari ng mga file, hindi ang laman ng mga ito. Gawin din ito pagkatapos mong i-restore ang backup ng volume na ginawa gamit ang mas lumang image.
 
 ### Panatilihing naka-load ang Monica gamit ang FrankenPHP
 

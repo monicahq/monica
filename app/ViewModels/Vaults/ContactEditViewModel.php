@@ -280,7 +280,7 @@ class ContactEditViewModel
             return __('Latest');
         }
 
-        return $version->published_at?->isoFormat('MMMM YYYY') ?? '';
+        return $version->published_at?->setTimezone($this->user->timezone)->isoFormat('MMMM YYYY') ?? '';
     }
 
     public function action(): string

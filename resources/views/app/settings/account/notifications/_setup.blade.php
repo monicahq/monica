@@ -39,6 +39,8 @@
             :label="__('The code')"
             inputmode="numeric"
             autocomplete="one-time-code"
+            :error="$errors->get('code')"
+            :autofocus="$errors->has('code')"
           />
 
           <x-button type="submit" size="small">{{ __('Confirm') }}</x-button>

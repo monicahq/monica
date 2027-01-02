@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -119,6 +119,22 @@ final class SmartListControllerTest extends TestCase
             'template_scope' => 'all',
             'definition' => '{"match":"all","conditions":[]}',
         ])->assertSessionHasErrors(['definition' => 'Add at least one condition.']);
+    }
+
+    #[Test]
+    public function it_ties_the_refusal_of_a_list_without_conditions_to_the_button_adding_one(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+
+        $this->actingAs($user)->from(route('smartLists.new', $vault))->followingRedirects()->post(route('smartLists.create', $vault), [
+            'name' => 'Finer things club',
+            'colour' => '#3f5fd0',
+            'template_scope' => 'all',
+            'definition' => '{"match":"all","conditions":[]}',
+        ])
+            ->assertSee('\u0022refused\u0022:true', false)
+            ->assertSee('id="definition-error"', false)
+            ->assertSee('x-bind:aria-describedby="refused && tree.conditions.length === 0 ? \'definition-error\' : (issueOf([]) ? issueId([]) : null)"', false);
     }
 
     #[Test]

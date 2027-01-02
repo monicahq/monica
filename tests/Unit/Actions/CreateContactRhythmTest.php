@@ -22,7 +22,9 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -100,6 +102,35 @@ final class CreateContactRhythmTest extends TestCase
         $this->expectException(RhythmIsNotValid::class);
 
         new CreateContactRhythm(user: $user, contact: $jim, frequency: RhythmFrequencyEnum::Weekly)->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_rhythm_another_request_has_just_created(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['vault_id' => $vault->id]);
+        DB::listen(function (QueryExecuted $query) use ($jim): void {
+            if (str_starts_with($query->sql, 'select') && str_contains($query->sql, 'contact_rhythms')) {
+                DB::table('contact_rhythms')->insertOrIgnore([
+                    'contact_id' => $jim->id,
+                    'interval_count' => 9,
+                    'interval_unit' => 'month',
+                    'started_on' => '2026-12-31',
+                ]);
+            }
+        });
+
+        try {
+            new CreateContactRhythm(user: $user, contact: $jim, frequency: RhythmFrequencyEnum::Weekly)->execute();
+            $this->fail('A second rhythm was accepted.');
+        } catch (RhythmIsNotValid) {
+            $this->assertSame(9, $jim->rhythm()->sole()->interval_count);
+        }
+
+        Queue::assertNothingPushed();
     }
 
     #[Test]

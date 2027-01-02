@@ -47,7 +47,7 @@ class GetCalendarYear extends Tool
     {
         return [
             'calendar' => $schema->string()->description('The id from list-calendars.')->required(),
-            'year' => $schema->integer()->description('Year in the calendar\'s own numbering.')->required(),
+            'year' => $schema->integer()->description("Year in the calendar's own numbering.")->required(),
         ];
     }
 }

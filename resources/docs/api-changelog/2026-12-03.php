@@ -53,7 +53,7 @@ return [
             'kind' => 'Added',
             'group' => 'Kinds of record',
             'title' => 'Set a reminder on the date of a record',
-            'summary' => 'Creating or updating a record takes reminders, keyed by the id of a date field, in the shape Save a section of a contact takes: the settings of the reminder, or null to take it away. A date left out of reminders keeps its reminder. Listing a vault\'s reminders accepts about=entity, and a reminder and each of its dates now carry entity, the record it is about.',
+            'summary' => "Creating or updating a record takes reminders, keyed by the id of a date field, in the shape Save a section of a contact takes: the settings of the reminder, or null to take it away. A date left out of reminders keeps its reminder. Listing a vault's reminders accepts about=entity, and a reminder and each of its dates now carry entity, the record it is about.",
             'why' => 'A record of a type you invented, such as an animal, could hold a date of birth but nothing could remind you of it.',
             'breaking' => false,
             'changes' => [

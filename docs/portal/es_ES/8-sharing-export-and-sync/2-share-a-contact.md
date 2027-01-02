@@ -23,7 +23,7 @@ En la página de Joey, abra el menú junto a **Editar contacto** y elija **Compa
 :::
 
 :::step title="Empiece un enlace nuevo"
-Elija **Crear enlace para compartir**. Cuando todavía no hay ninguno, la pantalla dice **Crea tu primer enlace para compartir** encima del mismo botón.
+Elija **Crear enlace para compartir**. Cuando todavía no hay ninguno, la pantalla dice **Cree su primer enlace para compartir** encima del mismo botón.
 
 ::screenshot{label="El formulario Compartir Joey Tribbiani, con Póngale nombre a este enlace, Para quién es, Deja de funcionar, Contraseña y las opciones de lo que ve el destinatario" src="1-contacts.shareLinks.new.webp"}
 :::

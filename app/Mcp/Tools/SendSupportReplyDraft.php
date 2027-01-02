@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Admin: send a support request\'s draft reply as send-support-reply does (emailed to the user) and delete the draft. Status becomes waiting_on_user unless given.')]
+#[Description("Admin: send a support request's draft reply as send-support-reply does (emailed to the user) and delete the draft. Status becomes waiting_on_user unless given.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld]

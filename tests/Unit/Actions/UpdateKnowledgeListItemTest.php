@@ -41,7 +41,7 @@ final class UpdateKnowledgeListItemTest extends TestCase
         new UpdateKnowledgeListItem(user: $user, item: $item, cells: [$city->uuid => 'Nashua'])->execute();
 
         $this->assertDatabaseHas('knowledge_list_cells', ['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $city->id, 'value' => 'Nashua']);
-        $this->assertDatabaseHas('knowledge_list_cells', ['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => 'Cooper\'s Seafood']);
+        $this->assertDatabaseHas('knowledge_list_cells', ['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => "Cooper's Seafood"]);
 
         new UpdateKnowledgeListItem(user: $user, item: $item, cells: [$city->uuid => ''])->execute();
 
@@ -82,7 +82,7 @@ final class UpdateKnowledgeListItemTest extends TestCase
         $name = KnowledgeListColumn::factory()->create(['knowledge_list_id' => $list->id, 'name' => 'Name']);
         $city = KnowledgeListColumn::factory()->create(['knowledge_list_id' => $list->id, 'name' => 'City']);
         $item = KnowledgeListItem::factory()->create(['knowledge_list_id' => $list->id]);
-        KnowledgeListCell::factory()->create(['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => 'Cooper\'s Seafood']);
+        KnowledgeListCell::factory()->create(['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => "Cooper's Seafood"]);
         KnowledgeListCell::factory()->create(['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $city->id, 'value' => 'Scranton']);
 
         return [$item, $name, $city];

@@ -8,7 +8,7 @@
 
 The JSON API routes more than a hundred endpoints under `/api/v1`, and the only description of them is prose a person reads at `/docs/api`. Nothing a machine can read exists, so a caller writing a client, importing the API into the tool they already use, or wiring it into a generator has to transcribe that prose by hand and keep the transcription current on their own.
 
-This feature publishes one OpenAPI document describing that API in full, so a caller can generate a client, load the API into an ordinary API client, and be told by their own tooling that a request is wrong before they send it. [Constitution principle X](../../.specify/memory/constitution.md) and [spec.md §3.6](../../spec/spec.md) already require the API to be publicly documented and versioned. This is that documentation in the form tooling reads.
+This feature publishes one OpenAPI document describing that API in full, so a caller can generate a client, load the API into an ordinary API client, and be told by their own tooling that a request is wrong before they send it. [Constitution principle X](../../.specify/memory/constitution.md) and spec/spec.md §3.6 already require the API to be publicly documented and versioned. This is that documentation in the form tooling reads.
 
 ## User Scenarios & Testing *(mandatory)*
 

@@ -4,7 +4,7 @@ title: Cài đặt Monica
 description: Cài đặt một phiên bản Monica bằng Docker Compose từ image đã phát hành, hoặc từ mã nguồn trên một máy chủ do bạn quản lý, rồi tạo tài khoản đầu tiên.
 slug: cai-dat-monica
 section: tu-chay-phien-ban-rieng
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Cài đặt Monica
@@ -195,6 +195,20 @@ Khi bạn đổi một thiết lập trong `.env`, hãy chạy lại `docker com
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Nếu Monica không ghi được vào nơi lưu trữ
+
+Monica chạy dưới người dùng `www-data` bên trong container. Các image phát hành trước ngày 16 tháng 12 năm 2026 dùng một người dùng khác, và các tệp trong volume `storage` vẫn thuộc về người dùng đó. Sau khi cập nhật từ một image như vậy, container `app` khởi động lại liên tục, và nhật ký của nó báo rằng Monica không ghi được vào nơi lưu trữ.
+
+Chuyển các tệp cho người dùng mới, rồi khởi động lại Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Việc này đổi chủ sở hữu của các tệp, không đổi nội dung của chúng. Hãy làm tương tự sau khi bạn khôi phục một bản sao lưu của volume được tạo với image cũ hơn.
 
 ### Giữ Monica luôn được nạp với FrankenPHP
 

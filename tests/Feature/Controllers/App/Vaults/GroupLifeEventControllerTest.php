@@ -59,6 +59,27 @@ final class GroupLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_moves_the_focus_to_the_first_person_when_nobody_was_ticked(): void
+    {
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $angela = $this->memberNamed($group, 'Angela');
+        $this->memberNamed($group, 'Phyllis');
+        $lifeEventType = $this->lifeEventTypeAsking($user, 'Party');
+        $show = route('groups.show', ['vault' => $vault, 'group' => $group]);
+
+        $this->actingAs($user)->get($show)->assertDontSee('autofocus', escape: false);
+
+        $response = $this->from($show)->followingRedirects()->post(route('groups.lifeEvents.create', ['vault' => $vault, 'group' => $group]), [
+            'life_event_type_id' => $lifeEventType->id,
+            'happened_on' => '2026-10-31',
+        ]);
+
+        $response->assertSee('id="group-activity-participants-error"', escape: false);
+        $this->assertMatchesRegularExpression("/<input[^>]*id=\"group-activity-participant-{$angela->id}\"[^>]*autofocus/", $response->getContent());
+        $this->assertSame(1, substr_count($response->getContent(), 'autofocus='));
+    }
+
+    #[Test]
     public function it_does_not_find_an_participant_kept_in_another_vault(): void
     {
         [$user, $vault, $group] = $this->partyPlanningCommittee();

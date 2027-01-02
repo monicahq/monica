@@ -22,7 +22,7 @@ class ValueListsViewModel
     ) {}
 
     /**
-     * @return array<int, array{id: int, name: string, description: ?string, allowsUserValues: bool, addValueReason: ?string, canBeDeleted: bool, deleteReason: ?string, countLabel: string, values: array<int, array{id: int, label: string, isActive: bool, canBeDeleted: bool, usageLabel: string, isEditing: bool, editUrl: string, holdsACountry: bool, countryCode: ?string, holdsACurrency: bool, currencyCode: ?string, writtenLabel: ?string}>, holdsCountries: bool, holdsCurrencies: bool}>
+     * @return array<int, array{id: int, name: string, description: ?string, allowsUserValues: bool, addValueReason: ?string, canBeDeleted: bool, deleteReason: ?string, countLabel: string, values: array<int, array{id: int, label: string, position: int, isFirst: bool, isLast: bool, isActive: bool, canBeDeleted: bool, usageLabel: string, isEditing: bool, editUrl: string, holdsACountry: bool, countryCode: ?string, holdsACurrency: bool, currencyCode: ?string, writtenLabel: ?string}>, holdsCountries: bool, holdsCurrencies: bool}>
      */
     public function lists(): array
     {
@@ -44,9 +44,12 @@ class ValueListsViewModel
                 'holdsCountries' => $list->key === ValueListEnum::Countries->value,
                 'holdsCurrencies' => $list->key === ValueListEnum::Currencies->value,
                 'values' => $list->items
-                    ->map(fn (ValueListItem $item): array => [
+                    ->map(fn (ValueListItem $item, int $index): array => [
                         'id' => $item->id,
                         'label' => $item->label,
+                        'position' => $index + 1,
+                        'isFirst' => $index === 0,
+                        'isLast' => $index === $list->items->count() - 1,
                         'isActive' => $item->is_active,
                         'canBeDeleted' => $this->user->can('delete', $item),
                         'usageLabel' => $this->usageLabel($item),

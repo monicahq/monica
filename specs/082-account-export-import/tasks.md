@@ -1,6 +1,6 @@
 # Tasks: Account export and import
 
-**Input**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [contracts/](contracts/), [quickstart.md](quickstart.md), models [058](../../spec/models/058-account-export-done.md), [059](../../spec/models/059-account-import-done.md), [060](../../spec/models/060-account-import-item-done.md)
+**Input**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md), [contracts/](contracts/), [quickstart.md](quickstart.md), models spec/models/058, spec/models/059, spec/models/060
 
 **Tests**: required by constitution III; each test task precedes the code it proves. No test uses the real example file; fixtures are small hand-written files.
 

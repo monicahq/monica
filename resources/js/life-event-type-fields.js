@@ -18,6 +18,7 @@ const reference = () => `n${Date.now().toString(36)}${made++}`;
 const lifeEventTypeFields = () => ({
     draggedField: null,
     draggedBlock: null,
+    announcement: '',
 
     editor(el) {
         return el.closest('[data-field-editor]');
@@ -99,17 +100,44 @@ const lifeEventTypeFields = () => ({
         this.settle(editor);
     },
 
+    /**
+     * Past the first or the last field of a block, the field goes on into the
+     * block next to it: dragging must not be the only way between two blocks.
+     */
     moveField(el, delta) {
         const field = el.closest('[data-field]');
         const siblings = Array.from(field.parentElement.children);
         const target = siblings[siblings.indexOf(field) + delta];
 
-        if (! target) {
-            return;
+        if (target) {
+            delta < 0 ? target.before(field) : target.after(field);
+        } else {
+            const blocks = this.blocks(this.editor(el));
+            const block = blocks[blocks.indexOf(el.closest('[data-block]')) + delta];
+
+            if (! block) {
+                return;
+            }
+
+            const landing = block.querySelector('[data-fields]');
+            const name = block.querySelector('[data-block-name]');
+
+            delta < 0 ? landing.append(field) : landing.prepend(field);
+            this.announce(name.value ?? name.textContent);
         }
 
-        delta < 0 ? target.before(field) : target.after(field);
         this.settle(el);
+
+        // Moving a row in the page takes the focus away from the button inside it.
+        el.focus();
+    },
+
+    // Emptied first, so the same block is read out again for the next field that lands in it.
+    announce(text) {
+        this.announcement = '';
+        this.$nextTick(() => {
+            this.announcement = text;
+        });
     },
 
     /**

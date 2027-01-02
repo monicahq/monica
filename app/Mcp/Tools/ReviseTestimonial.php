@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Edit the user\'s testimonial and resubmit it with new consent; any approval is lost. A published version stays online until an admin removes it. No new photo.')]
+#[Description("Edit the user's testimonial and resubmit it with new consent; any approval is lost. A published version stays online until an admin removes it. No new photo.")]
 #[IsReadOnly(false)]
 #[IsDestructive(true)]
 #[IsOpenWorld(true)]

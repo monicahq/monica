@@ -19,10 +19,12 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\StructureVersion;
 use App\Models\User;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
@@ -55,6 +57,46 @@ final class EntityControllerTest extends TestCase
             'links' => ['self', 'web'],
         ],
     ];
+
+    #[Test]
+    public function it_does_not_look_up_the_choices_of_each_entity_of_the_list(): void
+    {
+        [$user, $vault, $type, $version] = $this->farm();
+        $items = ValueListItem::factory()->count(2)->create();
+        $field = Field::factory()->create(['account_id' => $user->account_id, 'type' => FieldTypeEnum::Multiselect]);
+        $addEntities = function (int $count) use ($vault, $type, $version, $field, $items): void {
+            foreach (range(1, $count) as $ignored) {
+                $entity = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $type->id, 'structure_version_id' => $version->id]);
+                FieldValue::factory()->create([
+                    'valuable_type' => $entity->getMorphClass(),
+                    'valuable_id' => $entity->id,
+                    'account_id' => $vault->account_id,
+                    'vault_id' => $vault->id,
+                    'field_id' => $field->id,
+                    'value_string' => null,
+                    'value_list_item_ids' => $items->modelKeys(),
+                ]);
+            }
+        };
+        $countQueries = function () use ($vault, $type, $items): int {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->json('GET', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities")
+                ->assertOk()
+                ->assertJsonPath('data.0.attributes.fields.0.value', $items->sortBy('position')->pluck('label')->implode(', '));
+
+            return count(DB::getQueryLog());
+        };
+
+        Sanctum::actingAs($user);
+        $addEntities(1);
+        $countQueries();
+        $withOne = $countQueries();
+        $addEntities(4);
+        $withFive = $countQueries();
+
+        $this->assertSame($withOne, $withFive);
+    }
 
     #[Test]
     public function it_lists_the_entities_of_a_type_in_a_vault(): void

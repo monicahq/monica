@@ -29,6 +29,7 @@ class EmailsSentViewModel
     {
         return $this->emailsSent ??= $this->user->emailsSent()
             ->latest('sent_at')
+            ->latest('id')
             ->cursorPaginate(self::PER_PAGE);
     }
 

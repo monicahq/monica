@@ -24,7 +24,7 @@ class SsoProviderAvailability
     {
         return array_values(array_filter(
             SsoProviderEnum::cases(),
-            fn (SsoProviderEnum $provider): bool => self::isAvailable($provider),
+            self::isAvailable(...),
         ));
     }
 

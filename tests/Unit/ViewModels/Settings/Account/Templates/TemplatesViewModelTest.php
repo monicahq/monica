@@ -168,4 +168,13 @@ final class TemplatesViewModelTest extends TestCase
 
         $this->assertSame(['Zoe', 'Élodie', 'Erin'], $names);
     }
+
+    #[Test]
+    public function it_dates_a_template_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'Asia/Tokyo']);
+        Template::factory()->create(['account_id' => $user->account_id, 'updated_at' => '2026-12-30 20:00:00']);
+
+        $this->assertSame('Updated December 31, 2026', new TemplatesViewModel(user: $user)->ownTemplates()[0]['updatedLabel']);
+    }
 }

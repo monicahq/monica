@@ -17,6 +17,7 @@ use App\Notifications\ChannelProofCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
+use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -113,6 +114,30 @@ final class ChannelProofControllerTest extends TestCase
         $response = $this->put(route('settings.notifications.proof.update', 'sms'), ['code' => '000000']);
 
         $response->assertSessionHasErrors(['code']);
+    }
+
+    #[Test]
+    public function a_refused_code_puts_the_reader_back_in_its_field_with_the_reason(): void
+    {
+        $user = $this->readyTextMessage();
+        $this->channel($user)->update([
+            'proof_code_hash' => Hash::make('123456'),
+            'proof_expires_at' => now()->addMinutes(10),
+        ]);
+
+        $this->get(route('settings.notifications.index'))
+            ->assertDontSee('aria-describedby="sms-code-error"', escape: false)
+            ->assertDontSee('autofocus', escape: false);
+
+        $response = $this->followingRedirects()
+            ->put(route('settings.notifications.proof.update', 'sms'), ['code' => '000000']);
+
+        $response->assertOk();
+        $field = Str::betweenFirst((string) $response->getContent(), 'id="sms-code"', '/>');
+        $this->assertStringContainsString('aria-invalid="true"', $field);
+        $this->assertStringContainsString('aria-describedby="sms-code-error"', $field);
+        $this->assertStringContainsString('autofocus', $field);
+        $response->assertSee('id="sms-code-error"', escape: false);
     }
 
     #[Test]

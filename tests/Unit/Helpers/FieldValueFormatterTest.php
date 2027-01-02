@@ -139,7 +139,7 @@ final class FieldValueFormatterTest extends TestCase
         ]));
 
         $this->assertSame('15/03', $read);
-        $this->assertStringNotContainsString((string) FieldValue::PLACEHOLDER_YEAR, (string) $read);
+        $this->assertStringNotContainsString((string) FieldValue::PLACEHOLDER_YEAR, $read);
     }
 
     #[Test]

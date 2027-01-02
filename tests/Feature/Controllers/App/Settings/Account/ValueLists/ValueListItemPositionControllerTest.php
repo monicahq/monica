@@ -53,11 +53,74 @@ final class ValueListItemPositionControllerTest extends TestCase
         ]);
 
         $response->assertRedirect(route('settings.valueLists.index'));
-        $response->assertSessionHas('status');
+        $response->assertSessionHas('status', '“Regional manager” is moved to position 1.');
+        $response->assertSessionHas('moved', $manager->id);
+        $response->assertSessionHas('direction', 'up');
 
         $this->assertSame(1, $manager->refresh()->position);
         $this->assertSame(2, $salesman->refresh()->position);
         $this->assertSame(3, $receptionist->refresh()->position);
+    }
+
+    #[Test]
+    public function it_offers_buttons_to_move_a_value_and_keeps_the_focus_on_the_one_that_moved(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+
+        foreach (['Salesman', 'Receptionist', 'Regional manager'] as $index => $label) {
+            ValueListItem::factory()->create([
+                'account_id' => $user->account_id,
+                'value_list_id' => $list->id,
+                'label' => $label,
+                'position' => $index + 1,
+            ]);
+        }
+
+        $receptionist = ValueListItem::query()->where('position', 2)->sole();
+
+        $this->actingAs($user)->get(route('settings.valueLists.index'))
+            ->assertDontSee('aria-label="Move Salesman up"', escape: false)
+            ->assertSee('aria-label="Move Salesman down"', escape: false)
+            ->assertSee('aria-label="Move Receptionist up"', escape: false)
+            ->assertSee('aria-label="Move Receptionist down"', escape: false)
+            ->assertSee('aria-label="Move Regional manager up"', escape: false)
+            ->assertDontSee('aria-label="Move Regional manager down"', escape: false);
+
+        $content = (string) $this->actingAs($user)
+            ->followingRedirects()
+            ->put(route('settings.valueListItemPosition.update', $receptionist->id), ['position' => '1'])
+            ->assertDontSee('aria-label="Move Receptionist up"', escape: false)
+            ->getContent();
+
+        $this->assertSame(1, substr_count($content, 'x-autofocus='));
+        $this->assertMatchesRegularExpression('/<button[^>]*(x-autofocus=[^>]*aria-label="Move Receptionist down"|aria-label="Move Receptionist down"[^>]*x-autofocus=)/', $content);
+    }
+
+    #[Test]
+    public function it_knows_which_way_a_value_moved_when_deleted_values_left_a_gap(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+
+        foreach ([1, 5, 6, 7] as $position) {
+            ValueListItem::factory()->create([
+                'account_id' => $user->account_id,
+                'value_list_id' => $list->id,
+                'position' => $position,
+            ]);
+        }
+
+        $second = ValueListItem::query()->where('position', 5)->sole();
+
+        $this->actingAs($user)->put(route('settings.valueListItemPosition.update', $second->id), ['position' => '3'])
+            ->assertSessionHas('direction', 'down');
+
+        $this->assertSame(3, $second->refresh()->position);
     }
 
     #[Test]

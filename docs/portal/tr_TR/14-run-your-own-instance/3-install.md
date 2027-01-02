@@ -4,7 +4,7 @@ title: Monica’yı kurun
 description: Yayımlanan imajdan Docker Compose ile ya da yönettiğiniz bir sunucuda kaynak koddan bir Monica örneği kurun, ardından ilk hesabı oluşturun.
 slug: monicayi-kurun
 section: kendi-orneginizi-calistirin
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica’yı kurun
@@ -195,6 +195,20 @@ Bir yöneticiyi adlandıran komut gibi bir Monica komutunu çalıştırmak için
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Monica depolama alanına yazamıyorsa
+
+Monica, kapsayıcının içinde `www-data` kullanıcısı olarak çalışır. 16 Aralık 2026’dan önce yayımlanan imajlar başka bir kullanıcı kullanıyordu ve `storage` birimindeki dosyalar hâlâ o kullanıcıya aittir. Böyle bir imajdan güncelleme yaptıktan sonra `app` kapsayıcısı tekrar tekrar yeniden başlar ve günlüğünde Monica’nın depolama alanına yazamadığı belirtilir.
+
+Dosyaları yeni kullanıcıya verin, ardından Monica’yı yeniden başlatın:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Bu, dosyaların içeriğini değil, sahibini değiştirir. Daha eski bir imajla alınmış bir birim yedeğini geri yükledikten sonra da aynısını yapın.
 
 ### Monica’yı FrankenPHP ile yüklü tutun
 
