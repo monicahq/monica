@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,11 @@ use App\Notifications\LoginFailed;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\SentMessage;
 use Illuminate\Notifications\Events\NotificationSent;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Mail;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Symfony\Component\Mailer\Envelope;
 use Symfony\Component\Mailer\SentMessage as SymfonySentMessage;
 use Symfony\Component\Mime\Address;
@@ -104,6 +108,30 @@ final class RecordEmailSentTest extends TestCase
         );
 
         $this->assertDatabaseCount('emails_sent', 0);
+    }
+
+    #[Test]
+    public function it_sends_a_queued_email_once_when_the_journal_cannot_be_written(): void
+    {
+        Exceptions::fake();
+        config(['queue.default' => 'database']);
+
+        $michael = User::factory()->create();
+        EmailSent::creating(fn () => throw new RuntimeException('The journal could not be written.'));
+
+        $michael->notify(new LoginFailed);
+        Artisan::call('queue:work', ['--tries' => 3, '--stop-when-empty' => true, '--queue' => 'high,default,low']);
+
+        $this->assertCount(1, Mail::mailer()->getSymfonyTransport()->messages());
+        $this->assertDatabaseCount('failed_jobs', 0);
+        Exceptions::assertReported(fn (RuntimeException $e): bool => $e->getMessage() === 'The journal could not be written.');
+
+        EmailSent::flushEventListeners();
+        $michael->notify(new LoginFailed);
+        Artisan::call('queue:work', ['--tries' => 3, '--stop-when-empty' => true, '--queue' => 'high,default,low']);
+
+        $this->assertCount(2, Mail::mailer()->getSymfonyTransport()->messages());
+        $this->assertDatabaseCount('emails_sent', 1);
     }
 
     private function sentMessage(?string $resendId = null): SentMessage
