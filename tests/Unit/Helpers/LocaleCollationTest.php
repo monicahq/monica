@@ -50,6 +50,16 @@ final class LocaleCollationTest extends TestCase
     }
 
     #[Test]
+    public function it_sorts_the_serbian_latin_letters_in_the_order_of_their_alphabet(): void
+    {
+        $names = collect(['Žarko', 'Đorđe', 'Šime', 'Džej', 'Njegoš', 'Ljubica', 'Zoran', 'Nada', 'Dušan', 'Ćira', 'Sava', 'Luka', 'Čeda', 'Cveta']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'sr_Latn'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Cveta', 'Čeda', 'Ćira', 'Dušan', 'Džej', 'Đorđe', 'Luka', 'Ljubica', 'Nada', 'Njegoš', 'Sava', 'Šime', 'Zoran', 'Žarko'], $sorted);
+    }
+
+    #[Test]
     public function it_sorts_the_albanian_letters_after_the_ones_they_are_built_on(): void
     {
         $names = collect(['Zhuka', 'Zeneli', 'Xhafa', 'Xoxa', 'Thaçi', 'Tafa', 'Shehu', 'Sula', 'Rrapaj', 'Rama', 'Njela', 'Nushi', 'Llani', 'Leka', 'Gjoni', 'Guri', 'Ëngjëlli', 'Elezi', 'Dhima', 'Duka', 'Çela', 'Cana']);

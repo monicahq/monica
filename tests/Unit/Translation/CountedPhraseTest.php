@@ -61,6 +61,7 @@ final class CountedPhraseTest extends TestCase
         'ro_RO' => 3,
         'ru_RU' => 3,
         'si_LK' => 1,
+        'sr_Latn' => 3,
         'sq_AL' => 2,
         'sl_SI' => 4,
         'sk_SK' => 3,
@@ -139,6 +140,29 @@ final class CountedPhraseTest extends TestCase
         $this->assertSame('1 persona', trans_choice(':count person|:count people', 1));
         $this->assertSame('2 personas', trans_choice(':count person|:count people', 2));
         $this->assertSame('1000 personas', trans_choice(':count person|:count people', 1000));
+    }
+
+    #[Test]
+    public function it_says_each_of_the_three_serbian_plurals(): void
+    {
+        $this->app->setLocale('sr_Latn');
+
+        $readings = [
+            1 => '1 kontakt',
+            2 => '2 kontakta',
+            4 => '4 kontakta',
+            5 => '5 kontakata',
+            11 => '11 kontakata',
+            12 => '12 kontakata',
+            21 => '21 kontakt',
+            22 => '22 kontakta',
+            25 => '25 kontakata',
+            101 => '101 kontakt',
+        ];
+
+        foreach ($readings as $number => $reading) {
+            $this->assertSame($reading, trans_choice(':count contact|:count contacts', $number), (string) $number);
+        }
     }
 
     #[Test]

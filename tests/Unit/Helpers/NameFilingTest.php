@@ -65,6 +65,7 @@ final class NameFilingTest extends TestCase
             'ro_RO' => ['ro_RO', [['Stanciu', 'Andrei', null], ['Șerban', 'Ioana', null], ['Tănase', 'Mihai', null], ['Toma', 'Elena', null], ['Țurcanu', 'Radu', null]], ['Andrei', 'Ioana', 'Mihai', 'Elena', 'Radu']],
             'ru_RU' => ['ru_RU', [['Андреев', 'Юлия', null], ['Белов', 'Сергей', null], ['Волков', 'Ольга', null], ['Иванов', 'Дмитрий', null], ['Смирнов', 'Анна', null]], ['Юлия', 'Сергей', 'Ольга', 'Дмитрий', 'Анна']],
             'si_LK' => ['si_LK', [['විජේසිංහ', 'අනුර', null], ['බණ්ඩාර', 'ගයාන්', null], ['ජයසූරිය', 'චමරි', null], ['ගුණවර්ධන', 'නිමල්', null], ['කුමාර', 'සුනිල්', null]], ['අනුර', 'ගයාන්', 'චමරි', 'නිමල්', 'සුනිල්']],
+            'sr_Latn' => ['sr_Latn', [['Đorđević', 'Milica', null], ['Džajić', 'Stefan', null], ['Dimić', 'Ana', null], ['Ćirić', 'Nikola', null], ['Čolić', 'Jelena', null]], ['Jelena', 'Nikola', 'Ana', 'Stefan', 'Milica']],
             'sq_AL' => ['sq_AL', [['Shehu', 'Genti', null], ['Dhima', 'Ilir', null], ['Çela', 'Arben', null], ['Dervishi', 'Mirela', null], ['Cana', 'Blerta', null]], ['Blerta', 'Arben', 'Mirela', 'Ilir', 'Genti']],
             'sl_SI' => ['sl_SI', [['Žagar', 'Tina', null], ['Šuštar', 'Matej', null], ['Čeh', 'Nina', null], ['Kovač', 'Luka', null], ['Cerar', 'Miha', null]], ['Miha', 'Nina', 'Luka', 'Matej', 'Tina']],
             'sk_SK' => ['sk_SK', [['Ďurica', 'Jana', null], ['Hruška', 'Peter', null], ['Čech', 'Tomáš', null], ['Chovanec', 'Lucia', null], ['Cibuľa', 'Martin', null]], ['Martin', 'Tomáš', 'Jana', 'Peter', 'Lucia']],

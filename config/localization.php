@@ -564,6 +564,21 @@ return [
                 'files_under' => 'given',
             ],
         ],
+        'sr_Latn' => [
+            'label' => 'Srpski',
+            'region' => 'Srbija',
+            'currency' => 'rsd',
+            'date_format' => 'j. n. Y.',
+            'number_format' => 'dot_comma',
+            'flag' => 'linear-gradient(to bottom, #c6363c 0 33.33%, #0c4076 33.33% 66.66%, #fff 66.66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'sq_AL' => [
             'label' => 'Shqip',
             'region' => 'Shqipëri',
