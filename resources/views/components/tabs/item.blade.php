@@ -33,7 +33,7 @@
         .'transition duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink '
         .'focus-ring '
         .'aria-selected:bg-canvas aria-selected:font-medium aria-selected:text-ink aria-selected:shadow-nav-active',
-      default => 'group flex h-9 flex-none cursor-pointer items-center gap-1.75 border-b-2 border-transparent px-2.5 '
+      default => 'group relative flex h-9 flex-none cursor-pointer items-center gap-1.75 border-b-2 border-transparent px-2.5 '
         .'font-sans text-nav whitespace-nowrap text-muted no-underline '
         .'transition-colors duration-(--duration-fast) ease-out hover:text-ink '
         .'focus-ring-inset '
