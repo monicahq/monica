@@ -216,7 +216,7 @@ class ApiDocsCodeSamples
 
         if (is_array($value)) {
             $items = array_is_list($value)
-                ? array_map(fn (mixed $item): string => $this->phpValue($item), $value)
+                ? array_map($this->phpValue(...), $value)
                 : array_map(fn (string|int $key, mixed $item): string => "'{$key}' => ".$this->phpValue($item), array_keys($value), $value);
 
             return '['.implode(', ', $items).']';

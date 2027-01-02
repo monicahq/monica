@@ -29,7 +29,7 @@ class ApiDocsMarkdown
 
     public function render(): string
     {
-        $written = array_map(fn (ApiDocsSection $section): string => $this->section($section), $this->sections);
+        $written = array_map($this->section(...), $this->sections);
 
         return trim(implode(self::BETWEEN_SECTIONS, $written))."\n";
     }

@@ -121,7 +121,7 @@ class MaterializedDatabaseEngine extends DatabaseEngine
 
         /** @var list<string> $searched */
         $searched = array_map(
-            fn (string $column): string => $model->qualifyColumn($column),
+            $model->qualifyColumn(...),
             $builder->options['columns'] ?? $fullTextColumns,
         );
 
