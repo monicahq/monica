@@ -53,6 +53,7 @@ return [
         'ml' => 'ml_IN',
         'ms' => 'ms_MY',
         'nb' => 'nb_NO',
+        'ne' => 'ne_NP',
         'nl' => 'nl_NL',
         'pa' => 'pa_IN',
         'pl' => 'pl_PL',
