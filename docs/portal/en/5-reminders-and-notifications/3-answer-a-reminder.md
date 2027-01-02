@@ -4,7 +4,7 @@ title: Answer a reminder
 description: Tell Monica whether you remembered or forgot when a reminder’s day comes, and find what is overdue or coming up.
 slug: answer-a-reminder
 section: reminders-and-notifications
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Answer a reminder
@@ -44,6 +44,8 @@ An answer is final. Once you answer a date, you cannot change the answer, and no
 
 A date you leave unanswered stays under **Overdue**. It does not stop the next dates from coming.
 
+A reminder can also create a task each time it comes, as @doc(tasks.overview) explains. The date and the task are closed separately: answering the date does not complete the task, and completing the task does not answer the date.
+
 ## When a reminder stops
 
 A reminder can stop on its own, and its page then says why:
@@ -51,6 +53,7 @@ A reminder can stop on its own, and its page then says why:
 - **Nothing is sent while the record is deleted.** The contact it is about was deleted.
 - **This reminder has no date to follow.** It read a date from a field, and the date was cleared. Write the date again on the contact, with **Remind me about this date** ticked, to build a new reminder.
 - **This reminder has no field to read.** The field it read was taken off the contact’s template. Put the field back, and the reminder starts again on its own.
+- **The task is completed or cancelled.** Reopen the task, and the dates still to come are back.
 
 ## Next steps
 

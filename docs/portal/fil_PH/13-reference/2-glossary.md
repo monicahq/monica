@@ -4,7 +4,7 @@ title: Mga salitang ginagamit ng Monica
 description: Tingnan ang kahulugan ng bawat salitang ginagamit ng Monica, mula sa account at administrador hanggang sa template at kaban.
 slug: mga-salitang-ginagamit-ng-monica
 section: sanggunian
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Mga salitang ginagamit ng Monica
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Seksyon** | Pangkat ng mga field sa isang pahina, gaya ng **Impormasyon sa pakikipag-ugnayan**. |
 | **Sensitibong field** | Field na nakatago sa screen hangga’t hindi mo ipinapakita, at hindi isinasama sa mga sharing link maliban kung isasama mo. Tingnan ang @doc(concepts.privacy). |
 | **Sharing link** | Pribado at read-only na address sa pahina ng isang contact. Tingnan ang @doc(sharing.create-link). |
+| **Gawain** | Isang bagay na balak mong gawin, na iniingatan sa kaban katabi ng pinatutungkulan nito. Wala pang screen ang mga gawain. Tingnan ang @doc(tasks.overview). |
 | **Template** | Ang hugis ng pahina ng contact: ang mga pahina, seksyon at field nito, na inilalabas sa mga bersyon. Tingnan ang @doc(templates.versions). |
 | **Listahan ng halaga** | Ang mga pagpipiliang iniaalok ng isang field, gaya ng mga kategorya ng mga contact. Tingnan ang @doc(customise.value-lists). |
 | **Kaban** | Isang kompartimento para sa isang bahagi ng buhay mo, na may sarili nitong mga contact at paalala. Ang kaban ay hindi pangkat ng mga tao at hindi pinagsasaluhang espasyo. Tingnan ang @doc(vaults.introduction). |

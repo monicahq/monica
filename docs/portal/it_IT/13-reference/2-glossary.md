@@ -4,7 +4,7 @@ title: Le parole che usa Monica
 description: Cerca cosa significa ogni parola usata da Monica, da account e amministratore fino a modello e cassaforte.
 slug: glossario
 section: riferimento
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Le parole che usa Monica
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Sezione** | Un gruppo di campi su una pagina, come **Informazioni di contatto**. |
 | **Campo riservato** | Un campo nascosto sullo schermo finché non lo mostri, ed escluso dai link di condivisione a meno che tu non lo includa. Vedi @doc(concepts.privacy). |
 | **Link di condivisione** | Un indirizzo privato, in sola lettura, alla pagina di un contatto. Vedi @doc(sharing.create-link). |
+| **Compito** | Una cosa che intendi fare, conservata in una cassaforte accanto a ciò di cui si tratta. I compiti non hanno ancora una schermata. Vedi @doc(tasks.overview). |
 | **Modello** | La forma della pagina di un contatto: le sue pagine, sezioni e campi, pubblicati in versioni. Vedi @doc(templates.versions). |
 | **Elenco di valori** | Le scelte che offre un campo, come le categorie dei contatti. Vedi @doc(customise.value-lists). |
 | **Cassaforte** | Un compartimento per una parte della tua vita, con i propri contatti e promemoria. Una cassaforte non è un gruppo di persone né uno spazio condiviso. Vedi @doc(vaults.introduction). |

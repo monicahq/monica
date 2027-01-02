@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -17,7 +17,9 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -107,6 +109,21 @@ final class DestroyReminderTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new DestroyReminder(user: $user, reminder: $this->ruleOf($somebodyElse))->execute();
+    }
+
+    #[Test]
+    public function it_keeps_the_title_of_a_task_out_of_the_journal(): void
+    {
+        Queue::fake();
+
+        $angela = User::factory()->create();
+        $task = Task::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $angela->account_id])->id]);
+        $reminder = Reminder::factory()->manual($task, '2027-12-01')->create();
+
+        new DestroyReminder(user: $angela, reminder: $reminder)->execute();
+
+        $this->assertSoftDeleted($reminder);
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TaskReminderRemoval && $job->parameters === null);
     }
 
     private function ruleOf(User $user): Reminder

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one relationship type, with its roles and how many relationships use it.')]
+#[Description('Read a relationship type, with its roles and how many relationships use it.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,7 +44,7 @@ class GetRelationshipType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_type' => $schema->string()->description('The id from list-relationship-types.')->required(),
+            'relationship_type' => $schema->string()->description('From list-relationship-types.')->required(),
         ];
     }
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -12,6 +12,7 @@ namespace Tests\Unit\ViewModels\Vaults;
 use App\Models\Contact;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\VaultsViewModel;
@@ -173,6 +174,16 @@ final class VaultsViewModelTest extends TestCase
         }
 
         $this->assertSame(2, new VaultsViewModel(user: $user)->vaults()[0]['dateCount']);
+    }
+
+    #[Test]
+    public function it_counts_what_is_left_to_do_in_the_vault(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Task::factory()->count(3)->create(['vault_id' => $vault->id]);
+
+        $this->assertSame(3, new VaultsViewModel(user: $user)->vaults()[0]['openTaskCount']);
     }
 
     #[Test]

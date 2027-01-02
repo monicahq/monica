@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -74,7 +74,7 @@ final class WriteAccountExportTest extends TestCase
         $this->assertSame(['structures', 'life_event_types', 'relationship_types', 'vaults'], array_keys($file['account']));
         $this->assertSame([$this->vault->uuid], array_column($file['account']['vaults'], 'uuid'));
         $this->assertSame(
-            ['uuid', 'name', 'description', 'colour', 'contacts', 'entities', 'relationships', 'groups', 'life_events', 'reminders', 'files'],
+            ['uuid', 'name', 'description', 'colour', 'contacts', 'entities', 'relationships', 'groups', 'life_events', 'reminders', 'tasks', 'task_relationships', 'files'],
             array_keys($file['account']['vaults'][0]),
         );
     }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -23,8 +23,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Localizable;
 
 /**
- * Turn one deadline that has fallen due into the notifications that will carry it, one per channel
- * the account has switched on.
+ * Turn one deadline that has fallen due into the notifications that will carry it, one per person the
+ * reminder reaches and per channel the account has switched on.
  */
 class NotifyReminderOccurrence
 {
@@ -55,17 +55,19 @@ class NotifyReminderOccurrence
 
     private function write(): void
     {
-        $user = $this->occurrence->account->user;
+        $people = $this->occurrence->reminder->peopleToNotify();
         $preference = $this->preference();
 
-        if ($user === null || $preference === null) {
+        if ($people->isEmpty() || $preference === null) {
             return;
         }
 
         $heldUntil = QuietHours::release($preference, $this->occurrence->scheduled_for);
 
-        foreach ($this->channels($user) as $channel) {
-            $this->written += $this->rowFor($user, $channel->channel, $heldUntil);
+        foreach ($people as $user) {
+            foreach ($this->channels($user) as $channel) {
+                $this->written += $this->rowFor($user, $channel->channel, $heldUntil);
+            }
         }
     }
 

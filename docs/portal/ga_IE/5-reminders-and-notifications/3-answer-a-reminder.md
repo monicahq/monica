@@ -4,7 +4,7 @@ title: Freagair meabhrúchán
 description: Inis do Monica ar chuimhnigh tú nó ar rinne tú dearmad nuair a thagann lá meabhrúcháin, agus faigh cad atá thar téarma nó ag teacht.
 slug: freagair-meabhruchan
 section: meabhruchain-agus-fograi
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Freagair meabhrúchán
@@ -44,6 +44,8 @@ Tá freagra críochnaitheach. Nuair a fhreagraíonn tú dáta, ní féidir leat 
 
 Fanann dáta a fhágann tú gan freagra faoi **Thar téarma**. Ní stopann sé na dátaí eile ó theacht.
 
+Is féidir le meabhrúchán tasc a chruthú freisin gach uair a thagann sé, mar a mhíníonn @doc(tasks.overview). Dúntar an dáta agus an tasc ar leithligh: ní chríochnaíonn freagairt an dáta an tasc, agus ní fhreagraíonn críochnú an taisc an dáta.
+
 ## Nuair a stopann meabhrúchán
 
 Is féidir le meabhrúchán stopadh leis féin, agus deir a leathanach cén fáth ansin:
@@ -51,6 +53,7 @@ Is féidir le meabhrúchán stopadh leis féin, agus deir a leathanach cén fát
 - **Ní sheoltar aon rud fad atá an taifead scriosta.** Scriosadh an teagmhálaí a bhaineann sé leis.
 - **Níl aon dáta ag an meabhrúchán seo le leanúint.** Léigh sé dáta ó réimse, agus glanadh an dáta. Scríobh an dáta arís ar an teagmhálaí, agus cuir tic i **Cuir an dáta seo i gcuimhne dom**, chun meabhrúchán nua a thógáil.
 - **Níl aon réimse ag an meabhrúchán seo le léamh.** Baineadh an réimse a léigh sé de theimpléad an teagmhálaí. Cuir an réimse ar ais, agus tosaíonn an meabhrúchán arís leis féin.
+- **Ní sheoltar aon rud fad atá an tasc dúnta.** Athoscail an tasc, agus tiocfaidh na dátaí atá fós le teacht ar ais.
 
 ## Na chéad chéimeanna eile
 

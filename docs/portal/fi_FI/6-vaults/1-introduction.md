@@ -4,7 +4,7 @@ title: Holvit
 description: Opi, mitä holvi sisältää, milloin toinen holvi auttaa ja miksi holvi kannattaa valita ennen kuin lisäät jonkun.
 slug: holvit
 section: holvit
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Holvit
@@ -23,5 +23,6 @@ Valitse holvi ennen kuin lisäät jonkun, koska Monica ei voi siirtää yhteysti
 2. @doc(vaults.settings). Nimeä holvi uudelleen, vaihda sen väriä ja valitse malli, josta uudet yhteystiedot alkavat.
 3. @doc(vaults.delete). Poista holvi ja kaikki sen sisältö.
 4. @doc(vaults.trash). Palauta poistamasi tai poista se lopullisesti.
+5. @doc(tasks.overview). Pidä tekemisesi niiden ihmisten vieressä, joita ne koskevat.
 
 Palvelussa monicahq.com ilmainen paketti sisältää yhden holvin, joten toinen holvi vaatii täydet käyttöoikeudet.

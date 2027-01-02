@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -39,7 +39,7 @@ class GroupReminderController extends Controller
         ));
 
         $reminders = $group->reminders()
-            ->with(['vault', 'field', 'fieldValue', 'remindable'])
+            ->with(['vault', 'field', 'fieldValue', 'remindable', 'taskAssignees'])
             ->orderBy('id')
             ->paginate($perPage);
 
@@ -152,7 +152,7 @@ class GroupReminderController extends Controller
     {
         return $group->reminders()
             ->where('uuid', $uuid)
-            ->with(['vault', 'field', 'fieldValue', 'remindable'])
+            ->with(['vault', 'field', 'fieldValue', 'remindable', 'taskAssignees'])
             ->firstOrFail();
     }
 }

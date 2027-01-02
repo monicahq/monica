@@ -4,7 +4,7 @@ title: Casseforti
 description: Scopri cosa contiene una cassaforte, quando ne serve una seconda e perché conviene scegliere la cassaforte prima di aggiungere qualcuno.
 slug: casseforti
 section: casseforti
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Casseforti
@@ -23,5 +23,6 @@ Scegli la cassaforte prima di aggiungere qualcuno, perché Monica non può spost
 2. @doc(vaults.settings). Rinomina una cassaforte, cambia il suo colore e scegli il modello da cui partono i nuovi contatti.
 3. @doc(vaults.delete). Rimuovi una cassaforte e tutto ciò che contiene.
 4. @doc(vaults.trash). Recupera ciò che hai eliminato oppure eliminalo definitivamente.
+5. @doc(tasks.overview). Tieni ciò che devi fare accanto alle persone di cui si tratta.
 
 Su monicahq.com, il piano gratuito comprende una sola cassaforte, quindi per una seconda serve l’accesso completo.

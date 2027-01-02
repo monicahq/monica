@@ -4,7 +4,7 @@ title: Definir um lembrete
 description: Peça ao Monica para lhe falar de uma pessoa num dia e hora à sua escolha, uma só vez ou de forma repetida.
 slug: definir-um-lembrete
 section: lembretes-e-notificacoes
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Definir um lembrete
@@ -13,7 +13,7 @@ Peça ao Monica para lhe falar de algo relacionado com uma pessoa, num dia à su
 
 Imagine que Joey tem uma audição na próxima semana e quer lembrar-se de lhe perguntar como correu. Adiciona um lembrete na página de Joey, e o Monica avisa-o nesse dia.
 
-Um lembrete que adiciona aqui pertence a um contacto. O Monica avisa-o no próprio dia, à hora que escolher, uma vez em cada canal que ativou. Nunca envia nada antes do dia.
+Um lembrete que adiciona aqui pertence a um contacto. Um lembrete sobre uma tarefa é adicionado por um assistente ou um script, como explica @doc(tasks.overview). O Monica avisa-o no próprio dia, à hora que escolher, uma vez em cada canal que ativou. Nunca envia nada antes do dia.
 
 ## Aniversários e outras datas
 

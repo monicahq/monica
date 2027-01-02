@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,6 +16,7 @@ use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\StructureVersion;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
@@ -257,6 +258,27 @@ final class CalendarTest extends TestCase
         $this->key = $this->user->createToken('Dwight’s laptop', ['sensitive-fields'])->plainTextToken;
 
         $this->dav('PROPFIND', $this->reminders($vault), depth: '1')->assertStatus(207)->assertSee($occurrence->uuid);
+    }
+
+    #[Test]
+    public function a_reminder_about_a_task_is_a_deadline_and_the_task_itself_is_nowhere(): void
+    {
+        $vault = $this->vault();
+        $day = CarbonImmutable::now()->addDays(3);
+        $task = Task::factory()->create(['vault_id' => $vault->id, 'title' => 'Renew the passports', 'due_date' => $day]);
+        $occurrence = ReminderOccurrence::factory()->daysFromNow(3)->create([
+            'reminder_id' => Reminder::factory()->manual($task, $day->toDateString())->create(['name' => 'Find the old ones'])->id,
+        ]);
+
+        $entry = $this->bodyOf($this->dav('GET', $this->reminders($vault).$occurrence->uuid.'.ics')->assertOk());
+
+        $this->assertStringContainsString('Find the old ones', $entry);
+        $this->assertStringContainsString('Renew the passports', $entry);
+        $this->dav('PROPFIND', $this->reminders($vault), depth: '1')->assertDontSee($task->uuid);
+        $this->dav('PROPFIND', $this->dates($vault), depth: '1')->assertDontSee($task->uuid)->assertDontSee($occurrence->uuid);
+
+        $task->update(['is_sensitive' => true]);
+        $this->dav('PROPFIND', $this->reminders($vault), depth: '1')->assertStatus(207)->assertDontSee($occurrence->uuid);
     }
 
     private function vault(string $name = 'Scranton'): Vault

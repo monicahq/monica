@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -44,20 +44,20 @@ class CreateLifeEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'life_event_type' => $schema->string()->description('The id from list-life-event-types. Not a type switched off.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'life_event_type' => $schema->string()->description('From list-life-event-types. Not a type switched off.')->required(),
             'happened_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
-            'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, from list-contacts. The first is the person it is recorded for.')->required(),
+            'participants' => $schema->array()->items($schema->string())->description('Who was there, from list-contacts. The first is the person it is recorded for.')->required(),
             'title' => $schema->string()->description('Title; defaults to the type name.'),
-            'narrative' => $schema->string()->description('What happened.'),
-            'location' => $schema->string()->description('Where it happened.'),
+            'narrative' => $schema->string(),
+            'location' => $schema->string()->description('Free text.'),
             'duration_in_minutes' => $schema->integer(),
             'user_was_there' => $schema->boolean()->description('True adds the user’s own contact to the participants, false removes it (refused when recorded for that contact); left out, it follows the participants. Last in touch moves only when true and the type allows.'),
-            'is_in_person' => $schema->boolean()->nullable()->description('Met the participants in person; left out, the type suggests it. Unspecified is not remote.'),
-            'fields' => $schema->object()->description('Custom values keyed by field id from get-life-event-type-fields; a select field takes its choice id.'),
-            'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),
-            'month_is_unknown' => $schema->object()->description('True when a date month is unknown too, keyed by field id.'),
-            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id; without one a date keeps its calendar. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Met in person; left out, the type suggests it. Unspecified is not remote.'),
+            'fields' => $schema->object()->description('By field id from get-life-event-type-fields; a select takes its choice id.'),
+            'year_is_unknown' => $schema->object()->description('By field id, true when its year is unknown.'),
+            'month_is_unknown' => $schema->object()->description('By field id, true when its month is unknown too.'),
+            'calendars' => $schema->object()->description('By field id, from list-calendars; left out, a date keeps its calendar. In another calendar, fields takes {year or null, month, day, is_leap_month}, months from get-calendar-year.'),
         ];
     }
 }

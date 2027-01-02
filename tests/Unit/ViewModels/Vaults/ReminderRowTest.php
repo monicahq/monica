@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,6 +21,7 @@ use App\Models\Field;
 use App\Models\Notification;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\ReminderRow;
@@ -293,6 +294,23 @@ final class ReminderRowTest extends TestCase
 
         $this->assertNull($row->testUrl());
         $this->assertFalse($row->canRemember());
+    }
+
+    #[Test]
+    public function it_names_a_task_without_linking_to_it(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $task = Task::factory()->create(['vault_id' => $vault->id, 'title' => 'Renew the passports']);
+        $rule = Reminder::factory()->manual($task, '2027-05-12')->create();
+
+        $row = $this->rowFor($user, $rule, '2027-05-12 07:00:00');
+
+        $this->assertSame('Renew the passports', $row->recordName());
+        $this->assertTrue($row->isAboutATask());
+        $this->assertNull($row->recordUrl());
+        $this->assertNull($row->editUrl());
+        $this->assertSame(route('reminders.destroy', ['vault' => $vault, 'reminder' => $rule]), $row->deleteUrl());
     }
 
     private function ruleAbout(User $user, ?Contact $contact = null, ?Field $field = null): Reminder

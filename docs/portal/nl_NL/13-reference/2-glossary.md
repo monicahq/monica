@@ -4,7 +4,7 @@ title: Woorden die Monica gebruikt
 description: Zoek op wat elk woord dat Monica gebruikt betekent, van account en beheerder tot sjabloon en kluis.
 slug: woorden-die-monica-gebruikt
 section: naslag
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Woorden die Monica gebruikt
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Sectie** | Een groep velden op een pagina, zoals **Contactgegevens**. |
 | **Gevoelig veld** | Een veld dat op het scherm verborgen blijft tot je het toont, en dat niet in deellinks komt tenzij je het opneemt. Zie @doc(concepts.privacy). |
 | **Deellink** | Een privéadres, alleen om te lezen, naar de pagina van één contact. Zie @doc(sharing.create-link). |
+| **Taak** | Iets wat je van plan bent te doen, bewaard in een kluis bij waar het over gaat. Taken hebben nog geen scherm. Zie @doc(tasks.overview). |
 | **Sjabloon** | De vorm van de pagina van een contact: de pagina’s, secties en velden, gepubliceerd in versies. Zie @doc(templates.versions). |
 | **Waardelijst** | De keuzes die een veld biedt, zoals de categorieën van contacten. Zie @doc(customise.value-lists). |
 | **Kluis** | Een afgeschermd deel voor één kant van je leven, met eigen contacten en herinneringen. Een kluis is geen groep personen en geen gedeelde ruimte. Zie @doc(vaults.introduction). |

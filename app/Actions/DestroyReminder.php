@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -13,6 +13,7 @@ use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
@@ -52,12 +53,14 @@ class DestroyReminder
 
     private function log(): void
     {
+        $isAboutATask = $this->reminder->remindable instanceof Task;
+
         LogUserAction::dispatch(
             account: $this->user->account,
             user: $this->user,
-            action: UserActionEnum::ReminderRemoval,
+            action: $isAboutATask ? UserActionEnum::TaskReminderRemoval : UserActionEnum::ReminderRemoval,
             vault: $this->reminder->vault,
-            parameters: ['label' => $this->reminder->field->label ?? $this->reminder->name, 'name' => $this->reminder->remindable?->name],
+            parameters: $isAboutATask ? null : ['label' => $this->reminder->field->label ?? $this->reminder->name, 'name' => $this->reminder->remindable?->name],
             loggable: $this->reminder,
         );
     }

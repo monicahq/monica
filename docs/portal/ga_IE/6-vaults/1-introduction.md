@@ -4,7 +4,7 @@ title: Taisceadáin
 description: Foghlaim cad a choinníonn taisceadán, cathain a chuidíonn dara ceann, agus cén fáth ar cheart duit an taisceadán a roghnú sula gcuireann tú duine leis.
 slug: taisceadain
 section: taisceadain
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Taisceadáin
@@ -23,5 +23,6 @@ Roghnaigh an taisceadán sula gcuireann tú duine leis, mar ní féidir le Monic
 2. @doc(vaults.settings). Athainmnigh taisceadán, athraigh a dhath, agus roghnaigh an teimpléad a thosaíonn teagmhálaithe nua uaidh.
 3. @doc(vaults.delete). Bain taisceadán agus gach rud atá ann.
 4. @doc(vaults.trash). Faigh ar ais rud a scrios tú, nó scrios go buan é.
+5. @doc(tasks.overview). Coinnigh a bhfuil le déanamh agat in aice leis na daoine lena mbaineann sé.
 
 Ar monicahq.com, coinníonn an plean saor taisceadán amháin, mar sin teastaíonn rochtain iomlán le haghaidh dara ceann.

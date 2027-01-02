@@ -4,7 +4,7 @@ title: Kho
 description: Tìm hiểu một kho chứa gì, khi nào nên có kho thứ hai, và vì sao bạn nên chọn kho trước khi thêm một người.
 slug: kho
 section: kho
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Kho
@@ -23,5 +23,6 @@ Hãy chọn kho trước khi thêm một người, vì Monica không thể chuy�
 2. @doc(vaults.settings). Đổi tên một kho, đổi màu của nó, và chọn mẫu mà các liên hệ mới bắt đầu từ đó.
 3. @doc(vaults.delete). Xóa một kho và mọi thứ trong đó.
 4. @doc(vaults.trash). Khôi phục thứ bạn đã xóa, hoặc xóa nó vĩnh viễn.
+5. @doc(tasks.overview). Giữ những việc cần làm bên cạnh những người chúng liên quan.
 
 Trên monicahq.com, gói miễn phí chứa một kho, nên kho thứ hai cần quyền truy cập đầy đủ.

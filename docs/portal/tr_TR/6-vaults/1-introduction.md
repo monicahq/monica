@@ -4,7 +4,7 @@ title: Kasalar
 description: Bir kasanın neler tuttuğunu, ikinci bir kasanın ne zaman işe yaradığını ve birini eklemeden önce neden kasayı seçmeniz gerektiğini öğrenin.
 slug: kasalar
 section: kasalar
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Kasalar
@@ -23,5 +23,6 @@ Birini eklemeden önce kasayı seçin, çünkü Monica bir kişiyi bir kasadan d
 2. @doc(vaults.settings). Bir kasayı yeniden adlandırın, rengini değiştirin ve yeni kişilerin başlayacağı şablonu seçin.
 3. @doc(vaults.delete). Bir kasayı ve içindeki her şeyi kaldırın.
 4. @doc(vaults.trash). Sildiğiniz bir şeyi geri getirin ya da kalıcı olarak silin.
+5. @doc(tasks.overview). Yapmanız gerekenleri ilgili oldukları kişilerin yanında tutun.
 
 monicahq.com üzerinde ücretsiz plan bir kasa tutar; bu yüzden ikinci bir kasa için tam erişim gerekir.

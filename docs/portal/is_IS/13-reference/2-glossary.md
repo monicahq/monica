@@ -4,7 +4,7 @@ title: Orðin sem Monica notar
 description: Flettu upp hvað hvert orð sem Monica notar þýðir, frá aðgangi og stjórnanda til sniðmáts og hvelfingar.
 slug: ordin-sem-monica-notar
 section: uppflettiefni
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Orðin sem Monica notar
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Hluti** | Hópur reita á síðu, eins og **Samskiptaupplýsingar**. |
 | **Viðkvæmur reitur** | Reitur sem er falinn á skjánum þar til þú sýnir hann og hafður utan við deilitengla nema þú takir hann með. Sjá @doc(concepts.privacy). |
 | **Deilitengill** | Einkavistfang, eingöngu til lestrar, að síðu eins tengiliðs. Sjá @doc(sharing.create-link). |
+| **Verkefni** | Eitt atriði sem þú ætlar þér að gera, geymt í hvelfingu við hlið þess sem það snýst um. Verkefni hafa ekki skjá enn. Sjá @doc(tasks.overview). |
 | **Sniðmát** | Lögun síðu tengiliðs: síður hennar, hlutar og reitir, birt í útgáfum. Sjá @doc(templates.versions). |
 | **Gildalisti** | Valkostirnir sem reitur býður, til dæmis flokkar tengiliða. Sjá @doc(customise.value-lists). |
 | **Hvelfing** | Hólf fyrir einn hluta lífs þíns, með eigin tengiliðum og áminningum. Hvelfing er ekki hópur fólks og ekki sameiginlegt rými. Sjá @doc(vaults.introduction). |

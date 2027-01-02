@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Count the life events of a vault per slice: upcoming, past, then each past year holding any. count follows the filters; total does not.')]
+#[Description("Count a vault's life events per slice: upcoming, past, then each past year holding any. count follows the filters; total does not.")]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,9 +44,9 @@ class ListLifeEventSlices extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts. Only its life events count.'),
-            'life_event_type' => $schema->string()->description('The id from list-life-event-types. Only this type counts.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts. Only its life events count.'),
+            'life_event_type' => $schema->string()->description('From list-life-event-types. Only this type counts.'),
         ];
     }
 }

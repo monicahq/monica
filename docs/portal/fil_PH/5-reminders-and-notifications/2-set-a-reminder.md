@@ -4,7 +4,7 @@ title: Magtakda ng paalala
 description: Ipasabi sa Monica ang tungkol sa isang tao sa araw at oras na pipiliin mo, minsan lang o sa paulit-ulit na iskedyul.
 slug: magtakda-ng-paalala
 section: mga-paalala-at-notipikasyon
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Magtakda ng paalala
@@ -13,7 +13,7 @@ Ipasabi sa Monica ang isang bagay tungkol sa isang tao, sa araw na pipiliin mo, 
 
 Halimbawa, may audition si Joey sa susunod na linggo, at gusto mong tandaang tanungin siya kung kumusta ito. Magdaragdag ka ng paalala sa pahina ni Joey, at sasabihin ito sa iyo ng Monica sa araw na iyon.
 
-Sa isang contact nabibilang ang paalalang idinagdag mo rito. Sasabihin ito sa iyo ng Monica sa mismong araw, sa oras na pipiliin mo, isang beses sa bawat channel na in-on mo. Hindi ito nagpapadala ng anuman nang mas maaga sa araw.
+Sa isang contact nabibilang ang paalalang idinagdag mo rito. Assistant o script ang nagdaragdag ng paalala tungkol sa gawain, gaya ng ipinapaliwanag ng @doc(tasks.overview). Sasabihin ito sa iyo ng Monica sa mismong araw, sa oras na pipiliin mo, isang beses sa bawat channel na in-on mo. Hindi ito nagpapadala ng anuman nang mas maaga sa araw.
 
 ## Mga kaarawan at iba pang petsa
 

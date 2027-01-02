@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -76,6 +76,7 @@ use App\Models\SectionVersion;
 use App\Models\ShareLink;
 use App\Models\Structure;
 use App\Models\StructureVersion;
+use App\Models\Task;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\ValueList;
@@ -460,6 +461,38 @@ final class RollBackAccountImportTest extends TestCase
     }
 
     #[Test]
+    public function it_removes_the_tasks_an_import_wrote_and_keeps_the_others(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        Task::factory()->count(2)->create(['vault_id' => $scranton->id]);
+
+        $pam = $this->accountHolder('Pam', 'Beesly');
+        $stamford = new CreateVault(user: $pam, name: 'Stamford')->execute();
+        $paint = Task::factory()->create(['vault_id' => $stamford->id]);
+        $import = AccountImport::factory()->create(['user_id' => $pam->id]);
+        Storage::disk('local')->put($import->path, $this->exported([$scranton]));
+        new ReadMonicaFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+        new StartAccountImport(user: $pam, import: $import, vault: $stamford)->execute();
+        $this->assertSame(3, Task::query()->where('vault_id', $stamford->id)->count());
+
+        new RollBackAccountImport(import: $import->refresh())->execute();
+
+        $this->assertSame([$paint->id], Task::query()->where('vault_id', $stamford->id)->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_keeps_a_vault_it_created_that_holds_a_task_made_by_hand(): void
+    {
+        $import = $this->imported(vault: null);
+        $task = Task::factory()->create(['vault_id' => $import->vault_id]);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelExists($task);
+    }
+
+    #[Test]
     public function it_gives_back_the_storage_of_files_added_by_hand_to_what_it_removes(): void
     {
         $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
@@ -795,6 +828,21 @@ final class RollBackAccountImportTest extends TestCase
         new RollBackAccountImport(import: $import->refresh())->execute();
 
         Notification::assertNothingSent();
+    }
+
+    #[Test]
+    public function it_removes_a_reminder_added_by_hand_to_a_task_it_wrote(): void
+    {
+        $import = AccountImport::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $import->account_id]);
+        $task = Task::factory()->create(['vault_id' => $vault->id]);
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'record_type' => $task->getMorphClass(), 'record_id' => $task->id]);
+        $reminder = Reminder::factory()->manual($task, '2027-12-01')->create();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($task);
+        $this->assertModelMissing($reminder);
     }
 
     private function accountHolder(string $firstName, string $lastName): User

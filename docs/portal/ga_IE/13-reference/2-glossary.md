@@ -4,7 +4,7 @@ title: Focail a úsáideann Monica
 description: Féach cad is brí le gach focal a úsáideann Monica, ó cuntas agus riarthóir go teimpléad agus taisceadán.
 slug: gluais
 section: tagairt
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Focail a úsáideann Monica
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Rannán** | Grúpa réimsí ar leathanach, mar **Sonraí teagmhála**. |
 | **Réimse íogair** | Réimse atá folaithe ar an scáileán go dtí go nochtann tú é, agus fágtha ar lár ó naisc chomhroinnte mura gcuireann tú san áireamh é. Féach @doc(concepts.privacy). |
 | **Nasc comhroinnte** | Seoladh príobháideach, inléite amháin chuig leathanach teagmhálaí amháin. Féach @doc(sharing.create-link). |
+| **Tasc** | Rud amháin atá ar intinn agat a dhéanamh, a choinnítear i dtaisceadán in aice leis an méid lena mbaineann sé. Níl scáileán ag tascanna go fóill. Féach @doc(tasks.overview). |
 | **Teimpléad** | Cruth leathanaigh teagmhálaí: a leathanaigh, a rannáin agus a réimsí, foilsithe i leaganacha. Féach @doc(templates.versions). |
 | **Liosta luachanna** | Na roghanna a thairgeann réimse, mar catagóirí teagmhálaithe. Féach @doc(customise.value-lists). |
 | **Taisceadán** | Roinn amháin de do shaol, a bhfuil a theagmhálaithe agus a mheabhrúcháin féin ann. Ní grúpa daoine é taisceadán agus ní spás comhroinnte é. Féach @doc(vaults.introduction). |

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Preview what change-contact-template would do, changing nothing: answers set aside or restored, reminders stopped or resumed. Tell the person the result.')]
+#[Description('Preview change-contact-template, changing nothing: answers set aside or restored, reminders stopped or resumed. Tell the person the result.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class PreviewContactTemplateChange extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'structure_version_id' => $schema->integer()->nullable()->description('Published version from list-template-versions; current when left out.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts.')->required(),
+            'template' => $schema->string()->description('From list-templates.')->required(),
+            'structure_version_id' => $schema->integer()->nullable()->description('From list-template-versions, published; default the current one.'),
         ];
     }
 }

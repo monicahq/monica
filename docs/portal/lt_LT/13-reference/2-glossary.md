@@ -4,7 +4,7 @@ title: Žodžiai, kuriuos vartoja Monica
 description: Pažiūrėkite, ką reiškia kiekvienas Monica vartojamas žodis, nuo paskyros ir administratoriaus iki šablono ir seifo.
 slug: zodziai-kuriuos-vartoja-monica
 section: zinynas
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Žodžiai, kuriuos vartoja Monica
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Skyrius** | Laukų grupė lape, pavyzdžiui, **Kontaktinė informacija**. |
 | **Jautrus laukas** | Laukas, paslėptas ekrane, kol jo neatskleidžiate, ir neįtraukiamas į bendrinimo nuorodas, nebent jį įtraukiate. Žr. @doc(concepts.privacy). |
 | **Bendrinimo nuoroda** | Privatus, tik skaitomas adresas į vieno kontakto lapą. Žr. @doc(sharing.create-link). |
+| **Užduotis** | Vienas dalykas, kurį ketinate padaryti, laikomas seife šalia to, su kuo susijęs. Užduotys dar neturi savo ekrano. Žr. @doc(tasks.overview). |
 | **Šablonas** | Kontakto lapo forma: jo skirtukai, skyriai ir laukai, skelbiami versijomis. Žr. @doc(templates.versions). |
 | **Verčių sąrašas** | Pasirinkimai, kuriuos siūlo laukas, pavyzdžiui, kontaktų kategorijos. Žr. @doc(customise.value-lists). |
 | **Seifas** | Vienos jūsų gyvenimo dalies skyrius, kuriame yra savi kontaktai ir priminimai. Seifas nėra žmonių grupė ir nėra bendra erdvė. Žr. @doc(vaults.introduction). |

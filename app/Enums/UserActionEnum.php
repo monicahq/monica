@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -334,6 +334,21 @@ enum UserActionEnum: string implements Translatable
     case ReminderReactivation = 'reminders_reactivated';
     case ReminderOccurrenceRemembered = 'reminder_occurrence_remembered';
     case ReminderOccurrenceForgotten = 'reminder_occurrence_forgotten';
+    case TaskCreation = 'task_created';
+    case TaskUpdate = 'task_updated';
+    case TaskDeletion = 'task_deleted';
+    case TaskCompletion = 'task_completed';
+    case TaskCancellation = 'task_cancelled';
+    case TaskReopening = 'task_reopened';
+    case TaskAssigneesUpdate = 'task_assignees_updated';
+    case TaskLinkCreation = 'task_link_created';
+    case TaskLinkDeletion = 'task_link_deleted';
+    case TaskRelationshipCreation = 'task_relationship_created';
+    case TaskRelationshipDeletion = 'task_relationship_deleted';
+    case TaskPersonRemoval = 'task_person_removed';
+    case TaskReminderCreation = 'task_reminder_created';
+    case TaskReminderUpdate = 'task_reminder_updated';
+    case TaskReminderRemoval = 'task_reminder_removed';
     case NotificationChannelEnabled = 'notification_channel_enabled';
     case NotificationChannelDisabled = 'notification_channel_disabled';
     case NotificationChannelUpdate = 'notification_channel_updated';
@@ -669,6 +684,21 @@ enum UserActionEnum: string implements Translatable
             self::ReminderReactivation => 'Restored :count reminder about :name|Restored :count reminders about :name',
             self::ReminderOccurrenceRemembered => 'Remembered :name on :date',
             self::ReminderOccurrenceForgotten => 'Forgot :name on :date',
+            self::TaskCreation => 'Created a task',
+            self::TaskUpdate => 'Changed a task',
+            self::TaskDeletion => 'Deleted a task',
+            self::TaskCompletion => 'Completed a task',
+            self::TaskCancellation => 'Cancelled a task',
+            self::TaskReopening => 'Reopened a task',
+            self::TaskAssigneesUpdate => 'Changed who a task is assigned to',
+            self::TaskLinkCreation => 'Linked a task to a record',
+            self::TaskLinkDeletion => 'Removed the link between a task and a record',
+            self::TaskRelationshipCreation => 'Related two tasks',
+            self::TaskRelationshipDeletion => 'Removed the relationship between two tasks',
+            self::TaskPersonRemoval => 'Removed :name from the tasks of the vault :vault',
+            self::TaskReminderCreation => 'Added a reminder to a task',
+            self::TaskReminderUpdate => 'Changed a reminder of a task',
+            self::TaskReminderRemoval => 'Removed a reminder from a task',
             self::NotificationChannelEnabled => 'Switched :name on for notifications',
             self::NotificationChannelDisabled => 'Switched :name off for notifications',
             self::NotificationChannelUpdate => 'Changed the settings of :name',

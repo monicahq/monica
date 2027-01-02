@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -174,6 +174,7 @@ use App\Http\Controllers\Api\RelationshipTypeActivationController;
 use App\Http\Controllers\Api\RelationshipTypeController;
 use App\Http\Controllers\Api\RelationshipTypePositionController;
 use App\Http\Controllers\Api\ReminderOccurrenceAnswerController;
+use App\Http\Controllers\Api\ReminderTaskGenerationController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SmartListContactController;
 use App\Http\Controllers\Api\SmartListController;
@@ -196,6 +197,16 @@ use App\Http\Controllers\Api\SupportAttachmentContentController;
 use App\Http\Controllers\Api\SupportMessageController;
 use App\Http\Controllers\Api\SupportRequestController;
 use App\Http\Controllers\Api\SupportSolutionController;
+use App\Http\Controllers\Api\Tasks\TaskAssigneeController;
+use App\Http\Controllers\Api\Tasks\TaskCancellationController;
+use App\Http\Controllers\Api\Tasks\TaskCompletionController;
+use App\Http\Controllers\Api\Tasks\TaskController;
+use App\Http\Controllers\Api\Tasks\TaskLinkController;
+use App\Http\Controllers\Api\Tasks\TaskLinkKindController;
+use App\Http\Controllers\Api\Tasks\TaskRelationshipController;
+use App\Http\Controllers\Api\Tasks\TaskReminderController;
+use App\Http\Controllers\Api\Tasks\TaskReminderOccurrenceAnswerController;
+use App\Http\Controllers\Api\Tasks\TaskReopeningController;
 use App\Http\Controllers\Api\TemplateActivationController;
 use App\Http\Controllers\Api\TemplateChangeController;
 use App\Http\Controllers\Api\TemplateChangePreviewController;
@@ -597,11 +608,39 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::delete('vaults/{vault}/knowledge/lists/{list}/items/{item}', [KnowledgeListItemController::class, 'destroy'])->where(['list' => '[0-9a-fA-F-]{36}', 'item' => '[0-9a-fA-F-]{36}'])->name('knowledge.lists.items.destroy');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/knowledge/search', [KnowledgeSearchController::class, 'index'])->name('knowledge.search');
 
+        // The tasks of a vault
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks', [TaskController::class, 'index'])->name('tasks');
+        Route::post('vaults/{vault}/tasks', [TaskController::class, 'create'])->name('tasks.create');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}', [TaskController::class, 'show'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.show');
+        Route::put('vaults/{vault}/tasks/{task}', [TaskController::class, 'update'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.update');
+        Route::delete('vaults/{vault}/tasks/{task}', [TaskController::class, 'destroy'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.destroy');
+        Route::put('vaults/{vault}/tasks/{task}/completion', [TaskCompletionController::class, 'update'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.completion.update');
+        Route::put('vaults/{vault}/tasks/{task}/cancellation', [TaskCancellationController::class, 'update'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.cancellation.update');
+        Route::put('vaults/{vault}/tasks/{task}/reopening', [TaskReopeningController::class, 'update'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.reopening.update');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/assignees', [TaskAssigneeController::class, 'index'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.assignees');
+        Route::post('vaults/{vault}/tasks/{task}/assignees', [TaskAssigneeController::class, 'create'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.assignees.create');
+        Route::put('vaults/{vault}/tasks/{task}/assignees', [TaskAssigneeController::class, 'update'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.assignees.update');
+        Route::delete('vaults/{vault}/tasks/{task}/assignees/{user}', [TaskAssigneeController::class, 'destroy'])->where(['task' => '[0-9a-fA-F-]{36}', 'user' => '[1-9][0-9]*'])->name('tasks.assignees.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/links', [TaskLinkController::class, 'index'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.links');
+        Route::post('vaults/{vault}/tasks/{task}/links', [TaskLinkController::class, 'create'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.links.create');
+        Route::delete('vaults/{vault}/tasks/{task}/links/{link}', [TaskLinkController::class, 'destroy'])->where(['task' => '[0-9a-fA-F-]{36}', 'link' => '[0-9a-fA-F-]{36}'])->name('tasks.links.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/relationships', [TaskRelationshipController::class, 'index'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.relationships');
+        Route::post('vaults/{vault}/tasks/{task}/relationships', [TaskRelationshipController::class, 'create'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.relationships.create');
+        Route::delete('vaults/{vault}/tasks/{task}/relationships/{relationship}', [TaskRelationshipController::class, 'destroy'])->where(['task' => '[0-9a-fA-F-]{36}', 'relationship' => '[0-9a-fA-F-]{36}'])->name('tasks.relationships.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/reminders', [TaskReminderController::class, 'index'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.reminders');
+        Route::post('vaults/{vault}/tasks/{task}/reminders', [TaskReminderController::class, 'create'])->where('task', '[0-9a-fA-F-]{36}')->name('tasks.reminders.create');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/tasks/{task}/reminders/{reminder}', [TaskReminderController::class, 'show'])->where(['task' => '[0-9a-fA-F-]{36}', 'reminder' => '[0-9a-fA-F-]{36}'])->name('tasks.reminders.show');
+        Route::put('vaults/{vault}/tasks/{task}/reminders/{reminder}', [TaskReminderController::class, 'update'])->where(['task' => '[0-9a-fA-F-]{36}', 'reminder' => '[0-9a-fA-F-]{36}'])->name('tasks.reminders.update');
+        Route::delete('vaults/{vault}/tasks/{task}/reminders/{reminder}', [TaskReminderController::class, 'destroy'])->where(['task' => '[0-9a-fA-F-]{36}', 'reminder' => '[0-9a-fA-F-]{36}'])->name('tasks.reminders.destroy');
+        Route::put('vaults/{vault}/tasks/{task}/reminder-occurrences/{occurrence}/answer', [TaskReminderOccurrenceAnswerController::class, 'update'])->where(['task' => '[0-9a-fA-F-]{36}', 'occurrence' => '[0-9a-fA-F-]{36}'])->name('tasks.reminderOccurrences.answer.update');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/task-link-kinds', [TaskLinkKindController::class, 'index'])->name('taskLinkKinds');
+
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts', [ContactController::class, 'index'])->name('contacts');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contact-categories', [ContactCategoryController::class, 'index'])->name('contactCategories');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contact-summaries', [ContactSummaryController::class, 'index'])->name('contactSummaries');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/reminder-occurrences', [VaultReminderOccurrenceController::class, 'index'])->name('reminderOccurrences');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/reminders', [VaultReminderController::class, 'index'])->name('reminders');
+        Route::put('vaults/{vault}/reminders/{reminder}/task-generation', [ReminderTaskGenerationController::class, 'update'])->where('reminder', '[0-9a-fA-F-]{36}')->name('reminders.taskGeneration.update');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/search', [SearchController::class, 'index'])->name('search');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/me', [ContactMeController::class, 'show'])->name('contacts.me');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}', [ContactController::class, 'show'])->name('contacts.show');

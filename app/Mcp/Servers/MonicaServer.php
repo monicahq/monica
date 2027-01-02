@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,12 +16,16 @@ use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\AddTemplateSection;
 use App\Mcp\Tools\AnswerGroupReminderOccurrence;
 use App\Mcp\Tools\AnswerReminderOccurrence;
+use App\Mcp\Tools\AnswerTaskReminderOccurrence;
 use App\Mcp\Tools\ApproveTestimonial;
+use App\Mcp\Tools\AssignTask;
 use App\Mcp\Tools\CancelContactRhythmSnooze;
+use App\Mcp\Tools\CancelTask;
 use App\Mcp\Tools\ChangeAgentFeedbackStatus;
 use App\Mcp\Tools\ChangeContactTemplate;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\ChangeTemplateOfRecords;
+use App\Mcp\Tools\CompleteTask;
 use App\Mcp\Tools\ConfirmTestimonialRemoval;
 use App\Mcp\Tools\CountSmartListContacts;
 use App\Mcp\Tools\CreateContact;
@@ -59,6 +63,9 @@ use App\Mcp\Tools\CreateRelationshipCategory;
 use App\Mcp\Tools\CreateRelationshipType;
 use App\Mcp\Tools\CreateSmartList;
 use App\Mcp\Tools\CreateSupportRequest;
+use App\Mcp\Tools\CreateTask;
+use App\Mcp\Tools\CreateTaskRelationship;
+use App\Mcp\Tools\CreateTaskReminder;
 use App\Mcp\Tools\CreateTemplate;
 use App\Mcp\Tools\CreateTemplateDraft;
 use App\Mcp\Tools\CreateTemplateField;
@@ -99,6 +106,9 @@ use App\Mcp\Tools\DeletePossessionValuation;
 use App\Mcp\Tools\DeleteRelationshipCategory;
 use App\Mcp\Tools\DeleteRelationshipType;
 use App\Mcp\Tools\DeleteSmartList;
+use App\Mcp\Tools\DeleteTask;
+use App\Mcp\Tools\DeleteTaskRelationship;
+use App\Mcp\Tools\DeleteTaskReminder;
 use App\Mcp\Tools\DeleteTemplate;
 use App\Mcp\Tools\DeleteTemplateDraft;
 use App\Mcp\Tools\DeleteTemplateField;
@@ -153,6 +163,7 @@ use App\Mcp\Tools\GetRelationshipType;
 use App\Mcp\Tools\GetSmartList;
 use App\Mcp\Tools\GetSupportQueueRequest;
 use App\Mcp\Tools\GetSupportRequest;
+use App\Mcp\Tools\GetTask;
 use App\Mcp\Tools\GetTemplate;
 use App\Mcp\Tools\GetTemplateChange;
 use App\Mcp\Tools\GetTemplateVersion;
@@ -160,6 +171,7 @@ use App\Mcp\Tools\GetTestimonial;
 use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\ImportPossessionType;
 use App\Mcp\Tools\LinkSupportIssue;
+use App\Mcp\Tools\LinkTask;
 use App\Mcp\Tools\ListAgentFeedback;
 use App\Mcp\Tools\ListCalendarOccurrences;
 use App\Mcp\Tools\ListCalendars;
@@ -214,6 +226,9 @@ use App\Mcp\Tools\ListSmartListCriteria;
 use App\Mcp\Tools\ListSmartLists;
 use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListSupportRequests;
+use App\Mcp\Tools\ListTaskRelationships;
+use App\Mcp\Tools\ListTaskReminders;
+use App\Mcp\Tools\ListTasks;
 use App\Mcp\Tools\ListTemplates;
 use App\Mcp\Tools\ListTemplateVersions;
 use App\Mcp\Tools\ListTestimonialQueue;
@@ -235,6 +250,7 @@ use App\Mcp\Tools\RemoveContactDeceasedStatus;
 use App\Mcp\Tools\RemoveGroupFile;
 use App\Mcp\Tools\RemoveGroupMember;
 use App\Mcp\Tools\RemoveTemplateSection;
+use App\Mcp\Tools\ReopenTask;
 use App\Mcp\Tools\ReplaceLifeEventTypeFields;
 use App\Mcp\Tools\ResolveContact;
 use App\Mcp\Tools\RestoreGroup;
@@ -265,8 +281,10 @@ use App\Mcp\Tools\SetRelationshipCategoryActivation;
 use App\Mcp\Tools\SetRelationshipCategoryPosition;
 use App\Mcp\Tools\SetRelationshipTypeActivation;
 use App\Mcp\Tools\SetRelationshipTypePosition;
+use App\Mcp\Tools\SetReminderTaskGeneration;
 use App\Mcp\Tools\SetSmartListPosition;
 use App\Mcp\Tools\SetSmartListView;
+use App\Mcp\Tools\SetTaskAssignees;
 use App\Mcp\Tools\SetTemplateActivation;
 use App\Mcp\Tools\SetTemplateFieldPosition;
 use App\Mcp\Tools\SetTemplatePosition;
@@ -277,7 +295,9 @@ use App\Mcp\Tools\SnoozeContactRhythm;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
 use App\Mcp\Tools\SubmitTestimonial;
+use App\Mcp\Tools\UnassignTask;
 use App\Mcp\Tools\UnlinkSupportIssue;
+use App\Mcp\Tools\UnlinkTask;
 use App\Mcp\Tools\UpdateContactDeath;
 use App\Mcp\Tools\UpdateContactName;
 use App\Mcp\Tools\UpdateContactNameRepresentations;
@@ -317,6 +337,8 @@ use App\Mcp\Tools\UpdatePossessionType;
 use App\Mcp\Tools\UpdateRelationshipCategory;
 use App\Mcp\Tools\UpdateRelationshipType;
 use App\Mcp\Tools\UpdateSmartList;
+use App\Mcp\Tools\UpdateTask;
+use App\Mcp\Tools\UpdateTaskReminder;
 use App\Mcp\Tools\UpdateTemplate;
 use App\Mcp\Tools\UpdateTemplateField;
 use App\Mcp\Tools\UpdateTemplateSection;
@@ -356,7 +378,12 @@ assistant.
 An update keeps every field it is not given and clears a field sent as null. A field that cannot be
 empty, such as a name, refuses null. So send only what changes.
 
-A sensitive field you are not allowed to read cannot be written either. Leave it out and it keeps its value.
+A list answers a page at a time: page counts from 1, per_page is the size asked for, and meta gives the page, the
+size used and the total. Unless the tool or this instance says otherwise, the size is 25 when left out and 100 at most,
+a larger one being brought down to it.
+
+Sensitive values, and smart lists using a sensitive field, are left out unless the key presented may read
+sensitive fields. A sensitive field you are not allowed to read cannot be written either. Leave it out and it keeps its value.
 
 A template's sections and fields change only on a draft version. Open one with create-template-draft,
 read the section and field ids from get-template-version, and use the ids a changing tool returns,
@@ -585,6 +612,28 @@ class MonicaServer extends Server
         CreateKnowledgeListItem::class,
         UpdateKnowledgeListItem::class,
         DeleteKnowledgeListItem::class,
+        ListTasks::class,
+        GetTask::class,
+        CreateTask::class,
+        UpdateTask::class,
+        DeleteTask::class,
+        CompleteTask::class,
+        CancelTask::class,
+        ReopenTask::class,
+        AssignTask::class,
+        UnassignTask::class,
+        SetTaskAssignees::class,
+        LinkTask::class,
+        UnlinkTask::class,
+        ListTaskRelationships::class,
+        CreateTaskRelationship::class,
+        DeleteTaskRelationship::class,
+        ListTaskReminders::class,
+        CreateTaskReminder::class,
+        UpdateTaskReminder::class,
+        DeleteTaskReminder::class,
+        AnswerTaskReminderOccurrence::class,
+        SetReminderTaskGeneration::class,
         ListPossessionTags::class,
         GetPossessionTag::class,
         CreatePossessionTag::class,

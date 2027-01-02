@@ -11,6 +11,7 @@ namespace App\Models;
 
 use App\Enums\ReminderAnswerEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
+use App\Enums\TaskStatusEnum;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
 use Carbon\CarbonImmutable;
@@ -303,7 +304,7 @@ class ReminderOccurrence extends Model
      * no notification, and one on a contact archived in the meantime must not
      * arrive either: archiving is how somebody says they no longer want to hear
      * about a record. A group cannot be archived; a deleted one has stopped
-     * its rules already.
+     * its rules already. A task completed or cancelled has nothing left to say.
      */
     public function isStillWarranted(): bool
     {
@@ -328,6 +329,10 @@ class ReminderOccurrence extends Model
 
         if ($record instanceof Group) {
             return true;
+        }
+
+        if ($record instanceof Task) {
+            return $record->status === TaskStatusEnum::Pending;
         }
 
         return $record->is_archived !== true;

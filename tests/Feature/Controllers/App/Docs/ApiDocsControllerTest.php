@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -60,7 +60,7 @@ final class ApiDocsControllerTest extends TestCase
             new ApiDocsViewModel()->sections(),
         );
 
-        $this->assertCount(426, $ids);
+        $this->assertCount(452, $ids);
         $this->assertContains('contacts-resolve', $ids);
 
         $this->get(route('docs.api.show', ['section' => 'knowledge-folders-index']))
@@ -78,7 +78,8 @@ final class ApiDocsControllerTest extends TestCase
             ->assertSee('Trash')
             ->assertSee('Integration activity')
             ->assertSee('Record statistics')
-            ->assertSee('Keep in touch');
+            ->assertSee('Keep in touch')
+            ->assertSee('List the kinds of record');
 
         foreach (new ApiDocsViewModel()->sections() as $section) {
             $this->blade('<x-api-docs.endpoint :section="$section" />', ['section' => $section])
@@ -137,6 +138,6 @@ final class ApiDocsControllerTest extends TestCase
         $response->assertSee(route('docs.api.changelog.index'), escape: false);
         $response->assertSee('Read the changelog');
         $response->assertSee(route('support.requests.new'), escape: false);
-        $response->assertSee('datetime="2026-12-31"', escape: false);
+        $response->assertSee('datetime="2027-01-01"', escape: false);
     }
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,12 +14,15 @@ use App\Enums\NotificationChannelEnum;
 use App\Enums\NotificationTypeEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
+use App\Enums\TaskStatusEnum;
 use App\Models\Account;
 use App\Models\Contact;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
+use App\Models\TaskAssignment;
 use App\Models\User;
 use App\Notifications\NotificationDigest;
 use App\Notifications\ReminderDue;
@@ -553,6 +556,34 @@ final class DeliverNotificationsTest extends TestCase
 
         $digest = Notification::query()->where('type', NotificationTypeEnum::Digest->value)->sole();
         $this->assertSame([$waiting->last()->id], $digest->folded()->pluck('id')->all());
+    }
+
+    #[Test]
+    public function a_reminder_about_a_task_is_checked_again_when_it_goes_out(): void
+    {
+        $notification = $this->notification()->create();
+        $reminder = $notification->notifiable->reminder;
+        $task = Task::factory()->create(['vault_id' => $reminder->vault_id]);
+        $reminder->update(['remindable_type' => $task->getMorphClass(), 'remindable_id' => $task->id, 'notifies_assignees' => true]);
+        $assignment = TaskAssignment::factory()->create(['task_id' => $task->id, 'user_id' => $notification->user_id]);
+        $again = fn (): Notification => tap($notification->replicate(['uuid', 'sent_at', 'failed_at', 'failure_reason']), function (Notification $copy): void {
+            Notification::query()->delete();
+            $copy->save();
+        });
+        $deliver = fn (Notification $one): int => new DeliverNotifications(notifications: collect([$one->fresh()]), asDigest: false)->execute();
+
+        $this->assertSame(1, $deliver($notification));
+
+        $task->update(['status' => TaskStatusEnum::Completed]);
+        $this->assertSame(0, $deliver($again()));
+
+        $task->update(['status' => TaskStatusEnum::Pending]);
+        $this->assertSame(1, $deliver($again()));
+
+        $assignment->delete();
+        $late = $again();
+        $this->assertSame(0, $deliver($late));
+        $this->assertNotNull($late->refresh()->failed_at);
     }
 
     /**

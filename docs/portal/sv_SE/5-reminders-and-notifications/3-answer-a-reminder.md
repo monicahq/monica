@@ -4,7 +4,7 @@ title: Svara på en påminnelse
 description: Tala om för Monica om du kom ihåg eller glömde när en påminnelses dag kommer, och hitta vad som är försenat eller på väg.
 slug: svara-pa-en-paminnelse
 section: paminnelser-och-notiser
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Svara på en påminnelse
@@ -44,6 +44,8 @@ Ett svar är slutgiltigt. När du har besvarat ett datum kan du inte ändra svar
 
 Ett datum som du lämnar obesvarat blir kvar under **Försenad**. Det hindrar inte de nästa datumen från att komma.
 
+En påminnelse kan också skapa en uppgift varje gång den infaller, som @doc(tasks.overview) förklarar. Datumet och uppgiften stängs var för sig: att svara på datumet slutför inte uppgiften, och att slutföra uppgiften svarar inte på datumet.
+
 ## När en påminnelse upphör
 
 En påminnelse kan upphöra av sig själv, och dess sida säger då varför:
@@ -51,6 +53,7 @@ En påminnelse kan upphöra av sig själv, och dess sida säger då varför:
 - **Inget skickas medan posten är raderad.** Kontakten som den handlar om raderades.
 - **Den här påminnelsen har inget datum att följa.** Den läste ett datum från ett fält, och datumet rensades. Skriv datumet igen på kontakten, med **Påminn mig om det här datumet** ikryssat, för att bygga en ny påminnelse.
 - **Den här påminnelsen har inget fält att läsa.** Fältet som den läste togs bort från kontaktens mall. Sätt tillbaka fältet, så börjar påminnelsen om av sig själv.
+- **Inget skickas medan uppgiften är stängd.** Öppna uppgiften igen, så kommer de datum som ännu återstår tillbaka.
 
 ## Nästa steg
 

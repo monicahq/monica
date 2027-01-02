@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a contact, keeping everything they took part in. It waits 30 days in the trash; ask first.')]
+#[Description('Delete a contact, keeping all they took part in. It waits 30 days in the trash; ask first.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeleteContact extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts.')->required(),
         ];
     }
 }

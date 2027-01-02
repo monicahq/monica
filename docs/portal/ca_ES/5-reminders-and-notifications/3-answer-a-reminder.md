@@ -4,7 +4,7 @@ title: Respon un recordatori
 description: Digues a Monica si te’n vas recordar o te’n vas oblidar quan arriba el dia d’un recordatori, i troba què està vençut o ve a continuació.
 slug: respon-un-recordatori
 section: recordatoris-i-notificacions
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Respon un recordatori
@@ -44,6 +44,8 @@ Una resposta és definitiva. Quan has respost una data, no pots canviar la respo
 
 Una data que deixes sense resposta es queda sota **Vençut**. No impedeix que arribin les dates següents.
 
+Un recordatori també pot crear una tasca cada vegada que arriba, com explica @doc(tasks.overview). La data i la tasca es tanquen per separat: respondre la data no completa la tasca, i completar la tasca no respon la data.
+
 ## Quan un recordatori s’atura
 
 Un recordatori es pot aturar sol, i la seva pàgina diu per què:
@@ -51,6 +53,7 @@ Un recordatori es pot aturar sol, i la seva pàgina diu per què:
 - **No s’envia res mentre el registre estigui esborrat** El contacte de què tracta s’ha esborrat.
 - **Aquest recordatori no té cap data per seguir** Llegia una data d’un camp, i la data s’ha esborrat. Torna a escriure la data al contacte, amb **Recorda’m aquesta data** marcat, per construir un recordatori nou.
 - **Aquest recordatori no té cap camp per llegir** El camp que llegia s’ha tret de la plantilla del contacte. Torna a posar el camp, i el recordatori torna a començar sol.
+- **No s’envia res mentre la tasca estigui tancada.** Reobre la tasca, i tornen les dates que encara han de venir.
 
 ## Passos següents
 

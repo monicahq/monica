@@ -4,7 +4,7 @@ title: Lisää muistutus
 description: Pyydä Monicaa kertomaan sinulle henkilöstä valitsemanamme päivänä ja kellonaikana, kerran tai toistuvasti.
 slug: lisaa-muistutus
 section: muistutukset-ja-ilmoitukset
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Lisää muistutus
@@ -13,7 +13,7 @@ Pyydä Monicaa kertomaan sinulle jostakin henkilöön liittyvästä valitsemanas
 
 Sanotaan, että Joeylla on koe-esiintyminen ensi viikolla ja haluat muistaa kysyä häneltä, miten se meni. Lisäät muistutuksen Joeyn sivulle, ja Monica kertoo sinulle sen päivänä.
 
-Tässä lisäämäsi muistutus kuuluu yhteystiedolle. Monica kertoo sinulle itse päivänä, valitsemaasi kellonaikaan, kerran jokaisella päälle kytketyllä kanavalla. Se ei koskaan lähetä mitään etukäteen.
+Tässä lisäämäsi muistutus kuuluu yhteystiedolle. Tehtävää koskevan muistutuksen lisää avustaja tai skripti, kuten @doc(tasks.overview) selittää. Monica kertoo sinulle itse päivänä, valitsemaasi kellonaikaan, kerran jokaisella päälle kytketyllä kanavalla. Se ei koskaan lähetä mitään etukäteen.
 
 ## Syntymäpäivät ja muut päivämäärät
 

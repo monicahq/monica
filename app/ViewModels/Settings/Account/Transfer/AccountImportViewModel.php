@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -399,7 +399,10 @@ class AccountImportViewModel
             'notes' => __('Notes'),
             'gifts' => __('Gifts'),
             'debts' => __('Debts'),
-            'tasks' => __('Tasks'),
+            'task', 'tasks', 'vault_tasks' => __('Tasks'),
+            'task_link', 'task_links' => __('Links between a task and a record'),
+            'task_reminder', 'task_reminders' => __('Reminders about a task'),
+            'task_relationship', 'task_relationships' => __('Relationships between tasks'),
             'tags' => __('Tags'),
             'reminder', 'reminders' => __('Reminders'),
             'life_event', 'life_events' => __('Life events'),

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -96,13 +96,15 @@ class AccountImportItem extends Model
         'vaults', 'templates', 'life_event_types', 'relationship_types', 'files', 'photos', 'documents',
         'contacts', 'entities', 'life_events', 'calls', 'conversations', 'pets', 'activities',
         'reminders', 'relationships', 'groups', 'journal_entries', 'day_ratings',
+        'vault_tasks', 'task_links', 'task_reminders', 'task_relationships',
     ];
 
     /**
      * The order items are written in, by kind: what is pointed at comes before what points at it,
      * and archiving comes last so nothing is refused for being written onto an archived contact.
      * The values of a record pointing at another record wait until every record is written, and
-     * reminders wait for them, since a reminder can read a date among those values.
+     * reminders wait for them, since a reminder can read a date among those values. What links a task
+     * waits for every record and every task.
      *
      * @var array<string, int>
      */
@@ -124,6 +126,10 @@ class AccountImportItem extends Model
         'relationship' => 5,
         'group' => 5,
         'journal_entry' => 6,
+        'task' => 6,
+        'task_link' => 7,
+        'task_reminder' => 7,
+        'task_relationship' => 7,
         'me' => 7,
         'archive' => 8,
         'deceased' => 9,

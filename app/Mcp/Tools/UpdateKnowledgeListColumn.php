@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename or reorder a column of a Knowledge list.')]
+#[Description('Rename or reorder a Knowledge list column.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class UpdateKnowledgeListColumn extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'column' => $schema->string()->description('The id from get-knowledge-list.')->required(),
-            'name' => $schema->string()->description('New name.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'list' => $schema->string()->description('From list-knowledge.')->required(),
+            'column' => $schema->string()->description('From get-knowledge-list.')->required(),
+            'name' => $schema->string(),
             'position' => $schema->integer()->description('From 1; past the end puts it last.'),
         ];
     }

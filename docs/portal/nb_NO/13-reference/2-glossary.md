@@ -4,7 +4,7 @@ title: Ord Monica bruker
 description: Slå opp hva hvert ord Monica bruker betyr, fra konto og administrator til mal og hvelv.
 slug: ord-monica-bruker
 section: referanse
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Ord Monica bruker
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Seksjon** | En gruppe felt på en side, for eksempel **Kontaktopplysninger**. |
 | **Følsomt felt** | Et felt som er skjult på skjermen til du avslører det, og utelatt fra delingslenker med mindre du tar det med. Se @doc(concepts.privacy). |
 | **Delingslenke** | En privat, skrivebeskyttet adresse til siden til én kontakt. Se @doc(sharing.create-link). |
+| **Oppgave** | Én ting du har tenkt å gjøre, oppbevart i et hvelv ved siden av det den handler om. Oppgaver har ingen skjerm ennå. Se @doc(tasks.overview). |
 | **Mal** | Formen på siden til en kontakt: sidene, seksjonene og feltene, utgitt i versjoner. Se @doc(templates.versions). |
 | **Verdiliste** | Valgene et felt tilbyr, for eksempel kategoriene av kontakter. Se @doc(customise.value-lists). |
 | **Hvelv** | Et rom for én del av livet ditt, med egne kontakter og påminnelser. Et hvelv er ikke en gruppe personer og ikke et delt rom. Se @doc(vaults.introduction). |

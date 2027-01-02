@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the life events of a vault, newest first; list-life-event-slices counts each slice. Sensitive values need the sensitive fields scope.')]
+#[Description("List a vault's life events, newest first; list-life-event-slices counts each slice.")]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -43,17 +43,14 @@ class ListLifeEvents extends Tool
     /** @return array<string, Type> */
     public function schema(JsonSchema $schema): array
     {
-        $default = (int) config('monica.api_default_items_per_page');
-        $maximum = (int) config('monica.api_maximum_items_per_page');
-
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts. Only its life events.'),
-            'life_event_type' => $schema->string()->description('The id from list-life-event-types. Only this type.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts. Only its life events.'),
+            'life_event_type' => $schema->string()->description('From list-life-event-types. Only this type.'),
             'slice' => $schema->string()->description('upcoming (today or later, nearest first), past (before today), or a year such as 2024 (up to yesterday).'),
-            'in_person' => $schema->string()->enum(['true', 'false', 'unspecified'])->description('Met in person (true), not (false), or no answer (unspecified).'),
-            'page' => $schema->integer()->description('Page, from 1.'),
-            'per_page' => $schema->integer()->description("At most {$maximum}; default {$default}."),
+            'in_person' => $schema->string()->enum(['true', 'false', 'unspecified'])->description('In person (true), not (false), no answer (unspecified).'),
+            'page' => $schema->integer(),
+            'per_page' => $schema->integer(),
         ];
     }
 }

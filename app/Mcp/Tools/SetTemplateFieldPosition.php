@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -50,10 +50,10 @@ class SetTemplateFieldPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
-            'section' => $schema->string()->description('The id from get-template-version.')->required(),
-            'field' => $schema->string()->description('The id from get-template-version.')->required(),
+            'template' => $schema->string()->description('From list-templates.')->required(),
+            'version' => $schema->integer()->description('From create-template-draft.')->required(),
+            'section' => $schema->string()->description('From get-template-version.')->required(),
+            'field' => $schema->string()->description('From get-template-version.')->required(),
             'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }

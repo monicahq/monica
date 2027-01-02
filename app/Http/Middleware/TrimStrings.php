@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,7 +16,7 @@ use Override;
 
 class TrimStrings extends BaseTrimStrings
 {
-    private bool $keepsNoteBody = false;
+    private ?string $keptKey = null;
 
     /**
      * @param  Request  $request
@@ -25,9 +25,13 @@ class TrimStrings extends BaseTrimStrings
     #[Override]
     public function handle($request, Closure $next): mixed
     {
-        // A note is Markdown, where an indented first line or a closing newline is part of the text.
-        $this->keepsNoteBody = in_array($request->method(), ['POST', 'PUT'], true)
-            && preg_match('#^(api/v1/)?vaults/[^/]+/knowledge/notes(/[^/]+)?$#', $request->path()) === 1;
+        // Markdown, where an indented first line or a closing newline is part of the text.
+        $this->keptKey = match (true) {
+            ! in_array($request->method(), ['POST', 'PUT'], true) => null,
+            preg_match('#^(api/v1/)?vaults/[^/]+/knowledge/notes(/[^/]+)?$#', $request->path()) === 1 => 'body',
+            preg_match('#^api/v1/vaults/[^/]+/tasks(/[^/]+)?$#', $request->path()) === 1 => 'description',
+            default => null,
+        };
 
         return parent::handle($request, $next);
     }
@@ -38,7 +42,7 @@ class TrimStrings extends BaseTrimStrings
     #[Override]
     protected function transform($key, $value): mixed
     {
-        if ($this->keepsNoteBody && $key === 'body') {
+        if ($this->keptKey !== null && $key === $this->keptKey) {
             return $value;
         }
 

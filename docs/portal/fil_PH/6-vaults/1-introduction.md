@@ -4,7 +4,7 @@ title: Mga kaban
 description: Alamin kung ano ang laman ng kaban, kailan nakakatulong ang pangalawa, at bakit dapat mong piliin ang kaban bago magdagdag ng tao.
 slug: mga-kaban
 section: mga-kaban
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Mga kaban
@@ -23,5 +23,6 @@ Piliin ang kaban bago ka magdagdag ng tao, dahil hindi kayang ilipat ng Monica a
 2. @doc(vaults.settings). Palitan ang pangalan ng kaban, baguhin ang kulay nito, at piliin ang template na pagsisimulan ng mga bagong contact.
 3. @doc(vaults.delete). Alisin ang kaban at ang lahat ng laman nito.
 4. @doc(vaults.trash). Ibalik ang binura mo, o burahin ito nang tuluyan.
+5. @doc(tasks.overview). Itabi ang mga kailangan mong gawin sa mga taong pinatutungkulan ng mga ito.
 
 Sa monicahq.com, isang kaban ang laman ng libreng plano, kaya kailangan ng buong access para sa pangalawa.

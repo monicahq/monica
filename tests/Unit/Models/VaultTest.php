@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -22,6 +22,7 @@ use App\Models\KnowledgeFolder;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\ShareLink;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -362,6 +363,19 @@ final class VaultTest extends TestCase
 
         $this->assertSame(2, $inScranton->upcoming_reminder_count);
         $this->assertSame(3, $inKiritimati->upcoming_reminder_count);
+    }
+
+    #[Test]
+    public function it_counts_the_pending_tasks_of_each_vault(): void
+    {
+        $michael = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $michael->account_id]);
+        Task::factory()->count(2)->create(['vault_id' => $vault->id]);
+        Task::factory()->completed()->create(['vault_id' => $vault->id]);
+        Task::factory()->cancelled()->create(['vault_id' => $vault->id]);
+        Task::factory()->create();
+
+        $this->assertSame(2, (int) Vault::query()->withCardValues($michael)->findOrFail($vault->id)->open_task_count);
     }
 
     #[Test]

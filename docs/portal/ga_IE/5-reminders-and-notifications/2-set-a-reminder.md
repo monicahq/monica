@@ -4,7 +4,7 @@ title: Socraigh meabhrúchán
 description: Iarr ar Monica fiafraí díot faoi dhuine ar lá agus ag am a roghnaíonn tú, uair amháin nó ar sceideal athfhillteach.
 slug: socraigh-meabhruchan
 section: meabhruchain-agus-fograi
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Socraigh meabhrúchán
@@ -13,7 +13,7 @@ Iarr ar Monica rud a insint duit a bhaineann le duine, ar lá a roghnaíonn tú,
 
 Abair go bhfuil triail aisteoireachta ag Joey an tseachtain seo chugainn, agus gur mhaith leat cuimhneamh a fhiafraí de conas a chuaigh sé. Cuireann tú meabhrúchán le leathanach Joey, agus insíonn Monica duit ar an lá é.
 
-Baineann meabhrúchán a chuireann tú leis anseo le teagmhálaí. Insíonn Monica duit ar an lá féin é, ag an am a roghnaíonn tú, uair amháin ar gach cainéal a chuir tú ar siúl. Ní sheolann sí aon rud roimh an lá riamh.
+Baineann meabhrúchán a chuireann tú leis anseo le teagmhálaí. Is cúntóir nó script a chuireann meabhrúchán faoi thasc leis, mar a mhíníonn @doc(tasks.overview). Insíonn Monica duit ar an lá féin é, ag an am a roghnaíonn tú, uair amháin ar gach cainéal a chuir tú ar siúl. Ní sheolann sí aon rud roimh an lá riamh.
 
 ## Laethanta breithe agus dátaí eile
 

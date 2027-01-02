@@ -4,7 +4,7 @@ title: Eslatmaga javob berish
 description: Eslatma kuni kelganda esladingizmi yoki unutdingizmi, Monica’ga ayting va nima muddati oʻtganini yoki yaqinlashayotganini toping.
 slug: eslatmaga-javob-berish
 section: eslatmalar-va-bildirishnomalar
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Eslatmaga javob berish
@@ -44,6 +44,8 @@ Javob yakuniy. Sanaga javob berganingizdan soʻng uni oʻzgartirib boʻlmaydi va
 
 Javobsiz qoldirgan sana **Muddati oʻtgan** ostida qoladi. U keyingi sanalarning kelishini toʻxtatmaydi.
 
+Eslatma, @doc(tasks.overview) tushuntirganidek, har safar kelganda vazifa ham yarata oladi. Sana va vazifa alohida yopiladi: sanaga javob berish vazifani bajarmaydi, vazifani bajarish esa sanaga javob bermaydi.
+
 ## Eslatma qachon toʻxtaydi
 
 Eslatma oʻzi toʻxtashi mumkin va uning sahifasi sababini aytadi:
@@ -51,6 +53,7 @@ Eslatma oʻzi toʻxtashi mumkin va uning sahifasi sababini aytadi:
 - **Yozuv oʻchirilgan paytda hech narsa yuborilmaydi.** U haqida boʻlgan kontakt oʻchirilgan.
 - **Bu eslatmada amal qiladigan sana yoʻq.** U sanani maydondan oʻqigan va sana tozalangan. Yangi eslatma yaratish uchun sanani kontaktda **Menga bu sanani eslatib turing** belgilangan holda qayta yozing.
 - **Bu eslatmada oʻqiladigan maydon yoʻq.** U oʻqigan maydon kontaktning shablonidan olib tashlangan. Maydonni joyiga qaytaring, eslatma esa oʻzi qayta boshlanadi.
+- **Vazifa yopiqligida hech narsa yuborilmaydi.** Vazifani qayta oching, shunda hali kelmagan sanalar qaytadi.
 
 ## Keyingi qadamlar
 

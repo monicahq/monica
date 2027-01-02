@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -251,6 +251,7 @@ class McpDocsViewModel
         'Possession tags' => 'A possession tag is a word you put on the things you own, such as Insured or To sell, to sort them across their types and locations.',
         'Possession conditions' => 'A possession condition says what state a thing you own is in, such as New, Used or Broken.',
         'Knowledge' => 'Knowledge is what you want to remember that is not a person or a possession, kept in folders as notes and lists inside a vault.',
+        'Tasks' => 'A task is something you intend to do, kept in one vault next to what it is about. It can have a day, people assigned to it, links to records and other tasks that come first. Blocking is advice: a blocked task can still be completed.',
         'Trash' => 'The trash of a vault holds the people, records, groups, relationships, life events and reminders deleted from it for 30 days, until they are restored or deleted for good.',
         'Account logs' => 'The account logs record every action that touched your account, and every email Monica sent you.',
         'Support' => 'A support request is a message to the people who run your Monica, about something broken, confusing or missing.',
@@ -286,6 +287,7 @@ class McpDocsViewModel
         'Possession tags' => ['list-possession-tags', 'get-possession-tag', 'create-possession-tag', 'update-possession-tag', 'delete-possession-tag'],
         'Possession conditions' => ['list-possession-conditions', 'get-possession-condition', 'create-possession-condition', 'update-possession-condition', 'set-possession-condition-position', 'delete-possession-condition'],
         'Knowledge' => ['list-knowledge', 'search-knowledge', 'get-knowledge-note', 'get-knowledge-list', 'create-knowledge-folder', 'update-knowledge-folder', 'delete-knowledge-folder', 'create-knowledge-note', 'update-knowledge-note', 'delete-knowledge-note', 'create-knowledge-list', 'update-knowledge-list', 'delete-knowledge-list', 'create-knowledge-list-column', 'update-knowledge-list-column', 'delete-knowledge-list-column', 'create-knowledge-list-item', 'update-knowledge-list-item', 'delete-knowledge-list-item'],
+        'Tasks' => ['list-tasks', 'get-task', 'create-task', 'update-task', 'delete-task', 'complete-task', 'cancel-task', 'reopen-task', 'assign-task', 'unassign-task', 'set-task-assignees', 'link-task', 'unlink-task', 'list-task-relationships', 'create-task-relationship', 'delete-task-relationship', 'list-task-reminders', 'create-task-reminder', 'update-task-reminder', 'delete-task-reminder', 'answer-task-reminder-occurrence', 'set-reminder-task-generation'],
         'Trash' => ['list-trash', 'restore-trash-item', 'delete-trash-item', 'empty-trash'],
         'Account logs' => ['list-logs', 'get-log', 'list-emails-sent', 'get-email-sent'],
         'Support' => ['list-support-requests', 'get-support-request', 'create-support-request', 'add-support-message', 'solve-support-request'],
@@ -374,6 +376,10 @@ class McpDocsViewModel
     public static function catalogue(): array
     {
         $catalogue = [];
+        $paging = [
+            'page' => 'From 1.',
+            'per_page' => 'Default '.config('monica.api_default_items_per_page').', at most '.config('monica.api_maximum_items_per_page').'.',
+        ];
 
         foreach (new ReflectionClass(MonicaServer::class)->getDefaultProperties()['tools'] as $class) {
             $tool = app($class)->toArray();
@@ -387,7 +393,7 @@ class McpDocsViewModel
                     'name' => (string) $name,
                     'type' => $type[0] ?? 'string',
                     'required' => in_array($name, $required, true),
-                    'description' => (string) ($property['description'] ?? ''),
+                    'description' => (string) ($property['description'] ?? $paging[$name] ?? ''),
                     'values' => array_values(array_filter((array) ($property['enum'] ?? []), fn (mixed $value): bool => $value !== null)),
                 ];
             }

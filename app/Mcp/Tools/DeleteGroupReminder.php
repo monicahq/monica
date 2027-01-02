@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -63,9 +63,9 @@ class DeleteGroupReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'group' => $schema->string()->description('The id from list-groups.')->required(),
-            'reminder' => $schema->string()->description('The id from list-group-reminders.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'group' => $schema->string()->description('From list-groups.')->required(),
+            'reminder' => $schema->string()->description('From list-group-reminders.')->required(),
         ];
     }
 }

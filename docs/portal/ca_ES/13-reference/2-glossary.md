@@ -4,7 +4,7 @@ title: Paraules que fa servir Monica
 description: Consulta què vol dir cada paraula que fa servir Monica, de compte i administrador a plantilla i caixa forta.
 slug: paraules-que-fa-servir-monica
 section: referencia
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Paraules que fa servir Monica
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Secció** | Un grup de camps d’una pàgina, com ara **Dades de contacte**. |
 | **Camp sensible** | Un camp amagat a la pantalla fins que el reveles, i deixat fora dels enllaços de compartició tret que l’hi incloguis. Consulta @doc(concepts.privacy). |
 | **Enllaç de compartició** | Una adreça privada, només de lectura, a la pàgina d’un contacte. Consulta @doc(sharing.create-link). |
+| **Tasca** | Una cosa que tens la intenció de fer, guardada en una caixa forta al costat d’allò de què tracta. Les tasques encara no tenen pantalla. Consulta @doc(tasks.overview). |
 | **Plantilla** | La forma de la pàgina d’un contacte: les pàgines, les seccions i els camps, publicats en versions. Consulta @doc(templates.versions). |
 | **Llista de valors** | Les opcions que ofereix un camp, com ara les categories de contactes. Consulta @doc(customise.value-lists). |
 | **Caixa forta** | Un compartiment per a una part de la teva vida, amb els seus propis contactes i recordatoris. Una caixa forta no és un grup de persones ni un espai compartit. Consulta @doc(vaults.introduction). |

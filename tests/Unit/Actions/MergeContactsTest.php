@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -45,6 +45,8 @@ use App\Models\SectionVersion;
 use App\Models\ShareLink;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionSection;
+use App\Models\Task;
+use App\Models\TaskLink;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
@@ -713,6 +715,25 @@ final class MergeContactsTest extends TestCase
 
         $this->assertDatabaseHas('possession_loans', ['id' => $loan->id, 'contact_id' => $jim->id]);
         $this->assertContains(['kind' => 'loan_moved', 'id' => $loan->id, 'from' => $james->id], $merge->ledger);
+    }
+
+    #[Test]
+    public function it_moves_the_tasks_about_the_absorbed_contact_and_links_none_twice(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        [$prank, $sale] = Task::factory()->count(2)->create(['vault_id' => $jim->vault_id])->all();
+        $kept = TaskLink::factory()->create(['task_id' => $prank->id, 'linkable_id' => $jim->id]);
+        $twin = TaskLink::factory()->create(['task_id' => $prank->id, 'linkable_id' => $james->id]);
+        $moved = TaskLink::factory()->create(['task_id' => $sale->id, 'linkable_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertModelExists($kept);
+        $this->assertModelMissing($twin);
+        $this->assertDatabaseHas('task_links', ['id' => $moved->id, 'linkable_id' => $jim->id]);
     }
 
     #[Test]

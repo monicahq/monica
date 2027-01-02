@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Correct one stay of a possession. The current stay cannot get a left day: use move-possession.')]
+#[Description("Correct a possession's stay. The current one cannot get a left day: use move-possession.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class UpdatePossessionLocationStay extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'stay' => $schema->string()->description('The id from list-possession-location-stays.')->required(),
-            'location_id' => $schema->string()->description('The id from list-locations.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
+            'stay' => $schema->string()->description('From list-possession-location-stays.')->required(),
+            'location_id' => $schema->string()->description('From list-locations.'),
             'arrived_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
             'left_on' => $schema->string()->nullable()->description('YYYY-MM-DD, past stays only.'),
             'reason' => $schema->string()->nullable()->description('Up to 255 characters.'),

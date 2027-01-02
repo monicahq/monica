@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Set the order, direction and hidden columns of a smart list.')]
+#[Description("Set a smart list's order, direction and hidden columns.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,11 +47,11 @@ class SetSmartListView extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'smart_list' => $schema->string()->description('From list-smart-lists.')->required(),
             'sort' => $schema->string()->nullable()->enum(ContactSortEnum::values())->description('People list order.'),
-            'direction' => $schema->string()->nullable()->enum(['asc', 'desc'])->description('Sort direction.'),
-            'hidden_column_ids' => $schema->array()->items($schema->integer())->description('The ids from get-contact-list-columns to hide.'),
+            'direction' => $schema->string()->nullable()->enum(['asc', 'desc']),
+            'hidden_column_ids' => $schema->array()->items($schema->integer())->description('From get-contact-list-columns to hide.'),
         ];
     }
 }

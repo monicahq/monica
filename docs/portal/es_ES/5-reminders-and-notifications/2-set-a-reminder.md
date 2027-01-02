@@ -4,7 +4,7 @@ title: Crear un recordatorio
 description: Pida a Monica que le avise sobre una persona el día y a la hora que elija, una sola vez o con una periodicidad.
 slug: crear-un-recordatorio
 section: recordatorios-y-notificaciones
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crear un recordatorio
@@ -13,7 +13,7 @@ Pida a Monica que le avise de algo relacionado con una persona, el día que elij
 
 Supongamos que Joey tiene una audición la semana que viene y quiere acordarse de preguntarle cómo le fue. Añade un recordatorio en la página de Joey y Monica se lo recuerda ese día.
 
-Un recordatorio que añade aquí pertenece a un contacto. Monica le avisa el propio día, a la hora que elija, una vez por cada canal que haya activado. Nunca envía nada antes de ese día.
+Un recordatorio que añade aquí pertenece a un contacto. Los recordatorios sobre una tarea los añade un asistente o un script, como explica @doc(tasks.overview). Monica le avisa el propio día, a la hora que elija, una vez por cada canal que haya activado. Nunca envía nada antes de ese día.
 
 ## Cumpleaños y otras fechas
 

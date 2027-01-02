@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -33,6 +33,11 @@ $reminder = [
         'contact' => null,
         'entity' => null,
         'group' => $group,
+        'task' => null,
+        'recipients' => [],
+        'notifies_assignees' => false,
+        'requires_action' => false,
+        'task_assignees' => [],
         'cadence' => 'monthly',
         'interval' => 1,
         'time' => '09:00',
@@ -55,6 +60,7 @@ $occurrence = [
         'name' => 'Book the conference room for the birthday party',
         'group' => $group,
         'entity' => null,
+        'task' => null,
         'date' => '2026-10-20',
         'scheduled_for' => 1792501200,
         'category' => null,
@@ -98,6 +104,11 @@ $reminderAttributes = [
     ['name' => 'contact', 'type' => 'object', 'description' => 'The contact a reminder is about. Always null for a group.'],
     ['name' => 'entity', 'type' => 'object', 'description' => 'The record a reminder is about. Always null for a group.'],
     ...$groupAttributes,
+    ['name' => 'task', 'type' => 'object', 'description' => 'The task a reminder is about. Always null for a group.'],
+    ['name' => 'recipients', 'type' => 'array', 'description' => 'The people a reminder about a task names. Always empty for a group, whose reminders are for you.', 'opaque' => true],
+    ['name' => 'notifies_assignees', 'type' => 'boolean', 'description' => 'Whether a reminder about a task also goes to whoever the task is assigned to. Always false for a group.'],
+    ['name' => 'requires_action', 'type' => 'boolean', 'description' => 'Whether the reminder creates a task each time it falls due. It is changed with Choose whether a reminder creates tasks.'],
+    ['name' => 'task_assignees', 'type' => 'array', 'description' => 'The people those tasks are assigned to, each with their id and their name. Empty when they are for nobody, and while the reminder creates none.', 'opaque' => true],
     ['name' => 'cadence', 'type' => 'string', 'description' => 'How often it comes back: once, weekly, monthly or yearly.'],
     ['name' => 'interval', 'type' => 'integer', 'description' => 'How many of those between two dates. Every 3 months is monthly with an interval of 3.'],
     ['name' => 'time', 'type' => 'string', 'description' => 'The local hour it is told at, on the day itself.'],
@@ -113,6 +124,7 @@ $occurrenceAttributes = [
     ['name' => 'name', 'type' => 'string', 'description' => 'What the reminder says.'],
     ...$groupAttributes,
     ['name' => 'entity', 'type' => 'object', 'description' => 'The record a reminder is about. Always null for a group.'],
+    ['name' => 'task', 'type' => 'object', 'description' => 'The task a reminder is about. Always null for a group.'],
     ['name' => 'date', 'type' => 'string', 'description' => "The day it falls on, written as a year, a month and a day, in the reminder's time zone."],
     ['name' => 'scheduled_for', 'type' => 'timestamp', 'description' => 'The instant it is told at, as a count of seconds since 1970.'],
     ['name' => 'category', 'type' => 'string', 'description' => 'Where it stands while it waits for an answer, read against today in your time zone: upcoming before its day, today on its day, overdue from the day after. Null once it is answered or cancelled.'],

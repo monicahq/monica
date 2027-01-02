@@ -4,7 +4,7 @@ title: Đặt lời nhắc
 description: Nhờ Monica báo cho bạn về một người vào ngày và giờ bạn chọn, một lần hoặc theo lịch lặp lại.
 slug: dat-loi-nhac
 section: loi-nhac-va-thong-bao
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Đặt lời nhắc
@@ -13,7 +13,7 @@ Nhờ Monica báo cho bạn về điều gì đó liên quan đến một ngư�
 
 Giả sử Joey có một buổi thử vai vào tuần sau, và bạn muốn nhớ hỏi anh ấy mọi chuyện ra sao. Bạn thêm một lời nhắc trên trang của Joey, và Monica báo cho bạn vào đúng ngày.
 
-Một lời nhắc bạn thêm ở đây thuộc về một liên hệ. Monica báo cho bạn vào chính ngày đó, vào giờ bạn chọn, một lần trên mỗi kênh bạn đã bật. Nó không bao giờ gửi gì trước ngày đó.
+Một lời nhắc bạn thêm ở đây thuộc về một liên hệ. Lời nhắc về một việc thì do một trợ lý hoặc một đoạn mã thêm vào, như @doc(tasks.overview) giải thích. Monica báo cho bạn vào chính ngày đó, vào giờ bạn chọn, một lần trên mỗi kênh bạn đã bật. Nó không bao giờ gửi gì trước ngày đó.
 
 ## Sinh nhật và các ngày khác
 

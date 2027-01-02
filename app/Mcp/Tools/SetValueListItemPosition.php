@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -46,9 +46,9 @@ class SetValueListItemPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
-            'value_list_item' => $schema->integer()->description('The id of an item from list-value-lists.')->required(),
-            'position' => $schema->integer()->description('Position, from 1.')->required(),
+            'value_list' => $schema->integer()->description('From list-value-lists.')->required(),
+            'value_list_item' => $schema->integer()->description('An item from list-value-lists.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

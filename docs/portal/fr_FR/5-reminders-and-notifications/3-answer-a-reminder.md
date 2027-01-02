@@ -4,7 +4,7 @@ title: Répondre à un rappel
 description: Dites à Monica si vous y avez pensé ou si vous avez oublié quand le jour d’un rappel arrive, et retrouvez ce qui est en retard ou à venir.
 slug: repondre-a-un-rappel
 section: rappels-et-notifications
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Répondre à un rappel
@@ -44,6 +44,8 @@ Une réponse est définitive. Une fois que vous avez répondu pour une date, vou
 
 Une date à laquelle vous ne répondez pas reste sous **En retard**. Elle n’empêche pas les dates suivantes d’arriver.
 
+Un rappel peut aussi créer une tâche chaque fois qu’il tombe, comme l’explique @doc(tasks.overview). La date et la tâche se closent séparément : répondre à la date ne termine pas la tâche, et terminer la tâche ne répond pas à la date.
+
 ## Quand un rappel s’arrête
 
 Un rappel peut s’arrêter tout seul, et sa page explique alors pourquoi :
@@ -51,6 +53,7 @@ Un rappel peut s’arrêter tout seul, et sa page explique alors pourquoi :
 - **Rien n’est envoyé tant que l’enregistrement est supprimé.** Le contact concerné a été supprimé.
 - **Ce rappel n’a aucune date à suivre.** Il lisait une date dans un champ, et la date a été effacée. Écrivez de nouveau la date sur le contact, avec **Me rappeler cette date** cochée, pour construire un nouveau rappel.
 - **Ce rappel n’a aucun champ à lire.** Le champ qu’il lisait a été retiré du modèle du contact. Remettez le champ, et le rappel repart tout seul.
+- **Rien n’est envoyé tant que la tâche est close.** La tâche concernée est terminée ou annulée. Rouvrez la tâche, et les dates encore à venir reviennent.
 
 ## Pour aller plus loin
 

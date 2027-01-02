@@ -4,7 +4,7 @@ title: Kluizen
 description: Leer wat een kluis bevat, wanneer een tweede kluis helpt en waarom je de kluis kiest voordat je iemand toevoegt.
 slug: kluizen
 section: kluizen
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Kluizen
@@ -23,5 +23,6 @@ Kies de kluis voordat je iemand toevoegt, want Monica kan een contact niet van d
 2. @doc(vaults.settings). Geef een kluis een andere naam, wijzig haar kleur en kies het sjabloon waarmee nieuwe contacten beginnen.
 3. @doc(vaults.delete). Verwijder een kluis en alles erin.
 4. @doc(vaults.trash). Haal terug wat je verwijderde, of verwijder het definitief.
+5. @doc(tasks.overview). Bewaar wat je moet doen bij de personen waar het over gaat.
 
 Op monicahq.com bevat het gratis pakket één kluis, dus voor een tweede heb je volledige toegang nodig.

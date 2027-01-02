@@ -4,7 +4,7 @@ title: Opret en påmindelse
 description: Bed Monica fortælle dig om en person på en dag og et tidspunkt, du vælger, én gang eller efter en tilbagevendende plan.
 slug: opret-en-pamindelse
 section: pamindelser-og-notifikationer
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Opret en påmindelse
@@ -13,7 +13,7 @@ Bed Monica fortælle dig om noget, der har med en person at gøre, på en dag, d
 
 Lad os sige, at Joey har en prøvespilning i næste uge, og du vil huske at spørge ham, hvordan det gik. Du tilføjer en påmindelse på Joeys side, og Monica fortæller dig det på dagen.
 
-En påmindelse, du tilføjer her, hører til en kontakt. Monica fortæller dig det på selve dagen, på det tidspunkt, du vælger, én gang på hver kanal, du har slået til. Den sender aldrig noget i forvejen.
+En påmindelse, du tilføjer her, hører til en kontakt. En påmindelse om en opgave tilføjes af en assistent eller et script, som @doc(tasks.overview) forklarer. Monica fortæller dig det på selve dagen, på det tidspunkt, du vælger, én gang på hver kanal, du har slået til. Den sender aldrig noget i forvejen.
 
 ## Fødselsdage og andre datoer
 

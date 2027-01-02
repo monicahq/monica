@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a transaction of a possession and its documents. If it was the acquisition, the next earliest one becomes it. No tool brings it back.')]
+#[Description('Delete a possession transaction and its documents for good. The next earliest acquisition replaces it if it was the one.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class DeletePossessionTransaction extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'transaction' => $schema->string()->description('The id from list-possession-transactions.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
+            'transaction' => $schema->string()->description('From list-possession-transactions.')->required(),
         ];
     }
 }

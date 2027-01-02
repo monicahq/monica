@@ -4,7 +4,7 @@ title: Wörter, die Monica verwendet
 description: Schlagen Sie nach, was jedes Wort bedeutet, das Monica verwendet, von Konto und Administrator bis Vorlage und Tresor.
 slug: woerter-die-monica-verwendet
 section: referenz
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Wörter, die Monica verwendet
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Abschnitt** | Eine Gruppe von Feldern auf einer Seite, etwa **Kontaktdaten**. |
 | **Sensibles Feld** | Ein Feld, das auf dem Bildschirm verborgen ist, bis Sie es einblenden, und aus Freigabelinks ausgelassen wird, es sei denn, Sie nehmen es auf. Lesen Sie @doc(concepts.privacy). |
 | **Freigabelink** | Eine private, schreibgeschützte Adresse zur Seite eines Kontakts. Lesen Sie @doc(sharing.create-link). |
+| **Aufgabe** | Eine Sache, die Sie vorhaben, in einem Tresor bei dem aufbewahrt, worum es geht. Für Aufgaben gibt es noch keinen Bildschirm. Lesen Sie @doc(tasks.overview). |
 | **Vorlage** | Die Form der Seite eines Kontakts: ihre Seiten, Abschnitte und Felder, in Versionen veröffentlicht. Lesen Sie @doc(templates.versions). |
 | **Werteliste** | Die Auswahl, die ein Feld anbietet, etwa die Kategorien von Kontakten. Lesen Sie @doc(customise.value-lists). |
 | **Tresor** | Ein Fach für einen Teil Ihres Lebens, mit eigenen Kontakten und Erinnerungen. Ein Tresor ist keine Gruppe von Menschen und kein gemeinsamer Raum. Lesen Sie @doc(vaults.introduction). |

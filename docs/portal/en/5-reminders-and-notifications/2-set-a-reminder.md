@@ -4,7 +4,7 @@ title: Set a reminder
 description: Ask Monica to tell you about a person on a day and time you choose, once or on a repeating schedule.
 slug: set-a-reminder
 section: reminders-and-notifications
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Set a reminder
@@ -13,7 +13,7 @@ Ask Monica to tell you about something to do with a person, on a day you choose,
 
 Say Joey has an audition next week, and you want to remember to ask him how it went. You add a reminder on Joey’s page, and Monica tells you on the day.
 
-A reminder you add here belongs to a contact. Monica tells you on the day itself, at the time you choose, once on each channel you switched on. It never sends anything ahead of the day.
+A reminder you add here belongs to a contact. One about a task is added by an assistant or a script, as @doc(tasks.overview) explains. Monica tells you on the day itself, at the time you choose, once on each channel you switched on. It never sends anything ahead of the day.
 
 ## Birthdays and other dates
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a Knowledge folder; its notes and lists move to move_to, else are deleted for good. Not the last folder.')]
+#[Description('Delete a Knowledge folder; its notes and lists go to move_to, else are deleted for good. Not the last folder.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -57,9 +57,9 @@ class DeleteKnowledgeFolder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'folder' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'move_to' => $schema->string()->description('The id of another folder, from list-knowledge.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'folder' => $schema->string()->description('From list-knowledge.')->required(),
+            'move_to' => $schema->string()->description('Another folder, from list-knowledge.'),
         ];
     }
 }

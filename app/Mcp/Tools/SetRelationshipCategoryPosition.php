@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a category of relationship types in the list.')]
+#[Description('Move a relationship category in the list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class SetRelationshipCategoryPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_category' => $schema->string()->description('The id from list-relationship-categories.')->required(),
-            'position' => $schema->integer()->description('New position, from 1.')->required(),
+            'relationship_category' => $schema->string()->description('From list-relationship-categories.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

@@ -4,7 +4,7 @@ title: Monica 使用的词汇
 description: 查阅 Monica 使用的每个词的含义，从账户、管理员到模板和保险库。
 slug: cihui-biao
 section: cankao
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Monica 使用的词汇
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **区块** | 页面上的一组字段，例如 **联系方式**。 |
 | **敏感字段** | 在你显示之前会在屏幕上隐藏的字段，除非你选择包含，否则也不会出现在分享链接中。请参阅 @doc(concepts.privacy)。 |
 | **分享链接** | 指向一位联系人页面的私密只读地址。请参阅 @doc(sharing.create-link)。 |
+| **任务** | 你打算做的一件事，和与之相关的内容一起保存在保险库里。任务目前还没有页面。请参阅 @doc(tasks.overview)。 |
 | **模板** | 联系人页面的结构：它的页面、区块和字段，以版本的形式发布。请参阅 @doc(templates.versions)。 |
 | **选项列表** | 字段提供的选项，例如联系人的分类。请参阅 @doc(customise.value-lists)。 |
 | **保险库** | 生活中某一部分的独立空间，拥有自己的联系人和提醒。保险库不是一组人，也不是共享空间。请参阅 @doc(vaults.introduction)。 |

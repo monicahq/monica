@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -29,6 +29,7 @@ use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
+use App\Models\TaskLink;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -99,6 +100,7 @@ class MergeContacts
             $this->takeTheShareLinks();
             $this->takeTheMemberships();
             $this->takeTheLoans();
+            $this->takeTheTaskLinks();
             $this->takeTheRelationships();
             $this->takeTheLifeEventParticipations();
             $this->takeTheRhythm();
@@ -405,6 +407,35 @@ class MergeContacts
 
         foreach ($loans as $id) {
             $this->ledger[] = ['kind' => 'loan_moved', 'id' => $id, 'from' => $this->absorbed->id];
+        }
+    }
+
+    private function takeTheTaskLinks(): void
+    {
+        $theirs = TaskLink::query()
+            ->where('linkable_type', $this->absorbed->getMorphClass())
+            ->where('linkable_id', $this->absorbed->id)
+            ->get();
+
+        $mine = TaskLink::query()
+            ->where('linkable_type', $this->kept->getMorphClass())
+            ->where('linkable_id', $this->kept->id)
+            ->pluck('task_id')
+            ->all();
+
+        foreach ($theirs as $link) {
+            if (in_array($link->task_id, $mine, true)) {
+                $this->ledger[] = ['kind' => 'task_link_dropped', 'task_id' => $link->task_id, 'created_by_user_id' => $link->created_by_user_id];
+
+                $link->delete();
+
+                continue;
+            }
+
+            $link->linkable_id = $this->kept->id;
+            $link->save();
+
+            $this->ledger[] = ['kind' => 'task_link_moved', 'id' => $link->id];
         }
     }
 

@@ -4,7 +4,7 @@ title: Eine Erinnerung beantworten
 description: Sagen Sie Monica, ob Sie daran gedacht oder es vergessen haben, wenn der Tag einer Erinnerung kommt, und finden Sie, was überfällig ist oder demnächst ansteht.
 slug: erinnerung-beantworten
 section: erinnerungen-und-benachrichtigungen
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Eine Erinnerung beantworten
@@ -44,6 +44,8 @@ Eine Antwort ist endgültig. Haben Sie ein Datum beantwortet, lässt sich die An
 
 Ein Datum, das Sie unbeantwortet lassen, bleibt unter **Überfällig**. Es hält die nächsten Termine nicht auf.
 
+Eine Erinnerung kann auch jedes Mal, wenn sie fällig ist, eine Aufgabe erstellen, wie @doc(tasks.overview) erklärt. Das Datum und die Aufgabe werden getrennt abgeschlossen: Das Datum zu beantworten schließt die Aufgabe nicht ab, und die Aufgabe abzuschließen beantwortet das Datum nicht.
+
 ## Wenn eine Erinnerung stoppt
 
 Eine Erinnerung kann von selbst stoppen, und ihre Seite sagt dann, warum:
@@ -51,6 +53,7 @@ Eine Erinnerung kann von selbst stoppen, und ihre Seite sagt dann, warum:
 - **Solange der Datensatz gelöscht ist, wird nichts gesendet.** Der Kontakt, um den es geht, wurde gelöscht.
 - **Diese Erinnerung hat kein Datum, nach dem sie sich richten kann.** Sie las ein Datum aus einem Feld, und das Datum wurde gelöscht. Tragen Sie das Datum beim Kontakt erneut ein, mit gesetztem Häkchen bei **An dieses Datum erinnern**, um eine neue Erinnerung zu erstellen.
 - **Diese Erinnerung hat kein Feld, das sie lesen kann.** Das Feld, das sie las, wurde aus der Vorlage des Kontakts genommen. Setzen Sie das Feld wieder ein, und die Erinnerung beginnt von selbst wieder.
+- **Solange die Aufgabe geschlossen ist, wird nichts gesendet.** Die Aufgabe, um die es geht, ist abgeschlossen oder abgebrochen. Öffnen Sie die Aufgabe wieder, und die noch bevorstehenden Termine kommen zurück.
 
 ## Nächste Schritte
 

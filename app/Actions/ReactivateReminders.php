@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,6 +21,7 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\Reminder;
+use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -35,7 +36,7 @@ class ReactivateReminders
 
     public function __construct(
         private readonly User $user,
-        private readonly Contact|Entity|Field|Group|Reminder $subject,
+        private readonly Contact|Entity|Field|Group|Reminder|Task $subject,
         private readonly ReminderInactiveReasonEnum $reason,
         private readonly bool $writesToLog = true,
     ) {}

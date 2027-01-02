@@ -4,7 +4,7 @@ title: Hvelfingar
 description: Lærðu hvað hvelfing geymir, hvenær önnur hvelfing hjálpar og hvers vegna þú ættir að velja hvelfinguna áður en þú bætir einhverjum við.
 slug: hvelfingar
 section: hvelfingar
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Hvelfingar
@@ -23,5 +23,6 @@ Veldu hvelfinguna áður en þú bætir einhverjum við, því Monica getur ekki
 2. @doc(vaults.settings). Endurnefndu hvelfingu, breyttu lit hennar og veldu sniðmátið sem nýir tengiliðir byrja á.
 3. @doc(vaults.delete). Fjarlægðu hvelfingu og allt sem í henni er.
 4. @doc(vaults.trash). Endurheimtu það sem þú eyddir eða eyddu því fyrir fullt og allt.
+5. @doc(tasks.overview). Hafðu það sem þú þarft að gera við hlið fólksins sem það snýst um.
 
 Á monicahq.com inniheldur fría leiðin eina hvelfingu, svo önnur hvelfing krefst fulls aðgangs.

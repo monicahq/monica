@@ -4,7 +4,7 @@ title: Besvar en påmindelse
 description: Fortæl Monica, om du huskede det eller glemte det, når en påmindelses dag kommer, og find, hvad der er forsinket eller på vej.
 slug: besvar-en-pamindelse
 section: pamindelser-og-notifikationer
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Besvar en påmindelse
@@ -44,6 +44,8 @@ Et svar er endeligt. Når du har besvaret en dato, kan du ikke ændre svaret, og
 
 En dato, du lader være ubesvaret, bliver under **Forsinket**. Den forhindrer ikke de næste datoer i at komme.
 
+En påmindelse kan også oprette en opgave, hver gang den kommer, som @doc(tasks.overview) forklarer. Datoen og opgaven lukkes hver for sig: at besvare datoen fuldfører ikke opgaven, og at fuldføre opgaven besvarer ikke datoen.
+
 ## Når en påmindelse stopper
 
 En påmindelse kan stoppe af sig selv, og dens side siger så hvorfor:
@@ -51,6 +53,7 @@ En påmindelse kan stoppe af sig selv, og dens side siger så hvorfor:
 - **Intet sendes, mens posten er slettet.** Den kontakt, den handler om, blev slettet.
 - **Denne påmindelse har ingen dato at følge.** Den læste en dato fra et felt, og datoen blev ryddet. Skriv datoen igen på kontakten med **Mind mig om denne dato** med flueben for at bygge en ny påmindelse.
 - **Denne påmindelse har intet felt at læse.** Det felt, den læste, blev taget af kontaktens skabelon. Sæt feltet tilbage, så starter påmindelsen igen af sig selv.
+- **Intet sendes, mens opgaven er lukket.** Genåbn opgaven, så kommer de datoer, der stadig mangler, tilbage.
 
 ## Næste skridt
 

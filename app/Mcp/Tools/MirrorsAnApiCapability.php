@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -66,6 +66,7 @@ use App\Models\StructureVersionSection;
 use App\Models\SupportIssueLink;
 use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
+use App\Models\Task;
 use App\Models\Template;
 use App\Models\TemplateChange;
 use App\Models\Testimonial;
@@ -627,6 +628,17 @@ trait MirrorsAnApiCapability
         return $this->found($item);
     }
 
+    protected function task(Request $request, Vault $vault, string $address): Task
+    {
+        $task = Str::isUuid($address) ? Task::query()->where('vault_id', $vault->id)->readableBy($this->user($request))->where('uuid', $address)->first() : null;
+
+        if ($task === null) {
+            throw $this->doesNotExist(__('That task does not exist.'));
+        }
+
+        return $this->found($task);
+    }
+
     protected function relationshipType(Request $request, string $address): RelationshipType
     {
         $relationshipType = Str::isUuid($address) ? $this->user($request)->account->relationshipTypes()->where('uuid', $address)->first() : null;
@@ -795,6 +807,24 @@ trait MirrorsAnApiCapability
         return $this->found($reminder);
     }
 
+    /** A reminder of the vault, whatever it is about, as long as the presented key may read it. */
+    protected function vaultReminder(Request $request, Vault $vault, string $uuid): Reminder
+    {
+        $reminder = Str::isUuid($uuid)
+            ? Reminder::query()
+                ->where('vault_id', $vault->id)
+                ->where('uuid', $uuid)
+                ->unless($this->reachesSensitiveFields($request), fn (Builder $query): Builder => $query->withoutSensitiveValues())
+                ->first()
+            : null;
+
+        if ($reminder === null) {
+            throw $this->doesNotExist(__('That reminder does not exist.'));
+        }
+
+        return $this->found($reminder);
+    }
+
     protected function groupReminder(Group $group, string $uuid): Reminder
     {
         if (! Str::isUuid($uuid)) {
@@ -823,6 +853,43 @@ trait MirrorsAnApiCapability
             ->where('account_id', $group->account_id)
             ->where('uuid', $uuid)
             ->whereIn('reminder_id', $group->reminders()->select('id'))
+            ->first();
+
+        if ($occurrence === null) {
+            throw $this->doesNotExist(__('That reminder date does not exist.'));
+        }
+
+        return $this->found($occurrence);
+    }
+
+    protected function taskReminder(Task $task, string $uuid): Reminder
+    {
+        if (! Str::isUuid($uuid)) {
+            throw $this->doesNotExist(__('That reminder does not exist.'));
+        }
+
+        $reminder = $task->reminders()
+            ->where('uuid', $uuid)
+            ->with(['vault', 'field', 'fieldValue', 'remindable'])
+            ->first();
+
+        if ($reminder === null) {
+            throw $this->doesNotExist(__('That reminder does not exist.'));
+        }
+
+        return $this->found($reminder);
+    }
+
+    protected function taskReminderOccurrence(Task $task, string $uuid): ReminderOccurrence
+    {
+        if (! Str::isUuid($uuid)) {
+            throw $this->doesNotExist(__('That reminder date does not exist.'));
+        }
+
+        $occurrence = ReminderOccurrence::query()
+            ->where('account_id', $task->account_id)
+            ->where('uuid', $uuid)
+            ->whereIn('reminder_id', $task->reminders()->select('id'))
             ->first();
 
         if ($occurrence === null) {

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Everything about one contact as one Markdown document. Sensitive values need the sensitive fields scope.')]
+#[Description('Read everything about a contact as one Markdown document.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -52,10 +52,10 @@ class GetContactMarkdown extends Tool
     {
         return [
             'vault' => $schema->string()
-                ->description('The id from list-vaults.')
+                ->description('From list-vaults.')
                 ->required(),
             'contact' => $schema->string()
-                ->description('The id from list-contacts.')
+                ->description('From list-contacts.')
                 ->required(),
         ];
     }

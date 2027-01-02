@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -31,18 +31,17 @@ use App\Models\KnowledgeNote;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
-use App\Models\Notification;
 use App\Models\Possession;
 use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
-use App\Models\ReminderOccurrence;
 use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\ShareLink;
 use App\Models\Structure;
 use App\Models\StructureVersion;
+use App\Models\Task;
 use App\Models\Template;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -229,15 +228,16 @@ class RollBackAccountImport
 
     private function removeTheRecords(): void
     {
-        $this->removeTheReminders(Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class)));
+        new EraseReminders(Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class)))->execute();
         Relationship::withTrashed()->whereIn('id', $this->recordsOf(Relationship::class))->forceDelete();
 
-        foreach ([Group::class, Contact::class, Entity::class] as $class) {
-            $this->removeTheReminders(Reminder::withTrashed()
+        foreach ([Group::class, Contact::class, Entity::class, Task::class] as $class) {
+            new EraseReminders(Reminder::withTrashed()
                 ->where('remindable_type', new $class()->getMorphClass())
-                ->whereIn('remindable_id', $this->recordsOf($class)));
+                ->whereIn('remindable_id', $this->recordsOf($class)))->execute();
         }
 
+        Task::query()->whereIn('id', $this->recordsOf(Task::class))->delete();
         Group::withTrashed()->whereIn('id', $this->recordsOf(Group::class))->forceDelete();
 
         $rowIds = array_values(array_unique([
@@ -308,17 +308,6 @@ class RollBackAccountImport
         $this->removeFromStorage($files);
     }
 
-    /** @param Builder<Reminder> $reminders */
-    private function removeTheReminders(Builder $reminders): void
-    {
-        Notification::query()
-            ->where('notifiable_type', ReminderOccurrence::class)
-            ->whereIn('notifiable_id', ReminderOccurrence::query()->whereIn('reminder_id', $reminders->clone()->select('id'))->select('id'))
-            ->delete();
-
-        $reminders->forceDelete();
-    }
-
     /** @param Builder<AccountImportItem> $ids */
     private function takeOutOfLifeEvents(string $morphClass, Builder $ids): void
     {
@@ -343,7 +332,7 @@ class RollBackAccountImport
         }
 
         $softDeleted = [Entity::class, LifeEvent::class, Group::class, File::class, Reminder::class, Relationship::class];
-        $removedForGood = [Possession::class, KnowledgeFolder::class, KnowledgeNote::class, KnowledgeList::class];
+        $removedForGood = [Possession::class, KnowledgeFolder::class, KnowledgeNote::class, KnowledgeList::class, Task::class];
 
         return collect($softDeleted)->contains(fn (string $class): bool => $class::withTrashed()->where('vault_id', $vault->id)->exists())
             || collect($removedForGood)->contains(fn (string $class): bool => $class::query()->where('vault_id', $vault->id)->exists());

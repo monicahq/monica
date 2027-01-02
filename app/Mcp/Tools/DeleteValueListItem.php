@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete an unused value of a value list; otherwise stop offering it with set-value-list-item-activation.')]
+#[Description('Delete an unused value of a value list; for a used one, set-value-list-item-activation.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeleteValueListItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
-            'value_list_item' => $schema->integer()->description('The id of an item from list-value-lists.')->required(),
+            'value_list' => $schema->integer()->description('From list-value-lists.')->required(),
+            'value_list_item' => $schema->integer()->description('An item from list-value-lists.')->required(),
         ];
     }
 }

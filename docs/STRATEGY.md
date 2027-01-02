@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Monica strategy
 
-**Version:** 1.0 · **Last reviewed:** 2027-01-01 · **Maintained by:** Monica project maintainers
+**Version:** 1.1 · **Last reviewed:** 2027-01-01 · **Maintained by:** Monica project maintainers
 
 **Monica is your open-source personal database for life.**
 
@@ -48,6 +48,8 @@ We help people maintain meaningful relationships. We do not automate the human e
 Give people a place to document the information that matters throughout their lives.
 
 This includes personal and shared knowledge, possessions, places, experiences, memories, important events, and the connections between them.
+
+It also includes what people intend to do about them, such as calling a friend back, renewing the home insurance or returning a borrowed book. A task keeps that intention next to the people and things it concerns, then stays as a record of what was done. We explain [where tasks stop](#where-tasks-stop).
 
 Everyone's life is different. Monica should provide enough flexibility to accommodate these differences without imposing unnecessary complexity.
 
@@ -146,6 +148,7 @@ Monica is not:
 - A social network.
 - A sales CRM or marketing automation platform.
 - A general-purpose productivity suite.
+- A project management application.
 - A general-purpose workplace collaboration platform.
 - A replacement for every application someone uses.
 - A general-purpose file storage service.
@@ -200,12 +203,21 @@ When we depart from a preference, record what we chose and why in the feature sp
 | Keep health information I choose to record | Diagnose a medical condition | I can recall what happened without relying on Monica for medical advice. |
 | Remember a trip, the places I visited and the people I met | Book flights | I want to revisit the experience. |
 | Save a recipe and a friend's food preferences | Manage weekly meals and grocery orders | I want to remember what my guests enjoy. |
-| Keep my employment history and remember former colleagues | Assign tasks to my team | My work history belongs to me. |
+| Keep my employment history and remember former colleagues | Manage my team's workload | My work history belongs to me. |
+| Remember that we must renew the home insurance, and which of us will do it | Plan a project with milestones, boards and time tracking | The intention belongs next to what it concerns. Running a project needs a dedicated tool. |
 | Preserve a club's decisions for its next committee | Monitor volunteer performance | The group needs continuity without scoring its members. |
 | Attach a receipt to a bicycle | Store arbitrary files as a cloud drive | The file gives context to something I own. |
 | Let an assistant I choose retrieve a memory | Require one AI provider to read my notes | I keep access when I change tools. |
 | Export my records in an open format | Make me renew my subscription to get them back | My data stays mine when I leave. |
 | Remind me about a date I chose | Reward me for opening Monica every day | My time matters more than daily engagement. |
+
+### Where tasks stop
+
+A task is one action somebody intends to do. It can stand alone or point at the records it concerns. It can have a due date, and it can say that another task should come first. That order is information: Monica never enforces it and never moves a date because of it.
+
+A task can name the people who will do it, among those who already have access to the vault. Being named grants no access. Who completed a task is part of its history. We never use it to count, compare or rank people.
+
+We decline projects, milestones, boards, workload views, time tracking and productivity statistics. A household or a small association can share out what it has to do. A workplace that needs to manage its staff needs another tool.
 
 ## Business philosophy
 

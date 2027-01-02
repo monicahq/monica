@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -45,12 +45,12 @@ class UpdateEntityType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
+            'entity_type' => $schema->string()->description('From list-entity-types.')->required(),
             'name_singular' => $schema->string()->description('Name of one record.'),
             'name_plural' => $schema->string()->description('Name of several records.'),
             'description' => $schema->string()->nullable(),
-            'icon' => $schema->string()->enum(EntityType::ICONS)->description('Icon of these records.'),
-            'colour' => $schema->string()->enum(EntityType::COLOURS)->description('Colour of these records.'),
+            'icon' => $schema->string()->enum(EntityType::ICONS),
+            'colour' => $schema->string()->enum(EntityType::COLOURS),
         ];
     }
 }

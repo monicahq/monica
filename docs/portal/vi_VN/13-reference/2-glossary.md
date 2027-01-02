@@ -4,7 +4,7 @@ title: Những từ Monica dùng
 description: Tra cứu ý nghĩa của từng từ Monica dùng, từ tài khoản và người quản trị đến mẫu và kho.
 slug: tu-monica-dung
 section: tra-cuu
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Những từ Monica dùng
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Mục** | Một nhóm trường trên một trang, chẳng hạn **Thông tin liên hệ**. |
 | **Trường nhạy cảm** | Một trường bị ẩn trên màn hình cho đến khi bạn hiện nó, và bị bỏ khỏi các liên kết chia sẻ trừ khi bạn đưa nó vào. Xem @doc(concepts.privacy). |
 | **Liên kết chia sẻ** | Một địa chỉ riêng tư, chỉ đọc, tới trang của một liên hệ. Xem @doc(sharing.create-link). |
+| **Việc** | Một điều bạn định làm, được giữ trong một kho bên cạnh những gì nó liên quan. Việc cần làm chưa có màn hình riêng. Xem @doc(tasks.overview). |
 | **Mẫu** | Hình dạng của trang một liên hệ: các trang, mục và trường của nó, được công bố thành các bản. Xem @doc(templates.versions). |
 | **Danh sách giá trị** | Các lựa chọn mà một trường đưa ra, chẳng hạn các danh mục của liên hệ. Xem @doc(customise.value-lists). |
 | **Kho** | Một ngăn cho một phần cuộc sống của bạn, giữ các liên hệ và lời nhắc riêng của nó. Một kho không phải một nhóm người và không phải một không gian chung. Xem @doc(vaults.introduction). |

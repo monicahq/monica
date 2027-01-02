@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -46,8 +46,8 @@ class UpdatePossessionType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
-            'name' => $schema->string()->description('New name.'),
+            'possession_type' => $schema->string()->description('From list-possession-types.')->required(),
+            'name' => $schema->string(),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex.'),
             'icon' => $schema->string()->enum(Section::ICONS)->nullable(),
         ];

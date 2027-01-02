@@ -4,7 +4,7 @@ title: Vastaa muistutukseen
 description: Kerro Monicalle, muistitko vai unohditko, kun muistutuksen päivä koittaa, ja löydä myöhässä oleva tai tuleva.
 slug: vastaa-muistutukseen
 section: muistutukset-ja-ilmoitukset
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Vastaa muistutukseen
@@ -44,6 +44,8 @@ Vastaus on lopullinen. Kun olet vastannut päivämäärään, et voi muuttaa vas
 
 Päivämäärä, johon et vastaa, pysyy kohdassa **Myöhässä**. Se ei estä seuraavia päiviä tulemasta.
 
+Muistutus voi myös luoda tehtävän joka kerta, kun se koittaa, kuten @doc(tasks.overview) selittää. Päivämäärä ja tehtävä suljetaan erikseen: päivämäärään vastaaminen ei merkitse tehtävää valmiiksi, eikä tehtävän merkitseminen valmiiksi vastaa päivämäärään.
+
 ## Kun muistutus pysähtyy
 
 Muistutus voi pysähtyä itsestään, ja sen sivu kertoo silloin syyn:
@@ -51,6 +53,7 @@ Muistutus voi pysähtyä itsestään, ja sen sivu kertoo silloin syyn:
 - **Mitään ei lähetetä, kun tietue on poistettu.** Yhteystieto, jota se koskee, poistettiin.
 - **Tällä muistutuksella ei ole seurattavaa päivämäärää.** Se luki päivämäärän kentästä, ja päivämäärä tyhjennettiin. Kirjoita päivämäärä uudelleen yhteystiedolle niin, että **Muistuta minua tästä päivästä** on valittuna, rakentaaksesi uuden muistutuksen.
 - **Tällä muistutuksella ei ole luettavaa kenttää.** Kenttä, jota se luki, poistettiin yhteystiedon mallista. Palauta kenttä, ja muistutus alkaa uudelleen itsestään.
+- **Mitään ei lähetetä, kun tehtävä on suljettu.** Tehtävä, jota se koskee, on valmis tai peruttu. Avaa tehtävä uudelleen, niin vielä edessä olevat päivämäärät palaavat.
 
 ## Seuraavat vaiheet
 

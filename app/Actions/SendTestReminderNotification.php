@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,6 +14,7 @@ use App\Models\Contact;
 use App\Models\NotificationChannel;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
+use App\Models\Task;
 use App\Models\User;
 use App\Notifications\ReminderDue;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -45,7 +46,7 @@ class SendTestReminderNotification
 
         $this->user->notify(new ReminderDue(
             reminderName: $reminder->name,
-            recordName: $record instanceof Contact ? $record->name : '',
+            recordName: $record instanceof Contact || $record instanceof Task ? $record->name : '',
             sourceDate: $this->occurrence->local_date->format('Y-m-d'),
             whenItIsAbout: __('Due :date', ['date' => $this->occurrence->local_date->locale($locale)->isoFormat('LL')], $locale),
             channel: $this->emailChannel(),

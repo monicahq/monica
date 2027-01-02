@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -11,6 +11,7 @@ namespace App\Models;
 
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\ContactGroupingEnum;
+use App\Enums\TaskStatusEnum;
 use App\Enums\ValueListEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\ReservedAddressWords;
@@ -65,6 +66,7 @@ use Override;
  * @property CarbonImmutable|null $deleted_at
  * @property-read Account $account
  * @property-read int|null $upcoming_reminder_count Present only when the query asked for it with `withCardValues()`.
+ * @property-read int|null $open_task_count Present only when the query asked for it with `withCardValues()`.
  */
 #[RouteKey('slug')]
 #[Fillable([
@@ -227,13 +229,15 @@ class Vault extends Model
     /**
      * Scope the query to load what a vault card shows besides the vault itself: its faces with
      * their avatars, and how many reminders still wait on an answer before the month is out,
-     * overdue ones included. The month is the one the given person is living in.
+     * overdue ones included, and how many tasks are pending. The month is the one the given person
+     * is living in.
      *
-     * The web card and the API both read the card through here, so the two cannot disagree.
+     * The web card and the API both read the card through here. They differ on one point: a screen
+     * counts the tasks created from a sensitive date, which a key without the scope is never told of.
      *
      * @param  Builder<$this>  $query
      */
-    public function scopeWithCardValues(Builder $query, User $user): void
+    public function scopeWithCardValues(Builder $query, User $user, bool $onAScreen = false): void
     {
         $endOfMonth = CarbonImmutable::now($user->timezone)->endOfMonth();
 
@@ -244,6 +248,11 @@ class Vault extends Model
                     ->selectRaw('count(*)')
                     ->whereColumn('reminder_occurrences.vault_id', 'vaults.id')
                     ->awaitingAnswer($endOfMonth),
+                'open_task_count' => Task::query()
+                    ->selectRaw('count(*)')
+                    ->whereColumn('tasks.vault_id', 'vaults.id')
+                    ->where('status', TaskStatusEnum::Pending)
+                    ->unless($onAScreen, fn (Builder $task): Builder => $task->readableBy($user)),
             ]);
     }
 

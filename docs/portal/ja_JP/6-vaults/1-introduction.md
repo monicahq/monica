@@ -4,7 +4,7 @@ title: 保管庫
 description: 保管庫に何が入るか、2つ目の保管庫がいつ役に立つか、人を追加する前に保管庫を選ぶべき理由を説明します。
 slug: hokanko
 section: hokanko
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # 保管庫
@@ -23,5 +23,6 @@ last_updated: 2026-12-12
 2. @doc(vaults.settings)。保管庫の名前を変え、色を変え、新しい連絡先の元になるテンプレートを選びます。
 3. @doc(vaults.delete)。保管庫と、その中のすべてを削除します。
 4. @doc(vaults.trash)。削除したものを元に戻すか、完全に削除します。
+5. @doc(tasks.overview)。やることを、関係する人のそばに置いておきます。
 
 monicahq.com では、無料プランで持てる保管庫は1つなので、2つ目にはフルアクセスが必要です。

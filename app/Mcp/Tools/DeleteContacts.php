@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete up to 500 contacts of a vault, as delete-contact does; those refused or unknown are listed. They wait 30 days in the trash; ask first.')]
+#[Description('Delete up to 500 contacts of a vault as delete-contact does; those refused or unknown are listed. They wait 30 days in the trash; ask first.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class DeleteContacts extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contacts' => $schema->array()->items($schema->string())->description('The ids from list-contacts. At most 500.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contacts' => $schema->array()->items($schema->string())->description('From list-contacts. At most 500.')->required(),
         ];
     }
 }

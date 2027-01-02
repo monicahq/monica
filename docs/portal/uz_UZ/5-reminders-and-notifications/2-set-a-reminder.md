@@ -4,7 +4,7 @@ title: Eslatma oʻrnatish
 description: Monica’dan odam haqida siz tanlagan kun va vaqtda, bir marta yoki takrorlanadigan jadval boʻyicha xabar berishni soʻrang.
 slug: eslatma-ornatish
 section: eslatmalar-va-bildirishnomalar
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Eslatma oʻrnatish
@@ -13,7 +13,7 @@ Monica’dan odamga oid biror narsa haqida siz tanlagan kuni, bir marta yoki qay
 
 Aytaylik, Joey’ning kelasi hafta tinglovi bor va undan qanday oʻtganini soʻrashni unutmaslikni istaysiz. Joey’ning sahifasida eslatma qoʻshasiz, Monica esa sizga oʻsha kuni xabar beradi.
 
-Bu yerda qoʻshgan eslatmangiz kontaktga tegishli. Monica sizga aynan oʻsha kuni, siz tanlagan vaqtda, yoqib qoʻygan har bir kanalda bir marta xabar beradi. U kundan oldin hech narsa yubormaydi.
+Bu yerda qoʻshgan eslatmangiz kontaktga tegishli. Vazifa haqidagi eslatmani, @doc(tasks.overview) tushuntirganidek, yordamchi yoki skript qoʻshadi. Monica sizga aynan oʻsha kuni, siz tanlagan vaqtda, yoqib qoʻygan har bir kanalda bir marta xabar beradi. U kundan oldin hech narsa yubormaydi.
 
 ## Tugʻilgan kunlar va boshqa sanalar
 

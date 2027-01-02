@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List people of a vault to reconnect with. needs_attention (default): suggested day reached, longest waiting first; upcoming: not yet or snoozed; all: everybody with a rhythm.')]
+#[Description("List a vault's people to reconnect with. needs_attention (default): suggested day reached, longest waiting first; upcoming: not yet or snoozed; all: everybody with a rhythm.")]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,14 +44,11 @@ class ListKeepInTouch extends Tool
     /** @return array<string, Type> */
     public function schema(JsonSchema $schema): array
     {
-        $default = (int) config('monica.api_default_items_per_page');
-        $maximum = (int) config('monica.api_maximum_items_per_page');
-
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
             'view' => $schema->string()->enum(KeepInTouchViewEnum::values())->description('needs_attention if left out.'),
-            'page' => $schema->integer()->description('From 1.'),
-            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
+            'page' => $schema->integer(),
+            'per_page' => $schema->integer(),
         ];
     }
 }

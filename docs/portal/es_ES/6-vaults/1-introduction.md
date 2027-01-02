@@ -4,7 +4,7 @@ title: Bóvedas
 description: Descubra qué contiene una bóveda, cuándo conviene una segunda y por qué debe elegir la bóveda antes de añadir a alguien.
 slug: bovedas
 section: bovedas
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Bóvedas
@@ -23,5 +23,6 @@ Elija la bóveda antes de añadir a alguien, porque Monica no puede mover un con
 2. @doc(vaults.settings). Cambie el nombre de una bóveda, su color y la plantilla con la que empiezan los contactos nuevos.
 3. @doc(vaults.delete). Elimine una bóveda y todo lo que contiene.
 4. @doc(vaults.trash). Recupere algo que eliminó o elimínelo definitivamente.
+5. @doc(tasks.overview). Guarde lo que tiene que hacer junto a las personas de las que trata.
 
 En monicahq.com, el plan gratuito incluye una sola bóveda, así que una segunda requiere acceso completo.

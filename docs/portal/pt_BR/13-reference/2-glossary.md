@@ -4,7 +4,7 @@ title: Palavras que o Monica usa
 description: Consulte o que significa cada palavra que o Monica usa, de conta e administrador a modelo e cofre.
 slug: palavras-que-o-monica-usa
 section: referencia
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Palavras que o Monica usa
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Seção** | Um grupo de campos em uma página, como **Dados de contato**. |
 | **Campo sensível** | Um campo oculto na tela até você revelá-lo e deixado de fora dos links de compartilhamento, a menos que você o inclua. Veja @doc(concepts.privacy). |
 | **Link de compartilhamento** | Um endereço privado, somente de leitura, para a página de um contato. Veja @doc(sharing.create-link). |
+| **Tarefa** | Uma coisa que você pretende fazer, guardada em um cofre junto daquilo de que ela trata. As tarefas ainda não têm uma tela. Veja @doc(tasks.overview). |
 | **Modelo** | A forma da página de um contato: suas páginas, seções e campos, publicados em versões. Veja @doc(templates.versions). |
 | **Lista de valores** | As escolhas que um campo oferece, como as categorias de contatos. Veja @doc(customise.value-lists). |
 | **Cofre** | Um compartimento para uma parte da sua vida, com seus próprios contatos e lembretes. Um cofre não é um grupo de pessoas nem um espaço compartilhado. Veja @doc(vaults.introduction). |

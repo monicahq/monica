@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -179,6 +179,8 @@ final class ContactReminderControllerTest extends TestCase
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $kevin = $this->contact($vault);
         $rule = $this->manual($kevin, 'Bring the famous chili');
+        $rule->update(['requires_action_from' => now()]);
+        $rule->taskAssignees()->attach($user);
 
         $this->actingAs($user)
             ->get(route('contacts.reminders.edit', ['vault' => $vault, 'contact' => $kevin, 'reminder' => $rule]))
@@ -200,6 +202,8 @@ final class ContactReminderControllerTest extends TestCase
 
         $this->assertSame('Ask about the band', $rule->refresh()->name);
         $this->assertSame(2, $rule->frequency_interval);
+        $this->assertNotNull($rule->requires_action_from);
+        $this->assertSame([$user->id], $rule->taskAssignees()->pluck('users.id')->all());
     }
 
     #[Test]

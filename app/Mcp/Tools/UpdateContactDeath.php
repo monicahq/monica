@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change or clear the date of death of a deceased contact. The anniversary reminder follows, suspended once day or month is unknown.')]
+#[Description("Change or clear a deceased contact's date of death. The anniversary reminder follows, suspended once day or month is unknown.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -46,11 +46,11 @@ class UpdateContactDeath extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'day' => $schema->integer()->nullable()->description('Day of death, 1 to 31, null when unknown.'),
-            'month' => $schema->integer()->nullable()->description('Month of death, 1 to 12, null when unknown.'),
-            'year' => $schema->integer()->nullable()->description('Year of death, four digits, null when unknown. A month needs a year.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts.')->required(),
+            'day' => $schema->integer()->nullable()->description('1 to 31, null when unknown.'),
+            'month' => $schema->integer()->nullable()->description('1 to 12, null when unknown.'),
+            'year' => $schema->integer()->nullable()->description('Four digits, null when unknown. A month needs a year.'),
         ];
     }
 }

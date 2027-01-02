@@ -4,7 +4,7 @@ title: Vaults
 description: Learn what a vault holds, when a second one helps, and why you should choose the vault before adding somebody.
 slug: vaults
 section: vaults
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Vaults
@@ -23,5 +23,6 @@ Choose the vault before you add somebody, because Monica cannot move a contact f
 2. @doc(vaults.settings). Rename a vault, change its colour, and choose the template new contacts start from.
 3. @doc(vaults.delete). Remove a vault and everything in it.
 4. @doc(vaults.trash). Bring back something you deleted, or delete it for good.
+5. @doc(tasks.overview). Keep what you have to do next to the people it is about.
 
 On monicahq.com, the free plan holds one vault, so a second one needs full access.

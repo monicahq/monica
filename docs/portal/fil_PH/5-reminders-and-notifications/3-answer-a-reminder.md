@@ -4,7 +4,7 @@ title: Sagutin ang paalala
 description: Sabihin sa Monica kung naalala mo o nakalimutan mo kapag dumating ang araw ng paalala, at hanapin kung ano ang lampas na sa takda o paparating.
 slug: sagutin-ang-paalala
 section: mga-paalala-at-notipikasyon
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Sagutin ang paalala
@@ -44,6 +44,8 @@ Pinal ang sagot. Kapag nasagot mo na ang petsa, hindi mo na mababago ang sagot, 
 
 Mananatili sa ilalim ng **Lampas na sa takda** ang petsang hindi mo sinagot. Hindi nito pinipigilan ang pagdating ng mga susunod na petsa.
 
+Maaari ring gumawa ang paalala ng gawain sa tuwing darating ito, gaya ng ipinapaliwanag ng @doc(tasks.overview). Magkahiwalay na isinasara ang petsa at ang gawain: hindi natatapos ang gawain kapag sinagot ang petsa, at hindi nasasagot ang petsa kapag tinapos ang gawain.
+
 ## Kapag humihinto ang paalala
 
 Maaaring kusang huminto ang paalala, at sasabihin ng pahina nito kung bakit:
@@ -51,6 +53,7 @@ Maaaring kusang huminto ang paalala, at sasabihin ng pahina nito kung bakit:
 - **Walang ipinapadala habang burado ang record.** Nabura ang contact na pinatutungkulan nito.
 - **Walang petsang susundan ang paalalang ito.** Nagbasa ito ng petsa mula sa isang field, at na-clear ang petsa. Isulat ulit ang petsa sa contact, na may tsek ang **Paalalahanan ako tungkol sa petsang ito**, para gumawa ng bagong paalala.
 - **Walang field na babasahin ang paalalang ito.** Inalis sa template ng contact ang field na binabasa nito. Ibalik ang field, at kusang magsisimula ulit ang paalala.
+- **Walang ipinapadala habang sarado ang gawain.** Buksan muli ang gawain, at babalik ang mga petsang darating pa.
 
 ## Mga susunod na hakbang
 

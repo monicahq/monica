@@ -4,7 +4,7 @@ title: Een herinnering instellen
 description: Vraag Monica je te vertellen over een persoon op een dag en tijd die je kiest, één keer of volgens een herhalend schema.
 slug: herinnering-instellen
 section: herinneringen-en-meldingen
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Een herinnering instellen
@@ -13,7 +13,7 @@ Vraag Monica je iets te vertellen over een persoon, op een dag die je kiest, é�
 
 Stel dat Joey volgende week een auditie heeft en je wilt eraan denken hem te vragen hoe het ging. Je voegt een herinnering toe op de pagina van Joey, en Monica vertelt het je op die dag.
 
-Een herinnering die je hier toevoegt hoort bij een contact. Monica vertelt het je op de dag zelf, op het tijdstip dat je kiest, één keer op elk kanaal dat je hebt ingeschakeld. Er wordt nooit iets vóór die dag verstuurd.
+Een herinnering die je hier toevoegt hoort bij een contact. Een herinnering over een taak wordt toegevoegd door een assistent of een script, zoals @doc(tasks.overview) uitlegt. Monica vertelt het je op de dag zelf, op het tijdstip dat je kiest, één keer op elk kanaal dat je hebt ingeschakeld. Er wordt nooit iets vóór die dag verstuurd.
 
 ## Verjaardagen en andere data
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -224,6 +224,15 @@ final class McpCatalogueTest extends TestCase
             'add-support-note' => [false, false, false],
             'change-support-request-status' => [false, true, false],
             'solve-support-request' => [false, true, false],
+            'list-tasks' => [true, false, false],
+            'create-task' => [false, false, false],
+            'complete-task' => [false, true, false],
+            'assign-task' => [false, false, false],
+            'set-task-assignees' => [false, true, false],
+            'unlink-task' => [false, true, false],
+            'create-task-reminder' => [false, true, true],
+            'answer-task-reminder-occurrence' => [false, true, false],
+            'set-reminder-task-generation' => [false, true, false],
         ];
 
         foreach ($this->registeredTools() as $class) {
@@ -256,7 +265,7 @@ final class McpCatalogueTest extends TestCase
 
         foreach ($catalogue as $tool) {
             foreach ($tool['params'] as $param) {
-                if (! str_starts_with($param['description'], 'The id')) {
+                if (preg_match('/^(The id|From [a-z]+-)/', $param['description']) !== 1) {
                     continue;
                 }
 

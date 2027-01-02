@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,7 +16,9 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
+use App\Models\Reminder;
 use App\Models\SmartList;
+use App\Models\TaskGeneration;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -122,6 +124,42 @@ final class McpSensitiveFieldsTest extends TestCase
 
         $this->assertTrue($answer->json('result.isError'));
         $this->assertModelExists($smartList);
+    }
+
+    #[Test]
+    public function it_keeps_a_task_created_from_a_sensitive_date_from_a_key_without_the_ability(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $meredith = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $user->account_id]);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $meredith->id, 'field_id' => $field->id]);
+        $reminder = Reminder::factory()->create(['field_value_id' => $value->id]);
+        $task = TaskGeneration::factory()->create(['reminder_id' => $reminder->id])->task;
+        $calls = [
+            ['get-task', ['task' => $task->uuid]],
+            ['complete-task', ['task' => $task->uuid]],
+            ['list-tasks', ['reminder' => $reminder->uuid]],
+            ['set-reminder-task-generation', ['reminder' => $reminder->uuid, 'requires_action' => false]],
+        ];
+
+        foreach ([[[], true], [['sensitive-fields'], false]] as [$abilities, $isRefused]) {
+            $this->app['auth']->forgetGuards();
+            $this->withToken($user->createToken('Dwight’s script', $abilities ?: ['*'])->plainTextToken);
+
+            foreach ($calls as [$name, $arguments]) {
+                $answer = $this->postJson('/mcp', [
+                    'jsonrpc' => '2.0',
+                    'id' => 10,
+                    'method' => 'tools/call',
+                    'params' => ['name' => $name, 'arguments' => ['vault' => $vault->uuid, ...$arguments]],
+                ])->assertOk();
+
+                $this->assertSame($isRefused, $answer->json('result.isError') === true, $name);
+            }
+
+            $this->assertSame($isRefused ? 'pending' : 'completed', $task->refresh()->status->value);
+        }
     }
 
     /** @return array{User, Vault, LifeEvent} */

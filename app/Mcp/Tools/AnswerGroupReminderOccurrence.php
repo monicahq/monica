@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description("Record the user's own answer for a group reminder date: remembered (from that day) or forgotten (from the day after). Final; only what the user said.")]
+#[Description("Record the user's own answer for a group's reminder date: remembered (from that day) or forgotten (from the day after). Final; only what the user said.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -58,10 +58,10 @@ class AnswerGroupReminderOccurrence extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'group' => $schema->string()->description('The id from list-groups.')->required(),
-            'occurrence' => $schema->string()->description('The id from list-group-reminder-occurrences.')->required(),
-            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description("The user's answer.")->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'group' => $schema->string()->description('From list-groups.')->required(),
+            'occurrence' => $schema->string()->description('From list-group-reminder-occurrences.')->required(),
+            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->required(),
         ];
     }
 }

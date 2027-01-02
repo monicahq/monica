@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -25,6 +25,7 @@ use App\Models\Group;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\StructureVersionSection;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
@@ -112,6 +113,14 @@ class ReminderViewModel
             'indexUrl' => route('entities.index', ['vault' => $this->vault, 'entityType' => $entity->entityType]),
             'sidebarKey' => "entity-type-{$entity->entityType->slug}",
         ];
+    }
+
+    /** The title of the task the reminder is about. A task has no screen of its own to link to. */
+    public function taskTitle(): ?string
+    {
+        $task = $this->reminder->remindable;
+
+        return $task instanceof Task ? $task->title : null;
     }
 
     public function contactRemindersUrl(): ?string
@@ -290,6 +299,10 @@ class ReminderViewModel
             ReminderInactiveReasonEnum::CalendarNotSupported => [
                 'title' => __('This reminder no longer fits its date'),
                 'body' => __('Its date is now written in a calendar that comes back once a year, so it cannot recur every week or every month. Make it yearly, or put the date back in the Gregorian calendar and it starts again on its own.'),
+            ],
+            ReminderInactiveReasonEnum::TaskClosed => [
+                'title' => __('Nothing is sent while the task is closed'),
+                'body' => __('The task it is about is completed or cancelled. Reopen the task and the dates still ahead come back.'),
             ],
             null => [
                 'title' => __('This reminder is stopped'),

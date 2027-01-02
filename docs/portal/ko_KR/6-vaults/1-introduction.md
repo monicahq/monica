@@ -4,7 +4,7 @@ title: 보관함
 description: 보관함에 무엇이 들어 있는지, 언제 두 번째 보관함이 도움이 되는지, 그리고 사람을 추가하기 전에 보관함을 골라야 하는 이유를 알아보세요.
 slug: bogwanham
 section: bogwanham
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # 보관함
@@ -23,5 +23,6 @@ Monica는 연락처를 한 보관함에서 다른 보관함으로 옮길 수 없
 2. @doc(vaults.settings). 보관함 이름을 바꾸고, 색을 바꾸고, 새 연락처가 시작할 템플릿을 고릅니다.
 3. @doc(vaults.delete). 보관함과 그 안의 모든 것을 삭제합니다.
 4. @doc(vaults.trash). 삭제한 항목을 되살리거나 완전히 삭제합니다.
+5. @doc(tasks.overview). 해야 할 일을 관련된 사람 곁에 둡니다.
 
 monicahq.com에서는 무료 요금제에 보관함이 하나만 포함되므로, 두 번째 보관함에는 전체 이용이 필요합니다.

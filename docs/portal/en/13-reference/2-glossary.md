@@ -4,7 +4,7 @@ title: Words Monica uses
 description: Look up what each word Monica uses means, from account and administrator to template and vault.
 slug: glossary
 section: reference
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Words Monica uses
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Section** | A group of fields on a page, such as **Contact information**. |
 | **Sensitive field** | A field hidden on screen until you reveal it, and left out of sharing links unless you include it. See @doc(concepts.privacy). |
 | **Sharing link** | A private, read only address to one contact’s page. See @doc(sharing.create-link). |
+| **Task** | One thing you intend to do, kept in a vault next to what it is about. Tasks have no screen yet. See @doc(tasks.overview). |
 | **Template** | The shape of a contact’s page: its pages, sections and fields, published in versions. See @doc(templates.versions). |
 | **Value list** | The choices a field offers, such as the categories of contacts. See @doc(customise.value-lists). |
 | **Vault** | A compartment for one part of your life, holding its own contacts and reminders. A vault is not a group of people and not a shared space. See @doc(vaults.introduction). |

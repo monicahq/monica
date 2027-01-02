@@ -4,7 +4,7 @@ title: Crea un recordatori
 description: Demana a Monica que t’avisi sobre una persona el dia i l’hora que triïs, una sola vegada o amb una periodicitat.
 slug: crea-un-recordatori
 section: recordatoris-i-notificacions
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crea un recordatori
@@ -13,7 +13,7 @@ Demana a Monica que t’avisi d’alguna cosa relacionada amb una persona, el di
 
 Imagina que Joey té una audició la setmana vinent, i vols recordar-te de preguntar-li com ha anat. Afegeixes un recordatori a la pàgina de Joey, i Monica t’avisa aquell dia.
 
-Un recordatori que afegeixes aquí pertany a un contacte. Monica t’avisa el dia mateix, a l’hora que triïs, una vegada per cada canal que hagis activat. Mai no envia res abans del dia.
+Un recordatori que afegeixes aquí pertany a un contacte. Els recordatoris sobre una tasca els afegeix un assistent o un script, com explica @doc(tasks.overview). Monica t’avisa el dia mateix, a l’hora que triïs, una vegada per cada canal que hagis activat. Mai no envia res abans del dia.
 
 ## Aniversaris i altres dates
 

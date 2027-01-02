@@ -4,7 +4,7 @@ title: Tresore
 description: Erfahren Sie, was ein Tresor enthält, wann ein zweiter hilft und warum Sie den Tresor wählen sollten, bevor Sie jemanden hinzufügen.
 slug: tresore
 section: tresore
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Tresore
@@ -23,5 +23,6 @@ Wählen Sie den Tresor, bevor Sie jemanden hinzufügen, denn Monica kann einen K
 2. @doc(vaults.settings). Benennen Sie einen Tresor um, ändern Sie seine Farbe und wählen Sie die Vorlage, mit der neue Kontakte beginnen.
 3. @doc(vaults.delete). Entfernen Sie einen Tresor und alles darin.
 4. @doc(vaults.trash). Holen Sie etwas Gelöschtes zurück oder löschen Sie es endgültig.
+5. @doc(tasks.overview). Behalten Sie bei den Menschen, um die es geht, was zu tun ist.
 
 Auf monicahq.com enthält der kostenlose Tarif einen Tresor, ein zweiter braucht daher vollen Zugriff.

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -37,6 +37,8 @@ use App\Models\SectionVersion;
 use App\Models\ShareLink;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionSection;
+use App\Models\Task;
+use App\Models\TaskLink;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
@@ -442,6 +444,27 @@ final class UndoContactMergeTest extends TestCase
         new UndoContactMerge(user: $user, merge: $merge)->execute();
 
         $this->assertDatabaseHas('possession_loans', ['id' => $loan->id, 'contact_id' => $james->id]);
+    }
+
+    #[Test]
+    public function it_gives_back_the_tasks_about_the_absorbed_contact(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        [$prank, $sale] = Task::factory()->count(2)->create(['vault_id' => $jim->vault_id])->all();
+        TaskLink::factory()->create(['task_id' => $prank->id, 'linkable_id' => $jim->id]);
+        TaskLink::factory()->create(['task_id' => $prank->id, 'linkable_id' => $james->id, 'created_by_user_id' => $user->id]);
+        TaskLink::factory()->create(['task_id' => $sale->id, 'linkable_id' => $james->id]);
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        new UndoContactMerge(user: $user, merge: $merge)->execute();
+
+        $this->assertDatabaseCount('task_links', 3);
+        $this->assertDatabaseHas('task_links', ['task_id' => $prank->id, 'linkable_id' => $jim->id]);
+        $this->assertDatabaseHas('task_links', ['task_id' => $prank->id, 'linkable_id' => $james->id, 'created_by_user_id' => $user->id]);
+        $this->assertDatabaseHas('task_links', ['task_id' => $sale->id, 'linkable_id' => $james->id]);
     }
 
     #[Test]

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -26,6 +26,7 @@ use App\Enums\PossessionFieldKindEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Enums\RelationTargetEnum;
 use App\Enums\ReminderInactiveReasonEnum;
+use App\Enums\TaskStatusEnum;
 use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
 use App\Helpers\AvailableLocales;
@@ -106,6 +107,10 @@ use App\Models\SupportMessage;
 use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\SupportStatusChange;
+use App\Models\Task;
+use App\Models\TaskAssignment;
+use App\Models\TaskLink;
+use App\Models\TaskRelationship;
 use App\Models\Template;
 use App\Models\TemplateChange;
 use App\Models\TemplateChangeItem;
@@ -2157,6 +2162,171 @@ final class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/vaults/{$list->folder->vault->slug}/knowledge/lists/{$list->uuid}/items/{$item->uuid}");
             }),
 
+            'tasks-index' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks");
+            }),
+
+            'tasks-show' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}");
+            }),
+
+            'tasks-create' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('POST', "/api/v1/vaults/{$task->vault->slug}/tasks", ['title' => 'Order the trophies']);
+            }),
+
+            'tasks-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}", ['title' => 'Book Chili’s']);
+            }),
+
+            'tasks-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}");
+            }),
+
+            'tasks-completion-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/completion");
+            }),
+
+            'tasks-cancellation-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/cancellation");
+            }),
+
+            'tasks-reopening-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $task->update(['status' => TaskStatusEnum::Completed]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reopening");
+            }),
+
+            'task-assignees-index' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/assignees");
+            }),
+
+            'task-assignees-create' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('POST', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/assignees", ['assignees' => [$user->id]]);
+            }),
+
+            'task-assignees-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/assignees", ['assignees' => [$user->id]]);
+            }),
+
+            'task-assignees-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/assignees/{$user->id}");
+            }),
+
+            'task-link-kinds-index' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/task-link-kinds");
+            }),
+
+            'task-links-index' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/links");
+            }),
+
+            'task-links-create' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $contact = Contact::factory()->create(['vault_id' => $task->vault_id, 'account_id' => $user->account_id]);
+
+                return $this->json('POST', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/links", ['type' => 'contact', 'id' => $contact->uuid]);
+            }),
+
+            'task-links-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/links/{$task->links()->sole()->uuid}");
+            }),
+
+            'task-relationships-index' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/relationships");
+            }),
+
+            'task-relationships-create' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $other = Task::factory()->create(['vault_id' => $task->vault_id]);
+
+                return $this->json('POST', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/relationships", ['type' => 'blocks', 'related_task' => $other->uuid]);
+            }),
+
+            'task-relationships-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/relationships/{$task->outgoingRelationships()->sole()->uuid}");
+            }),
+
+            'task-reminders-index' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders");
+            }),
+
+            'task-reminders-show' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $reminder = $task->reminders()->sole();
+
+                return $this->json('GET', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders/{$reminder->uuid}");
+            }),
+
+            'task-reminders-create' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+
+                return $this->json('POST', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders", ['name' => 'Call Chili’s', 'starts_on' => now()->addWeek()->toDateString(), 'cadence' => 'once', 'time' => '09:00']);
+            }),
+
+            'task-reminders-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $reminder = $task->reminders()->sole();
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders/{$reminder->uuid}", ['name' => 'Call Chili’s again']);
+            }),
+
+            'task-reminders-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $reminder = $task->reminders()->sole();
+
+                return $this->json('DELETE', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminders/{$reminder->uuid}");
+            }),
+
+            'task-reminder-occurrences-answer-update' => $this->asSomebody(function (User $user): TestResponse {
+                $task = $this->aTaskWithEverything($user);
+                $occurrence = ReminderOccurrence::factory()->past()->create(['reminder_id' => $task->reminders()->sole()->id]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$task->vault->slug}/tasks/{$task->uuid}/reminder-occurrences/{$occurrence->uuid}/answer", ['answer' => 'remembered']);
+            }),
+
+            'reminder-task-generation-update' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+                $reminder = Reminder::factory()->manual($contact, now()->addWeek()->toDateString())->create();
+
+                return $this->json('PUT', "/api/v1/vaults/{$vault->slug}/reminders/{$reminder->uuid}/task-generation", ['requires_action' => true, 'assignees' => [$user->id]]);
+            }),
+
             'possession-tags-show' => $this->asSomebody(function (User $user): TestResponse {
                 $tag = PossessionTag::factory()->create(['account_id' => $user->account_id, 'name' => 'Insured']);
 
@@ -3902,6 +4072,23 @@ final class ApiDocsReturnFieldsTest extends TestCase
         $this->app['auth']->forgetGuards();
 
         return $call($user, $user->createToken('Dundie awards bot', ['*', 'administration'])->plainTextToken);
+    }
+
+    private function aTaskWithEverything(User $user): Task
+    {
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $task = Task::factory()->create(['vault_id' => $vault->id]);
+
+        TaskAssignment::factory()->create(['task_id' => $task->id, 'user_id' => $user->id]);
+        TaskRelationship::factory()->create(['task_id' => $task->id, 'related_task_id' => Task::factory()->create(['vault_id' => $vault->id])->id]);
+        TaskLink::factory()->create([
+            'task_id' => $task->id,
+            'linkable_id' => Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id])->id,
+        ]);
+
+        Reminder::factory()->manual($task, now()->addWeek()->toDateString())->create()->recipients()->attach($user);
+
+        return $task;
     }
 
     private function aSupportRequest(User $user): SupportRequest

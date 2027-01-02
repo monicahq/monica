@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -46,9 +46,9 @@ class RemoveContactDeceasedStatus extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'restore' => $schema->array()->items($schema->string())->description('The ids from list-contact-reminders to reactivate. Default all the death suspended.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts.')->required(),
+            'restore' => $schema->array()->items($schema->string())->description('From list-contact-reminders to reactivate. Default all the death suspended.'),
             'suspend_remembrance' => $schema->boolean()->description('False keeps the yearly anniversary reminder. Default true.'),
         ];
     }

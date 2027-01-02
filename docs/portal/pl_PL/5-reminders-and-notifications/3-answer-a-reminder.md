@@ -4,7 +4,7 @@ title: Odpowiedz na przypomnienie
 description: Powiedz Monice, czy pamiętano o sprawie, czy o niej zapomniano, gdy nadejdzie dzień przypomnienia, i sprawdź, co jest zaległe lub nadchodzi.
 slug: odpowiedz-na-przypomnienie
 section: przypomnienia-i-powiadomienia
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Odpowiedz na przypomnienie
@@ -44,6 +44,8 @@ Odpowiedź jest ostateczna. Po odpowiedzi na termin nie można jej zmienić, a n
 
 Termin, na który nie odpowiesz, pozostaje pod **Zaległe**. Nie powstrzymuje to nadejścia kolejnych terminów.
 
+Przypomnienie może też tworzyć zadanie za każdym razem, gdy przypada, tak jak wyjaśnia @doc(tasks.overview). Termin i zadanie zamyka się osobno: odpowiedź na termin nie wykonuje zadania, a wykonanie zadania nie jest odpowiedzią na termin.
+
 ## Gdy przypomnienie się zatrzymuje
 
 Przypomnienie może zatrzymać się samo, a jego strona mówi wtedy dlaczego:
@@ -51,6 +53,7 @@ Przypomnienie może zatrzymać się samo, a jego strona mówi wtedy dlaczego:
 - **Nic nie jest wysyłane, dopóki rekord jest usunięty.** Kontakt, którego dotyczy, został usunięty.
 - **To przypomnienie nie ma daty do śledzenia.** Czytało datę z pola, a data została wyczyszczona. Wpisz datę ponownie przy kontakcie, z zaznaczonym **Przypominaj mi o tej dacie**, aby zbudować nowe przypomnienie.
 - **To przypomnienie nie ma pola do odczytania.** Pole, które czytało, zostało usunięte z szablonu kontaktu. Przywróć pole, a przypomnienie ruszy ponownie samo.
+- **Nic nie jest wysyłane, dopóki zadanie jest zamknięte.** Zadanie zostało wykonane lub anulowane. Otwórz zadanie ponownie, a terminy, które dopiero nadejdą, wrócą.
 
 ## Dalsze kroki
 
