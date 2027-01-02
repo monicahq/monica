@@ -45,6 +45,7 @@ use Override;
  * the entry stays.
  *
  * @property int $id
+ * @property string|null $event_id
  * @property int $account_id
  * @property int|null $vault_id
  * @property int|null $user_id
@@ -68,6 +69,7 @@ use Override;
  * @property-read string $description
  */
 #[Fillable([
+    'event_id',
     'account_id',
     'vault_id',
     'user_id',

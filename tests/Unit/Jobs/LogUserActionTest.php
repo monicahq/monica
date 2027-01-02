@@ -289,4 +289,38 @@ final class LogUserActionTest extends TestCase
             $this->assertDatabaseMissing('logs', ['user_id' => $michael->id, 'action' => UserActionEnum::UserProfileUpdate->value]);
         }
     }
+
+    #[Test]
+    public function it_writes_one_entry_when_the_queue_delivers_the_action_twice(): void
+    {
+        $michael = User::factory()->create();
+        $job = new LogUserAction(
+            account: $michael->account,
+            user: $michael,
+            action: UserActionEnum::UserProfileUpdate,
+            parameters: ['name' => 'Michael Scott'],
+        );
+
+        $job->handle();
+        unserialize(serialize($job))->handle();
+
+        $this->assertDatabaseCount('logs', 1);
+    }
+
+    #[Test]
+    public function it_writes_a_new_entry_for_a_later_action_of_the_same_kind(): void
+    {
+        $michael = User::factory()->create();
+        $log = fn (): LogUserAction => new LogUserAction(
+            account: $michael->account,
+            user: $michael,
+            action: UserActionEnum::UserProfileUpdate,
+            parameters: ['name' => 'Michael Scott'],
+        );
+
+        $log()->handle();
+        $log()->handle();
+
+        $this->assertDatabaseCount('logs', 2);
+    }
 }

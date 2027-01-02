@@ -18,6 +18,7 @@ use App\Models\Vault;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Str;
 
 /**
  * Write down that something happened. Every action that changes state dispatches this, and the
@@ -36,6 +37,8 @@ class LogUserAction implements ShouldQueueAfterCommit
     public ?string $sourceDetail;
 
     public ?int $integrationCallId;
+
+    private ?string $eventId = null;
 
     public ?string $loggableType = null;
 
@@ -59,6 +62,7 @@ class LogUserAction implements ShouldQueueAfterCommit
     ) {
         $this->onQueue('low');
 
+        $this->eventId = (string) Str::uuid();
         $this->ipAddress = $ipAddress ?? request()->ip();
         $this->source = $source ?? request()->attributes->get('log_source', LogSourceEnum::Web);
         $this->sourceDetail = $sourceDetail ?? request()->attributes->get('log_source_detail');
@@ -78,20 +82,25 @@ class LogUserAction implements ShouldQueueAfterCommit
 
     public function handle(): void
     {
-        Log::query()->create([
-            'account_id' => $this->account->id,
-            'vault_id' => $this->vault?->id,
-            'user_id' => $this->user?->id,
-            'user_email' => $this->user->email ?? Log::SYSTEM,
-            'action' => $this->action->value,
-            'parameters' => $this->parameters,
-            'loggable_type' => $this->loggableType,
-            'loggable_id' => $this->loggableId,
-            'changes' => $this->changes,
-            'source' => $this->source,
-            'source_detail' => $this->sourceDetail,
-            'integration_call_id' => $this->integrationCallId,
-            'ip_address' => $this->ipAddress,
-        ]);
+        $eventId = $this->eventId ??= (string) Str::uuid();
+
+        Log::query()->firstOrCreate(
+            ['event_id' => $eventId],
+            [
+                'account_id' => $this->account->id,
+                'vault_id' => $this->vault?->id,
+                'user_id' => $this->user?->id,
+                'user_email' => $this->user->email ?? Log::SYSTEM,
+                'action' => $this->action->value,
+                'parameters' => $this->parameters,
+                'loggable_type' => $this->loggableType,
+                'loggable_id' => $this->loggableId,
+                'changes' => $this->changes,
+                'source' => $this->source,
+                'source_detail' => $this->sourceDetail,
+                'integration_call_id' => $this->integrationCallId,
+                'ip_address' => $this->ipAddress,
+            ],
+        );
     }
 }
