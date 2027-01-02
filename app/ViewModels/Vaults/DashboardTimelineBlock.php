@@ -124,7 +124,7 @@ class DashboardTimelineBlock
         return $parts === [] ? __('Nothing matches here') : implode('. ', $parts);
     }
 
-    /** @return list<array{key: string, label: string, showsHeading: bool, startsOpen: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}> */
+    /** @return list<array{key: string, label: string, showsHeading: bool, startsOpen: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, dayCount: string|null, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}> */
     public function months(): array
     {
         $main = $this->mainSlice();
@@ -144,7 +144,7 @@ class DashboardTimelineBlock
      * but the one holding today or the event just added. Null outside the overview, and when
      * nothing upcoming matches the filters.
      *
-     * @return array{months: list<array{key: string, label: string, showsHeading: bool, startsOpen: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}>, countLabel: string, viewAllUrl: string|null, viewAllLabel: string|null}|null
+     * @return array{months: list<array{key: string, label: string, showsHeading: bool, startsOpen: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, dayCount: string|null, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}>, countLabel: string, viewAllUrl: string|null, viewAllLabel: string|null}|null
      */
     public function overviewUpcoming(): ?array
     {
@@ -392,7 +392,7 @@ class DashboardTimelineBlock
     private function fetchRows(Builder $query, int $offset, int $limit): SupportCollection
     {
         return $query
-            ->select(['life_events.id', 'life_events.uuid', 'life_events.life_event_type_id', 'life_events.title', 'life_events.happened_on', 'life_events.date_precision', 'life_events.user_was_there'])
+            ->select(['life_events.id', 'life_events.uuid', 'life_events.life_event_type_id', 'life_events.title', 'life_events.happened_on', 'life_events.ended_on', 'life_events.date_precision', 'life_events.user_was_there'])
             ->offset($offset)
             ->limit($limit)
             ->toBase()
@@ -403,6 +403,7 @@ class DashboardTimelineBlock
                 typeId: (int) $row->life_event_type_id,
                 title: $row->title,
                 happenedOn: CarbonImmutable::parse($row->happened_on),
+                endedOn: $row->ended_on === null ? null : CarbonImmutable::parse($row->ended_on),
                 precision: DatePrecisionEnum::from($row->date_precision),
                 userWasThere: (bool) $row->user_was_there,
             ));
@@ -552,7 +553,7 @@ class DashboardTimelineBlock
 
     /**
      * @param  SupportCollection<int|string, Collection<int, Contact>>  $peopleByEvent
-     * @return array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}
+     * @return array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, dayCount: string|null, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}
      */
     private function entry(DashboardTimelineEvent $lifeEvent, SupportCollection $peopleByEvent): array
     {
@@ -560,6 +561,7 @@ class DashboardTimelineBlock
         $icon = $type?->icon;
         $people = $peopleByEvent->get($lifeEvent->id, new Collection);
         $others = $people->reject(fn (Contact $contact): bool => $lifeEvent->userWasThere && $contact->is_me);
+        $period = $lifeEvent->endedOn === null ? null : new LifeEventPeriod($this->user, $lifeEvent->happenedOn, $lifeEvent->endedOn, $lifeEvent->precision);
         $editable = $people->first(fn (Contact $contact): bool => ! $contact->is_partial);
 
         return [
@@ -568,8 +570,9 @@ class DashboardTimelineBlock
             'tint' => VaultColourEnum::tintFor($type?->colour),
             'title' => $lifeEvent->title ?? (string) $type?->name,
             'typeName' => (string) $type?->name,
-            'date' => $this->dateOf($lifeEvent),
-            'relative' => $lifeEvent->precision === DatePrecisionEnum::Day ? $this->relative($lifeEvent->happenedOn) : null,
+            'date' => $period?->dates($this->dayFormat()) ?? $this->dateOf($lifeEvent),
+            'dayCount' => $period?->dayCount(),
+            'relative' => $lifeEvent->precision === DatePrecisionEnum::Day ? $this->relative($lifeEvent) : null,
             'with' => $others->map(fn (Contact $contact): array => [
                 'name' => $contact->name,
                 'url' => $contact->is_partial ? null : route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
@@ -597,8 +600,17 @@ class DashboardTimelineBlock
         };
     }
 
-    private function relative(CarbonImmutable $day): ?string
+    private function relative(DashboardTimelineEvent $lifeEvent): ?string
     {
+        $today = $this->today()->toDateString();
+        $lastDay = $lifeEvent->endedOn ?? $lifeEvent->happenedOn;
+
+        if ($lifeEvent->endedOn !== null && $lifeEvent->happenedOn->toDateString() <= $today && $lastDay->toDateString() >= $today) {
+            return __('Happening now');
+        }
+
+        $day = $lastDay->toDateString() < $today ? $lastDay : $lifeEvent->happenedOn;
+
         // The stored day has no time zone: read it as that day where the reader is, not as midnight UTC.
         $day = $day->shiftTimezone($this->user->timezone)->startOfDay();
         $days = (int) $this->today()->diffInDays($day, false);

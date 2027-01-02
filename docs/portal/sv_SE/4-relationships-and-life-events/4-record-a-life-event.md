@@ -4,7 +4,7 @@ title: Registrera något som hände
 description: Lägg till något som hände ett visst datum, till exempel ett bröllop eller en flytt, och ange vilka som deltog så att det syns på var och ens sida.
 slug: registrera-nagot-som-hande
 section: relationer-och-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Registrera något som hände
@@ -27,7 +27,7 @@ Panelen säger **Steg 1 av 2 · Välj vad som hände**. Välj en kategori och se
 :::
 
 :::step title="Ange datumet"
-Panelen går vidare till bröllopets detaljer, under dess typ och kategori. Under **När** anger du 17 maj 2001.
+Panelen går vidare till bröllopets detaljer, under dess typ och kategori. Under **När** anger du 17 maj 2001. För något som varade flera dagar, till exempel en resa, väljer du även **Lägg till ett slutdatum**.
 :::
 
 :::step title="Ange om du var där"
@@ -45,7 +45,7 @@ Under **Vilka andra var där** är Chandler redan listad, eftersom aktiviteten l
 :::
 
 :::step title="Lägg till detaljerna du vill behålla"
-Under **Lägg till en detalj** väljer du vad du vill behålla: **Sammanfattning**, rubriken som tidslinjen visar, **Beskrivning**, **Plats**, **Längd** och typens egna fält, till exempel **Slags ceremoni** för ett bröllop. Var och en öppnas på en egen rad, och krysset i slutet av raden tar bort den. **Längd** tar ett tal i minuter eller timmar. Ett fält som erbjuder några val visar dem sida vid sida: välj ett, och välj det igen för att rensa det. Allt här är valfritt.
+Under **Lägg till en detalj** väljer du vad du vill behålla: **Sammanfattning**, rubriken som tidslinjen visar, **Beskrivning**, **Plats**, **Längd** och typens egna fält, till exempel **Slags ceremoni** för ett bröllop. Var och en öppnas på en egen rad, och krysset i slutet av raden tar bort den. **Längd** tar ett tal i minuter, timmar eller dagar. Ett fält som erbjuder några val visar dem sida vid sida: välj ett, och välj det igen för att rensa det. Allt här är valfritt.
 
 ::screenshot{label="Aktivitetspanelen för Monicas och Chandlers bröllop, med typen Bröllop, datumet, gästerna under Vilka som var där och detaljerna Sammanfattning, Beskrivning och Plats" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Välj **Lägg till på tidslinjen**.
 ::::
 
 Monica bekräftar att bröllopet finns på tidslinjen för alla du listade och markerar den nya posten **Nyss tillagd**.
+
+## Registrera något som varade flera dagar
+
+En resa, en konferens eller en vistelse hos familjen omfattar mer än en dag. Registrera det en gång, med dess första och dess sista dag.
+
+Säg att Monica och Chandler åkte till London från 19 till 22 december. Under **När** anger du 19 december. Välj **Lägg till ett slutdatum** och ange sedan 22 december. Monica räknar dagarna bredvid: **4 kalenderdagar**, den första och den sista inräknade.
+
+- **Alla du listar var där under hela vistelsen.** Om Joey bara kom förbi en kväll registrerar du den kvällen som en egen aktivitet.
+- **Slutdatumet får inte ligga före startdatumet.** Ett slut samma dag som starten är en enda dag, och Monica sparar den som det.
+- **Senaste kontakt följer dagarna.** Om du var där flyttas den fram varje dag av resan och stannar på den sista. @doc(life-events.keep-in-touch) förklarar vad det ändrar.
+
+För att göra den till en enda dag igen väljer du **Ta bort** bredvid slutdatumet och sparar sedan.
+
+Slutdatumet och **Längd** svarar på två frågor. Datumen säger vilka dagar aktiviteten omfattar. Längden säger hur lång tid den tog: en konferens kan pågå från måndag till fredag och ta 20 timmar. Fyll i det ena, båda eller inget.
+
+Du kan lägga till ett slutdatum från en persons sida, från översikten och från en grupps sida.
 
 ## Lägg till en aktivitet från översikten
 

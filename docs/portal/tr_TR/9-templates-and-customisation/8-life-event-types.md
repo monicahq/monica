@@ -4,7 +4,7 @@ title: Kendi etkinlik türlerinizi ekleyin
 description: Bir yılbaşı yemeği gibi ihtiyacınız olan etkinlik türlerini bir simge, bir renk ve bir kategoriyle ekleyin.
 slug: etkinlik-turleri
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Kendi etkinlik türlerinizi ekleyin
@@ -54,7 +54,7 @@ Her kişi sayfası **Son görüşme**’yi gösterir: o kişiyle birlikte bulund
 - Bir kişiyle ilgili haber, örneğin bir **Taşınma**, bir **Yeni iş** ya da bir **Hastalık**, onu güncellemez. Jim’in taşındığını kaydetmek Jim’i gördüğünüz anlamına gelmez.
 - Eklediğiniz bir tür, siz kapatana kadar onu günceller.
 
-Gelecekteki bir tarihe ait bir etkinlik, kendi gününden itibaren sayılır. Kaydettiğiniz bir etkinlikte **Oradaydım**’ı değiştirdiğinizde, Monica tarihi içinde yer alan herkes için yeniden hesaplar. Bir türdeki anahtarı değiştirdiğinizde, Monica tarihi o türden bir etkinliğe katılmış herkes için yeniden hesaplar; bu biraz sürer.
+Gelecekteki bir tarihe ait bir etkinlik, kendi gününden itibaren sayılır; birkaç gün süren bir etkinlik ise şimdiye kadar gelen son gününe kadar sayılır. Kaydettiğiniz bir etkinlikte **Oradaydım**’ı değiştirdiğinizde, Monica tarihi içinde yer alan herkes için yeniden hesaplar. Bir türdeki anahtarı değiştirdiğinizde, Monica tarihi o türden bir etkinliğe katılmış herkes için yeniden hesaplar; bu biraz sürer.
 
 ## Bir türü sunmayı bırakın ya da silin
 

@@ -4,7 +4,7 @@ title: Noter ce qui s’est passé
 description: Ajoutez ce qui s’est passé à une date donnée, comme un mariage ou un déménagement, et listez qui y a pris part pour que cela apparaisse sur chaque page.
 slug: noter-ce-qui-s-est-passe
 section: relations-et-evenements-de-vie
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Noter ce qui s’est passé
@@ -27,7 +27,7 @@ Le panneau indique **Étape 1 sur 2 · Choisissez ce qui s’est passé**. Chois
 :::
 
 :::step title="Saisir la date"
-Le panneau passe aux détails du mariage, sous son type et sa catégorie. Dans **Quand**, saisissez le 17 mai 2001.
+Le panneau passe aux détails du mariage, sous son type et sa catégorie. Dans **Quand**, saisissez le 17 mai 2001. Pour quelque chose qui a duré plusieurs jours, comme un voyage, choisissez aussi **Ajouter une date de fin**.
 :::
 
 :::step title="Dire si vous y étiez"
@@ -45,7 +45,7 @@ Sous **Qui d’autre était là**, Chandler figure déjà, puisque l’événeme
 :::
 
 :::step title="Ajouter les détails à garder"
-Sous **Ajouter un détail**, choisissez ce que vous voulez garder : **Résumé**, le titre qu’affiche la chronologie, **Description**, **Lieu**, **Durée**, et les champs du type, comme **Forme de cérémonie** pour un mariage. Chacun s’ouvre sur sa propre ligne, et la croix au bout de la ligne le retire. **Durée** accepte un nombre de minutes ou d’heures. Un champ qui propose quelques choix les affiche côte à côte : choisissez-en un, et choisissez-le de nouveau pour l’effacer. Tout ce qui se trouve ici est facultatif.
+Sous **Ajouter un détail**, choisissez ce que vous voulez garder : **Résumé**, le titre qu’affiche la chronologie, **Description**, **Lieu**, **Durée**, et les champs du type, comme **Forme de cérémonie** pour un mariage. Chacun s’ouvre sur sa propre ligne, et la croix au bout de la ligne le retire. **Durée** accepte un nombre de minutes, d’heures ou de jours. Un champ qui propose quelques choix les affiche côte à côte : choisissez-en un, et choisissez-le de nouveau pour l’effacer. Tout ce qui se trouve ici est facultatif.
 
 ::screenshot{label="Le panneau d’événement de vie pour le mariage de Monica et Chandler, avec le type Mariage, la date, les invités sous Qui était là, et les détails Résumé, Description et Lieu" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Choisissez **Ajouter à la chronologie**.
 ::::
 
 Monica confirme que le mariage figure sur la chronologie de toutes les personnes que vous avez listées, et marque la nouvelle entrée **Tout juste ajouté**.
+
+## Noter quelque chose qui a duré plusieurs jours
+
+Un voyage, une conférence ou un séjour en famille couvre plus d’un jour. Notez-le une seule fois, avec son premier et son dernier jour.
+
+Imaginons que Monica et Chandler soient allés à Londres du 19 au 22 décembre. Dans **Quand**, saisissez le 19 décembre. Choisissez **Ajouter une date de fin**, puis saisissez le 22 décembre. Monica compte les jours à côté : **4 jours calendaires**, le premier et le dernier compris.
+
+- **Toutes les personnes que vous listez étaient là pendant tout le séjour.** Si Joey n’est venu que pour une soirée, notez cette soirée comme un événement de vie à part.
+- **La date de fin ne peut pas précéder la date de début.** Une fin le jour même du début est un seul jour, et Monica l’enregistre comme tel.
+- **Dernier contact suit les jours.** Si vous y étiez, il avance chaque jour du voyage et s’arrête au dernier. @doc(life-events.keep-in-touch) explique ce que cela change.
+
+Pour revenir à un seul jour, choisissez **Retirer** à côté de la date de fin, puis enregistrez.
+
+La date de fin et **Durée** répondent à deux questions. Les dates disent quels jours l’événement couvre. La durée dit combien de temps il a pris : une conférence peut aller du lundi au vendredi et durer 20 heures. Remplissez l’une, les deux ou aucune.
+
+Vous pouvez ajouter une date de fin depuis la page d’une personne, depuis le tableau de bord et depuis la page d’un groupe.
 
 ## Ajouter un événement de vie depuis le tableau de bord
 

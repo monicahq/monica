@@ -4,7 +4,7 @@ title: Come funziona la cronologia
 description: Scopri perché un’attività compare sulla pagina di tutti quelli che hanno partecipato, come è organizzata la cronologia di una cassaforte e in che ordine sono mostrate le voci.
 slug: come-funziona-la-cronologia
 section: relazioni-e-attivita
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Come funziona la cronologia
@@ -54,6 +54,14 @@ La cronologia mostra una pagina di voci alla volta. In fondo, scegli **Carica al
 Una voce mostra il tipo di evento o il suo riassunto, la data e i dettagli che hai scelto di compilare, come il luogo, la descrizione e i campi del suo tipo. Ogni tipo ha la sua icona e il suo colore all’inizio della riga, così un trasloco e un matrimonio si distinguono a colpo d’occhio.
 
 Due brevi etichette aiutano a trovare le tue modifiche: **Appena aggiunta** segna un evento che hai appena registrato, e **Modificata** uno che hai appena cambiato.
+
+## Eventi che durano più giorni
+
+Un evento con una data di fine è una voce sola, qualunque sia la sua lunghezza. Mostra le due date e il numero di giorni, come **Dal 19 dicembre al 22 dicembre · 4 giorni**, e si trova sotto il giorno in cui è iniziato. Un viaggio dal 30 dicembre al 2 gennaio è elencato a dicembre, con i due anni scritti per esteso.
+
+Nel pannello, un evento che si sta svolgendo adesso riporta **In corso**. Si trova in **In arrivo** il giorno in cui inizia, poi in **Passati** dal giorno dopo, anche prima che finisca. Quando è finito, la voce conta dal suo ultimo giorno.
+
+Se hai compilato anche una durata, la pagina di una persona la mostra su una riga a parte, come **Durata: 3 giorni**.
 
 ## Attività e relazioni
 

@@ -4,7 +4,7 @@ title: Mantén el contacte amb les persones que t’importen
 description: Tria cada quant vols tornar a veure algú, ordena tothom per ritme en un tauler, mira amb qui pot ser hora de tornar a connectar, ajorna un suggeriment i rep un correu sobre això.
 slug: mantenir-el-contacte
 section: relacions-i-activitats
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Mantén el contacte amb les persones que t’importen
@@ -58,6 +58,7 @@ D’això en resulten algunes coses:
 - **Els moments perduts no s’acumulen.** Si no has vist Phoebe en cinc mesos, es suggereix una vegada, no cinc.
 - **Canviar el ritme torna a comptar des del mateix dia.** Si canvies Phoebe de cada mes a cada tres mesos, el proper moment passa a ser tres mesos després de l’última vegada que la vas veure.
 - **Una activitat futura compta el seu dia.** Un sopar previst per al divendres vinent mou Darrer contacte quan arriba aquell divendres, no abans.
+- **Una activitat de diversos dies compta fins a l’últim dia.** Passa del 19 al 22 de desembre amb Phoebe, i Darrer contacte avança cada dia i després es queda al 22 de desembre.
 
 ## Ajorna un suggeriment
 

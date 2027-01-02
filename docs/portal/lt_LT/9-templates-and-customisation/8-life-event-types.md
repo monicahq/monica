@@ -4,7 +4,7 @@ title: Pridėkite savo veiklų tipų
 description: Pridėkite reikalingų veiklų tipų, pavyzdžiui, Padėkos dienos vakarienę, su piktograma, spalva ir kategorija.
 slug: pridekite-savo-veiklu-tipu
 section: sablonai-ir-pritaikymas
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Pridėkite savo veiklų tipų
@@ -54,7 +54,7 @@ Kiekvieno kontakto puslapyje rodoma **Paskutinį kartą bendrauta**: paskutinės
 - Naujienos apie vieną žmogų, pavyzdžiui, **Kraustymasis**, **Naujas darbas** ar **Liga**, neatnaujina. Užrašius, kad Jim persikėlė, nereiškia, kad matėte Jim.
 - Jūsų pridėtas tipas tai atnaujina, kol jo neišjungiate.
 
-Ateityje datuota veikla skaičiuojama nuo savo dienos. Kai pakeičiate **Aš buvau** užrašytoje veikloje, Monica iš naujo apskaičiuoja datą visiems joje dalyvaujantiems. Kai pakeičiate tipo jungiklį, Monica iš naujo apskaičiuoja datą visiems, dalyvavusiems to tipo veikloje, o tai užtrunka akimirką.
+Ateityje datuota veikla skaičiuojama nuo savo dienos, o kelias dienas trunkanti veikla skaičiuojama iki paskutinės savo dienos, kuri jau atėjo. Kai pakeičiate **Aš buvau** užrašytoje veikloje, Monica iš naujo apskaičiuoja datą visiems joje dalyvaujantiems. Kai pakeičiate tipo jungiklį, Monica iš naujo apskaičiuoja datą visiems, dalyvavusiems to tipo veikloje, o tai užtrunka akimirką.
 
 ## Tipo siūlymo nutraukimas ar ištrynimas
 

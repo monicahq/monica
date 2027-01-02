@@ -4,7 +4,7 @@ title: Olan bir şeyi kaydedin
 description: Bir düğün ya da taşınma gibi bir tarihte olan bir şeyi ekleyin ve katılanları listeleyin, böylece her sayfada görünsün.
 slug: olan-bir-seyi-kaydedin
 section: iliskiler-ve-etkinlikler
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Olan bir şeyi kaydedin
@@ -27,7 +27,7 @@ Panelde **Adım 1 / 2 · Ne olduğunu seçin** yazar. Bir kategori, ardından **
 :::
 
 :::step title="Tarihi girin"
-Panel, evliliğin ayrıntılarına, türünün ve kategorisinin altına geçer. **Ne zaman** alanına 17 Mayıs 2001 yazın.
+Panel, evliliğin ayrıntılarına, türünün ve kategorisinin altına geçer. **Ne zaman** alanına 17 Mayıs 2001 yazın. Birkaç gün süren bir şey için, örneğin bir gezi, ayrıca **Bitiş tarihi ekle** seçeneğini seçin.
 :::
 
 :::step title="Orada olup olmadığınızı söyleyin"
@@ -45,7 +45,7 @@ Kendi sayfanızda **Oradaydım** açıktır ve kapatılamaz, çünkü sizinle il
 :::
 
 :::step title="Saklamak istediğiniz ayrıntıları ekleyin"
-**Ayrıntı ekle** altında saklamak istediklerinizi seçin: zaman çizelgesinin gösterdiği başlık olan **Özet**, **Açıklama**, **Yer**, **Süre** ve türün alanları, örneğin bir evlilik için **Tören türü**. Her biri kendi satırında açılır ve satırın sonundaki çarpı onu kaldırır. **Süre**, dakika ya da saat cinsinden bir sayı alır. Birkaç seçenek sunan bir alan, onları yan yana gösterir: birini seçin, temizlemek için yeniden seçin. Buradaki her şey isteğe bağlıdır.
+**Ayrıntı ekle** altında saklamak istediklerinizi seçin: zaman çizelgesinin gösterdiği başlık olan **Özet**, **Açıklama**, **Yer**, **Süre** ve türün alanları, örneğin bir evlilik için **Tören türü**. Her biri kendi satırında açılır ve satırın sonundaki çarpı onu kaldırır. **Süre**, dakika, saat ya da gün cinsinden bir sayı alır. Birkaç seçenek sunan bir alan, onları yan yana gösterir: birini seçin, temizlemek için yeniden seçin. Buradaki her şey isteğe bağlıdır.
 
 ::screenshot{label="Monica ile Chandler’in düğünü için etkinlik paneli: Evlilik türü, tarih, Kimler oradaydı altındaki konuklar ve Özet, Açıklama ve Yer ayrıntıları" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Kendi sayfanızda **Oradaydım** açıktır ve kapatılamaz, çünkü sizinle il
 ::::
 
 Monica evliliğin, listelediğiniz herkesin zaman çizelgesinde olduğunu doğrular ve yeni girdiyi **Az önce eklendi** ile işaretler.
+
+## Birkaç gün süren bir şeyi kaydedin
+
+Bir gezi, bir konferans ya da aileyle geçirilen bir konaklama tek bir günden uzun sürer. Onu bir kez, ilk ve son günüyle kaydedin.
+
+Diyelim ki Monica ile Chandler 19 Aralık’tan 22 Aralık’a kadar Londra’ya gitti. **Ne zaman** alanına 19 Aralık yazın. **Bitiş tarihi ekle** seçeneğini seçin, sonra 22 Aralık yazın. Monica günleri yanında sayar: **4 takvim günü**, ilk ve son gün dahil.
+
+- **Listelediğiniz herkes konaklamanın tamamında oradaydı.** Joey yalnızca bir akşam katıldıysa o akşamı ayrı bir etkinlik olarak kaydedin.
+- **Bitiş tarihi başlangıç tarihinden önce olamaz.** Başlangıçla aynı güne denk gelen bir bitiş tek bir gündür ve Monica onu öyle kaydeder.
+- **Son görüşme günleri izler.** Oradaysanız gezinin her günü ilerler ve son günde durur. Bunun neyi değiştirdiğini @doc(life-events.keep-in-touch) anlatır.
+
+Tek güne geri döndürmek için bitiş tarihinin yanındaki **Kaldır** seçeneğini seçin, sonra kaydedin.
+
+Bitiş tarihi ile **Süre** iki soruyu yanıtlar. Tarihler etkinliğin hangi günleri kapsadığını söyler. Süre ne kadar sürdüğünü söyler: bir konferans pazartesiden cumaya kadar sürebilir ve 20 saat tutabilir. Birini, ikisini ya da hiçbirini doldurun.
+
+Bitiş tarihini bir kişinin sayfasından, panelden ve bir grubun sayfasından ekleyebilirsiniz.
 
 ## Kasanın panelinden bir etkinlik ekleyin
 

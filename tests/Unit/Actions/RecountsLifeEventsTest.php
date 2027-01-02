@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,6 +14,7 @@ use App\Actions\DestroyLifeEvent;
 use App\Actions\MergeContacts;
 use App\Actions\RestoreLifeEvent;
 use App\Actions\UndoContactMerge;
+use App\Actions\UpdateLifeEvent;
 use App\Enums\DatePrecisionEnum;
 use App\Jobs\RecordLastInTouchOfTheDay;
 use App\Models\Contact;
@@ -140,6 +141,60 @@ final class RecountsLifeEventsTest extends TestCase
     }
 
     #[Test]
+    public function it_moves_last_in_touch_to_the_last_day_of_a_period_already_reached(): void
+    {
+        $this->record('2026-05-01', inPerson: null, endedOn: '2026-05-04');
+        $this->assertEquals('2026-05-04', $this->jim->refresh()->last_interaction_at?->toDateString());
+        $this->assertEquals('2026-05-01', $this->jim->last_life_event_at?->toDateString());
+
+        $underWay = $this->record('2026-05-06', inPerson: null, endedOn: '2026-05-12');
+        $this->assertEquals('2026-05-09', $this->jim->refresh()->last_interaction_at?->toDateString());
+
+        $this->endOn($underWay, '2026-05-07');
+        $this->assertEquals('2026-05-07', $this->jim->refresh()->last_interaction_at?->toDateString());
+
+        $this->endOn($underWay, null);
+        $this->assertEquals('2026-05-06', $this->jim->refresh()->last_interaction_at?->toDateString());
+        $this->assertEquals('2026-05-06', $this->jim->last_life_event_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_takes_the_latest_day_among_a_period_and_a_single_day(): void
+    {
+        $trip = $this->record('2026-05-01', inPerson: null, endedOn: '2026-05-07');
+        $this->record('2026-05-05', inPerson: null);
+        $this->endOn($trip, '2026-05-06');
+
+        $this->assertEquals('2026-05-06', $this->jim->refresh()->last_interaction_at?->toDateString());
+
+        $this->endOn($trip, '2026-05-03');
+
+        $this->assertEquals('2026-05-05', $this->jim->refresh()->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_leaves_last_in_touch_alone_for_a_period_ahead_or_not_attended(): void
+    {
+        $ahead = $this->record('2026-05-10', inPerson: null, endedOn: '2026-05-12');
+        $told = $this->record('2026-05-01', inPerson: null, userWasThere: false, endedOn: '2026-05-04');
+        $this->assertNull($this->jim->refresh()->last_interaction_at);
+
+        $this->endOn($ahead, '2026-05-14');
+        $this->assertNull($this->jim->refresh()->last_interaction_at);
+        $this->assertNotNull($told->refresh()->ended_on);
+    }
+
+    #[Test]
+    public function it_reads_only_the_start_of_a_period_less_precise_than_the_day(): void
+    {
+        $spring = $this->record('2026-03-01', inPerson: null, endedOn: '2026-05-01', precision: DatePrecisionEnum::Month);
+        $this->assertEquals('2026-03-01', $this->jim->refresh()->last_interaction_at?->toDateString());
+
+        $this->endOn($spring, '2026-05-01');
+        $this->assertEquals('2026-03-01', $this->jim->refresh()->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
     public function it_gives_a_month_its_whole_range_only_once_it_is_over(): void
     {
         $this->travelTo(CarbonImmutable::parse('2026-04-20 12:00'));
@@ -233,6 +288,21 @@ final class RecountsLifeEventsTest extends TestCase
         $me = Contact::query()->where('vault_id', $this->vault->id)->where('is_me', true)->sole();
 
         $this->assertNull($me->last_seen_life_event_id);
+    }
+
+    private function endOn(LifeEvent $lifeEvent, ?string $day): void
+    {
+        new UpdateLifeEvent(
+            user: $this->user,
+            vault: $this->vault,
+            contact: $this->jim,
+            lifeEvent: $lifeEvent,
+            lifeEventType: $this->meal,
+            happenedOn: $lifeEvent->happened_on,
+            userWasThere: $lifeEvent->user_was_there,
+            changesEndedOn: true,
+            endedOn: $day === null ? null : CarbonImmutable::parse($day),
+        )->execute();
     }
 
     private function record(string $on, ?bool $inPerson, bool $userWasThere = true, ?string $endedOn = null, DatePrecisionEnum $precision = DatePrecisionEnum::Day): LifeEvent

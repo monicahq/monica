@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -71,5 +71,22 @@ final class GroupOverviewViewModelTest extends TestCase
 
         $this->assertNotNull(new GroupOverviewViewModel(user: $user, vault: $vault, group: $holding)->keptFilesLine());
         $this->assertNull(new GroupOverviewViewModel(user: $user, vault: $vault, group: $empty)->keptFilesLine());
+    }
+
+    #[Test]
+    public function it_brings_back_the_dates_of_an_activity_that_was_refused(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $viewModel = new GroupOverviewViewModel(user: $user, vault: $vault, group: Group::factory()->create(['vault_id' => $vault->id]));
+
+        $this->assertSame('', $viewModel->composer()['period']['endDate']);
+
+        $session = $this->app['session.store'];
+        $session->flashInput(['happened_on' => '2026-10-29', 'ended_on' => '2026-10-28']);
+        request()->setLaravelSession($session);
+
+        $this->assertSame('2026-10-29', $viewModel->composer()['date']);
+        $this->assertSame('2026-10-28', $viewModel->composer()['period']['endDate']);
     }
 }

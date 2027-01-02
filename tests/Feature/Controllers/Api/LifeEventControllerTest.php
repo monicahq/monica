@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -573,6 +573,32 @@ final class LifeEventControllerTest extends TestCase
             'participant_count' => 2,
             'user_was_there' => false,
         ]);
+    }
+
+    #[Test]
+    public function it_writes_keeps_replaces_and_removes_the_end_date(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        $url = "/api/v1/vaults/{$vault->uuid}/life-events";
+        $trip = ['life_event_type' => $this->lifeEventTypeAsking($user, 'Trip')->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid]];
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', $url, [...$trip, 'ended_on' => '2026-10-08'])->assertUnprocessable()->assertJsonValidationErrors('ended_on');
+        $this->json('POST', $url, [...$trip, 'ended_on' => '11/10/2026'])->assertUnprocessable()->assertJsonValidationErrors('ended_on');
+        $this->json('POST', $url, [...$trip, 'ended_on' => '2026-10-09'])->assertCreated()->assertJsonPath('data.attributes.ended_on', null);
+
+        $id = $this->json('POST', $url, [...$trip, 'ended_on' => '2026-10-11'])
+            ->assertCreated()
+            ->assertJsonPath('data.attributes.ended_on', '2026-10-11')
+            ->json('data.id');
+
+        $this->json('PUT', "{$url}/{$id}", ['title' => 'Niagara Falls'])->assertOk()->assertJsonPath('data.attributes.ended_on', '2026-10-11');
+        $this->json('PUT', "{$url}/{$id}", ['happened_on' => '2026-10-12'])->assertUnprocessable()->assertJsonValidationErrors('ended_on');
+        $this->json('GET', "{$url}/{$id}")->assertJsonPath('data.attributes.happened_on', '2026-10-09');
+        $this->json('PUT', "{$url}/{$id}", ['ended_on' => '2026-10-14'])->assertOk()->assertJsonPath('data.attributes.ended_on', '2026-10-14');
+        $this->json('PUT', "{$url}/{$id}", ['ended_on' => null])->assertOk()->assertJsonPath('data.attributes.ended_on', null);
     }
 
     #[Test]

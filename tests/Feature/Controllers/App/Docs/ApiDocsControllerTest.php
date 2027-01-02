@@ -137,6 +137,6 @@ final class ApiDocsControllerTest extends TestCase
         $response->assertSee(route('docs.api.changelog.index'), escape: false);
         $response->assertSee('Read the changelog');
         $response->assertSee(route('support.requests.new'), escape: false);
-        $response->assertSee('datetime="2027-01-01"', escape: false);
+        $response->assertSee('datetime="2027-01-02"', escape: false);
     }
 }

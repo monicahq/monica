@@ -4,7 +4,7 @@ title: Registra qualcosa che è successo
 description: Aggiungi qualcosa che è successo in una data, come un matrimonio o un trasloco, ed elenca chi ha partecipato così che compaia su ogni pagina.
 slug: registra-qualcosa-che-e-successo
 section: relazioni-e-attivita
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Registra qualcosa che è successo
@@ -27,7 +27,7 @@ Il riquadro dice **Passo 1 di 2 · Scegli cosa è successo**. Scegli una categor
 :::
 
 :::step title="Inserisci la data"
-Il riquadro passa ai dettagli del matrimonio, sotto il suo tipo e la sua categoria. In **Quando**, inserisci il 17 maggio 2001.
+Il riquadro passa ai dettagli del matrimonio, sotto il suo tipo e la sua categoria. In **Quando**, inserisci il 17 maggio 2001. Per qualcosa che è durato più giorni, come un viaggio, scegli anche **Aggiungi una data di fine**.
 :::
 
 :::step title="Indica se c’eri"
@@ -45,7 +45,7 @@ Sotto **Chi altro c’era**, Chandler è già nell’elenco, perché l’evento 
 :::
 
 :::step title="Aggiungi i dettagli da conservare"
-Sotto **Aggiungi un dettaglio**, scegli cosa vuoi conservare: **Riassunto**, il titolo che mostra la cronologia, **Descrizione**, **Luogo**, **Durata** e i campi del tipo, come **Tipo di cerimonia** per un matrimonio. Ognuno si apre su una riga tutta sua, e la croce a fine riga lo toglie. **Durata** accetta un numero di minuti o di ore. Un campo che offre qualche scelta le mostra affiancate: scegline una, e sceglila di nuovo per cancellarla. Tutto qui è facoltativo.
+Sotto **Aggiungi un dettaglio**, scegli cosa vuoi conservare: **Riassunto**, il titolo che mostra la cronologia, **Descrizione**, **Luogo**, **Durata** e i campi del tipo, come **Tipo di cerimonia** per un matrimonio. Ognuno si apre su una riga tutta sua, e la croce a fine riga lo toglie. **Durata** accetta un numero di minuti, di ore o di giorni. Un campo che offre qualche scelta le mostra affiancate: scegline una, e sceglila di nuovo per cancellarla. Tutto qui è facoltativo.
 
 ::screenshot{label="Il riquadro dell’attività per il matrimonio di Monica e Chandler, con il tipo Matrimonio, la data, gli invitati sotto Chi c’era e i dettagli Riassunto, Descrizione e Luogo" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Scegli **Aggiungi alla cronologia**.
 ::::
 
 Monica conferma che il matrimonio è sulla cronologia di tutti quelli che hai elencato, e segna la nuova voce come **Appena aggiunta**.
+
+## Registra qualcosa che è durato più giorni
+
+Un viaggio, una conferenza o un soggiorno in famiglia copre più di un giorno. Registralo una volta sola, con il primo e l’ultimo giorno.
+
+Diciamo che Monica e Chandler sono andati a Londra dal 19 al 22 dicembre. In **Quando**, inserisci il 19 dicembre. Scegli **Aggiungi una data di fine**, poi inserisci il 22 dicembre. Monica conta i giorni accanto: **4 giorni di calendario**, compresi il primo e l’ultimo.
+
+- **Tutti quelli che elenchi c’erano per tutto il soggiorno.** Se Joey si è unito solo per una sera, registra quella sera come un’attività a parte.
+- **La data di fine non può essere precedente alla data di inizio.** Una fine nello stesso giorno dell’inizio è un giorno solo, e Monica la salva come tale.
+- **Ultimo contatto segue i giorni.** Se c’eri, avanza ogni giorno del viaggio e si ferma all’ultimo. @doc(life-events.keep-in-touch) spiega cosa cambia.
+
+Per tornare a un giorno solo, scegli **Rimuovi** accanto alla data di fine, poi salva.
+
+La data di fine e **Durata** rispondono a due domande. Le date dicono quali giorni copre l’evento. La durata dice quanto tempo è servito: una conferenza può andare dal lunedì al venerdì e durare 20 ore. Compila una, entrambe o nessuna.
+
+Puoi aggiungere una data di fine dalla pagina di una persona, dal pannello e dalla pagina di un gruppo.
 
 ## Aggiungi un’attività dal pannello
 

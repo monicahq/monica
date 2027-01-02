@@ -4,7 +4,7 @@ title: Adj hozzá saját tevékenységtípusokat
 description: Adj hozzá a szükséges tevékenységtípusokat, például egy vasárnapi családi ebédet, ikonnal, színnel és kategóriával.
 slug: adj-hozza-sajat-tevekenysegtipusokat
 section: sablonok-es-testreszabas
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Adj hozzá saját tevékenységtípusokat
@@ -54,7 +54,7 @@ Minden névjegy oldalán látható az **Utolsó kapcsolat**: annak a legutóbbi 
 - Egy emberről szóló hír, például egy **Költözés**, egy **Új munkahely** vagy egy **Betegség**, nem. Az, hogy Jim elköltözött, nem jelenti azt, hogy láttad Jimet.
 - Az általad hozzáadott típus frissíti, amíg ki nem kapcsolod.
 
-A jövőbeli dátumú tevékenység a napjától számít. Amikor megváltoztatod az **Ott voltam** beállítást egy általad rögzített tevékenységen, a Monica újra kiszámítja a dátumot mindenkinek, aki szerepel benne. Amikor megváltoztatod a kapcsolót egy típuson, a Monica újra kiszámítja a dátumot mindenkinek, aki részt vett ilyen típusú tevékenységben, ami egy pillanatig tart.
+A jövőbeli dátumú tevékenység a napjától számít, a több napig tartó pedig az utolsó napjáig, már amennyi belőle elérkezett. Amikor megváltoztatod az **Ott voltam** beállítást egy általad rögzített tevékenységen, a Monica újra kiszámítja a dátumot mindenkinek, aki szerepel benne. Amikor megváltoztatod a kapcsolót egy típuson, a Monica újra kiszámítja a dátumot mindenkinek, aki részt vett ilyen típusú tevékenységben, ami egy pillanatig tart.
 
 ## A típus felkínálásának megszüntetése, vagy törlése
 

@@ -4,7 +4,7 @@ title: Je eigen activiteittypen toevoegen
 description: Voeg de activiteittypen toe die je nodig hebt, zoals een Thanksgiving-diner, met een pictogram, een kleur en een categorie.
 slug: activiteittypen
 section: sjablonen-en-aanpassen
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Je eigen activiteittypen toevoegen
@@ -54,7 +54,7 @@ Elke contactpagina toont **Laatste contact**: de dag van de laatste activiteit w
 - Nieuws over één persoon, zoals een **Verhuizing**, een **Nieuwe baan** of een **Ziekte**, doet dat niet. Vastleggen dat Jim is verhuisd, betekent niet dat je Jim hebt gezien.
 - Een type dat je toevoegt, werkt het bij totdat je dat uitschakelt.
 
-Een activiteit met een datum in de toekomst telt vanaf haar dag. Als je **Ik was erbij** wijzigt bij een activiteit die je hebt vastgelegd, berekent Monica de datum opnieuw voor iedereen die erin zit. Als je de schakelaar bij een type wijzigt, berekent Monica de datum opnieuw voor iedereen die deelnam aan een activiteit van dat type, wat even duurt.
+Een activiteit met een datum in de toekomst telt vanaf haar dag, en een activiteit die meerdere dagen duurt telt tot en met haar laatste dag, voor zover die al is aangebroken. Als je **Ik was erbij** wijzigt bij een activiteit die je hebt vastgelegd, berekent Monica de datum opnieuw voor iedereen die erin zit. Als je de schakelaar bij een type wijzigt, berekent Monica de datum opnieuw voor iedereen die deelnam aan een activiteit van dat type, wat even duurt.
 
 ## Een type niet meer aanbieden, of verwijderen
 

@@ -4,7 +4,7 @@ title: Taifead rud a tharla
 description: Cuir leis rud a tharla ar dháta, mar bhainis nó aistriú, agus liostaigh cé a ghlac páirt ann ionas go dtaispeántar é ar gach leathanach.
 slug: taifead-rud-a-tharla
 section: gaolta-agus-gniomhaiochtai
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Taifead rud a tharla
@@ -27,7 +27,7 @@ Deir an painéal **Céim 1 de 2 · Roghnaigh cad a tharla**. Roghnaigh catagóir
 :::
 
 :::step title="Cuir isteach an dáta"
-Aistríonn an painéal go sonraí an phósta, faoina chineál agus faoina chatagóir. In **Cathain**, cuir isteach 17 Bealtaine 2001.
+Aistríonn an painéal go sonraí an phósta, faoina chineál agus faoina chatagóir. In **Cathain**, cuir isteach 17 Bealtaine 2001. Do rud a mhair roinnt laethanta, mar thuras, roghnaigh **Cuir dáta deiridh leis** freisin.
 :::
 
 :::step title="Abair an raibh tú ann"
@@ -45,7 +45,7 @@ Faoi **Cé eile a bhí ann**, tá Chandler liostaithe cheana, mar tá an ghníom
 :::
 
 :::step title="Cuir leis na sonraí atá uait"
-Faoi **Cuir mionsonraí leis**, roghnaigh an méid atá uait a choinneáil: **Achoimre**, an teideal a thaispeánann an amlíne, **Cur síos**, **Áit**, **Fad**, agus réimsí an chineáil, mar **Cineál searmanais** do phósadh. Osclaíonn gach ceann ar líne dá chuid féin, agus baineann an chrois ag deireadh na líne as é. Glacann **Fad** le líon nóiméad nó uaireanta. Taispeánann réimse a thairgeann cúpla rogha iad taobh le taobh: roghnaigh ceann amháin, agus roghnaigh arís é chun é a ghlanadh. Tá gach rud anseo roghnach.
+Faoi **Cuir mionsonraí leis**, roghnaigh an méid atá uait a choinneáil: **Achoimre**, an teideal a thaispeánann an amlíne, **Cur síos**, **Áit**, **Fad**, agus réimsí an chineáil, mar **Cineál searmanais** do phósadh. Osclaíonn gach ceann ar líne dá chuid féin, agus baineann an chrois ag deireadh na líne as é. Glacann **Fad** le líon nóiméad, uaireanta nó laethanta. Taispeánann réimse a thairgeann cúpla rogha iad taobh le taobh: roghnaigh ceann amháin, agus roghnaigh arís é chun é a ghlanadh. Tá gach rud anseo roghnach.
 
 ::screenshot{label="Painéal na gníomhaíochta do bhainis Monica agus Chandler, leis an gcineál Pósadh, an dáta, na haíonna faoi Cé a bhí ann, agus na sonraí Achoimre, Cur síos agus Áit" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Roghnaigh **Cuir leis an amlíne**.
 ::::
 
 Deimhníonn Monica go bhfuil an pósadh ar amlíne gach duine a liostaigh tú, agus marcálann sí an iontráil nua **Díreach curtha leis**.
+
+## Taifead rud a mhair roinnt laethanta
+
+Clúdaíonn turas, comhdháil nó cuairt ar an teaghlach níos mó ná lá amháin. Taifead é uair amháin, lena chéad lá agus lena lá deireanach.
+
+Abair gur chuaigh Monica agus Chandler go Londain ón 19 go dtí an 22 Nollaig. In **Cathain**, cuir isteach 19 Nollaig. Roghnaigh **Cuir dáta deiridh leis**, ansin cuir isteach 22 Nollaig. Comhairíonn Monica na laethanta lena thaobh: **4 lá féilire**, an chéad lá agus an lá deireanach san áireamh.
+
+- **Bhí gach duine a liostaigh tú ann ar feadh na cuairte ar fad.** Mura raibh Joey ann ach ar feadh tráthnóna amháin, taifead an tráthnóna sin mar ghníomhaíocht dá chuid féin.
+- **Ní féidir leis an dáta deiridh a bheith roimh an dáta tosaigh.** Is lá amháin é deireadh ar an lá céanna le tosach, agus sábhálann Monica é mar lá amháin.
+- **Leanann I dteagmháil go deireanach na laethanta.** Má bhí tú ann, bogann sé ar aghaidh gach lá den turas agus stopann sé ar an lá deireanach. Míníonn @doc(life-events.keep-in-touch) cad a athraíonn sé sin.
+
+Chun é a dhéanamh ina lá amháin arís, roghnaigh **Bain** in aice leis an dáta deiridh, ansin sábháil.
+
+Freagraíonn an dáta deiridh agus **Fad** dhá cheist. Insíonn na dátaí cé acu laethanta a chlúdaíonn an ghníomhaíocht. Insíonn an fad cén fhad a thóg sé: is féidir le comhdháil rith ón Luan go dtí an Aoine agus 20 uair an chloig a thógáil. Líon isteach ceann amháin, an dá cheann nó aon cheann acu.
+
+Is féidir leat dáta deiridh a chur leis ó leathanach duine, ón bpainéal agus ó leathanach grúpa.
 
 ## Cuir gníomhaíocht leis ón bpainéal
 

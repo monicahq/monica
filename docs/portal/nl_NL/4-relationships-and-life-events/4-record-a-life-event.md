@@ -4,7 +4,7 @@ title: Vastleggen wat er gebeurd is
 description: Voeg toe wat er op een datum gebeurde, zoals een bruiloft of een verhuizing, en noteer wie eraan meedeed zodat het op elke pagina staat.
 slug: activiteit-vastleggen
 section: relaties-en-activiteiten
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Vastleggen wat er gebeurd is
@@ -27,7 +27,7 @@ Het paneel zegt **Stap 1 van 2 · Kies wat er gebeurde**. Kies een categorie en 
 :::
 
 :::step title="De datum invullen"
-Het paneel gaat naar de details van het huwelijk, onder het type en de categorie. Vul bij **Wanneer** 17 mei 2001 in.
+Het paneel gaat naar de details van het huwelijk, onder het type en de categorie. Vul bij **Wanneer** 17 mei 2001 in. Kies voor iets dat meerdere dagen duurde, zoals een reis, ook **Een einddatum toevoegen**.
 :::
 
 :::step title="Zeggen of je erbij was"
@@ -45,7 +45,7 @@ Onder **Wie was er nog meer bij** staat Chandler al, omdat de gebeurtenis op zij
 :::
 
 :::step title="De details toevoegen die je wilt bewaren"
-Kies onder **Een detail toevoegen** wat je wilt bewaren: **Samenvatting**, de titel die de tijdlijn toont, **Beschrijving**, **Plaats**, **Duur**, en de velden van het type, zoals **Soort ceremonie** voor een huwelijk. Elk veld opent op een eigen regel, en het kruisje aan het eind van de regel haalt het weg. Bij **Duur** vul je een aantal minuten of uren in. Een veld met een paar keuzes toont ze naast elkaar: kies er één, en kies diezelfde nog eens om te wissen. Alles hier is optioneel.
+Kies onder **Een detail toevoegen** wat je wilt bewaren: **Samenvatting**, de titel die de tijdlijn toont, **Beschrijving**, **Plaats**, **Duur**, en de velden van het type, zoals **Soort ceremonie** voor een huwelijk. Elk veld opent op een eigen regel, en het kruisje aan het eind van de regel haalt het weg. Bij **Duur** vul je een aantal minuten, uren of dagen in. Een veld met een paar keuzes toont ze naast elkaar: kies er één, en kies diezelfde nog eens om te wissen. Alles hier is optioneel.
 
 ::screenshot{label="Het activiteitenpaneel voor het huwelijk van Monica en Chandler, met het type Huwelijk, de datum, de gasten onder Wie was erbij en de details Samenvatting, Beschrijving en Plaats" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Kies **Aan de tijdlijn toevoegen**.
 ::::
 
 Monica bevestigt dat het huwelijk op de tijdlijn staat van iedereen die je noteerde, en markeert de nieuwe vermelding met **Net toegevoegd**.
+
+## Iets vastleggen dat meerdere dagen duurde
+
+Een reis, een congres of een verblijf bij familie beslaat meer dan één dag. Leg het één keer vast, met de eerste en de laatste dag.
+
+Stel dat Monica en Chandler van 19 tot 22 december naar Londen gingen. Vul bij **Wanneer** 19 december in. Kies **Een einddatum toevoegen** en vul dan 22 december in. Monica telt de dagen ernaast: **4 kalenderdagen**, de eerste en de laatste meegeteld.
+
+- **Iedereen die je noteert was er het hele verblijf bij.** Als Joey maar één avond kwam, leg die avond dan vast als een eigen activiteit.
+- **De einddatum kan niet voor de begindatum liggen.** Een einde op dezelfde dag als het begin is één dag, en Monica slaat het ook zo op.
+- **Laatste contact volgt de dagen.** Als je erbij was, schuift het elke dag van de reis op en stopt het op de laatste. @doc(life-events.keep-in-touch) legt uit wat dat verandert.
+
+Om er weer één dag van te maken, kies je naast de einddatum **Verwijderen** en sla je op.
+
+De einddatum en **Duur** beantwoorden twee vragen. De data zeggen welke dagen de gebeurtenis beslaat. De duur zegt hoe lang het duurde: een congres kan van maandag tot vrijdag lopen en 20 uur duren. Vul er één in, allebei of geen.
+
+Je kunt een einddatum toevoegen vanaf de pagina van een persoon, vanuit het overzicht en vanaf de pagina van een groep.
 
 ## Een activiteit toevoegen vanuit het overzicht
 

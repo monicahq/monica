@@ -4,7 +4,7 @@ title: Registrer noe som skjedde
 description: Legg til noe som skjedde på en dato, for eksempel et bryllup eller en flytting, og list opp hvem som var med, slik at det vises på hver side.
 slug: registrer-noe-som-skjedde
 section: relasjoner-og-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Registrer noe som skjedde
@@ -27,7 +27,7 @@ Panelet sier **Trinn 1 av 2 · Velg hva som skjedde**. Velg en kategori, derette
 :::
 
 :::step title="Skriv inn datoen"
-Panelet går over til detaljene om bryllupet, under typen og kategorien. Under **Når** skriver du inn 17. mai 2001.
+Panelet går over til detaljene om bryllupet, under typen og kategorien. Under **Når** skriver du inn 17. mai 2001. For noe som varte i flere dager, for eksempel en reise, velger du også **Legg til en sluttdato**.
 :::
 
 :::step title="Si om du var der"
@@ -45,7 +45,7 @@ Under **Hvem andre var der** står Chandler allerede oppført, fordi aktiviteten
 :::
 
 :::step title="Legg til detaljene du vil beholde"
-Under **Legg til en detalj** velger du hva du vil beholde: **Sammendrag**, tittelen tidslinjen viser, **Beskrivelse**, **Sted**, **Varighet**, og feltene til typen, for eksempel **Slags seremoni** for et bryllup. Hver av dem åpnes på en egen linje, og krysset i enden av linjen tar den bort. **Varighet** tar et tall i minutter eller timer. Et felt som tilbyr noen få valg, viser dem side om side: velg ett, og velg det igjen for å fjerne valget. Alt her er valgfritt.
+Under **Legg til en detalj** velger du hva du vil beholde: **Sammendrag**, tittelen tidslinjen viser, **Beskrivelse**, **Sted**, **Varighet**, og feltene til typen, for eksempel **Slags seremoni** for et bryllup. Hver av dem åpnes på en egen linje, og krysset i enden av linjen tar den bort. **Varighet** tar et tall i minutter, timer eller dager. Et felt som tilbyr noen få valg, viser dem side om side: velg ett, og velg det igjen for å fjerne valget. Alt her er valgfritt.
 
 ::screenshot{label="Aktivitetspanelet for Monica og Chandlers bryllup, med typen Bryllup, datoen, gjestene under Hvem var der, og detaljene Sammendrag, Beskrivelse og Sted" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Velg **Legg til på tidslinjen**.
 ::::
 
 Monica bekrefter at bryllupet er på tidslinjen til alle du har oppført, og merker den nye oppføringen **Nettopp lagt til**.
+
+## Registrer noe som varte i flere dager
+
+En reise, en konferanse eller et opphold hos familien dekker mer enn én dag. Registrer det én gang, med første og siste dag.
+
+Si at Monica og Chandler reiste til London fra 19. til 22. desember. Under **Når** skriver du inn 19. desember. Velg **Legg til en sluttdato**, og skriv deretter inn 22. desember. Monica teller dagene ved siden av: **4 kalenderdager**, med den første og den siste.
+
+- **Alle du har oppført, var der under hele oppholdet.** Hvis Joey bare kom innom én kveld, registrerer du den kvelden som en egen aktivitet.
+- **Sluttdatoen kan ikke være før startdatoen.** En slutt samme dag som starten er én enkelt dag, og Monica lagrer den som det.
+- **Siste kontakt følger dagene.** Hvis du var der, flytter den seg framover hver dag av reisen og stopper på den siste. @doc(life-events.keep-in-touch) forklarer hva det endrer.
+
+For å gjøre det til én enkelt dag igjen velger du **Fjern** ved siden av sluttdatoen og lagrer deretter.
+
+Sluttdatoen og **Varighet** svarer på to spørsmål. Datoene sier hvilke dager aktiviteten dekker. Varigheten sier hvor lang tid den tok: en konferanse kan gå fra mandag til fredag og ta 20 timer. Fyll ut den ene, begge eller ingen av dem.
+
+Du kan legge til en sluttdato fra siden til en person, fra oversikten og fra siden til en gruppe.
 
 ## Legg til en aktivitet fra oversikten
 

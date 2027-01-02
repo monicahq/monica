@@ -4,7 +4,7 @@ title: Bættu við þínum eigin athafnategundum
 description: Bættu við athafnategundunum sem þú þarft, svo sem þakkargjörðarkvöldverði, með táknmynd, lit og flokki.
 slug: baettu-vid-thinum-eigin-athafnategundum
 section: snidmat-og-sersnid
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Bættu við þínum eigin athafnategundum
@@ -54,7 +54,7 @@ Síða hvers tengiliðs sýnir **Síðasta samband**: daginn sem síðasta athö
 - Fréttir af einni manneskju, svo sem **Flutningur**, **Nýtt starf** eða **Veikindi**, gera það ekki. Að skrá að Jim hafi flutt þýðir ekki að þú hafir séð Jim.
 - Tegund sem þú bætir við uppfærir það þar til þú slekkur á því.
 
-Athöfn sem er dagsett í framtíðinni telst frá deginum sínum. Þegar þú breytir **Ég var þar** á athöfn sem þú skráðir reiknar Monica dagsetninguna upp á nýtt fyrir alla sem eru í henni. Þegar þú breytir rofanum á tegund reiknar Monica dagsetninguna upp á nýtt fyrir alla sem tóku þátt í athöfn af þeirri tegund, sem tekur smástund.
+Athöfn sem er dagsett í framtíðinni telst frá deginum sínum, og sú sem stendur í marga daga telst fram á síðasta dag sinn, eins langt og hann er kominn. Þegar þú breytir **Ég var þar** á athöfn sem þú skráðir reiknar Monica dagsetninguna upp á nýtt fyrir alla sem eru í henni. Þegar þú breytir rofanum á tegund reiknar Monica dagsetninguna upp á nýtt fyrir alla sem tóku þátt í athöfn af þeirri tegund, sem tekur smástund.
 
 ## Hættu að bjóða tegund, eða eyddu henni
 

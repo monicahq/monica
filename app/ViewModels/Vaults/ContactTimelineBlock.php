@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -124,7 +124,7 @@ class ContactTimelineBlock
                 ->orderByDesc('life_events.id')
                 ->toBase()
                 ->simplePaginate($this->perPage, [
-                    'life_events.id', 'life_events.uuid', 'life_events.happened_on', 'life_events.title', 'life_events.user_was_there',
+                    'life_events.id', 'life_events.uuid', 'life_events.happened_on', 'life_events.ended_on', 'life_events.date_precision', 'life_events.title', 'life_events.user_was_there',
                     'life_events.duration_in_minutes', 'life_events.location', 'life_events.narrative',
                     'types.icon', 'types.colour', 'types.name as type_name', 'types.name_translation_key',
                     'event_groups.name as group_name', 'event_groups.deleted_at as group_deleted_at',
@@ -221,6 +221,9 @@ class ContactTimelineBlock
         $readable = Account::buildsReadableAddressesFor($this->contact->account_id);
         $names = [];
         $others = [];
+        $period = $lifeEvent->ended_on === null
+            ? null
+            : new LifeEventPeriod($this->user, $lifeEvent->happened_on, CarbonImmutable::parse($lifeEvent->ended_on), DatePrecisionEnum::from($lifeEvent->date_precision));
 
         foreach ($lifeEvent->people as $person) {
             // Let Contact handle name order and unnamed contacts when no first name exists.
@@ -244,7 +247,7 @@ class ContactTimelineBlock
             'icon' => in_array($icon, Section::ICONS, true) ? $icon : Section::DEFAULT_ICON,
             'tint' => VaultColourEnum::tintFor($lifeEvent->colour),
             'title' => $lifeEvent->title ?? $lifeEvent->type_name ?? __((string) $lifeEvent->name_translation_key),
-            'date' => $this->write($lifeEvent->happened_on, $this->withoutTheYear($this->dateFormat())),
+            'date' => $period?->label($this->withoutTheYear($this->dateFormat())) ?? $this->write($lifeEvent->happened_on, $this->withoutTheYear($this->dateFormat())),
             'details' => $this->detailsOf($lifeEvent),
             'narrative' => $lifeEvent->narrative,
             'with' => $others,
@@ -302,7 +305,9 @@ class ContactTimelineBlock
         $details = [];
 
         if ($lifeEvent->duration_in_minutes !== null) {
-            $details[] = Duration::wording($lifeEvent->duration_in_minutes);
+            $duration = Duration::wording($lifeEvent->duration_in_minutes);
+
+            $details[] = $lifeEvent->ended_on === null ? $duration : __(':label: :value', ['label' => __('Duration'), 'value' => $duration]);
         }
 
         if ($lifeEvent->location !== null) {
