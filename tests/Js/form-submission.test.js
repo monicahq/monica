@@ -7,6 +7,7 @@ import formSubmission from '../../resources/js/form-submission.js';
 
 const realWindow = globalThis.window;
 const realDocument = globalThis.document;
+const realMutationObserver = globalThis.MutationObserver;
 
 let listeners;
 
@@ -26,6 +27,7 @@ beforeEach(() => {
 afterEach(() => {
     globalThis.window = realWindow;
     globalThis.document = realDocument;
+    globalThis.MutationObserver = realMutationObserver;
 });
 
 function button() {
@@ -34,6 +36,7 @@ function button() {
     return {
         type: 'submit',
         attributes,
+        hasAttribute: (name) => attributes.has(name),
         setAttribute: (name, value) => attributes.set(name, value),
         removeAttribute: (name) => attributes.delete(name),
     };
@@ -95,4 +98,42 @@ test('the button shows that it is working only when the answer is slow, until th
 
     fire('navigateerror');
     expect(save.attributes.has('aria-busy')).toBe(false);
+});
+
+test('a button whose form Alpine Ajax sends shows that it is working until Alpine Ajax gives it back', async () => {
+    let attributesChanged;
+    globalThis.MutationObserver = class {
+        constructor(callback) {
+            attributesChanged = () => callback([], this);
+        }
+
+        observe() {}
+
+        disconnect() {}
+    };
+
+    const favorite = button();
+    const target = form({ elements: [favorite] });
+
+    fire('submit', { target, defaultPrevented: true });
+    favorite.setAttribute('aria-disabled', 'true');
+    fire('ajax:send', { target });
+    await Bun.sleep(200);
+    attributesChanged();
+    expect(favorite.attributes.get('aria-busy')).toBe('true');
+
+    favorite.removeAttribute('aria-disabled');
+    attributesChanged();
+    expect(favorite.attributes.has('aria-busy')).toBe(false);
+});
+
+test('a request Alpine Ajax sends without its button leaves the button alone', async () => {
+    const favorite = button();
+    const target = form({ elements: [favorite] });
+
+    fire('submit', { target, defaultPrevented: true });
+    fire('ajax:send', { target });
+    await Bun.sleep(200);
+
+    expect(favorite.attributes.has('aria-busy')).toBe(false);
 });
