@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -317,7 +317,7 @@ class DashboardTimelineBlock
     /** The count of the slice as the filters leave it. */
     private function filteredCount(string $slice): int
     {
-        return (int) (collect($this->timeline()->slices())->firstWhere('slice', $slice)['count'] ?? 0);
+        return collect($this->timeline()->slices())->firstWhere('slice', $slice)['count'] ?? 0;
     }
 
     private function chosenType(): ?LifeEventType
