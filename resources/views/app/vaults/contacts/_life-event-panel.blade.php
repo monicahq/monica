@@ -133,7 +133,7 @@
 
             <div class="flex min-w-0 flex-[2_1_17rem] flex-col">
               @foreach ($form->categories() as $category)
-                <div x-show="! wideViewport || category === {{ $category['id'] }}" @if (! $loop->first) x-cloak @endif>
+                <div x-bind:class="category === {{ $category['id'] }} ? '' : 'sm:hidden'">
                   <{{ $groupHeading }} class="px-5 pt-5 pb-2"><x-caption tone="muted">{{ __('Types in :category', ['category' => $category['name']]) }}</x-caption></{{ $groupHeading }}>
 
                   <div class="border-t border-hairline">
@@ -152,7 +152,6 @@
               @endforeach
             </div>
           </div>
-        </div>
         </div>
 
         <div x-show="searching" x-cloak>

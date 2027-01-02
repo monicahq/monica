@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\LifeEventFormBlock;
 use Carbon\CarbonImmutable;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -157,6 +158,21 @@ final class LifeEventPanelTest extends TestCase
             ->assertSee('aria-controls="life-event-catalogue"', escape: false)
             ->assertSee('x-show="catalogueOpen"', escape: false)
             ->assertSeeInOrder([__('Suggestions'), __('All types')]);
+    }
+
+    #[Test]
+    public function it_keeps_the_details_step_inside_the_form_when_types_are_suggested(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        LifeEventType::factory()->count(LifeEventFormBlock::SUGGESTED_TYPE_LIMIT + 1)->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+
+        $html = (string) $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->getContent();
+
+        $this->assertNotNull(HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelector('#life-event-panel form #life-event-date'));
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact} */
