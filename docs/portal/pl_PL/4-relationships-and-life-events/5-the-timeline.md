@@ -4,7 +4,7 @@ title: Jak działa oś czasu
 description: Dowiedz się, dlaczego jedna aktywność pojawia się na stronie każdego, kto brał w niej udział, jak zorganizowana jest oś czasu sejfu i w jakiej kolejności pokazywane są wpisy.
 slug: jak-dziala-os-czasu
 section: relacje-i-aktywnosci
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Jak działa oś czasu
@@ -54,6 +54,14 @@ Oś czasu pokazuje wpisy po jednej stronie naraz. Na dole wybierz **Wczytaj wię
 Wpis pokazuje typ wydarzenia lub jego podsumowanie, datę oraz szczegóły, które zostały wypełnione, takie jak miejsce, opis i pola jego typu. Każdy typ ma własną ikonę i kolor na początku wiersza, więc przeprowadzka i ślub wyglądają inaczej na pierwszy rzut oka.
 
 Dwie krótkie etykiety pomagają znaleźć własne zmiany: **Właśnie dodano** oznacza aktywność dopiero co zapisaną, a **Edytowano** tę, którą dopiero co zmieniono.
+
+## Aktywności trwające kilka dni
+
+Aktywność z datą zakończenia to jeden wpis, niezależnie od długości. Pokazuje obie daty i liczbę dni, na przykład **Od 19 grudnia do 22 grudnia · 4 dni**, i znajduje się pod dniem, w którym się zaczęła. Podróż od 30 grudnia do 2 stycznia jest wymieniona w grudniu, a oba lata są zapisane w całości.
+
+Na pulpicie aktywność, która trwa, jest opisana jako **Trwa teraz**. W dniu rozpoczęcia znajduje się w sekcji **Nadchodzące**, a od następnego dnia w sekcji **Minione**, jeszcze przed zakończeniem. Gdy się skończy, wpis liczy czas od jej ostatniego dnia.
+
+Jeśli podano też czas trwania, strona osoby pokazuje go w osobnym wierszu, na przykład **Czas trwania: 3 dni**.
 
 ## Aktywności i relacje
 

@@ -4,7 +4,7 @@ title: Hoe de tijdlijn werkt
 description: Leer waarom één activiteit op de pagina staat van iedereen die eraan meedeed, hoe de tijdlijn van een kluis is opgebouwd en in welke volgorde vermeldingen staan.
 slug: hoe-de-tijdlijn-werkt
 section: relaties-en-activiteiten
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Hoe de tijdlijn werkt
@@ -54,6 +54,14 @@ De tijdlijn toont een pagina vermeldingen tegelijk. Kies onderaan **Meer laden**
 Een vermelding toont het type gebeurtenis of de samenvatting, de datum en de details die je koos in te vullen, zoals de plaats, de beschrijving en de velden van het type. Elk type heeft aan het begin van de regel een eigen pictogram en kleur, zodat een verhuizing en een huwelijk er in één oogopslag anders uitzien.
 
 Twee korte labels helpen je je eigen wijzigingen te vinden: **Net toegevoegd** markeert een gebeurtenis die je net vastlegde, en **Bewerkt** een die je net wijzigde.
+
+## Gebeurtenissen die meerdere dagen duren
+
+Een gebeurtenis met een einddatum is één vermelding, hoe lang ze ook duurt. Ze toont beide data en het aantal dagen, zoals **19 december tot 22 december · 4 dagen**, en staat onder de dag waarop ze begon. Een reis van 30 december tot 2 januari staat in december, met beide jaren voluit geschreven.
+
+Op het overzicht staat bij een gebeurtenis die bezig is **Nu bezig**. Ze staat op de dag dat ze begint onder **Binnenkort**, vanaf de volgende dag onder **Eerder**, ook voordat ze afloopt. Als ze voorbij is, telt de vermelding vanaf de laatste dag.
+
+Als je ook een duur hebt ingevuld, toont de pagina van een persoon die op een eigen regel, zoals **Duur: 3 dagen**.
 
 ## Activiteiten en relaties
 

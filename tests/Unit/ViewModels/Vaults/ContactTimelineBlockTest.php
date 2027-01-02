@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -438,6 +438,22 @@ final class ContactTimelineBlockTest extends TestCase
 
         $this->assertFalse($block->holdsNothing());
         $this->assertEquals('2001', $block->years()[0]['entries'][0]['date']);
+    }
+
+    #[Test]
+    public function it_writes_a_period_and_tells_it_apart_from_the_duration(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $user->update(['date_format' => 'j F Y']);
+        $this->lifeEventWith($jim, '2026-07-03', 'Conference')->update(['ended_on' => '2026-07-07', 'duration_in_minutes' => 4320, 'location' => null]);
+        $this->lifeEventWith($jim, '2026-07-01', 'Lunch')->update(['duration_in_minutes' => 4320, 'location' => null]);
+
+        [$conference, $lunch] = $this->block($user, $vault, $jim)->years()[0]['entries'];
+
+        $this->assertSame('3 July to 7 July · 5 days', $conference['date']);
+        $this->assertSame(['Duration: 3 days'], $conference['details']);
+        $this->assertSame('1 July', $lunch['date']);
+        $this->assertSame(['3 days'], $lunch['details']);
     }
 
     private function jim(): array

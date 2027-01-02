@@ -4,7 +4,7 @@ title: So funktioniert die Chronik
 description: Erfahren Sie, warum eine Aktivität auf der Seite aller Beteiligten erscheint, wie die Chronik eines Tresors aufgebaut ist und in welcher Reihenfolge die Einträge stehen.
 slug: die-chronik
 section: beziehungen-und-aktivitaeten
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # So funktioniert die Chronik
@@ -54,6 +54,14 @@ Die Chronik zeigt jeweils eine Seite von Einträgen. Wählen Sie unten **Mehr la
 Ein Eintrag zeigt den Typ des Ereignisses oder seine Zusammenfassung, sein Datum und die Details, die Sie ausgefüllt haben, etwa den Ort, die Beschreibung und die Felder seines Typs. Jeder Typ hat am Zeilenanfang sein eigenes Symbol und seine eigene Farbe, sodass ein Umzug und eine Hochzeit auf einen Blick verschieden aussehen.
 
 Zwei kurze Beschriftungen helfen Ihnen, Ihre eigenen Änderungen zu finden: **Gerade hinzugefügt** kennzeichnet ein Ereignis, das Sie eben festgehalten haben, und **Bearbeitet** eines, das Sie eben geändert haben.
+
+## Ereignisse, die mehrere Tage dauern
+
+Ein Ereignis mit Enddatum ist ein einziger Eintrag, gleich wie lang es dauert. Er zeigt beide Daten und die Zahl der Tage, etwa **19. Dezember bis 22. Dezember · 4 Tage**, und steht unter dem Tag, an dem es begann. Eine Reise vom 30. Dezember bis zum 2. Januar steht im Dezember, mit beiden ausgeschriebenen Jahren.
+
+In der Übersicht steht bei einem laufenden Ereignis **Findet gerade statt**. Es steht am Tag seines Beginns unter **Bevorstehend**, ab dem nächsten Tag unter **Vergangen**, noch bevor es endet. Ist es vorbei, rechnet der Eintrag ab seinem letzten Tag.
+
+Wenn Sie zusätzlich eine Dauer ausgefüllt haben, zeigt die Seite einer Person sie in einer eigenen Zeile, etwa **Dauer: 3 Tage**.
 
 ## Aktivitäten und Beziehungen
 

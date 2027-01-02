@@ -4,7 +4,7 @@ title: Hold kontakten med menneskene som betyr noe
 description: Velg hvor ofte du vil ta kontakt med noen igjen, sorter alle etter rytme på en tavle, se hvem det kan være på tide å ta kontakt med, utsett et forslag og få en e-post om det.
 slug: hold-kontakten
 section: relasjoner-og-aktiviteter
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Hold kontakten med menneskene som betyr noe
@@ -58,6 +58,7 @@ Noen ting følger av dette:
 - **Forpassede tidspunkter hoper seg ikke opp.** Hvis du ikke har sett Phoebe på fem måneder, foreslås hun én gang, ikke fem.
 - **Når du endrer rytmen, telles det på nytt fra samme dag.** Endre Phoebe fra hver måned til hver tredje måned, så flytter det neste tidspunktet seg til tre måneder etter at du sist så henne.
 - **En fremtidig aktivitet teller på sin dag.** En middag som er planlagt til neste fredag, flytter Siste kontakt når den fredagen kommer, ikke før.
+- **En aktivitet som varer i flere dager, teller til og med siste dag.** Tilbring 19. til 22. desember med Phoebe, så flytter Siste kontakt seg framover hver dag og blir deretter stående på 22. desember.
 
 ## Utsett et forslag
 

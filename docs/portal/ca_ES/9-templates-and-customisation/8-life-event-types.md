@@ -4,7 +4,7 @@ title: Afegeix els teus propis tipus d’activitat
 description: Afegeix els tipus d’activitat que necessites, com un dinar d’Acció de Gràcies, amb una icona, un color i una categoria.
 slug: afegeix-els-teus-propis-tipus-d-activitat
 section: plantilles-i-personalitzacio
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Afegeix els teus propis tipus d’activitat
@@ -54,7 +54,7 @@ La pàgina de cada contacte mostra **Darrer contacte**: el dia de l’última ac
 - Les notícies sobre una persona, com una **Mudança**, una **Feina nova** o una **Malaltia**, no l’actualitzen. Registrar que el Jim s’ha mudat no vol dir que hagis vist el Jim.
 - Un tipus que afegeixes l’actualitza fins que el desactivis.
 
-Una activitat datada en el futur compta a partir del seu dia. Quan canvies **Hi era** en una activitat que has registrat, Monica torna a calcular la data per a tothom qui hi participa. Quan canvies l’interruptor d’un tipus, Monica torna a calcular la data per a tothom qui ha participat en una activitat d’aquell tipus, cosa que triga un moment.
+Una activitat datada en el futur compta a partir del seu dia, i una que dura diversos dies compta fins a l’últim dels seus dies que ja ha arribat. Quan canvies **Hi era** en una activitat que has registrat, Monica torna a calcular la data per a tothom qui hi participa. Quan canvies l’interruptor d’un tipus, Monica torna a calcular la data per a tothom qui ha participat en una activitat d’aquell tipus, cosa que triga un moment.
 
 ## Deixa d’oferir un tipus, o esborra’l
 

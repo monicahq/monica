@@ -4,7 +4,7 @@ title: Resta in contatto con le persone che contano
 description: Scegli ogni quanto vuoi riprendere i contatti con qualcuno, ordina tutti per ritmo su una bacheca, vedi con chi potrebbe essere il momento di riprendere i contatti, posticipa un suggerimento e ricevi un’email.
 slug: resta-in-contatto
 section: relazioni-e-attivita
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Resta in contatto con le persone che contano
@@ -58,6 +58,7 @@ Ne derivano alcune cose:
 - **I momenti saltati non si accumulano.** Se non vedi Phoebe da cinque mesi, viene suggerita una volta, non cinque.
 - **Cambiare il ritmo ricalcola dallo stesso giorno.** Cambia Phoebe da ogni mese a ogni tre mesi, e il prossimo momento si sposta a tre mesi dopo l’ultima volta che l’hai vista.
 - **Un evento futuro conta nel suo giorno.** Una cena prevista per venerdì prossimo sposta Ultimo contatto quando arriva quel venerdì, non prima.
+- **Un evento che dura più giorni conta fino al suo ultimo giorno.** Passa dal 19 al 22 dicembre con Phoebe, e Ultimo contatto avanza ogni giorno, poi resta al 22 dicembre.
 
 ## Posticipa un suggerimento
 

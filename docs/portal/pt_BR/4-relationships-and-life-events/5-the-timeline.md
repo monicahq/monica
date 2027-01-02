@@ -4,7 +4,7 @@ title: Como funciona a linha do tempo
 description: Entenda por que uma atividade aparece na página de todos que participaram, como a linha do tempo de um cofre é organizada e em que ordem as entradas são mostradas.
 slug: como-funciona-a-linha-do-tempo
 section: relacoes-e-atividades
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Como funciona a linha do tempo
@@ -54,6 +54,14 @@ A linha do tempo mostra uma página de entradas por vez. Na parte de baixo, esco
 Uma entrada mostra o tipo de evento ou o resumo dele, a data e os detalhes que você escolheu preencher, como o local, a descrição e os campos do tipo. Cada tipo tem um ícone e uma cor próprios no início da linha, então uma mudança e um casamento são diferentes à primeira vista.
 
 Dois rótulos curtos ajudam a encontrar suas próprias alterações: **Acabou de ser adicionada** marca uma atividade que você acabou de registrar, e **Editada** uma que você acabou de alterar.
+
+## Eventos que duram vários dias
+
+Um evento com data de término é uma entrada só, qualquer que seja a duração. Ele mostra as duas datas e o número de dias, como **De 19 de dezembro a 22 de dezembro · 4 dias**, e fica sob o dia em que começou. Uma viagem de 30 de dezembro a 2 de janeiro aparece em dezembro, com os dois anos escritos.
+
+No painel, um evento acontecendo agora mostra **Em andamento**. Ele fica em **Por vir** no dia em que começa e em **Passados** a partir do dia seguinte, mesmo antes de terminar. Depois que termina, a entrada conta a partir do último dia dele.
+
+Quando você também preencheu uma duração, a página de uma pessoa a mostra em uma linha própria, como **Duração: 3 dias**.
 
 ## Atividades e relações
 

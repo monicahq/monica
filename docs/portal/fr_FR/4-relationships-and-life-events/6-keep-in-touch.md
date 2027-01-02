@@ -4,7 +4,7 @@ title: Garder le contact avec les personnes qui comptent
 description: Choisissez à quelle fréquence vous voulez reprendre contact avec quelqu’un, classez tout le monde par rythme sur un tableau, voyez avec qui il est peut-être temps de reprendre contact, reportez une suggestion et recevez un e-mail à ce sujet.
 slug: garder-le-contact
 section: relations-et-evenements-de-vie
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Garder le contact avec les personnes qui comptent
@@ -58,6 +58,7 @@ Plusieurs choses en découlent :
 - **Les moments manqués ne s’accumulent pas.** Si vous n’avez pas vu Phoebe depuis cinq mois, elle est suggérée une fois, pas cinq.
 - **Changer le rythme recompte à partir du même jour.** Passez Phoebe de chaque mois à tous les trois mois, et le prochain moment se décale à trois mois après la dernière fois que vous l’avez vue.
 - **Un événement futur compte le jour venu.** Un dîner prévu vendredi prochain fait avancer Dernier contact quand ce vendredi arrive, pas avant.
+- **Un événement de plusieurs jours compte jusqu’à son dernier jour.** Passez du 19 au 22 décembre avec Phoebe, et Dernier contact avance chaque jour, puis reste au 22 décembre.
 
 ## Reporter une suggestion
 

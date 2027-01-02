@@ -4,7 +4,7 @@ title: Sodir boʻlgan voqeani yozib qoʻyish
 description: Sanaga ega voqeani, masalan toʻy yoki koʻchishni qoʻshing va unda kimlar ishtirok etganini yozing, shunda u har bir sahifada koʻrinadi.
 slug: sodir-bolgan-voqeani-yozib-qoyish
 section: munosabatlar-va-faoliyatlar
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Sodir boʻlgan voqeani yozib qoʻyish
@@ -27,7 +27,7 @@ Panelda **2 dan 1-qadam · Nima boʻlganini tanlang** yozilgan. Turkumni tanlang
 :::
 
 :::step title="Sanani kiriting"
-Panel nikohning tafsilotlariga, uning turi va turkumi ostiga oʻtadi. **Qachon** maydoniga 2001-yil 17-mayni kiriting.
+Panel nikohning tafsilotlariga, uning turi va turkumi ostiga oʻtadi. **Qachon** maydoniga 2001-yil 17-mayni kiriting. Bir necha kun davom etgan narsa, masalan sayohat uchun, **Tugash sanasini qoʻshish** ni ham tanlang.
 :::
 
 :::step title="Oʻzingiz ham boʻlgan-boʻlmaganingizni ayting"
@@ -45,7 +45,7 @@ Oʻz sahifangizda **Men ham boʻlganman** yoqilgan va uni oʻchirib boʻlmaydi, 
 :::
 
 :::step title="Saqlamoqchi boʻlgan tafsilotlarni qoʻshing"
-**Tafsilot qoʻshish** ostida nimani saqlamoqchi ekaningizni tanlang: xronologiya koʻrsatadigan sarlavha **Xulosa**, **Tavsif**, **Joy**, **Davomiylik** va turning maydonlari, masalan nikoh uchun **Marosim turi**. Har biri oʻz qatorida ochiladi, qator oxiridagi xoch esa uni olib tashlaydi. **Davomiylik** daqiqalarda yoki soatlarda raqam qabul qiladi. Bir necha variant taklif qiladigan maydon ularni yonma-yon koʻrsatadi: bittasini tanlang, tozalash uchun yana bosing. Bu yerdagi hamma narsa ixtiyoriy.
+**Tafsilot qoʻshish** ostida nimani saqlamoqchi ekaningizni tanlang: xronologiya koʻrsatadigan sarlavha **Xulosa**, **Tavsif**, **Joy**, **Davomiylik** va turning maydonlari, masalan nikoh uchun **Marosim turi**. Har biri oʻz qatorida ochiladi, qator oxiridagi xoch esa uni olib tashlaydi. **Davomiylik** daqiqalarda, soatlarda yoki kunlarda raqam qabul qiladi. Bir necha variant taklif qiladigan maydon ularni yonma-yon koʻrsatadi: bittasini tanlang, tozalash uchun yana bosing. Bu yerdagi hamma narsa ixtiyoriy.
 
 ::screenshot{label="Monica va Chandler’ning toʻyi uchun faoliyat paneli: Nikoh turi, sana, Kimlar bor edi ostidagi mehmonlar hamda Xulosa, Tavsif va Joy tafsilotlari" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Oʻz sahifangizda **Men ham boʻlganman** yoqilgan va uni oʻchirib boʻlmaydi, 
 ::::
 
 Monica nikoh siz roʻyxatga olgan har bir kishining xronologiyasida ekanini tasdiqlaydi va yangi yozuvni **Hozirgina qoʻshildi** deb belgilaydi.
+
+## Bir necha kun davom etgan voqeani yozib qoʻyish
+
+Sayohat, konferensiya yoki oilada mehmon boʻlish bir kundan koʻproqni oʻz ichiga oladi. Uni bir marta yozing, birinchi va oxirgi kuni bilan.
+
+Aytaylik, Monica va Chandler 19-dekabrdan 22-dekabrgacha Londonga borishdi. **Qachon** maydoniga 19-dekabrni kiriting. **Tugash sanasini qoʻshish** ni tanlang, soʻng 22-dekabrni kiriting. Monica uning yonida kunlarni sanaydi: **4 taqvim kuni**, birinchi va oxirgi kun bilan birga.
+
+- **Siz roʻyxatga olgan hamma butun davomida u yerda boʻlgan.** Agar Joey faqat bir kechaga qoʻshilgan boʻlsa, oʻsha kechani alohida faoliyat sifatida yozing.
+- **Tugash sanasi boshlanish sanasidan oldin boʻlishi mumkin emas.** Boshlangan kunning oʻzida tugash bir kunni bildiradi va Monica uni bir kun sifatida saqlaydi.
+- **Oxirgi aloqa kunlarga ergashadi.** Agar siz u yerda boʻlgan boʻlsangiz, u sayohatning har bir kuni oldinga siljiydi va oxirgi kunda toʻxtaydi. Bu nimani oʻzgartirishini @doc(life-events.keep-in-touch) tushuntiradi.
+
+Uni yana bir kunlik qilish uchun tugash sanasi yonidagi **Olib tashlash** ni tanlang, soʻng saqlang.
+
+Tugash sanasi va **Davomiylik** ikki xil savolga javob beradi. Sanalar voqea qaysi kunlarni qamrab olishini aytadi. Davomiylik esa u qancha vaqt olganini aytadi: konferensiya dushanbadan jumagacha davom etib, 20 soat olishi mumkin. Birini, ikkalasini yoki hech birini toʻldiring.
+
+Tugash sanasini kishining sahifasidan, boshqaruv panelidan va guruhning sahifasidan qoʻshishingiz mumkin.
 
 ## Faoliyatni boshqaruv panelidan qoʻshish
 

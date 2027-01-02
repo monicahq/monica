@@ -53,7 +53,7 @@ On a type, the switch **“I was there” starts on** only chooses where **I was
 - News about one person, such as a **Move**, a **New job** or an **Illness**, starts off. Recording that Jim moved does not mean you saw Jim.
 - A type you add starts on until you switch it off.
 
-A life event dated in the future counts from its day. When you change **I was there** on a life event you recorded, Monica works the date out again for everybody in it. Changing the switch on a type never changes a life event already recorded.
+A life event dated in the future counts from its day, and one that lasts several days counts up to its last day so far. When you change **I was there** on a life event you recorded, Monica works the date out again for everybody in it. Changing the switch on a type never changes a life event already recorded.
 
 ## In person
 

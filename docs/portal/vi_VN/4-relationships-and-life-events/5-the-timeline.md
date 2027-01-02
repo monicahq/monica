@@ -4,7 +4,7 @@ title: Dòng thời gian hoạt động thế nào
 description: Tìm hiểu vì sao một hoạt động xuất hiện trên trang của tất cả những người tham gia, dòng thời gian của một kho được tổ chức ra sao, và các mục được hiển thị theo thứ tự nào.
 slug: dong-thoi-gian-hoat-dong-the-nao
 section: quan-he-va-hoat-dong
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Dòng thời gian hoạt động thế nào
@@ -54,6 +54,14 @@ Dòng thời gian hiển thị một trang các mục mỗi lần. Ở cuối, c
 Một mục hiển thị loại hoạt động hoặc tóm tắt của nó, ngày của nó, và các chi tiết bạn đã chọn điền, chẳng hạn nơi chốn, mô tả và các trường của loại đó. Mỗi loại có biểu tượng và màu riêng ở đầu dòng, nên một lần chuyển nhà và một đám cưới trông khác nhau ngay từ cái nhìn đầu.
 
 Hai nhãn ngắn giúp bạn tìm các thay đổi của chính mình: **Vừa thêm** đánh dấu một hoạt động bạn vừa ghi, và **Đã sửa** đánh dấu một hoạt động bạn vừa thay đổi.
+
+## Hoạt động kéo dài nhiều ngày
+
+Một hoạt động có ngày kết thúc là một mục duy nhất, dù dài bao nhiêu. Nó hiển thị cả hai ngày và số ngày, chẳng hạn **Từ ngày 19 tháng 12 đến ngày 22 tháng 12 · 4 ngày**, và nằm dưới ngày nó bắt đầu. Một chuyến đi từ ngày 30 tháng 12 đến ngày 2 tháng 1 được liệt kê ở tháng 12, với cả hai năm được ghi đầy đủ.
+
+Trên trang tổng quan, một hoạt động đang diễn ra ghi **Đang diễn ra**. Nó nằm trong **Sắp tới** vào ngày bắt đầu, rồi trong **Đã qua** từ ngày hôm sau, ngay cả khi chưa kết thúc. Khi đã xong, mục được tính từ ngày cuối của nó.
+
+Khi bạn cũng điền khoảng thời gian, trang của một người hiển thị nó trên một dòng riêng, chẳng hạn **Khoảng thời gian: 3 ngày**.
 
 ## Hoạt động và quan hệ
 

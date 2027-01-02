@@ -4,7 +4,7 @@ title: Rögzítsd, ami történt
 description: Adj hozzá valamit, ami egy napon történt, például egy esküvőt vagy költözést, és sorold fel, kik vettek részt benne, hogy minden oldalon megjelenjen.
 slug: rogzitsd-ami-tortent
 section: kapcsolatok-es-tevekenysegek
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Rögzítsd, ami történt
@@ -27,7 +27,7 @@ A panel kiírja: **1/2. lépés · Válassza ki, mi történt**. Válassz egy ka
 :::
 
 :::step title="Add meg a dátumot"
-A panel a házasság részleteire lép, a típusa és a kategóriája alatt. A **Mikor** mezőbe írd be: 2001. május 17.
+A panel a házasság részleteire lép, a típusa és a kategóriája alatt. A **Mikor** mezőbe írd be: 2001. május 17. Ha valami több napig tartott, például egy utazás, válaszd a **Befejezés dátumának hozzáadása** gombot is.
 :::
 
 :::step title="Mondd meg, ott voltál-e"
@@ -45,7 +45,7 @@ A **Kik voltak még ott** alatt Chandler már fel van sorolva, mert az esemény 
 :::
 
 :::step title="Add hozzá a megőrizni kívánt részleteket"
-A **Részlet hozzáadása** alatt válaszd ki, mit szeretnél megőrizni: az **Összefoglaló** mezőt (az idővonal által mutatott címet), a **Leírás**, a **Helyszín** és az **Időtartam** mezőt, valamint a típus mezőit, például a **Szertartás fajtája** mezőt egy házasságnál. Mindegyik saját sorban nyílik meg, és a sor végén lévő kereszt eltávolítja. Az **Időtartam** percben vagy órában megadott számot fogad el. A néhány választási lehetőséget kínáló mező egymás mellett mutatja őket: válassz egyet, és válaszd újra a törléséhez. Itt minden nem kötelező.
+A **Részlet hozzáadása** alatt válaszd ki, mit szeretnél megőrizni: az **Összefoglaló** mezőt (az idővonal által mutatott címet), a **Leírás**, a **Helyszín** és az **Időtartam** mezőt, valamint a típus mezőit, például a **Szertartás fajtája** mezőt egy házasságnál. Mindegyik saját sorban nyílik meg, és a sor végén lévő kereszt eltávolítja. Az **Időtartam** percben, órában vagy napban megadott számot fogad el. A néhány választási lehetőséget kínáló mező egymás mellett mutatja őket: válassz egyet, és válaszd újra a törléséhez. Itt minden nem kötelező.
 
 ::screenshot{label="A tevékenység panelje Monica és Chandler esküvőjéhez: a Házasság típus, a dátum, a vendégek a Kik voltak ott alatt, valamint az Összefoglaló, a Leírás és a Helyszín részlet" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Válaszd a **Hozzáadás az idővonalhoz** gombot.
 ::::
 
 A Monica megerősíti, hogy a házasság felkerült mindenkinek az idővonalára, akit felsoroltál, és az új bejegyzést **Épp most hozzáadva** jelöléssel látja el.
+
+## Rögzíts valamit, ami több napig tartott
+
+Egy utazás, egy konferencia vagy egy családi látogatás több mint egy napot fed le. Rögzítsd egyszer, az első és az utolsó napjával.
+
+Tegyük fel, hogy Monica és Chandler december 19-től 22-ig Londonban volt. A **Mikor** mezőbe írd be: december 19. Válaszd a **Befejezés dátumának hozzáadása** gombot, aztán írd be: december 22. A Monica mellette megszámolja a napokat: **4 naptári nap**, az első és az utolsó is beleszámítva.
+
+- **Mindenki, akit felsorolsz, az egész tartózkodás alatt ott volt.** Ha Joey csak egy estére csatlakozott, azt az estét rögzítsd külön tevékenységként.
+- **A befejezés dátuma nem lehet korábbi a kezdés dátumánál.** Ha a befejezés ugyanaz a nap, mint a kezdés, az egyetlen nap, és a Monica egyként menti.
+- **Az Utolsó kapcsolat követi a napokat.** Ha ott voltál, az utazás minden napján előrébb lép, és az utolsó napon megáll. A @doc(life-events.keep-in-touch) oldal elmagyarázza, mit változtat ez.
+
+Ha újra egyetlen nappá szeretnéd tenni, válaszd a befejezés dátuma melletti **Eltávolítás** gombot, aztán mentsd.
+
+A befejezés dátuma és az **Időtartam** két kérdésre felel. A dátumok azt mondják meg, mely napokat fedi le az esemény. Az időtartam azt, mennyi ideig tartott: egy konferencia futhat hétfőtől péntekig, és tarthat 20 órát. Tölts ki egyet, mindkettőt vagy egyiket sem.
+
+A befejezés dátumát hozzáadhatod egy személy oldaláról, az irányítópultról és egy csoport oldaláról.
 
 ## Tevékenység hozzáadása az irányítópultról
 

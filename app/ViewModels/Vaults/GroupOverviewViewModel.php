@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -122,6 +122,8 @@ class GroupOverviewViewModel
             'noteUrl' => $this->noteUrl(),
             'lifeEventUrl' => $this->lifeEventUrl(),
             'typeId' => (string) $this->chosenTypeId(),
+            'date' => (string) old('happened_on', $this->today()),
+            'period' => LifeEventPeriod::projection(endDate: old('ended_on'), isOffered: true),
             'ticked' => array_map(strval(...), array_column(array_filter($participants, fn (array $participant): bool => $participant['isTicked']), 'id')),
             'meId' => (string) (collect($participants)->firstWhere('isMe', true)['id'] ?? ''),
             'meeting' => MeetingMode::projection(

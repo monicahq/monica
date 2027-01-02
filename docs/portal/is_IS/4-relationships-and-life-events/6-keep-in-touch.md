@@ -4,7 +4,7 @@ title: Haltu sambandi við fólkið sem skiptir máli
 description: Veldu hversu oft þig langar að hafa samband við einhvern, raðaðu öllum eftir tíðni á töflu, sjáðu við hverja gæti verið kominn tími til að hafa samband, settu tillögu í bið og fáðu tölvupóst um það.
 slug: haltu-sambandi-vid-folkid-sem-skiptir-mali
 section: tengsl-og-athafnir
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Haltu sambandi við fólkið sem skiptir máli
@@ -58,6 +58,7 @@ Nokkur atriði leiða af þessu:
 - **Stundir sem líða hjá hlaðast ekki upp.** Ef þú hefur ekki séð Phoebe í fimm mánuði er hún lögð til einu sinni, ekki fimm sinnum.
 - **Breyting á tíðni telur aftur frá sama degi.** Breyttu Phoebe úr í hverjum mánuði í á þriggja mánaða fresti og næsta stund færist til þriggja mánaða eftir að þú sást hana síðast.
 - **Atburður í framtíðinni telur á sínum degi.** Kvöldverður sem er áætlaður næsta föstudag færir Síðasta samband þegar sá föstudagur kemur, ekki fyrr.
+- **Atburður sem stendur í marga daga telur fram á síðasta dag sinn.** Eyddu 19. til 22. desember með Phoebe og Síðasta samband færist fram á hverjum degi og helst síðan á 22. desember.
 
 ## Settu tillögu í bið
 

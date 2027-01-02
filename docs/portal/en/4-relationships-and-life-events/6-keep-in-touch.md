@@ -4,7 +4,7 @@ title: Keep in touch with the people who matter
 description: Choose how often you would like to reconnect with someone, sort everybody by rhythm on a board, see who it may be time to reconnect with, snooze a suggestion, and receive an email about it.
 slug: keep-in-touch
 section: relationships-and-life-events
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Keep in touch with the people who matter
@@ -58,6 +58,7 @@ A few things follow from this:
 - **Missed moments do not pile up.** If you have not seen Phoebe for five months, she is suggested once, not five times.
 - **Changing the rhythm recounts from the same day.** Change Phoebe from every month to every three months, and the next moment moves to three months after you last saw her.
 - **A future event counts on its day.** A dinner planned for next Friday moves Last in touch when that Friday comes, not before.
+- **An event that lasts several days counts until its last day.** Spend 19 to 22 December with Phoebe, and Last in touch moves forward each day, then stays on 22 December.
 
 ## Snooze a suggestion
 

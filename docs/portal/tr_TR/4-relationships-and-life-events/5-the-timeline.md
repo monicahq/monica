@@ -4,7 +4,7 @@ title: Zaman çizelgesi nasıl çalışır
 description: Bir etkinliğin neden katılan herkesin sayfasında göründüğünü, bir kasanın zaman çizelgesinin nasıl düzenlendiğini ve girdilerin hangi sırayla gösterildiğini öğrenin.
 slug: zaman-cizelgesi-nasil-calisir
 section: iliskiler-ve-etkinlikler
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Zaman çizelgesi nasıl çalışır
@@ -54,6 +54,14 @@ Zaman çizelgesi bir seferde bir sayfa girdi gösterir. Daha geriye gitmek için
 Bir girdi, etkinliğin türünü ya da özetini, tarihini ve doldurmayı seçtiğiniz ayrıntıları gösterir, örneğin yer, açıklama ve türünün alanları. Satırın başında her türün kendi simgesi ve rengi vardır, böylece bir taşınma ile bir düğün bir bakışta farklı görünür.
 
 Kendi değişikliklerinizi bulmanıza yardım eden iki kısa etiket vardır: **Az önce eklendi**, az önce kaydettiğiniz bir etkinliği, **Düzenlendi** ise az önce değiştirdiğiniz bir etkinliği işaretler.
+
+## Birkaç gün süren etkinlikler
+
+Bitiş tarihi olan bir etkinlik, uzunluğu ne olursa olsun tek bir girdidir. İki tarihi ve gün sayısını gösterir, örneğin **19 Aralık ile 22 Aralık arası · 4 gün**, ve başladığı günün altında yer alır. 30 Aralık’tan 2 Ocak’a kadar süren bir gezi Aralık’ta listelenir ve iki yıl da yazılır.
+
+Panelde, şu anda süren bir etkinlik **Devam ediyor** yazar. Başladığı gün **Yaklaşan** döneminde, ertesi günden itibaren ise henüz bitmemiş olsa bile **Geçmiş** döneminde yer alır. Bittikten sonra girdi son gününden itibaren sayılır.
+
+Bir süre de doldurduysanız bir kişinin sayfası onu kendi satırında gösterir, örneğin **Süre: 3 gün**.
 
 ## Etkinlikler ve ilişkiler
 

@@ -4,7 +4,7 @@ title: Registar algo que aconteceu
 description: Adicione algo que aconteceu numa data, como um casamento ou uma mudança, e indique quem participou para que apareça na página de cada um.
 slug: registar-algo-que-aconteceu
 section: relacoes-e-atividades
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Registar algo que aconteceu
@@ -27,7 +27,7 @@ O painel diz **Passo 1 de 2 · Escolha o que aconteceu**. Escolha uma categoria 
 :::
 
 :::step title="Introduzir a data"
-O painel passa aos detalhes do casamento, sob o seu tipo e a sua categoria. Em **Quando**, introduza 17 de maio de 2001.
+O painel passa aos detalhes do casamento, sob o seu tipo e a sua categoria. Em **Quando**, introduza 17 de maio de 2001. Para algo que durou vários dias, como uma viagem, escolha também **Adicionar uma data de fim**.
 :::
 
 :::step title="Dizer se esteve lá"
@@ -45,7 +45,7 @@ Em **Quem mais estava lá**, Chandler já está na lista, porque a atividade est
 :::
 
 :::step title="Adicionar os detalhes que quer guardar"
-Em **Adicionar um detalhe**, escolha o que quer guardar: **Resumo**, o título que a cronologia mostra, **Descrição**, **Local**, **Duração**, e os campos do tipo, como **Tipo de cerimónia** num casamento. Cada um abre numa linha própria, e a cruz no fim da linha retira-o. **Duração** aceita um número de minutos ou de horas. Um campo que oferece algumas escolhas mostra-as lado a lado: escolha uma e escolha-a de novo para a limpar. Tudo aqui é opcional.
+Em **Adicionar um detalhe**, escolha o que quer guardar: **Resumo**, o título que a cronologia mostra, **Descrição**, **Local**, **Duração**, e os campos do tipo, como **Tipo de cerimónia** num casamento. Cada um abre numa linha própria, e a cruz no fim da linha retira-o. **Duração** aceita um número de minutos, de horas ou de dias. Um campo que oferece algumas escolhas mostra-as lado a lado: escolha uma e escolha-a de novo para a limpar. Tudo aqui é opcional.
 
 ::screenshot{label="O painel de atividade do casamento de Monica e Chandler, com o tipo Casamento, a data, os convidados em Quem estava lá, e os detalhes Resumo, Descrição e Local" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Escolha **Adicionar à cronologia**.
 ::::
 
 O Monica confirma que o casamento está na cronologia de todos os que indicou e marca a nova entrada como **Acabada de adicionar**.
+
+## Registar algo que durou vários dias
+
+Uma viagem, uma conferência ou uma estadia em família abrange mais de um dia. Registe-a uma só vez, com o primeiro e o último dia.
+
+Imagine que Monica e Chandler foram a Londres de 19 a 22 de dezembro. Em **Quando**, introduza 19 de dezembro. Escolha **Adicionar uma data de fim** e depois introduza 22 de dezembro. O Monica conta os dias ao lado: **4 dias de calendário**, com o primeiro e o último incluídos.
+
+- **Todos os que indicar estiveram lá durante toda a estadia.** Se Joey só se juntou numa noite, registe essa noite como uma atividade à parte.
+- **A data de fim não pode ser anterior à data de início.** Um fim no mesmo dia do início é um só dia, e o Monica guarda-o como tal.
+- **O Último contacto acompanha os dias.** Se esteve lá, avança em cada dia da viagem e para no último. @doc(life-events.keep-in-touch) explica o que isso muda.
+
+Para voltar a um só dia, escolha **Retirar** ao lado da data de fim e guarde.
+
+A data de fim e a **Duração** respondem a duas perguntas. As datas dizem que dias a atividade abrange. A duração diz quanto tempo demorou: uma conferência pode ir de segunda a sexta e demorar 20 horas. Preencha uma, as duas ou nenhuma.
+
+Pode adicionar uma data de fim a partir da página de uma pessoa, do painel e da página de um grupo.
 
 ## Adicionar uma atividade a partir do painel
 
