@@ -70,7 +70,7 @@ return [
         Sample::rate((float) env('NIGHTWATCH_FEATURE_SAMPLE_RATE', env('NIGHTWATCH_REQUEST_SAMPLE_RATE', 1.0))),
         'flag:carddav',
         SetApiLocale::class,
-        'throttle:api',
+        'throttle:carddav',
     ],
 
     /*

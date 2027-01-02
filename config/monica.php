@@ -325,6 +325,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | CardDAV rate limit
+    |--------------------------------------------------------------------------
+    |
+    | How many requests the phones and other apps of one person may send in a
+    | minute to synchronise over CardDAV and CalDAV, on any instance. Zero sets
+    | no limit. An empty, negative, or invalid value counts as 60.
+    |
+    */
+
+    'carddav_requests_per_minute' => filter_var(
+        env('MONICA_CARDDAV_REQUESTS_PER_MINUTE', 60),
+        FILTER_VALIDATE_INT,
+        ['options' => ['default' => 60, 'min_range' => 0]],
+    ),
+
+    /*
+    |--------------------------------------------------------------------------
     | Smart list query time
     |--------------------------------------------------------------------------
     |
