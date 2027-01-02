@@ -49,6 +49,19 @@ Write `focus-ring`, `focus-ring-inset`, `focus-ring-field` and `dim-when-busy` (
 - **A Blade comment inside `@php` prints the block to the page.** Use `//`.
 - **Accept a collection or an array**: `$holdsNothing = is_array($items) ? $items === [] : $items->isEmpty();`
 
+## A list somebody reorders
+
+Dragging is never the only way (WCAG 2.5.7). Every row of a reorderable list also carries a "Move :name up" and a "Move :name down" button, each a form posting the new position to the same route the drag uses. The first row has no up button and the last no down button.
+
+- The status says what moved and where: `__('“:name” is moved to position :position.')`.
+- The position sent is the row's place on the screen (`$loop->iteration ± 1`), not the stored `position`, which has gaps after a deletion.
+- A list reordered in the browser before it is saved (`resources/js/life-event-type-fields.js`) moves the row, calls `el.focus()` again since moving a node drops its focus, and writes what happened into an `aria-live="polite"` region, emptied first so the same text is read twice in a row.
+- Where the focus goes afterwards: "Keyboard focus" in the `views` skill.
+
+## A panel that floats
+
+A tooltip, a menu or a picker inside a panel that clips (`overflow-hidden`, `overflow-y-auto`) is cut off when placed with `absolute`. Anchor it to its trigger instead: `x-ref="trigger"` on the trigger, `x-anchor.fixed.top.offset.6="$refs.trigger"` on the bubble, with `z-70` and no `absolute`, `bottom-full` or `start-0`. A panel that can grow past the viewport gets a `max-h-[calc(100dvh-...)]` and `overflow-y-auto`, so its last entry stays in reach.
+
 ## Changing a shared component
 
 It changes every screen using it: run the whole suite. A feature test failing on a literal class string or piece of Alpine was describing the old markup; rewrite it to assert the behaviour.

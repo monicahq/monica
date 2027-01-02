@@ -9,6 +9,8 @@ See
   holds no rule of its own
 - [Policies](policies.md), for `app/Policies/**`: when an ability earns a policy, how to ask it, and
   what stays out
+- [Queries](queries.md), for every Eloquent query: what to load before a loop, how to order a
+  paginated list, how to search
 - [Testing](testing.md)
 - [Translations](translations.md), for `lang/**` and `config/localization*.php`: how each language
   punctuates, the glossary, and which locales a native speaker has read

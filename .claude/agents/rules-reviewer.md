@@ -29,6 +29,9 @@ A reminder, not a substitute for reading the rules.
 - **Counted phrases** (`code-style.md`): `:count` through `__()`, a digit in a segment, a comparison with one, a `{1}` wording reachable at zero or in Blade, several wordings through `__()`.
 - **Components** (`components.md`): hand written markup an existing component draws, the long form of a named recipe, a property in both `$base` and a variant, Alpine on `x-dynamic-component`, `@js()` in a component tag, a slot not forwarded.
 - **Structure** (`CLAUDE.md`, skills): business logic in a controller or a view model, `Route::resource`, a new Form Request, `compact()`, `Model::` without `query()`, input not read with `$request->string(...)`, `down()`, `$table->foreign()`, a migration in `main` edited or renamed.
+- **Two requests at once** (`actions` skill): a delete, an undo or a toggle that does not read its row again under `lockForUpdate()`, `exists()` then `create()`, two writes with no transaction around both, a decrement with no floor, a path removing counted rows without giving the count back, a bulk `forceDelete()` leaving morph rows behind.
+- **Dates** (`code-style.md`): an instant printed without `setTimezone($user->timezone)`, `today()` where the answer depends on the reader, calendar dates compared with `isBefore()`.
+- **Queries** (`queries.md`, `migrations` skill): a relation read in a loop or a resource and not loaded, a cursor paginated list ordered on a timestamp alone, `where(..., 'like', ...)`, a new `where` on a column with no index.
 - **Style** (`code-style.md`): an unearned comment, a Blade template not opening with its one line description, a missing `#[Override]`, `final`, `else`.
 - **Naming** (`CLAUDE.md`): informal names, metaphors, synonyms of an existing term.
 - **Translations** (`translations.md`): `lang/*.json` edited by hand, a value breaking its locale's typography.
