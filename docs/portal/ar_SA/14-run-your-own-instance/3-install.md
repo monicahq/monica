@@ -4,7 +4,7 @@ title: ثبّت Monica
 description: ثبّت نسخة من Monica باستخدام Docker Compose من الصورة المنشورة، أو من المصادر على خادم تديره بنفسك، ثم أنشئ أول حساب.
 slug: thabbit-monica
 section: shaghghil-nuskhatak-al-khassa
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # ثبّت Monica
@@ -195,6 +195,20 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### إذا لم يستطع Monica الكتابة في وحدة تخزينه
+
+يعمل Monica داخل الحاوية بالمستخدم `www-data`. كانت الصور المنشورة قبل 16 ديسمبر 2026 تستعمل مستخدمًا آخر، ولا تزال الملفات في وحدة التخزين `storage` ملكًا لذلك المستخدم. بعد التحديث من صورة كهذه، تعيد الحاوية `app` التشغيل مرارًا وتكرارًا، ويذكر سجلّها أن Monica لا يستطيع الكتابة في وحدة تخزينه.
+
+انقل ملكية الملفات إلى المستخدم الجديد، ثم شغّل Monica مرة أخرى:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+يغيّر هذا مالك الملفات، لا محتواها. افعل الشيء نفسه بعد استعادة نسخة احتياطية من وحدة التخزين أُنشئت مع صورة أقدم.
 
 ### أبقِ Monica محمّلًا مع FrankenPHP
 

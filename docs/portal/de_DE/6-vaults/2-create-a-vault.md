@@ -4,7 +4,7 @@ title: Einen Tresor erstellen
 description: Beginnen Sie einen neuen Tresor für einen anderen Teil Ihres Lebens, etwa die Arbeit, und sehen Sie, was der kostenlose Tarif erlaubt.
 slug: tresor-erstellen
 section: tresore
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Einen Tresor erstellen
@@ -21,7 +21,7 @@ Auf monicahq.com enthält der kostenlose Tarif einen Tresor, und Ihr Tresor **Pe
 
 ::::steps
 :::step title="Das Formular öffnen"
-Gehen Sie zu **Ihre Tresore**, dem Bildschirm, auf dem Sie nach der Anmeldung landen, und wählen Sie **Neuer Tresor**. **Einen weiteren Tresor beginnen** neben Ihren Tresoren öffnet dasselbe Formular.
+Öffnen Sie die Tresorauswahl oben auf dem Bildschirm und wählen Sie **Neuer Tresor**. Wenn Sie die Tresorliste eingeschaltet haben, öffnen **Neuer Tresor** und **Einen weiteren Tresor beginnen** unter **Ihre Tresore** dasselbe Formular.
 :::
 
 :::step title="Ihm einen Namen geben"
@@ -43,7 +43,7 @@ Wählen Sie **Tresor erstellen**.
 :::
 ::::
 
-Monica meldet **Der Tresor ist erstellt.** und zeigt ihn unter **Ihre Tresore**. Öffnen Sie ihn, um Personen hinzuzufügen.
+Monica meldet **Der Tresor ist erstellt.** und öffnet ihn, sodass Sie Personen hinzufügen können. Wenn Sie die Tresorliste eingeschaltet haben, zeigt Monica den neuen Tresor stattdessen unter **Ihre Tresore**.
 
 ## Womit der neue Tresor beginnt
 

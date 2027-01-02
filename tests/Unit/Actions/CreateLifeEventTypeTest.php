@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -60,6 +60,8 @@ final class CreateLifeEventTypeTest extends TestCase
             job: LogUserAction::class,
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventTypeCreation,
         );
+
+        $this->assertSame(['custom_life_event_type'], $user->gettingStartedCompletions()->pluck('step')->map->value->all());
     }
 
     #[Test]

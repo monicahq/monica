@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Ihre Sprache, Formate und Zeitzone wählen
-description: Legen Sie die Sprache, die Zeit- und Datumsformate, die Trennzeichen für Zahlen, die Zeitzone und die Tresorliste fest, die Monica auf jedem Gerät für Sie verwendet.
+description: Legen Sie die Sprache, die Zeit- und Datumsformate, die Trennzeichen für Zahlen, die Zeitzone, die Tresorliste und die Anleitung für die ersten Schritte fest, die Monica auf jedem Gerät für Sie verwendet.
 slug: einstellungen
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Ihre Sprache, Formate und Zeitzone wählen
@@ -49,13 +49,25 @@ Ihre Zeitzone bestimmt, wie Datum und Uhrzeit für Sie geschrieben werden. Sie v
 
 ## Die Tresorliste
 
-Wenn Sie sich anmelden, zeigt Monica **Ihre Tresore**, mit einer Karte für jeden Ihrer Tresore. Wenn Sie alles in einem Tresor aufbewahren, enthält diese Liste eine einzige Karte, die Sie jedes Mal öffnen.
+Die Anmeldung, ein Klick auf das Logo und das Verlassen der Einstellungen führen Sie direkt zu Ihrem Standardtresor. Um einen anderen Tresor zu öffnen, verwenden Sie die Tresorauswahl oben auf dem Bildschirm, die auch **Neuer Tresor** anbietet.
 
-Schalten Sie unter **Tresore** die Option **Tresorliste anzeigen** aus, um sie zu überspringen. Die Anmeldung, ein Klick auf das Logo und das Verlassen der Einstellungen führen Sie dann direkt zu Ihrem Standardtresor. Um einen anderen Tresor zu öffnen, verwenden Sie die Tresorauswahl oben auf dem Bildschirm, die auch **Neuer Tresor** anbietet.
+Wenn Sie mehrere Tresore haben und lieber jedes Mal einen auswählen möchten, gehen Sie zu **Tresore** und schalten Sie **Tresorliste anzeigen** ein. Monica zeigt dann an diesen Stellen stattdessen **Ihre Tresore**, mit einer Karte für jeden Tresor.
+
+Bei einem neuen Konto ist die Liste ausgeschaltet. Wenn Sie Ihr Konto vor Januar 2027 erstellt haben, bleibt sie eingeschaltet, bis Sie sie ausschalten.
 
 Solange die Liste ausgeschaltet ist, kann Ihr Standardtresor nicht gelöscht werden, da Monica Sie dorthin führt. Seine Schaltfläche **Diesen Tresor löschen** ist ausgegraut und nennt den Grund. Um ihn zu löschen, schalten Sie zuerst **Tresorliste anzeigen** wieder ein. Ihre anderen Tresore können weiterhin gelöscht werden. @doc(vaults.delete) erklärt, was das Löschen eines Tresors entfernt.
 
 Wenn Sie gar keinen Tresor haben, zeigt Monica trotzdem **Ihre Tresore**, damit Sie Ihren ersten anlegen können.
+
+## Die Anleitung für die ersten Schritte
+
+Die Anleitung ist ein kleines Feld in der Ecke jedes Bildschirms. Sie führt acht Schritte auf, vom Hinzufügen Ihres ersten Kontakts bis zum Anpassen einer Kontaktvorlage. Jeder Schritt führt zu dem Bildschirm, auf dem Sie ihn erledigen, und wird abgehakt, sobald Sie ihn erledigt haben, in beliebiger Reihenfolge und von jedem Bildschirm aus.
+
+Wählen Sie **Anleitung minimieren**, um sie auf ihren Titel und Ihren Fortschritt zu verkleinern, oder **Anleitung ausblenden**, um sie zu entfernen. Um sie zurückzuholen, schalten Sie unter **Anleitung „Erste Schritte“** die Option **Anleitung „Erste Schritte“ anzeigen** ein.
+
+Ihr Fortschritt bleibt erhalten, während die Anleitung ausgeblendet ist, und was Sie in der Zwischenzeit tun, zählt trotzdem. Wenn Sie später einen Eintrag löschen, wird sein Schritt nicht zurückgesetzt.
+
+Bei einem neuen Konto ist die Anleitung eingeschaltet. Wenn Sie Ihr Konto vor Januar 2027 erstellt haben, ist sie ausgeschaltet, bis Sie sie einschalten. Monica hakt dann die Schritte ab, bei denen sie erkennen kann, dass Sie sie bereits erledigt haben.
 
 ## Die Sprache auf dem Anmeldebildschirm
 

@@ -4,7 +4,7 @@ title: Crear su cuenta
 description: Regístrese con una clave de acceso o una contraseña, confirme su dirección de correo y abra la primera bóveda que Monica le prepara.
 slug: crear-su-cuenta
 section: empezar-aqui
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crear su cuenta
@@ -88,11 +88,13 @@ Hasta que confirme la dirección, Monica muestra la pantalla de confirmación en
 
 La primera vez que entra, Monica muestra una breve carta de nuestra parte. Léala y elija **Entrar**. Solo aparece una vez.
 
-## Abrir su bóveda Personal
+## Descubrir su bóveda Personal
 
-Llega a **Sus bóvedas**. Monica ya ha creado una bóveda para usted, llamada **Personal**. Una bóveda es un compartimento para una parte de su vida, y cada persona que anota vive en una. @doc(concepts.model) explica las bóvedas con más detalle.
+Llega a su primera bóveda, que Monica ya ha creado para usted y ha llamado **Personal**. Una bóveda es un compartimento para una parte de su vida, y cada persona que anota vive en una. @doc(concepts.model) explica las bóvedas con más detalle.
 
-Abra **Personal**. Su panel está vacío por ahora, como es de esperar: todavía no hay nadie en ella.
+Su panel está vacío por ahora, como es de esperar: todavía no hay nadie en ella.
+
+La guía **Primeros pasos**, en la esquina de la pantalla, enumera ocho pasos para descubrir Monica. Elija un paso para ir a la pantalla donde se hace. Puede minimizar u ocultar la guía en cualquier momento, y @doc(account.preferences, "volver a mostrarla desde sus preferencias").
 
 :::note
 Justo después de registrarse, Monica prepara en segundo plano sus otras plantillas, sus tipos de relación y sus tipos de actividad. Si, durante el primer minuto, un formulario dice que todavía no hay nada que elegir, espere un momento y ábralo de nuevo.

@@ -4,7 +4,7 @@ title: Tạo một kho
 description: Bắt đầu một kho mới cho một phần khác của cuộc sống, chẳng hạn công việc, và xem gói miễn phí cho phép những gì.
 slug: tao-mot-kho
 section: kho
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Tạo một kho
@@ -21,7 +21,7 @@ Trên monicahq.com, gói miễn phí chứa một kho, và kho **Cá nhân** c�
 
 ::::steps
 :::step title="Mở biểu mẫu"
-Vào **Kho của bạn**, màn hình bạn đến sau khi đăng nhập, rồi chọn **Kho mới**. **Bắt đầu một kho khác**, cạnh các kho của bạn, mở cùng biểu mẫu này.
+Mở bộ chuyển kho ở đầu màn hình và chọn **Kho mới**. Nếu bạn đã bật danh sách kho, **Kho mới** và **Bắt đầu một kho khác** trên **Kho của bạn** mở cùng biểu mẫu này.
 :::
 
 :::step title="Đặt tên"
@@ -43,7 +43,7 @@ Chọn **Tạo kho**.
 :::
 ::::
 
-Monica báo **Đã tạo kho.** và hiển thị nó trong **Kho của bạn**. Hãy mở nó để bắt đầu thêm người.
+Monica báo **Đã tạo kho.** và mở kho đó, để bạn bắt đầu thêm người. Nếu bạn đã bật danh sách kho, thay vào đó Monica hiển thị kho mới trong **Kho của bạn**.
 
 ## Kho mới bắt đầu với những gì
 

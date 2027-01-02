@@ -4,7 +4,7 @@ title: Registrar algo que aconteceu
 description: Adicione algo que aconteceu em uma data, como um casamento ou uma mudança, e liste quem participou para que apareça na página de cada pessoa.
 slug: registrar-algo-que-aconteceu
 section: relacoes-e-atividades
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Registrar algo que aconteceu
@@ -27,7 +27,7 @@ A janela diz **Etapa 1 de 2 · Escolha o que aconteceu**. Escolha uma categoria 
 :::
 
 :::step title="Informe a data"
-A janela passa aos detalhes do casamento, sob o tipo e a categoria dele. Em **Quando**, informe 17 de maio de 2001.
+A janela passa aos detalhes do casamento, sob o tipo e a categoria dele. Em **Quando**, informe 17 de maio de 2001. Para algo que durou vários dias, como uma viagem, escolha também **Adicionar uma data de término**.
 :::
 
 :::step title="Diga se você estava lá"
@@ -45,7 +45,7 @@ Em **Quem mais estava lá**, Chandler já está listado, porque a atividade est�
 :::
 
 :::step title="Adicione os detalhes que quiser guardar"
-Em **Adicionar um detalhe**, escolha o que quer guardar: **Resumo**, o título que a linha do tempo mostra, **Descrição**, **Local**, **Duração** e os campos do tipo, como **Tipo de cerimônia** em um casamento. Cada um se abre em uma linha própria, e o X no fim da linha o retira. **Duração** aceita um número em minutos ou em horas. Um campo que oferece algumas opções as mostra lado a lado: escolha uma e escolha-a de novo para limpar. Tudo aqui é opcional.
+Em **Adicionar um detalhe**, escolha o que quer guardar: **Resumo**, o título que a linha do tempo mostra, **Descrição**, **Local**, **Duração** e os campos do tipo, como **Tipo de cerimônia** em um casamento. Cada um se abre em uma linha própria, e o X no fim da linha o retira. **Duração** aceita um número em minutos, em horas ou em dias. Um campo que oferece algumas opções as mostra lado a lado: escolha uma e escolha-a de novo para limpar. Tudo aqui é opcional.
 
 ::screenshot{label="A janela de atividade para o casamento de Monica e Chandler, com o tipo Casamento, a data, os convidados em Quem estava lá e os detalhes Resumo, Descrição e Local" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Escolha **Adicionar à linha do tempo**.
 ::::
 
 O Monica confirma que o casamento está na linha do tempo de todos que você listou e marca a nova entrada com **Acabou de ser adicionada**.
+
+## Registre algo que durou vários dias
+
+Uma viagem, uma conferência ou uma temporada com a família cobre mais de um dia. Registre uma vez só, com o primeiro e o último dia.
+
+Digamos que Monica e Chandler foram a Londres de 19 a 22 de dezembro. Em **Quando**, informe 19 de dezembro. Escolha **Adicionar uma data de término** e depois informe 22 de dezembro. O Monica conta os dias ao lado: **4 dias corridos**, com o primeiro e o último incluídos.
+
+- **Todos que você listar estavam lá durante toda a estadia.** Se Joey só apareceu por uma noite, registre essa noite como uma atividade à parte.
+- **A data de término não pode ser anterior à data de início.** Um término no mesmo dia do início é um dia só, e o Monica salva assim.
+- **Último contato acompanha os dias.** Se você estava lá, ele avança a cada dia da viagem e para no último. @doc(life-events.keep-in-touch) explica o que isso muda.
+
+Para voltar a um dia só, escolha **Retirar** ao lado da data de término e salve.
+
+A data de término e **Duração** respondem a duas perguntas. As datas dizem quais dias a atividade cobre. A duração diz quanto tempo levou: uma conferência pode ir de segunda a sexta e levar 20 horas. Preencha uma, as duas ou nenhuma.
+
+Você pode adicionar uma data de término na página de uma pessoa, no painel e na página de um grupo.
 
 ## Adicione uma atividade pelo painel
 

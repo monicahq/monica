@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -14,6 +14,7 @@ use App\Enums\FieldTypeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\LifeEventCannotBeInPerson;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -79,6 +80,8 @@ final class CreateLifeEventTest extends TestCase
         $this->assertEquals(1, $lifeEventType->structure->publishedVersion->refresh()->record_count);
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCreation);
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_life_event']);
     }
 
     #[Test]
@@ -668,6 +671,49 @@ final class CreateLifeEventTest extends TestCase
             happenedOn: CarbonImmutable::parse('2026-07-03'),
             userWasThere: false,
             inPerson: true,
+        )->execute();
+    }
+
+    #[Test]
+    public function it_records_a_period_and_drops_an_end_on_the_first_day(): void
+    {
+        Queue::fake();
+
+        $this->assertEquals('2026-07-06', $this->recordFrom('2026-07-03', '2026-07-06')->ended_on?->toDateString());
+        $this->assertNull($this->recordFrom('2026-07-03', '2026-07-03')->ended_on);
+    }
+
+    #[Test]
+    public function it_refuses_an_end_before_the_start(): void
+    {
+        Queue::fake();
+
+        $this->expectException(LifeEventPeriodIsInvalid::class);
+
+        $this->recordFrom('2026-07-03', '2026-07-02');
+    }
+
+    #[Test]
+    public function it_keeps_an_imported_life_event_and_drops_its_end_before_the_start(): void
+    {
+        Queue::fake();
+
+        $this->assertNull($this->recordFrom('2026-07-03', '2026-07-02', LifeEventSourceEnum::Import)->ended_on);
+    }
+
+    private function recordFrom(string $start, string $end, LifeEventSourceEnum $createdFrom = LifeEventSourceEnum::Contact): LifeEvent
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        return new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $this->contactOn($vault, 'Jim'),
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Trip'),
+            happenedOn: CarbonImmutable::parse($start),
+            createdFrom: $createdFrom,
+            endedOn: CarbonImmutable::parse($end),
         )->execute();
     }
 

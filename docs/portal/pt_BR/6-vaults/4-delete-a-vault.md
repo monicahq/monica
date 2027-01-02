@@ -4,7 +4,7 @@ title: Excluir um cofre
 description: Saiba o que a exclusão de um cofre remove junto com ele, o que conferir antes e os passos para excluí-lo definitivamente.
 slug: excluir-um-cofre
 section: cofres
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Excluir um cofre
@@ -49,7 +49,7 @@ Escolha **Excluir o cofre**. Para desistir, escolha **Manter**.
 :::
 ::::
 
-O Monica diz **O cofre está excluído** e leva você de volta a **Os seus cofres**.
+O Monica diz **O cofre está excluído** e leva você ao seu cofre padrão, ou de volta a **Os seus cofres** se você ativou a lista de cofres.
 
 ## Se era o seu cofre padrão
 
@@ -57,11 +57,11 @@ Quando o cofre que você exclui é o padrão, outro dos seus cofres passa a ser 
 
 ## Se o botão está esmaecido
 
-Quando você desativou a lista de cofres, o seu cofre padrão não pode ser excluído, porque é para ele que o Monica leva você quando você entra. **Excluir este cofre** fica esmaecido e diz isso. Ative **Mostrar a lista de cofres** de novo em **Preferências** e depois exclua o cofre. @doc(account.preferences) explica a configuração.
+Enquanto a lista de cofres está desativada, como acontece em uma conta nova, seu cofre padrão não pode ser excluído, porque é para onde o Monica leva você quando você entra. **Excluir este cofre** fica esmaecido e diz isso. Ative **Mostrar a lista de cofres** em **Preferências** e depois exclua o cofre. @doc(account.preferences) explica a configuração.
 
 ## Se era o seu único cofre
 
-Você pode excluir o seu último cofre. A confirmação avisa que a sua conta ficará sem nada. **Os seus cofres** diz **Ainda não há cofres**, e **Criar o primeiro** inicia um novo cofre, que passa a ser o padrão.
+Com a lista de cofres ativada, você pode excluir seu último cofre. A confirmação avisa que sua conta ficará então sem nada. **Os seus cofres** diz **Ainda não há cofres**, e **Criar o primeiro** começa um novo cofre, que passa a ser o padrão.
 
 ## Próximos passos
 

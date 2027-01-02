@@ -4,7 +4,7 @@ title: Eyddu hvelfingu
 description: Lærðu hvað það fjarlægir að eyða hvelfingu, hvað á að athuga fyrst og skrefin til að eyða henni fyrir fullt og allt.
 slug: eyddu-hvelfingu
 section: hvelfingar
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Eyddu hvelfingu
@@ -49,7 +49,7 @@ Veldu **Eyða hvelfingunni**. Til að hætta við velurðu **Halda því**.
 :::
 ::::
 
-Monica segir **Hvelfingunni hefur verið eytt.** og fer með þig aftur í **Hvelfingarnar þínar**.
+Monica segir **Hvelfingunni hefur verið eytt.** og fer með þig í sjálfgefnu hvelfinguna þína, eða aftur í **Hvelfingarnar þínar** ef þú hefur kveikt á listanum yfir hvelfingar.
 
 ## Ef hún var sjálfgefna hvelfingin þín
 
@@ -57,11 +57,11 @@ Monica segir **Hvelfingunni hefur verið eytt.** og fer með þig aftur í **Hve
 
 ## Ef hnappurinn er grár
 
-Þegar þú hefur slökkt á lista yfir hvelfingar er ekki hægt að eyða sjálfgefnu hvelfingunni þinni, því þangað fer Monica með þig þegar þú skráir þig inn. **Eyða þessari hvelfingu** er grár og segir það. Kveiktu aftur á **Sýna lista yfir hvelfingar** í **Stillingar** og eyddu síðan hvelfingunni. @doc(account.preferences) útskýrir stillinguna.
+Á meðan slökkt er á listanum yfir hvelfingar, eins og í nýjum aðgangi, er ekki hægt að eyða sjálfgefnu hvelfingunni þinni, því þangað fer Monica með þig þegar þú skráir þig inn. **Eyða þessari hvelfingu** er grár og segir það. Kveiktu á **Sýna lista yfir hvelfingar** í **Stillingar** og eyddu síðan hvelfingunni. @doc(account.preferences) útskýrir stillinguna.
 
 ## Ef hún var eina hvelfingin þín
 
-Þú getur eytt síðustu hvelfingunni þinni. Staðfestingin varar þig við að aðgangurinn þinn verði þá tómur. **Hvelfingarnar þínar** segir **Engin hvelfing enn** og **Búa til þann fyrsta** byrjar nýja hvelfingu, sem verður sjálfgefin.
+Þegar kveikt er á listanum yfir hvelfingar geturðu eytt síðustu hvelfingunni þinni. Staðfestingin varar þig við að aðgangurinn þinn verði þá tómur. **Hvelfingarnar þínar** segir **Engin hvelfing enn** og **Búa til þann fyrsta** byrjar nýja hvelfingu, sem verður sjálfgefin.
 
 ## Næstu skref
 

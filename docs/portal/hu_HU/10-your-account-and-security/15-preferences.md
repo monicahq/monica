@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Válaszd ki a nyelvedet, a formátumokat és az időzónát
-description: Állítsd be a nyelvet, az idő- és dátumformátumot, a számok elválasztóit, az időzónát és a széfek listáját, amelyet a Monica minden eszközödön használ.
+description: Állítsd be a nyelvet, az idő- és dátumformátumot, a számok elválasztóit, az időzónát, a széfek listáját és az első lépések útmutatóját, amelyet a Monica minden eszközödön használ.
 slug: beallitasok
 section: fiok-es-biztonsag
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Válaszd ki a nyelvedet, a formátumokat és az időzónát
@@ -49,13 +49,25 @@ Az időzónád határozza meg, hogyan íródnak neked a dátumok és az időpont
 
 ## A széfek listája
 
-Bejelentkezéskor a Monica megmutatja **A széfjeid** képernyőt, minden széfedhez egy kártyával. Ha mindent egy széfben tartasz, a lista egyetlen kártyát tartalmaz, amelyet minden alkalommal megnyitsz.
+A bejelentkezés, a logóra kattintás és a beállításokból való kilépés egyenesen az alapértelmezett széfedbe visz. Másik széf megnyitásához használd a képernyő tetején lévő széfváltót, amely az **Új széf** lehetőséget is kínálja.
 
-A **Széfek** alatt kapcsold ki ezt: **A széfek listájának megjelenítése**, hogy kihagyd a listát. A bejelentkezés, a logóra kattintás és a beállításokból való kilépés ekkor egyenesen az alapértelmezett széfedbe visz. Másik széf megnyitásához használd a képernyő tetején lévő széfváltót, amely az **Új széf** lehetőséget is kínálja.
+Ha több széfed van, és inkább minden alkalommal választanál közülük, menj a **Széfek** részhez, és kapcsold be ezt: **A széfek listájának megjelenítése**. A Monica ekkor ezeken a helyeken **A széfjeid** képernyőt mutatja, minden széfhez egy kártyával.
+
+Új fióknál a lista ki van kapcsolva. Ha a fiókodat 2027 januárja előtt hoztad létre, bekapcsolva marad, amíg ki nem kapcsolod.
 
 Amíg a lista ki van kapcsolva, az alapértelmezett széfed nem törölhető, mert oda visz a Monica. A gomb, **Ennek a széfnek a törlése**, szürkítve van, és megmondja, miért. A törléséhez előbb kapcsold vissza ezt: **A széfek listájának megjelenítése**. A többi széfed törölhető. A @doc(vaults.delete) elmagyarázza, mit távolít el egy széf törlése.
 
 Ha egyáltalán nincs széfed, a Monica akkor is megmutatja **A széfjeid** képernyőt, hogy létrehozhasd az elsőt.
+
+## Az első lépések útmutatója
+
+Az útmutató egy kis panel minden képernyő sarkában. Nyolc lépést sorol fel, az első névjegy hozzáadásától egy névjegysablon testreszabásáig. Minden lépés arra a képernyőre visz, ahol elvégezheted, és amint elvégezted, kipipálódik, bármilyen sorrendben és bármelyik képernyőről.
+
+Válaszd **Az útmutató kicsinyítése** lehetőséget, hogy csak a címe és a haladásod maradjon, vagy **Az útmutató elrejtése** lehetőséget, hogy eltüntesd. A visszahozásához kapcsold be **Az első lépések útmutatójának megjelenítése** beállítást az **Első lépések útmutatója** részben.
+
+A haladásod megmarad, amíg az útmutató rejtve van, és amit közben teszel, az is számít. Ha később törölsz egy rekordot, a hozzá tartozó lépés nem vonódik vissza.
+
+Új fióknál az útmutató be van kapcsolva. Ha a fiókodat 2027 januárja előtt hoztad létre, ki van kapcsolva, amíg be nem kapcsolod. A Monica ekkor kipipálja azokat a lépéseket, amelyekről meg tudja állapítani, hogy már elvégezted őket.
 
 ## A bejelentkezési képernyő nyelve
 

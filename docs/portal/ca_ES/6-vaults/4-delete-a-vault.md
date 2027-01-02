@@ -4,7 +4,7 @@ title: Esborra una caixa forta
 description: Descobreix què s’esborra amb una caixa forta, què cal comprovar abans i els passos per esborrar-la definitivament.
 slug: esborra-una-caixa-forta
 section: caixes-fortes
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Esborra una caixa forta
@@ -49,7 +49,7 @@ Tria **Esborra la caixa forta**. Per aturar-te, tria **Conserva-ho**.
 :::
 ::::
 
-Monica diu **S’ha esborrat la caixa forta.** i et porta de tornada a **Les teves caixes fortes**.
+Monica diu **S’ha esborrat la caixa forta.** i et porta a la teva caixa forta predeterminada, o de tornada a **Les teves caixes fortes** si has activat la llista de caixes fortes.
 
 ## Si era la teva caixa forta predeterminada
 
@@ -57,11 +57,11 @@ Quan la caixa forta que esborres és la predeterminada, una altra de les teves c
 
 ## Si el botó està en gris
 
-Quan has desactivat la llista de caixes fortes, la teva caixa forta predeterminada no es pot esborrar, perquè és on Monica et porta quan inicies la sessió. **Esborra aquesta caixa forta** està en gris i ho diu. Torna a activar **Mostra la llista de caixes fortes** a **Preferències**, i després esborra la caixa forta. @doc(account.preferences) explica la configuració.
+Mentre la llista de caixes fortes està desactivada, com passa en un compte nou, la teva caixa forta predeterminada no es pot esborrar, perquè és on Monica et porta quan inicies la sessió. **Esborra aquesta caixa forta** està en gris i ho diu. Activa **Mostra la llista de caixes fortes** a **Preferències**, i després esborra la caixa forta. @doc(account.preferences) explica la configuració.
 
 ## Si era l’única caixa forta
 
-Pots esborrar la darrera caixa forta. La confirmació t’avisa que el teu compte no tindrà res. **Les teves caixes fortes** diu **Encara cap caixa forta**, i **Crea el primer** comença una caixa forta nova, que passa a ser la predeterminada.
+Un cop activada la llista de caixes fortes, pots esborrar la darrera caixa forta. La confirmació t’avisa que el teu compte no tindrà res. **Les teves caixes fortes** diu **Encara cap caixa forta**, i **Crea el primer** comença una caixa forta nova, que passa a ser la predeterminada.
 
 ## Passos següents
 

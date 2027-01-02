@@ -4,7 +4,7 @@ title: Xóa một kho
 description: Tìm hiểu việc xóa một kho gỡ bỏ những gì cùng với nó, cần kiểm tra gì trước, và các bước để xóa nó vĩnh viễn.
 slug: xoa-mot-kho
 section: kho
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Xóa một kho
@@ -49,7 +49,7 @@ Chọn **Xóa kho**. Để dừng lại, chọn **Giữ lại**.
 :::
 ::::
 
-Monica báo **Đã xóa kho.** và đưa bạn trở lại **Kho của bạn**.
+Monica báo **Đã xóa kho.** và đưa bạn đến kho mặc định, hoặc trở lại **Kho của bạn** nếu bạn đã bật danh sách kho.
 
 ## Nếu đó là kho mặc định của bạn
 
@@ -57,11 +57,11 @@ Khi kho bạn xóa là kho mặc định, một kho khác của bạn trở thà
 
 ## Nếu nút bị mờ
 
-Khi bạn đã tắt danh sách các kho, kho mặc định của bạn không thể bị xóa, vì đó là nơi Monica đưa bạn đến khi bạn đăng nhập. **Xóa kho này** bị mờ và cho biết như vậy. Hãy bật lại **Hiển thị danh sách kho** trong **Tùy chọn**, rồi xóa kho. @doc(account.preferences) giải thích thiết lập này.
+Khi danh sách kho đang tắt, như với tài khoản mới, kho mặc định của bạn không thể bị xóa, vì đó là nơi Monica đưa bạn đến khi bạn đăng nhập. **Xóa kho này** bị mờ và cho biết như vậy. Hãy bật **Hiển thị danh sách kho** trong **Tùy chọn**, rồi xóa kho. @doc(account.preferences) giải thích thiết lập này.
 
 ## Nếu đó là kho duy nhất của bạn
 
-Bạn có thể xóa kho cuối cùng của mình. Phần xác nhận cảnh báo bạn rằng tài khoản sẽ không còn chứa gì. **Kho của bạn** ghi **Chưa có kho nào**, và **Tạo cái đầu tiên** bắt đầu một kho mới, kho này trở thành mặc định.
+Khi danh sách kho đã bật, bạn có thể xóa kho cuối cùng của mình. Phần xác nhận cảnh báo bạn rằng tài khoản sẽ không còn chứa gì. **Kho của bạn** ghi **Chưa có kho nào**, và **Tạo cái đầu tiên** bắt đầu một kho mới, kho này trở thành mặc định.
 
 ## Các bước tiếp theo
 

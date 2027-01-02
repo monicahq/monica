@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -361,5 +361,18 @@ final class CreateAccountTest extends TestCase
             Welcome::class,
             fn (Welcome $notification): bool => $notification->delay->equalTo(now()->addMinutes(5)),
         );
+    }
+
+    #[Test]
+    public function nothing_an_account_starts_with_completes_a_getting_started_step(): void
+    {
+        $user = new CreateAccount(
+            firstName: 'Pam',
+            lastName: 'Beesly',
+            email: 'pam.beesly@dundermifflin.com',
+        )->execute();
+
+        $this->assertDatabaseHas('relationship_types', ['account_id' => $user->account_id]);
+        $this->assertDatabaseCount('getting_started_completions', 0);
     }
 }

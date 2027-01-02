@@ -1,6 +1,6 @@
 {{-- What somebody chose about how the application reads to them: language, clock, dates, numbers. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Settings\Account\Preferences\PreferencesViewModel $viewModel --}}
@@ -108,6 +108,8 @@
   </x-page-section>
 
   @include('app.settings.account.preferences._vault-list', ['showsVaultList' => $viewModel->showsVaultList()])
+
+  @include('app.settings.account.preferences._getting-started', ['showsGettingStartedGuide' => $viewModel->showsGettingStartedGuide()])
 
   @include('app.settings.account.preferences._timezone', ['timezone' => $viewModel->timezone(session('timezone_guess', false))])
 </x-settings.page>

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -143,6 +143,19 @@ final class ContactMarkdownViewModelTest extends TestCase
         $document = $this->document($dwight);
 
         $this->assertStringContainsString("## Relationships\n\n### {$type->relationshipCategory->name}\n\n- **Cousin**: Mose Schrute", $document);
+    }
+
+    #[Test]
+    public function it_writes_a_period_and_tells_it_apart_from_the_duration(): void
+    {
+        $this->user->update(['date_format' => 'j F Y']);
+        $jim = $this->contact();
+        $this->lifeEvent($jim, '2026-07-03', 'Conference')->update(['ended_on' => '2026-07-07', 'duration_in_minutes' => 4320]);
+
+        $document = $this->document($jim);
+
+        $this->assertStringContainsString('3 July 2026 to 7 July 2026 · 5 days', $document);
+        $this->assertStringContainsString('Duration: 3 days', $document);
     }
 
     #[Test]

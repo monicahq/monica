@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Veldu tungumál, snið og tímabelti
-description: Stilltu tungumálið, tíma- og dagsetningarsnið, tölusnið, tímabeltið og listann yfir hvelfingar sem Monica notar fyrir þig í öllum tækjum.
+description: Stilltu tungumálið, tíma- og dagsetningarsnið, tölusnið, tímabeltið, listann yfir hvelfingar og byrjunarleiðarvísinn sem Monica notar fyrir þig í öllum tækjum.
 slug: veldu-tungumal-snid-og-timabelti
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Veldu tungumál, snið og tímabelti
@@ -49,13 +49,25 @@ Tímabeltið þitt ræður því hvernig dagsetningar og tími eru skrifuð fyri
 
 ## Listinn yfir hvelfingar
 
-Þegar þú skráir þig inn sýnir Monica **Hvelfingarnar þínar**, með einu spjaldi fyrir hverja hvelfingu. Ef þú geymir allt í einni hvelfingu inniheldur sá listi eitt spjald sem þú opnar í hvert skipti.
+Innskráning, smellur á merkið og að yfirgefa stillingarnar fara beint í sjálfgefnu hvelfinguna þína. Til að opna aðra hvelfingu skaltu nota hvelfingaskiptinn efst á skjánum, sem býður líka upp á **Ný hvelfing**.
 
-Í **Hvelfingar**, slökktu á **Sýna lista yfir hvelfingar** til að sleppa honum. Innskráning, smellur á merkið og að yfirgefa stillingarnar fara þá beint í sjálfgefnu hvelfinguna þína. Til að opna aðra hvelfingu skaltu nota hvelfingaskiptinn efst á skjánum, sem býður líka upp á **Ný hvelfing**.
+Ef þú ert með nokkrar hvelfingar og vilt frekar velja eina í hvert skipti skaltu fara í **Hvelfingar** og kveikja á **Sýna lista yfir hvelfingar**. Þá sýnir Monica **Hvelfingarnar þínar** á þessum stöðum í staðinn, með einu spjaldi fyrir hverja hvelfingu.
+
+Slökkt er á listanum í nýjum aðgangi. Ef þú bjóst til aðganginn þinn fyrir janúar 2027 er áfram kveikt á honum þar til þú slekkur á honum.
 
 Á meðan slökkt er á listanum er ekki hægt að eyða sjálfgefnu hvelfingunni þinni, því þangað fer Monica með þig. Hnappurinn **Eyða þessari hvelfingu** er grár og segir hvers vegna. Til að eyða henni skaltu fyrst kveikja aftur á **Sýna lista yfir hvelfingar**. Enn er hægt að eyða öðrum hvelfingum. @doc(vaults.delete) útskýrir hvað eyðing hvelfingar fjarlægir.
 
 Ef þú átt enga hvelfingu sýnir Monica **Hvelfingarnar þínar** samt, svo þú getir búið til þá fyrstu.
+
+## Byrjunarleiðarvísirinn
+
+Leiðarvísirinn er lítill gluggi í horni hvers skjás. Hann telur upp átta skref, frá því að bæta við fyrsta tengiliðnum til þess að sérsníða tengiliðasniðmát. Hvert skref leiðir á skjáinn þar sem þú vinnur það og hakað er við það um leið og þú hefur lokið því, í hvaða röð sem er og frá hvaða skjá sem er.
+
+Veldu **Lágmarka leiðarvísinn** til að minnka hann niður í titilinn og framvinduna þína, eða **Fela leiðarvísinn** til að fjarlægja hann. Til að fá hann aftur skaltu kveikja á **Sýna byrjunarleiðarvísinn** í **Byrjunarleiðarvísir**.
+
+Framvindan þín er varðveitt á meðan leiðarvísirinn er falinn og það sem þú gerir í millitíðinni telst samt með. Ef þú eyðir færslu síðar afturkallast skrefið hennar ekki.
+
+Kveikt er á leiðarvísinum í nýjum aðgangi. Ef þú bjóst til aðganginn þinn fyrir janúar 2027 er slökkt á honum þar til þú kveikir á honum. Monica hakar þá við þau skref sem hún sér að þú hefur þegar lokið.
 
 ## Tungumálið á innskráningarskjánum
 

@@ -4,7 +4,7 @@ title: Einen Tresor löschen
 description: Erfahren Sie, was das Löschen eines Tresors mit entfernt, was Sie vorher prüfen sollten und mit welchen Schritten Sie ihn endgültig löschen.
 slug: tresor-loeschen
 section: tresore
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Einen Tresor löschen
@@ -49,7 +49,7 @@ Wählen Sie **Tresor löschen**. Um abzubrechen, wählen Sie **Behalten**.
 :::
 ::::
 
-Monica meldet **Der Tresor ist gelöscht.** und führt Sie zurück zu **Ihre Tresore**.
+Monica meldet **Der Tresor ist gelöscht.** und führt Sie zu Ihrem Standardtresor oder zurück zu **Ihre Tresore**, wenn Sie die Tresorliste eingeschaltet haben.
 
 ## Wenn es Ihr Standardtresor war
 
@@ -57,11 +57,11 @@ Ist der gelöschte Tresor der Standard, wird einer Ihrer anderen Tresore zum Sta
 
 ## Wenn die Schaltfläche ausgegraut ist
 
-Haben Sie die Liste der Tresore ausgeschaltet, lässt sich Ihr Standardtresor nicht löschen, denn dorthin bringt Monica Sie bei der Anmeldung. **Diesen Tresor löschen** ist dann ausgegraut und sagt es. Schalten Sie **Tresorliste anzeigen** in den **Einstellungen** wieder ein und löschen Sie dann den Tresor. @doc(account.preferences) erklärt die Einstellung.
+Solange die Tresorliste ausgeschaltet ist, wie bei einem neuen Konto, lässt sich Ihr Standardtresor nicht löschen, denn dorthin bringt Monica Sie bei der Anmeldung. **Diesen Tresor löschen** ist dann ausgegraut und sagt es. Schalten Sie **Tresorliste anzeigen** in den **Einstellungen** ein und löschen Sie dann den Tresor. @doc(account.preferences) erklärt die Einstellung.
 
 ## Wenn es Ihr einziger Tresor war
 
-Sie können Ihren letzten Tresor löschen. Die Bestätigung warnt Sie, dass Ihr Konto dann nichts mehr enthält. **Ihre Tresore** sagt **Noch kein Tresor**, und **Den ersten erstellen** beginnt einen neuen Tresor, der zum Standard wird.
+Sobald die Tresorliste eingeschaltet ist, können Sie Ihren letzten Tresor löschen. Die Bestätigung warnt Sie, dass Ihr Konto dann nichts mehr enthält. **Ihre Tresore** sagt **Noch kein Tresor**, und **Den ersten erstellen** beginnt einen neuen Tresor, der zum Standard wird.
 
 ## Nächste Schritte
 

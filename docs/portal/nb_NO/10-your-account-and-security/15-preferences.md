@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Velg språk, formater og tidssone
-description: Angi språk, tids- og datoformater, tallskilletegn, tidssone og listen over hvelv Monica bruker for deg på alle enheter.
+description: Angi språk, tids- og datoformater, tallskilletegn, tidssone, listen over hvelv og Kom i gang-guiden Monica bruker for deg på alle enheter.
 slug: innstillinger
 section: kontoen-din-og-sikkerhet
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Velg språk, formater og tidssone
@@ -49,13 +49,25 @@ Tidssonen din bestemmer hvordan datoer og klokkeslett skrives for deg. Den flytt
 
 ## Listen over hvelv
 
-Når du logger inn, viser Monica **Hvelvene dine**, med ett kort for hvert av hvelvene dine. Hvis du har alt i ett hvelv, har listen ett enkelt kort du åpner hver gang.
+Når du logger inn, klikker på logoen eller forlater innstillingene, kommer du rett til standardhvelvet ditt. For å åpne et annet hvelv bruker du hvelvvelgeren øverst på skjermen, som også tilbyr **Nytt hvelv**.
 
-Under **Hvelv** slår du av **Vis listen over hvelv** for å hoppe over den. Når du logger inn, klikker på logoen og forlater innstillingene, kommer du da rett til standardhvelvet ditt. For å åpne et annet hvelv bruker du hvelvvelgeren øverst på skjermen, som også tilbyr **Nytt hvelv**.
+Hvis du har flere hvelv og heller vil velge ett hver gang, går du til **Hvelv** og slår på **Vis listen over hvelv**. Da viser Monica **Hvelvene dine** på de stedene i stedet, med ett kort for hvert hvelv.
+
+Listen er av for en ny konto. Hvis du opprettet kontoen din før januar 2027, forblir den på til du slår den av.
 
 Mens listen er av, kan ikke standardhvelvet ditt slettes, siden det er dit Monica tar deg. Knappen **Slett dette hvelvet** er nedtonet og sier hvorfor. For å slette det slår du først **Vis listen over hvelv** på igjen. De andre hvelvene dine kan fortsatt slettes. @doc(vaults.delete) forklarer hva som fjernes når du sletter et hvelv.
 
 Hvis du ikke har noe hvelv i det hele tatt, viser Monica **Hvelvene dine** likevel, slik at du kan lage ditt første.
+
+## Kom i gang-guiden
+
+Guiden er et lite panel i hjørnet av hver skjerm. Den viser åtte trinn, fra å legge til din første kontakt til å tilpasse en kontaktmal. Hvert trinn fører til skjermen der du gjør det, og hakes av så snart du har gjort det, i hvilken som helst rekkefølge og fra hvilken som helst skjerm.
+
+Velg **Minimer guiden** for å redusere den til tittelen og fremdriften din, eller **Skjul guiden** for å fjerne den. For å få den tilbake slår du på **Vis Kom i gang-guiden** under **Kom i gang-guide**.
+
+Fremdriften din beholdes mens guiden er skjult, og det du gjør i mellomtiden, teller fortsatt. Å slette en oppføring senere angrer ikke trinnet.
+
+Guiden er på for en ny konto. Hvis du opprettet kontoen din før januar 2027, er den av til du slår den på. Monica haker da av trinnene hun kan se at du allerede har gjort.
 
 ## Språket på innloggingsskjermen
 

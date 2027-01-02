@@ -4,7 +4,7 @@ title: Palaikykite ryšį su svarbiais žmonėmis
 description: Pasirinkite, kaip dažnai norite vėl susisiekti su žmogumi, išrūšiuokite visus pagal ritmą lentoje, pamatykite, su kuo gali būti metas susisiekti, atidėkite siūlymą ir gaukite apie tai el. laišką.
 slug: palaikykite-rysi
 section: rysiai-ir-veiklos
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Palaikykite ryšį su svarbiais žmonėmis
@@ -58,6 +58,7 @@ Iš to išplaukia kelios taisyklės:
 - **Praleisti momentai nesikaupia.** Jei Phoebe nematėte penkis mėnesius, ji siūloma vieną kartą, o ne penkis.
 - **Pakeitus ritmą, skaičiuojama iš naujo nuo tos pačios dienos.** Pakeiskite Phoebe iš kas mėnesį į kas tris mėnesius, ir kitas momentas persikelia į tris mėnesius po paskutinio susitikimo.
 - **Būsima veikla skaičiuojama jos dieną.** Vakarienė, suplanuota kitam penktadieniui, Paskutinį kartą bendrauta pakeičia, kai ateina tas penktadienis, o ne anksčiau.
+- **Kelias dienas trunkanti veikla skaičiuojama iki paskutinės savo dienos.** Praleiskite su Phoebe laiką nuo gruodžio 19 d. iki 22 d., ir Paskutinį kartą bendrauta kiekvieną dieną pasislenka pirmyn, o paskui lieka ties gruodžio 22 d.
 
 ## Atidėkite siūlymą
 

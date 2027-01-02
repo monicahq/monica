@@ -4,7 +4,7 @@ title: Crea una caixa forta
 description: Comença una caixa forta nova per a una altra part de la teva vida, com ara la feina, i mira què permet el pla gratuït.
 slug: crea-una-caixa-forta
 section: caixes-fortes
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crea una caixa forta
@@ -21,7 +21,7 @@ A monicahq.com, el pla gratuït conté una caixa forta, i la teva caixa forta **
 
 ::::steps
 :::step title="Obre el formulari"
-Vés a **Les teves caixes fortes**, la pantalla on arribes després d’iniciar la sessió, i tria **Caixa forta nova**. **Comença una altra caixa forta**, al costat de les teves caixes fortes, obre el mateix formulari.
+Obre el selector de caixes fortes de la part superior de la pantalla i tria **Caixa forta nova**. Si has activat la llista de caixes fortes, **Caixa forta nova** i **Comença una altra caixa forta** a **Les teves caixes fortes** obren el mateix formulari.
 :::
 
 :::step title="Posa-li nom"
@@ -43,7 +43,7 @@ Tria **Crea la caixa forta**.
 :::
 ::::
 
-Monica diu **S’ha creat la caixa forta.** i la mostra a **Les teves caixes fortes**. Obre-la per començar a afegir-hi persones.
+Monica diu **S’ha creat la caixa forta.** i l’obre, perquè puguis començar a afegir-hi persones. Si has activat la llista de caixes fortes, Monica mostra en canvi la caixa forta nova a **Les teves caixes fortes**.
 
 ## Amb què comença la caixa forta nova
 

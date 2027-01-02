@@ -4,7 +4,7 @@ title: Comment fonctionne la chronologie
 description: Découvrez pourquoi un événement de vie apparaît sur la page de toutes les personnes qui y ont pris part, comment la chronologie d’un coffre est organisée, et dans quel ordre les entrées sont affichées.
 slug: comment-fonctionne-la-chronologie
 section: relations-et-evenements-de-vie
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Comment fonctionne la chronologie
@@ -54,6 +54,14 @@ La chronologie affiche une page d’entrées à la fois. En bas, choisissez **Ch
 Une entrée montre le type d’événement ou son résumé, sa date, et les détails que vous avez choisi de remplir, comme le lieu, la description et les champs de son type. Chaque type a sa propre icône et sa propre couleur au début de la ligne, si bien qu’un déménagement et un mariage se distinguent au premier regard.
 
 Deux courtes étiquettes vous aident à retrouver vos propres modifications : **Tout juste ajouté** marque un événement que vous venez de noter, et **Modifié** un événement que vous venez de changer.
+
+## Les événements qui durent plusieurs jours
+
+Un événement avec une date de fin est une seule entrée, quelle que soit sa longueur. Elle montre les deux dates et le nombre de jours, comme **Du 19 décembre au 22 décembre · 4 jours**, et se place sous le jour où il a commencé. Un voyage du 30 décembre au 2 janvier est classé en décembre, avec les deux années indiquées.
+
+Sur le tableau de bord, un événement en cours affiche **En cours**. Il est dans **À venir** le jour où il commence, puis dans **Passés** dès le lendemain, avant même qu’il soit terminé. Une fois terminé, l’entrée se compte à partir de son dernier jour.
+
+Quand vous avez aussi renseigné une durée, la page d’une personne l’affiche sur sa propre ligne, comme **Durée : 3 jours**.
 
 ## Événements de vie et relations
 

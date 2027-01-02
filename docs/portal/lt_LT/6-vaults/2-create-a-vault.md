@@ -4,7 +4,7 @@ title: Sukurkite seifą
 description: Pradėkite naują seifą kitai savo gyvenimo daliai, pavyzdžiui, darbui, ir pažiūrėkite, ką leidžia nemokamas planas.
 slug: sukurkite-seifa
 section: seifai
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Sukurkite seifą
@@ -21,7 +21,7 @@ Adresu monicahq.com nemokamas planas apima vieną seifą, ir jūsų seifas **Asm
 
 ::::steps
 :::step title="Atidarykite formą"
-Eikite į **Jūsų seifai**, ekraną, kuriame atsiduriate prisijungę, ir pasirinkite **Naujas seifas**. **Pradėti kitą seifą** šalia jūsų seifų atidaro tą pačią formą.
+Atidarykite seifų perjungiklį ekrano viršuje ir pasirinkite **Naujas seifas**. Jei įjungėte seifų sąrašą, **Naujas seifas** ir **Pradėti kitą seifą** skiltyje **Jūsų seifai** atidaro tą pačią formą.
 :::
 
 :::step title="Pavadinkite jį"
@@ -43,7 +43,7 @@ Pasirinkite **Sukurti seifą**.
 :::
 ::::
 
-Monica parodo **Seifas sukurtas.** ir rodo jį skiltyje **Jūsų seifai**. Atidarykite jį, kad pradėtumėte pridėti žmones.
+Monica parodo **Seifas sukurtas.** ir jį atidaro, kad galėtumėte pradėti pridėti žmones. Jei įjungėte seifų sąrašą, Monica vietoj to parodo naują seifą skiltyje **Jūsų seifai**.
 
 ## Nuo ko prasideda naujas seifas
 

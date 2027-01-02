@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -50,12 +50,13 @@ class UpdateLifeEvent extends Tool
             'life_event' => $schema->string()->description('The id from list-life-events.')->required(),
             'life_event_type' => $schema->string()->description('The id of another type, from list-life-event-types. Old custom values are dropped.'),
             'happened_on' => $schema->string()->description('YYYY-MM-DD.'),
+            'ended_on' => $schema->string()->nullable()->description('Last day, YYYY-MM-DD.'),
             'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, from list-contacts; replaces the list. The first must stay the same.'),
-            'title' => $schema->string()->nullable()->description('A title.'),
+            'title' => $schema->string()->nullable(),
             'narrative' => $schema->string()->nullable()->description('What happened.'),
-            'location' => $schema->string()->nullable()->description('Where it happened.'),
+            'location' => $schema->string()->nullable(),
             'duration_in_minutes' => $schema->integer()->nullable(),
-            'user_was_there' => $schema->boolean()->description('True adds the user’s own contact to the participants, false removes it (refused when recorded for that contact). Last in touch moves only when true and the type allows.'),
+            'user_was_there' => $schema->boolean()->description('True adds the user’s own contact to the participants, false removes it (refused when recorded for that contact). Last in touch moves only when true.'),
             'is_in_person' => $schema->boolean()->nullable()->description('Met the participants in person; null clears it. Unspecified is not remote.'),
             'fields' => $schema->object()->nullable()->description('Custom values by field id from get-life-event. A repeating group takes a list of {id, values} (id: the row from get-life-event; values by field id).'),
             'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),

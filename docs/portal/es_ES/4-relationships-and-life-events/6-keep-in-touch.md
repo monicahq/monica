@@ -4,7 +4,7 @@ title: Mantener el contacto con las personas que importan
 description: Elija con qué frecuencia quiere retomar el contacto con alguien, ordene a todos por ritmo en un tablero, vea con quién puede ser el momento de retomar el contacto, aplace una sugerencia y reciba un correo al respecto.
 slug: mantener-el-contacto
 section: relaciones-y-actividades
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Mantener el contacto con las personas que importan
@@ -58,6 +58,7 @@ De esto se deducen varias cosas:
 - **Los momentos perdidos no se acumulan.** Si no ve a Phoebe desde hace cinco meses, se la sugiere una vez, no cinco.
 - **Cambiar el ritmo recalcula desde el mismo día.** Si cambia a Phoebe de cada mes a cada tres meses, el próximo momento pasa a tres meses después de la última vez que la vio.
 - **Una actividad futura cuenta en su día.** Una cena prevista para el viernes que viene mueve Último contacto cuando llega ese viernes, no antes.
+- **Una actividad que dura varios días cuenta hasta su último día.** Si pasa del 19 al 22 de diciembre con Phoebe, Último contacto avanza cada día y después se queda en el 22 de diciembre.
 
 ## Aplazar una sugerencia
 

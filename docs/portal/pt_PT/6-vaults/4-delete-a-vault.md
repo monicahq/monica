@@ -4,7 +4,7 @@ title: Eliminar um cofre
 description: Perceba o que eliminar um cofre remove com ele, o que verificar primeiro e os passos para o eliminar definitivamente.
 slug: eliminar-um-cofre
 section: cofres
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Eliminar um cofre
@@ -49,7 +49,7 @@ Escolha **Eliminar o cofre**. Para desistir, escolha **Manter**.
 :::
 ::::
 
-O Monica diz **O cofre está eliminado** e leva-o de volta a **Os seus cofres**.
+O Monica diz **O cofre está eliminado** e leva-o ao seu cofre predefinido, ou de volta a **Os seus cofres** se ligou a lista de cofres.
 
 ## Se era o seu cofre predefinido
 
@@ -57,11 +57,11 @@ Quando o cofre que elimina é o predefinido, outro dos seus cofres passa a ser o
 
 ## Se o botão estiver a cinzento
 
-Quando desativou a lista de cofres, o seu cofre predefinido não pode ser eliminado, porque é para onde o Monica o leva quando inicia sessão. **Eliminar este cofre** está a cinzento e di-lo. Volte a ativar **Mostrar a lista de cofres** em **Preferências** e depois elimine o cofre. @doc(account.preferences) explica a definição.
+Enquanto a lista de cofres estiver desligada, como acontece numa conta nova, o seu cofre predefinido não pode ser eliminado, porque é para onde o Monica o leva quando inicia sessão. **Eliminar este cofre** está a cinzento e di-lo. Ligue **Mostrar a lista de cofres** em **Preferências** e depois elimine o cofre. @doc(account.preferences) explica a definição.
 
 ## Se era o seu único cofre
 
-Pode eliminar o seu último cofre. A confirmação avisa que a sua conta ficará então sem nada. **Os seus cofres** diz **Ainda não há cofres**, e **Criar o primeiro** começa um novo cofre, que passa a ser o predefinido.
+Depois de ligada a lista de cofres, pode eliminar o seu último cofre. A confirmação avisa que a sua conta ficará então sem nada. **Os seus cofres** diz **Ainda não há cofres**, e **Criar o primeiro** começa um novo cofre, que passa a ser o predefinido.
 
 ## Passos seguintes
 

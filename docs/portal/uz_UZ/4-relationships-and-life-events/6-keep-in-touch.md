@@ -4,7 +4,7 @@ title: Muhim odamlar bilan aloqada boʻling
 description: Kimdir bilan qanchalik tez-tez qayta bogʻlanishni tanlang, hammani davriylik boʻyicha taxtada saralang, kim bilan qayta bogʻlanish vaqti kelganini koʻring, tavsiyani keyinga qoldiring va u haqida elektron pochta oling.
 slug: aloqada-boling
 section: munosabatlar-va-faoliyatlar
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Muhim odamlar bilan aloqada boʻling
@@ -58,6 +58,7 @@ Bundan bir necha narsa kelib chiqadi:
 - **Oʻtkazib yuborilgan vaqtlar toʻplanmaydi.** Phoebe’ni besh oydan beri koʻrmagan boʻlsangiz, u besh marta emas, bir marta tavsiya etiladi.
 - **Davriylikni oʻzgartirish oʻsha kundan qayta hisoblaydi.** Phoebe’ni har oydan har uch oyga oʻzgartirsangiz, keyingi vaqt uni oxirgi marta koʻrganingizdan uch oy keyinga siljiydi.
 - **Kelajakdagi voqea oʻz kunida hisobga olinadi.** Kelasi juma uchun rejalashtirilgan kechki ovqat Oxirgi aloqani oʻsha juma kelganda siljitadi, undan oldin emas.
+- **Bir necha kun davom etgan voqea oxirgi kuniga qadar hisobga olinadi.** Phoebe bilan 19-dekabrdan 22-dekabrgacha vaqt oʻtkazsangiz, Oxirgi aloqa har kuni oldinga siljiydi, soʻng 22-dekabrda qoladi.
 
 ## Tavsiyani keyinga qoldirish
 

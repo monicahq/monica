@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Models;
 
+use App\Enums\StructureAppliesToEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\PublishedVersionIsFrozen;
 use Carbon\CarbonImmutable;
@@ -176,7 +177,7 @@ class StructureVersion extends Model
      */
     public function previousVersion(): BelongsTo
     {
-        return $this->belongsTo(StructureVersion::class, 'previous_version_id');
+        return $this->belongsTo(self::class, 'previous_version_id');
     }
 
     /**
@@ -266,5 +267,54 @@ class StructureVersion extends Model
         return $this->belongsToMany(SectionVersion::class, 'structure_version_sections')
             ->withPivot(['position', 'title_override', 'is_collapsed_by_default'])
             ->orderBy('position');
+    }
+
+    /**
+     * Whether this version is the work of the account on a contact template: any version of a
+     * template the account created, or a version of a supplied one that no longer reads like the
+     * version it was made from.
+     */
+    public function isACustomContactTemplate(): bool
+    {
+        $template = $this->structure->owner;
+
+        if (! $template instanceof Template || $this->structure->applies_to !== StructureAppliesToEnum::Contact) {
+            return false;
+        }
+
+        if (! $template->is_system) {
+            return true;
+        }
+
+        return $this->previousVersion !== null
+            && $this->layout() !== $this->previousVersion->layout();
+    }
+
+    /**
+     * Get what this version is made of, to compare it with another one. A field is not listed: a
+     * section whose fields changed is another section version.
+     *
+     * @return array{pages: list<array{int, string}>, sections: list<array{int, int, int, string|null, bool, bool}>}
+     */
+    private function layout(): array
+    {
+        $positions = $this->pages->pluck('position', 'id');
+
+        return [
+            'pages' => array_values($this->pages
+                ->map(fn (StructureVersionPage $page): array => [$page->position, $page->label])
+                ->all()),
+            'sections' => array_values($this->assembly
+                ->map(fn (StructureVersionSection $row): array => [
+                    $positions[$row->structure_version_page_id],
+                    $row->position,
+                    $row->section_version_id,
+                    $row->title_override,
+                    $row->shows_title,
+                    $row->is_collapsed_by_default,
+                ])
+                ->sort()
+                ->all()),
+        ];
     }
 }

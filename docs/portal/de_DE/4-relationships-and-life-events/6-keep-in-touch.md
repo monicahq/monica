@@ -4,7 +4,7 @@ title: In Kontakt bleiben mit den Menschen, die Ihnen wichtig sind
 description: Wählen Sie, wie oft Sie sich bei jemandem melden möchten, sortieren Sie alle nach Rhythmus auf einem Board, sehen Sie, bei wem es Zeit sein könnte, stellen Sie einen Vorschlag zurück und erhalten Sie dazu eine E-Mail.
 slug: in-kontakt-bleiben
 section: beziehungen-und-aktivitaeten
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # In Kontakt bleiben mit den Menschen, die Ihnen wichtig sind
@@ -58,6 +58,7 @@ Daraus folgt einiges:
 - **Verpasste Zeitpunkte häufen sich nicht an.** Haben Sie Phoebe fünf Monate nicht gesehen, wird sie einmal vorgeschlagen, nicht fünfmal.
 - **Eine Änderung des Rhythmus zählt vom selben Tag neu.** Stellen Sie Phoebe von monatlich auf alle drei Monate um, rückt der nächste Zeitpunkt auf drei Monate nach Ihrem letzten Treffen.
 - **Ein zukünftiges Ereignis zählt an seinem Tag.** Ein Abendessen, das für nächsten Freitag geplant ist, verschiebt den letzten Kontakt, wenn dieser Freitag kommt, nicht früher.
+- **Ein Ereignis über mehrere Tage zählt bis zu seinem letzten Tag.** Verbringen Sie den 19. bis 22. Dezember mit Phoebe, rückt Letzter Kontakt jeden Tag vor und bleibt dann auf dem 22. Dezember.
 
 ## Einen Vorschlag zurückstellen
 

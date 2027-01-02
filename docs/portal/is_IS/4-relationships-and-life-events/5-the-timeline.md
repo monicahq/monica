@@ -4,7 +4,7 @@ title: Hvernig tímalínan virkar
 description: Lærðu hvers vegna ein athöfn birtist á síðu allra sem tóku þátt, hvernig tímalína hvelfingar er skipulögð og í hvaða röð færslur eru sýndar.
 slug: hvernig-timalinan-virkar
 section: tengsl-og-athafnir
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Hvernig tímalínan virkar
@@ -54,6 +54,14 @@ Tímalínan sýnir eina blaðsíðu af færslum í einu. Neðst velurðu **Sýna
 Færsla sýnir tegund atburðarins eða samantekt hans, dagsetningu og upplýsingarnar sem þú valdir að fylla út, til dæmis staðinn, lýsinguna og reiti tegundarinnar. Hver tegund hefur sína eigin táknmynd og lit í upphafi línunnar, svo flutningar og brúðkaup líta ólíkt út í fljótu bragði.
 
 Tvær stuttar merkingar hjálpa þér að finna eigin breytingar: **Nýbætt við** merkir atburð sem þú varst að skrá og **Breytt** atburð sem þú varst að breyta.
+
+## Atburðir sem standa í marga daga
+
+Atburður með lokadegi er ein færsla, sama hversu langur hann er. Hún sýnir báðar dagsetningarnar og fjölda daga, til dæmis **19. desember til 22. desember · 4 dagar**, og er undir deginum sem hann hófst. Ferð frá 30. desember til 2. janúar er skráð í desember, með bæði árin skrifuð út.
+
+Á yfirlitinu stendur **Í gangi núna** við atburð sem er í gangi. Hann er undir **Framundan** daginn sem hann hefst og síðan undir **Liðið** frá næsta degi, jafnvel áður en hann tekur enda. Þegar hann er búinn telst færslan frá síðasta degi sínum.
+
+Ef þú fylltir líka út lengd sýnir síða manneskju hana á sinni eigin línu, til dæmis **Lengd: 3 dagar**.
 
 ## Athafnir og tengsl
 

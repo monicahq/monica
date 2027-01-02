@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -595,6 +595,10 @@ final class ApiDocsReturnFieldsTest extends TestCase
 
             'me-vault-list-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/vault-list', [
                 'shows_vault_list' => false,
+            ])),
+
+            'me-getting-started-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/getting-started', [
+                'is_getting_started_guide_minimized' => true,
             ])),
 
             'me-preferences-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/preferences', [

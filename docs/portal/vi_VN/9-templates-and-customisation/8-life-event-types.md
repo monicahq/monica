@@ -4,7 +4,7 @@ title: Thêm các loại hoạt động của riêng bạn
 description: Thêm các loại hoạt động bạn cần, chẳng hạn một bữa tối Lễ Tạ ơn, với biểu tượng, màu và danh mục.
 slug: loai-hoat-dong
 section: mau-va-tuy-chinh
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Thêm các loại hoạt động của riêng bạn
@@ -54,7 +54,7 @@ Trang của mỗi liên hệ hiển thị **Liên lạc lần cuối**: ngày c�
 - Tin tức về một người, chẳng hạn một lần **Chuyển nhà**, một **Công việc mới** hay một **Bệnh**, thì không. Ghi rằng Jim đã chuyển nhà không có nghĩa là bạn đã thấy Jim.
 - Một loại bạn thêm sẽ cập nhật nó cho đến khi bạn tắt đi.
 
-Một hoạt động có ngày trong tương lai được tính từ ngày của nó. Khi bạn đổi **Tôi có mặt** trên một hoạt động bạn đã ghi, Monica tính lại ngày cho mọi người tham gia. Khi bạn đổi công tắc trên một loại, Monica tính lại ngày cho mọi người đã tham gia một hoạt động thuộc loại đó, việc này mất một lúc.
+Một hoạt động có ngày trong tương lai được tính từ ngày của nó, và một hoạt động kéo dài nhiều ngày được tính đến ngày cuối cùng đã đến của nó. Khi bạn đổi **Tôi có mặt** trên một hoạt động bạn đã ghi, Monica tính lại ngày cho mọi người tham gia. Khi bạn đổi công tắc trên một loại, Monica tính lại ngày cho mọi người đã tham gia một hoạt động thuộc loại đó, việc này mất một lúc.
 
 ## Thôi đưa một loại ra, hoặc xóa nó
 

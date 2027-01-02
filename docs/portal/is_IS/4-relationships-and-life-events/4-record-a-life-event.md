@@ -4,7 +4,7 @@ title: Skráðu það sem gerðist
 description: Bættu við einhverju sem gerðist á tiltekinni dagsetningu, til dæmis brúðkaupi eða flutningum, og tilgreindu hverjir tóku þátt svo að það birtist á hverri síðu.
 slug: skradu-thad-sem-gerdist
 section: tengsl-og-athafnir
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Skráðu það sem gerðist
@@ -27,7 +27,7 @@ Spjaldið segir **Skref 1 af 2 · Veldu hvað gerðist**. Veldu flokk og síðan
 :::
 
 :::step title="Færðu inn dagsetninguna"
-Spjaldið færist yfir í upplýsingar um brúðkaupið, undir tegund þess og flokki. Í **Hvenær** skaltu færa inn 17. maí 2001.
+Spjaldið færist yfir í upplýsingar um brúðkaupið, undir tegund þess og flokki. Í **Hvenær** skaltu færa inn 17. maí 2001. Fyrir eitthvað sem stóð í marga daga, til dæmis ferðalag, velurðu líka **Bæta við lokadegi**.
 :::
 
 :::step title="Segðu hvort þú varst þar"
@@ -45,7 +45,7 @@ Undir **Hverjir aðrir voru þar** er Chandler þegar skráður, því atburður
 :::
 
 :::step title="Bættu við upplýsingunum sem þú vilt geyma"
-Undir **Bæta við atriði** velurðu hvað þú vilt geyma: **Samantekt**, titilinn sem tímalínan sýnir, **Lýsing**, **Staður**, **Lengd**, og reiti tegundarinnar, til dæmis **Tegund athafnar** fyrir brúðkaup. Hvert og eitt opnast á sinni eigin línu og krossinn aftast á línunni fjarlægir það. **Lengd** tekur tölu í mínútum eða klukkustundum. Reitur sem býður nokkra valkosti sýnir þá hlið við hlið: veldu einn, og veldu hann aftur til að hreinsa. Allt hér er valfrjálst.
+Undir **Bæta við atriði** velurðu hvað þú vilt geyma: **Samantekt**, titilinn sem tímalínan sýnir, **Lýsing**, **Staður**, **Lengd**, og reiti tegundarinnar, til dæmis **Tegund athafnar** fyrir brúðkaup. Hvert og eitt opnast á sinni eigin línu og krossinn aftast á línunni fjarlægir það. **Lengd** tekur tölu í mínútum, klukkustundum eða dögum. Reitur sem býður nokkra valkosti sýnir þá hlið við hlið: veldu einn, og veldu hann aftur til að hreinsa. Allt hér er valfrjálst.
 
 ::screenshot{label="Athafnaspjaldið fyrir brúðkaup Monicu og Chandlers, með tegundinni Brúðkaup, dagsetningunni, gestunum undir Hverjir voru þar og atriðunum Samantekt, Lýsing og Staður" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Veldu **Bæta á tímalínuna**.
 ::::
 
 Monica staðfestir að brúðkaupið sé á tímalínu allra sem þú skráðir og merkir nýju færsluna **Nýbætt við**.
+
+## Skráðu það sem stóð í marga daga
+
+Ferðalag, ráðstefna eða dvöl hjá fjölskyldunni spannar meira en einn dag. Skráðu það einu sinni, með fyrsta og síðasta degi þess.
+
+Segjum að Monica og Chandler hafi farið til London frá 19. til 22. desember. Í **Hvenær** skaltu færa inn 19. desember. Veldu **Bæta við lokadegi** og færðu síðan inn 22. desember. Monica telur dagana við hliðina: **4 almanaksdagar**, með fyrsta og síðasta degi.
+
+- **Allir sem þú skráir voru þar alla dvölina.** Ef Joey kom aðeins eitt kvöld skaltu skrá það kvöld sem sérstaka athöfn.
+- **Lokadagurinn má ekki vera á undan upphafsdeginum.** Lok sama dag og upphafið er einn dagur og Monica vistar það sem slíkt.
+- **Síðasta samband fylgir dögunum.** Ef þú varst þar færist það fram á hverjum degi ferðarinnar og stöðvast á þeim síðasta. @doc(life-events.keep-in-touch) útskýrir hvað það breytir.
+
+Til að gera það aftur að einum degi velurðu **Fjarlægja** við hliðina á lokadeginum og vistar síðan.
+
+Lokadagurinn og **Lengd** svara tveimur spurningum. Dagsetningarnar segja hvaða daga atburðurinn nær yfir. Lengdin segir hversu langan tíma hann tók: ráðstefna getur staðið frá mánudegi til föstudags og tekið 20 klukkustundir. Fylltu út annað, bæði eða hvorugt.
+
+Þú getur bætt við lokadegi frá síðu manneskju, af yfirlitinu og af síðu hóps.
 
 ## Bættu við athöfn af yfirlitinu
 

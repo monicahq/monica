@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -30,6 +30,8 @@ use App\Http\Controllers\App\Docs\PortalDocsMarkdownController;
 use App\Http\Controllers\App\Docs\RobotsTextController;
 use App\Http\Controllers\App\Docs\SitemapController;
 use App\Http\Controllers\App\FullAccessOfferController;
+use App\Http\Controllers\App\GettingStarted\GettingStartedGuideController;
+use App\Http\Controllers\App\GettingStarted\GettingStartedStepController;
 use App\Http\Controllers\App\HomeController;
 use App\Http\Controllers\App\Marketplace\MarketplaceController;
 use App\Http\Controllers\App\NotFoundController;
@@ -73,6 +75,7 @@ use App\Http\Controllers\App\Settings\Account\PossessionTypes\PossessionTypeCont
 use App\Http\Controllers\App\Settings\Account\PossessionTypes\PossessionTypeExportController;
 use App\Http\Controllers\App\Settings\Account\PossessionTypes\PossessionTypeImportCheckController;
 use App\Http\Controllers\App\Settings\Account\PossessionTypes\PossessionTypeImportController;
+use App\Http\Controllers\App\Settings\Account\Preferences\GettingStartedController;
 use App\Http\Controllers\App\Settings\Account\Preferences\PreferenceController;
 use App\Http\Controllers\App\Settings\Account\Preferences\TimezoneController;
 use App\Http\Controllers\App\Settings\Account\Preferences\VaultListController;
@@ -392,6 +395,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('welcome', [WelcomeController::class, 'index'])->name('welcome.index');
     Route::put('welcome', [WelcomeController::class, 'update'])->name('welcome.update');
     Route::put('full-access-offer', [FullAccessOfferController::class, 'update'])->name('fullAccessOffer.update');
+    Route::put('getting-started', [GettingStartedGuideController::class, 'update'])->name('gettingStarted.update');
+    Route::delete('getting-started', [GettingStartedGuideController::class, 'destroy'])->name('gettingStarted.destroy');
+    Route::get('getting-started/{step}/{vault?}', [GettingStartedStepController::class, 'show'])->name('gettingStarted.steps.show');
     Route::get('calendar-date-control', [CalendarDateControlController::class, 'show'])->name('calendarDateControl.show');
 
     Route::get('vaults', [VaultController::class, 'index'])->name('vaults.index');
@@ -856,6 +862,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::put('settings/account/preferences', [PreferenceController::class, 'update'])->name('settings.preferences.update');
     Route::put('settings/account/preferences/timezone', [TimezoneController::class, 'update'])->name('settings.timezone.update');
     Route::put('settings/account/preferences/vault-list', [VaultListController::class, 'update'])->name('settings.vaultList.update');
+    Route::put('settings/account/preferences/getting-started', [GettingStartedController::class, 'update'])->name('settings.gettingStarted.update');
 
     Route::get('settings/account/notifications', [NotificationChannelController::class, 'index'])->name('settings.notifications.index');
     Route::put('settings/account/notifications/{channel}', [NotificationChannelController::class, 'update'])->name('settings.notifications.update');

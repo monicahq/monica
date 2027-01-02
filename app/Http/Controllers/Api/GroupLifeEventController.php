@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,6 +16,7 @@ use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -91,6 +92,7 @@ class GroupLifeEventController extends Controller
         $validated = $request->validate([
             'life_event_type' => ['required', 'string'],
             'happened_on' => ['required', 'date_format:Y-m-d'],
+            'ended_on' => ['nullable', 'date_format:Y-m-d'],
             'participants' => ['required', 'array', 'min:1'],
             'participants.*' => ['string', 'distinct'],
             'title' => ['nullable', 'string', 'max:255'],
@@ -131,6 +133,7 @@ class GroupLifeEventController extends Controller
                 contact: $people[0],
                 lifeEventType: $lifeEventType,
                 happenedOn: CarbonImmutable::parse($validated['happened_on']),
+                endedOn: isset($validated['ended_on']) ? CarbonImmutable::parse($validated['ended_on']) : null,
                 title: $validated['title'] ?? null,
                 narrative: $validated['narrative'] ?? null,
                 location: $validated['location'] ?? null,
@@ -147,6 +150,8 @@ class GroupLifeEventController extends Controller
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
+        } catch (LifeEventPeriodIsInvalid $e) {
+            throw ValidationException::withMessages(['ended_on' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {

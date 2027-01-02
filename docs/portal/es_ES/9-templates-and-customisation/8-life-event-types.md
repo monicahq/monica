@@ -4,7 +4,7 @@ title: Añadir sus propios tipos de actividad
 description: Añada los tipos de actividad que necesite, como una cena de Navidad, con un icono, un color y una categoría.
 slug: anadir-sus-propios-tipos-de-actividad
 section: plantillas-y-personalizacion
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Añadir sus propios tipos de actividad
@@ -54,7 +54,7 @@ Cada página de contacto muestra **Último contacto**: el día de la última act
 - Una noticia sobre una persona, como una **Mudanza**, un **Nuevo empleo** o una **Enfermedad**, no lo actualiza. Registrar que Jim se mudó no significa que viera a Jim.
 - Un tipo que añada lo actualiza hasta que lo desactive.
 
-Una actividad con fecha futura cuenta desde su día. Cuando cambia **Estuve allí** en una actividad que registró, Monica vuelve a calcular la fecha para todos los que participan en ella. Cuando cambia el interruptor de un tipo, Monica vuelve a calcular la fecha para todos los que participaron en una actividad de ese tipo, lo que tarda un momento.
+Una actividad con fecha futura cuenta desde su día, y una que dura varios días cuenta hasta el último de sus días que ya ha llegado. Cuando cambia **Estuve allí** en una actividad que registró, Monica vuelve a calcular la fecha para todos los que participan en ella. Cuando cambia el interruptor de un tipo, Monica vuelve a calcular la fecha para todos los que participaron en una actividad de ese tipo, lo que tarda un momento.
 
 ## Dejar de ofrecer un tipo o eliminarlo
 

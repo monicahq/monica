@@ -4,7 +4,7 @@ title: Kasa oluşturun
 description: Hayatınızın başka bir kısmı için, örneğin iş için yeni bir kasa başlatın ve ücretsiz planın nelere izin verdiğini görün.
 slug: kasa-olusturun
 section: kasalar
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Kasa oluşturun
@@ -21,7 +21,7 @@ monicahq.com’da ücretsiz plan bir kasa içerir ve **Kişisel** kasanız onu z
 
 ::::steps
 :::step title="Formu açın"
-Oturum açtıktan sonra karşılaştığınız ekran olan **Kasalarınız**’a gidin ve **Yeni kasa** seçeneğini seçin. Kasalarınızın yanındaki **Başka bir kasa başlat** aynı formu açar.
+Ekranın üstündeki kasa değiştiriciyi açın ve **Yeni kasa** seçeneğini seçin. Kasa listesini açtıysanız **Kasalarınız** ekranındaki **Yeni kasa** ve **Başka bir kasa başlat** aynı formu açar.
 :::
 
 :::step title="Adlandırın"
@@ -43,7 +43,7 @@ Yeni kayıtlar bundan sonra bu kasaya gitsin istiyorsanız **Bunu varsayılan ka
 :::
 ::::
 
-Monica **Kasa oluşturuldu** der ve onu **Kasalarınız** üzerinde gösterir. İnsan eklemeye başlamak için onu açın.
+Monica **Kasa oluşturuldu** der ve insan eklemeye başlayabilmeniz için kasayı açar. Kasa listesini açtıysanız Monica bunun yerine yeni kasayı **Kasalarınız** üzerinde gösterir.
 
 ## Yeni kasa neyle başlar
 

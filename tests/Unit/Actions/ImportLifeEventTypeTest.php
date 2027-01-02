@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -46,6 +46,8 @@ final class ImportLifeEventTypeTest extends TestCase
         $this->assertInstanceOf(LifeEventType::class, $lifeEventType);
         $this->assertEquals('Restaurant', $lifeEventType->name);
         $this->assertEquals('Leisure and culture', $lifeEventType->lifeEventCategory->name);
+
+        $this->assertSame(['custom_life_event_type'], $installer->gettingStartedCompletions()->pluck('step')->map->value->all());
     }
 
     #[Test]

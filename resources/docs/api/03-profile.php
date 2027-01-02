@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -39,6 +39,18 @@ $user = [
         'uses_readable_addresses' => true,
         'uses_gravatar' => false,
         'shows_vault_list' => true,
+        'shows_getting_started_guide' => true,
+        'is_getting_started_guide_minimized' => null,
+        'getting_started_steps' => [
+            'first_contact' => 1756252920,
+            'first_relationship' => null,
+            'first_life_event' => null,
+            'first_keep_in_touch' => null,
+            'first_manual_reminder' => null,
+            'first_knowledge_note' => null,
+            'custom_life_event_type' => null,
+            'custom_contact_template' => null,
+        ],
         'welcomed_at' => 1756252860,
         'full_access_offer_dismissed_at' => null,
         'has_photo' => true,
@@ -71,7 +83,10 @@ $userAttributes = [
     ['name' => 'dashboard_expanded_sections', 'type' => 'array', 'description' => 'The sections of the vault dashboard side column the user keeps open, in the order they stand: attention, keep_in_touch, favourites and recently_viewed. Empty when every section is closed, which is where everybody starts.', 'opaque' => true],
     ['name' => 'uses_readable_addresses', 'type' => 'boolean', 'description' => 'Whether the addresses of the web interface show names, such as /vaults/family/contacts/jim-halpert, or identifiers. True until they change it. It changes no address of this API.'],
     ['name' => 'uses_gravatar', 'type' => 'boolean', 'description' => 'Whether a contact without a photo is drawn with the Gravatar of one of their email addresses, rather than their initials. False until they turn it on. It decides what Get the picture of a contact answers.'],
-    ['name' => 'shows_vault_list', 'type' => 'boolean', 'description' => 'Whether the person lands on the list of their vaults, or goes straight to their default vault. True until they turn it off. While it is false, their default vault cannot be deleted.'],
+    ['name' => 'shows_vault_list', 'type' => 'boolean', 'description' => 'Whether the person lands on the list of their vaults, or goes straight to their default vault. False for an account created since January 2027, and true for an older one, until the person changes it. While it is false, their default vault cannot be deleted.'],
+    ['name' => 'shows_getting_started_guide', 'type' => 'boolean', 'description' => 'Whether the getting started guide stands in the corner of every screen. True for an account created since January 2027, and false for an older one, until the person changes it.'],
+    ['name' => 'is_getting_started_guide_minimized', 'type' => 'boolean', 'description' => 'Whether the guide is reduced to its title and count, or null until the person chooses. The interface then unfolds it on a wide screen and reduces it on a phone.'],
+    ['name' => 'getting_started_steps', 'type' => 'object', 'description' => 'The eight steps of the guide, each with when it was completed as a count of seconds, or null while it is open: first_contact, first_relationship, first_life_event, first_keep_in_touch, first_manual_reminder, first_knowledge_note, custom_life_event_type and custom_contact_template. A step stays completed when the record behind it is deleted.', 'opaque' => true],
     ['name' => 'welcomed_at', 'type' => 'timestamp', 'description' => 'When the user dismissed the welcome screen, as a count of seconds, or null if they have not.'],
     ['name' => 'full_access_offer_dismissed_at', 'type' => 'timestamp', 'description' => 'When the user hid the banner offering full access, as a count of seconds, or null if they have not.'],
     ['name' => 'has_photo', 'type' => 'boolean', 'description' => 'Whether the person has put up a photo of themselves. When true, links.photo gives where to read it.'],
@@ -334,6 +349,38 @@ return [
             ],
             'returns' => 'The updated user object.',
             'response' => ['data' => array_replace_recursive($user, ['attributes' => ['shows_vault_list' => false]])],
+        ],
+        [
+            'id' => 'me-getting-started-update',
+            'returnFields' => $userFields,
+            'title' => 'Show, hide or minimise the getting started guide',
+            'label' => 'Change the getting started guide',
+            'method' => 'PUT',
+            'path' => '/me/getting-started',
+            'description' => 'Choose whether the getting started guide is shown to the user the token belongs to, and whether it is minimised.',
+            'body' => [
+                'A field left out keeps its value. Showing the guide also completes the steps the account already proves, such as a first contact added years ago.',
+                'A step cannot be completed or reopened from here. It is completed by what it asks for, such as creating a contact, whether that happens on a screen or through this API.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'bodyParams' => [
+                [
+                    'name' => 'shows_getting_started_guide',
+                    'type' => 'boolean',
+                    'required' => false,
+                    'description' => 'True to show the guide, false to hide it. Anything else comes back 422.',
+                    'example' => true,
+                ],
+                [
+                    'name' => 'is_getting_started_guide_minimized',
+                    'type' => 'boolean',
+                    'required' => false,
+                    'description' => 'True to reduce the guide to its title and count, false to unfold it. Anything else comes back 422.',
+                    'example' => true,
+                ],
+            ],
+            'returns' => 'The updated user object.',
+            'response' => ['data' => array_replace_recursive($user, ['attributes' => ['is_getting_started_guide_minimized' => true]])],
         ],
         [
             'id' => 'me-email-update',

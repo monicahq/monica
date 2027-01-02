@@ -4,7 +4,7 @@ title: Håll kontakten med dem som betyder något
 description: Välj hur ofta du vill höra av dig till någon, sortera alla efter rytm på en tavla, se vem det kan vara dags att höra av sig till, skjut upp ett förslag och få ett e-postmeddelande om det.
 slug: hall-kontakten
 section: relationer-och-aktiviteter
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Håll kontakten med dem som betyder något
@@ -58,6 +58,7 @@ Några saker följer av detta:
 - **Missade tillfällen hopar sig inte.** Om du inte har träffat Phoebe på fem månader föreslås hon en gång, inte fem.
 - **Om rytmen ändras räknas det om från samma dag.** Ändra Phoebe från varje månad till var tredje månad, så flyttas nästa tillfälle till tre månader efter att du senast träffade henne.
 - **En framtida aktivitet räknas på sin dag.** En middag planerad till nästa fredag flyttar Senaste kontakt när den fredagen kommer, inte före.
+- **En aktivitet som varar flera dagar räknas till och med sin sista dag.** Tillbringa 19 till 22 december med Phoebe, så flyttas Senaste kontakt fram varje dag och stannar sedan på 22 december.
 
 ## Skjut upp ett förslag
 

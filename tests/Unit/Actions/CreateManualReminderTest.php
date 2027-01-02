@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -78,6 +78,8 @@ final class CreateManualReminderTest extends TestCase
                 && $job->isAbout($reminder)
                 && $job->parameters === ['label' => 'Ask Jim about Stamford', 'name' => $contact->name],
         );
+
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_manual_reminder']);
     }
 
     #[Test]
@@ -251,6 +253,7 @@ final class CreateManualReminderTest extends TestCase
             'source' => ReminderSourceEnum::Manual->value,
         ]);
         $this->assertDatabaseHas('reminder_occurrences', ['reminder_id' => $reminder->id, 'local_date' => '2027-05-20']);
+        $this->assertDatabaseHas('getting_started_completions', ['user_id' => $user->id, 'step' => 'first_manual_reminder']);
     }
 
     private function contactOf(User $user): Contact

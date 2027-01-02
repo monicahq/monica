@@ -1,6 +1,6 @@
 {{-- The form that writes somebody down. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\ContactFormViewModel $viewModel --}}
@@ -27,6 +27,10 @@
 
   <div class="flex flex-col gap-8">
     <x-form id="contact-form" method="post" :action="$viewModel->action()" class="flex flex-col gap-8">
+      @if ($viewModel->gettingStartedStep() !== null)
+        <input type="hidden" name="getting_started_step" value="{{ $viewModel->gettingStartedStep() }}" />
+      @endif
+
       @if ($viewModel->showsTemplates())
         <x-page-section :title="__('What this contact starts from')" :description="__('The template decides which fields the contact page holds. The vault’s own template is used unless you pick another here. It can be changed on the contact afterwards.')">
           <x-panel>

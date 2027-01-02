@@ -4,7 +4,7 @@ title: Magdagdag ng sarili mong mga uri ng aktibidad
 description: Idagdag ang mga uri ng aktibidad na kailangan mo, gaya ng hapunan sa Thanksgiving, na may icon, kulay at kategorya.
 slug: magdagdag-ng-sarili-mong-mga-uri-ng-aktibidad
 section: mga-template-at-pag-personalize
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Magdagdag ng sarili mong mga uri ng aktibidad
@@ -54,7 +54,7 @@ Ipinapakita ng bawat pahina ng contact ang **Huling nag-usap**: ang araw ng pina
 - Ang balita tungkol sa isang tao, gaya ng **Paglipat**, **Bagong trabaho** o **Sakit**, ay hindi. Ang pagtatala na lumipat si Jim ay hindi nangangahulugang nakita mo siya.
 - Ang uring idinagdag mo ay nag-a-update nito hangga’t hindi mo ito pinapatay.
 
-Ang aktibidad na may petsa sa hinaharap ay binibilang mula sa araw nito. Kapag binago mo ang **Naroon ako** sa aktibidad na naitala mo, kinukuwenta muli ng Monica ang petsa para sa lahat ng kasama rito. Kapag binago mo ang switch sa isang uri, kinukuwenta muli ng Monica ang petsa para sa lahat ng lumahok sa aktibidad ng uring iyon, na tumatagal nang sandali.
+Ang aktibidad na may petsa sa hinaharap ay binibilang mula sa araw nito, at ang isang tumatagal nang ilang araw ay binibilang hanggang sa huling araw nito sa ngayon. Kapag binago mo ang **Naroon ako** sa aktibidad na naitala mo, kinukuwenta muli ng Monica ang petsa para sa lahat ng kasama rito. Kapag binago mo ang switch sa isang uri, kinukuwenta muli ng Monica ang petsa para sa lahat ng lumahok sa aktibidad ng uring iyon, na tumatagal nang sandali.
 
 ## Tumigil sa pag-aalok ng uri, o burahin ito
 

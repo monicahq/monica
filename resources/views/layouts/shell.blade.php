@@ -1,6 +1,6 @@
 {{-- The shell of every signed-in screen: the navigation column, and the screen beside it. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -24,7 +24,7 @@
   </head>
 
   <body
-    class="bg-page font-sans text-body antialiased"
+    class="group/page bg-page font-sans text-body antialiased"
     data-date-format="{{ $dateFormat }}"
     data-date-example="{{ $dateExample }}"
     data-date-invalid="{{ __('Enter a date such as :example.', ['example' => $dateExample]) }}"
@@ -72,6 +72,7 @@
           tabindex="-1"
           @class([
             'w-full px-4 pt-6 focus:outline-none sm:px-6 sm:pt-7 print:max-w-none print:p-0',
+            'group-has-[[data-getting-started=minimized]]/page:pb-24 group-has-[[data-getting-started=expanded]]/page:pb-136 max-sm:group-has-[[data-getting-started=unset]]/page:pb-24 sm:group-has-[[data-getting-started=unset]]/page:pb-136',
             'mx-auto max-w-240 space-y-8' => ! $wide,
             'mx-auto flex w-full flex-col gap-4' => $wide,
             'max-w-350' => $wide && ! $fullWidth,
@@ -99,6 +100,8 @@
         @endisset
       </main>
     </div>
+
+    <x-getting-started :raised="isset($footer)" />
 
     <x-toaster />
   </body>

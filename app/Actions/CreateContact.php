@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Actions;
 
 use App\Enums\ContactNameKindEnum;
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\UserActionEnum;
@@ -68,6 +69,7 @@ class CreateContact
         $this->validate();
         $this->create();
         $this->log();
+        $this->completeGettingStartedStep();
         $this->lookForDuplicates();
 
         return $this->contact;
@@ -265,5 +267,14 @@ class CreateContact
             parameters: ['name' => $this->contact->name],
             loggable: $this->contact,
         )->afterCommit();
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        if ($this->isMe || $this->isPartial) {
+            return;
+        }
+
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::FirstContact)->execute();
     }
 }

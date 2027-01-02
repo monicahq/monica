@@ -4,7 +4,7 @@ title: Crea una cassaforte
 description: Inizia una nuova cassaforte per un’altra parte della tua vita, come il lavoro, e vedi cosa consente il piano gratuito.
 slug: crea-una-cassaforte
 section: casseforti
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crea una cassaforte
@@ -21,7 +21,7 @@ Su monicahq.com, il piano gratuito contiene una sola cassaforte, e la tua cassaf
 
 ::::steps
 :::step title="Apri il modulo"
-Vai su **Le tue casseforti**, la schermata in cui arrivi dopo l’accesso, e scegli **Nuova cassaforte**. **Comincia un’altra cassaforte**, accanto alle tue casseforti, apre lo stesso modulo.
+Apri il selettore delle casseforti in alto nella schermata e scegli **Nuova cassaforte**. Se hai attivato la lista delle casseforti, **Nuova cassaforte** e **Comincia un’altra cassaforte** in **Le tue casseforti** aprono lo stesso modulo.
 :::
 
 :::step title="Dalle un nome"
@@ -43,7 +43,7 @@ Scegli **Crea la cassaforte**.
 :::
 ::::
 
-Monica dice **La cassaforte è creata.** e la mostra in **Le tue casseforti**. Aprila per iniziare ad aggiungere persone.
+Monica dice **La cassaforte è creata.** e la apre, così puoi iniziare ad aggiungere persone. Se hai attivato la lista delle casseforti, Monica mostra invece la nuova cassaforte in **Le tue casseforti**.
 
 ## Da cosa parte la nuova cassaforte
 

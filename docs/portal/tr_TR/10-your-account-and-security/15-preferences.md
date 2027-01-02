@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Dilinizi, biçimlerinizi ve saat diliminizi seçin
-description: Monica’nın her cihazda sizin için kullandığı dili, saat ve tarih biçimlerini, sayı ayırıcılarını, saat dilimini ve kasa listesini belirleyin.
+description: Monica’nın her cihazda sizin için kullandığı dili, saat ve tarih biçimlerini, sayı ayırıcılarını, saat dilimini, kasa listesini ve Başlarken rehberini belirleyin.
 slug: tercihleriniz
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Dilinizi, biçimlerinizi ve saat diliminizi seçin
@@ -49,13 +49,25 @@ Saat diliminiz, tarih ve saatlerin sizin için nasıl yazılacağını belirler.
 
 ## Kasa listesi
 
-Oturum açtığınızda Monica **Kasalarınız** ekranını, her kasanız için bir kartla gösterir. Her şeyi tek bir kasada tutuyorsanız bu liste, her seferinde açtığınız tek bir kart içerir.
+Oturum açmak, logoya tıklamak ve ayarlardan çıkmak sizi doğrudan varsayılan kasanıza götürür. Başka bir kasayı açmak için ekranın üstündeki, ayrıca **Yeni kasa** seçeneğini de sunan kasa değiştiriciyi kullanın.
 
-**Kasalar** altında, atlamak için **Kasa listesini göster** seçeneğini kapatın. Oturum açmak, logoya tıklamak ve ayarlardan çıkmak sizi doğrudan varsayılan kasanıza götürür. Başka bir kasayı açmak için ekranın üstündeki, ayrıca **Yeni kasa** seçeneğini de sunan kasa değiştiriciyi kullanın.
+Birkaç kasanız varsa ve her seferinde birini seçmeyi tercih ediyorsanız **Kasalar** bölümüne gidin ve **Kasa listesini göster** seçeneğini açın. Monica bundan sonra bu durumlarda, her kasa için bir kartla **Kasalarınız** ekranını gösterir.
+
+Yeni bir hesapta liste kapalıdır. Hesabınızı Ocak 2027’den önce oluşturduysanız, siz kapatana kadar açık kalır.
 
 Liste kapalıyken varsayılan kasanız silinemez, çünkü Monica sizi oraya götürür. **Bu kasayı sil** düğmesi grileşir ve nedenini söyler. Silmek için önce **Kasa listesini göster** seçeneğini yeniden açın. Diğer kasalarınız yine silinebilir. Bir kasayı silmenin nelerin kaldırılmasına yol açtığını @doc(vaults.delete) sayfası anlatır.
 
 Hiç kasanız yoksa Monica, ilkini oluşturabilmeniz için yine de **Kasalarınız** ekranını gösterir.
+
+## Başlarken rehberi
+
+Rehber, her ekranın köşesindeki küçük bir paneldir. İlk kişinizi eklemekten bir kişi şablonunu özelleştirmeye kadar sekiz adım listeler. Her adım, onu yapacağınız ekrana götürür ve adımı hangi sırayla ve hangi ekrandan yaparsanız yapın, yapar yapmaz işaretlenir.
+
+Rehberi başlığına ve ilerlemenize küçültmek için **Rehberi küçült**, kaldırmak için **Rehberi gizle** seçeneğini seçin. Geri getirmek için **Başlarken rehberi** bölümündeki **Başlarken rehberini göster** seçeneğini açın.
+
+Rehber gizliyken ilerlemeniz saklanır ve bu sırada yaptıklarınız yine sayılır. Sonradan bir kaydı silmek, ona ait adımı geri almaz.
+
+Yeni bir hesapta rehber açıktır. Hesabınızı Ocak 2027’den önce oluşturduysanız, siz açana kadar kapalıdır. Açtığınızda Monica, zaten yaptığınızı anlayabildiği adımları işaretler.
 
 ## Oturum açma ekranındaki dil
 

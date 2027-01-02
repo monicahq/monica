@@ -1,10 +1,10 @@
 ---
 id: account.preferences
 title: Wybór języka, formatów i strefy czasowej
-description: Ustaw język, formaty czasu i daty, separatory liczb, strefę czasową oraz listę sejfów, których Monica używa dla ciebie na każdym urządzeniu.
+description: Ustaw język, formaty czasu i daty, separatory liczb, strefę czasową, listę sejfów oraz przewodnik po pierwszych krokach, których Monica używa dla ciebie na każdym urządzeniu.
 slug: preferencje
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Wybór języka, formatów i strefy czasowej
@@ -49,13 +49,25 @@ Twoja strefa czasowa decyduje o tym, jak zapisywane są dla ciebie daty i godzin
 
 ## Lista sejfów
 
-Po zalogowaniu Monica pokazuje **Twoje sejfy**, z jedną kartą dla każdego sejfu. Jeśli trzymasz wszystko w jednym sejfie, ta lista zawiera jedną kartę, którą otwierasz za każdym razem.
+Logowanie, kliknięcie logo i wyjście z ustawień prowadzą prosto do twojego domyślnego sejfu. Aby otworzyć inny sejf, użyj przełącznika sejfów u góry ekranu, który oferuje też **Nowy sejf**.
 
-W części **Sejfy** wyłącz **Pokaż listę sejfów**, aby ją pominąć. Logowanie, kliknięcie logo i wyjście z ustawień prowadzą wtedy prosto do twojego domyślnego sejfu. Aby otworzyć inny sejf, użyj przełącznika sejfów u góry ekranu, który oferuje też **Nowy sejf**.
+Jeśli masz kilka sejfów i wolisz za każdym razem wybierać jeden z nich, przejdź do części **Sejfy** i włącz **Pokaż listę sejfów**. Monica pokazuje wtedy w tych miejscach **Twoje sejfy**, z jedną kartą dla każdego sejfu.
+
+Na nowym koncie lista jest wyłączona. Jeśli twoje konto powstało przed styczniem 2027 roku, lista pozostaje włączona, dopóki jej nie wyłączysz.
 
 Gdy lista jest wyłączona, domyślnego sejfu nie można usunąć, ponieważ właśnie tam prowadzi cię Monica. Jego przycisk **Usuń ten sejf** jest wyszarzony i mówi dlaczego. Aby go usunąć, najpierw włącz z powrotem **Pokaż listę sejfów**. Pozostałe sejfy nadal można usuwać. @doc(vaults.delete) wyjaśnia, co usuwa skasowanie sejfu.
 
 Jeśli nie masz żadnego sejfu, Monica i tak pokazuje **Twoje sejfy**, aby można było utworzyć pierwszy.
+
+## Przewodnik po pierwszych krokach
+
+Przewodnik to mały panel w rogu każdego ekranu. Zawiera osiem kroków, od dodania pierwszego kontaktu po dostosowanie szablonu kontaktu. Każdy krok prowadzi na ekran, na którym się go wykonuje, i zostaje odhaczony, gdy tylko go wykonasz, w dowolnej kolejności i z dowolnego ekranu.
+
+Wybierz **Zminimalizuj przewodnik**, aby zostawić tylko jego tytuł i twój postęp, albo **Ukryj przewodnik**, aby go usunąć. Aby go przywrócić, włącz **Pokaż przewodnik po pierwszych krokach** w części **Przewodnik po pierwszych krokach**.
+
+Twój postęp zostaje zachowany, gdy przewodnik jest ukryty, a to, co zrobisz w tym czasie, nadal się liczy. Późniejsze usunięcie rekordu nie cofa wykonanego kroku.
+
+Na nowym koncie przewodnik jest włączony. Jeśli twoje konto powstało przed styczniem 2027 roku, przewodnik jest wyłączony, dopóki go nie włączysz. Monica odhacza wtedy te kroki, o których potrafi stwierdzić, że są już przez ciebie wykonane.
 
 ## Język na ekranie logowania
 

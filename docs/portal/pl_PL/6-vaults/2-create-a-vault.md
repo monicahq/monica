@@ -4,7 +4,7 @@ title: Utwórz sejf
 description: Zacznij nowy sejf dla innej części swojego życia, na przykład pracy, i zobacz, na co pozwala plan darmowy.
 slug: utworz-sejf
 section: sejfy
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Utwórz sejf
@@ -21,7 +21,7 @@ Na monicahq.com plan darmowy mieści jeden sejf, a twój sejf **Osobiste** już 
 
 ::::steps
 :::step title="Otwórz formularz"
-Przejdź do **Twoje sejfy**, czyli ekranu, na którym lądujesz po zalogowaniu, i wybierz **Nowy sejf**. **Zacznij kolejny sejf**, obok twoich sejfów, otwiera ten sam formularz.
+Otwórz przełącznik sejfów u góry ekranu i wybierz **Nowy sejf**. Jeśli lista sejfów jest włączona, **Nowy sejf** i **Zacznij kolejny sejf** w **Twoje sejfy** otwierają ten sam formularz.
 :::
 
 :::step title="Nazwij go"
@@ -43,7 +43,7 @@ Wybierz **Utwórz sejf**.
 :::
 ::::
 
-Monica mówi **Sejf został utworzony.** i pokazuje go w **Twoje sejfy**. Otwórz go, aby zacząć dodawać osoby.
+Monica mówi **Sejf został utworzony.** i otwiera go, więc można zacząć dodawać osoby. Jeśli lista sejfów jest włączona, Monica zamiast tego pokazuje nowy sejf w **Twoje sejfy**.
 
 ## Od czego zaczyna nowy sejf
 

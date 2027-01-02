@@ -4,7 +4,7 @@ title: Crear una bóveda
 description: Empiece una bóveda nueva para otra parte de su vida, como el trabajo, y vea qué permite el plan gratuito.
 slug: crear-una-boveda
 section: bovedas
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Crear una bóveda
@@ -21,7 +21,7 @@ En monicahq.com, el plan gratuito incluye una bóveda, y su bóveda **Personal**
 
 ::::steps
 :::step title="Abra el formulario"
-Vaya a **Sus bóvedas**, la pantalla a la que llega al iniciar sesión, y elija **Nueva bóveda**. **Empezar otra bóveda**, junto a sus bóvedas, abre el mismo formulario.
+Abra el selector de bóvedas de la parte superior de la pantalla y elija **Nueva bóveda**. Si activó la lista de bóvedas, **Nueva bóveda** y **Empezar otra bóveda** en **Sus bóvedas** abren el mismo formulario.
 :::
 
 :::step title="Póngale nombre"
@@ -43,7 +43,7 @@ Elija **Crear la bóveda**.
 :::
 ::::
 
-Monica dice **La bóveda está creada** y la muestra en **Sus bóvedas**. Ábrala para empezar a añadir personas.
+Monica dice **La bóveda está creada** y la abre, para que pueda empezar a añadir personas. Si activó la lista de bóvedas, Monica muestra en cambio la bóveda nueva en **Sus bóvedas**.
 
 ## Con qué empieza la bóveda nueva
 

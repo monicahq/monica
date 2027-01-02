@@ -3,16 +3,18 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\Actions;
 
 use App\Enums\DatePrecisionEnum;
+use App\Enums\GettingStartedStepEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\LifeEventCannotBeInPerson;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -50,6 +52,7 @@ class CreateLifeEvent
      * @param  bool|null  $userWasThere  null when nobody said, and then the user was there when their own contact is among the people
      * @param  bool|null  $inPerson  the answer to whether the user met the people in person, null for unspecified; only kept when the user was there with somebody else
      * @param  bool  $suggestInPerson  whether to take the type's own suggestion when nobody answered, which only the ways in that ask the question do
+     * @param  CarbonImmutable|null  $endedOn  the last day of a period, null for a single day; the first day again means a single day too
      * @param  array<int, bool>  $yearIsUnknown  the dates whose year nobody knows, keyed by field id
      * @param  array<int, bool>  $monthIsUnknown  the dates reduced to a year, keyed by field id
      * @param  array<int, string|null>  $calendars  the calendar each recurring date is written in, keyed by field id
@@ -119,6 +122,7 @@ class CreateLifeEvent
         });
 
         $this->log();
+        $this->completeGettingStartedStep();
 
         return $this->lifeEvent;
     }
@@ -131,6 +135,10 @@ class CreateLifeEvent
 
         if ($this->contact->account_id !== $this->user->account_id || $this->contact->vault_id !== $this->vault->id) {
             throw new ModelNotFoundException('This contact is in another vault.');
+        }
+
+        if ($this->endedOn?->startOfDay()->lessThan($this->happenedOn->startOfDay()) && $this->createdFrom !== LifeEventSourceEnum::Import) {
+            throw new LifeEventPeriodIsInvalid(__('The end date cannot be before the start date.'));
         }
 
         foreach ($this->participants as $participant) {
@@ -200,8 +208,16 @@ class CreateLifeEvent
             'participant_count' => $participantCount,
             'user_was_there' => $this->wasThere,
             'is_in_person' => $this->inPersonAnswer($metSomebody),
-            'ended_on' => $this->endedOn?->toDateString(),
+            'ended_on' => $this->lastDay()->greaterThan($this->happenedOn->startOfDay()) ? $this->lastDay()->toDateString() : null,
         ]);
+    }
+
+    /** An import may hold an end before the start, which is left out rather than losing the life event. */
+    private function lastDay(): CarbonImmutable
+    {
+        $firstDay = $this->happenedOn->startOfDay();
+
+        return $this->endedOn?->startOfDay()->max($firstDay) ?? $firstDay;
     }
 
     /** Somebody else has to have been there with the user for the question to mean anything. */
@@ -234,10 +250,12 @@ class CreateLifeEvent
             return;
         }
 
+        $lastInTouch = $this->datePrecision === DatePrecisionEnum::Day ? $this->lastDay()->min(CarbonImmutable::today()) : $day;
+
         Contact::query()
             ->whereKey($contactIds)
-            ->where(fn (Builder $query): Builder => $query->whereNull('last_interaction_at')->orWhere('last_interaction_at', '<', $day))
-            ->update(['last_interaction_at' => $day]);
+            ->where(fn (Builder $query): Builder => $query->whereNull('last_interaction_at')->orWhere('last_interaction_at', '<', $lastInTouch))
+            ->update(['last_interaction_at' => $lastInTouch]);
     }
 
     private function log(): void
@@ -253,5 +271,10 @@ class CreateLifeEvent
             ],
             loggable: $this->lifeEvent,
         );
+    }
+
+    private function completeGettingStartedStep(): void
+    {
+        new CompleteGettingStartedStep(user: $this->user, step: GettingStartedStepEnum::FirstLifeEvent)->execute();
     }
 }

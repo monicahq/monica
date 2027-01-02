@@ -4,7 +4,7 @@ title: Slik fungerer tidslinjen
 description: Lær hvorfor én aktivitet vises på siden til alle som var med, hvordan tidslinjen i et hvelv er organisert, og i hvilken rekkefølge oppføringene vises.
 slug: tidslinjen
 section: relasjoner-og-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Slik fungerer tidslinjen
@@ -54,6 +54,14 @@ Tidslinjen viser en side med oppføringer om gangen. Nederst velger du **Vis fle
 En oppføring viser typen aktivitet eller sammendraget, datoen og detaljene du valgte å fylle ut, for eksempel stedet, beskrivelsen og feltene til typen. Hver type har sitt eget ikon og sin egen farge først på linjen, så en flytting og et bryllup ser ulike ut med et øyekast.
 
 To korte etiketter hjelper deg å finne dine egne endringer: **Nettopp lagt til** markerer en aktivitet du nettopp har registrert, og **Endret** en du nettopp har endret.
+
+## Aktiviteter som varer i flere dager
+
+En aktivitet med sluttdato er én oppføring, uansett hvor lang den er. Den viser begge datoene og antall dager, for eksempel **19. desember til 22. desember · 4 dager**, og står under dagen den begynte. En reise fra 30. desember til 2. januar står i desember, med begge årene skrevet ut.
+
+På oversikten står det **Pågår nå** ved en aktivitet som er i gang. Den står under **Kommende** dagen den begynner, og under **Tidligere** fra dagen etter, selv før den er over. Når den er over, teller oppføringen fra siste dag.
+
+Hvis du også har fylt ut en varighet, viser siden til en person den på en egen linje, for eksempel **Varighet: 3 dager**.
 
 ## Aktiviteter og relasjoner
 

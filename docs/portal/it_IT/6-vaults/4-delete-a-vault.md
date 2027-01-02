@@ -4,7 +4,7 @@ title: Elimina una cassaforte
 description: Scopri cosa porta via con sé l’eliminazione di una cassaforte, cosa controllare prima e i passi per eliminarla definitivamente.
 slug: elimina-una-cassaforte
 section: casseforti
-last_updated: 2026-11-18
+last_updated: 2027-01-01
 ---
 
 # Elimina una cassaforte
@@ -49,7 +49,7 @@ Scegli **Elimina la cassaforte**. Per fermarti, scegli **Tienila**.
 :::
 ::::
 
-Monica dice **La cassaforte è eliminata.** e ti riporta a **Le tue casseforti**.
+Monica dice **La cassaforte è eliminata.** e ti porta alla tua cassaforte predefinita, o ti riporta a **Le tue casseforti** se hai attivato la lista delle casseforti.
 
 ## Se era la tua cassaforte predefinita
 
@@ -57,11 +57,11 @@ Quando la cassaforte che elimini è quella predefinita, un’altra delle tue cas
 
 ## Se il pulsante è disattivato
 
-Quando hai disattivato l’elenco delle casseforti, la tua cassaforte predefinita non si può eliminare, perché è dove Monica ti porta quando accedi. **Elimina questa cassaforte** è disattivato e lo dice. Riattiva **Mostra la lista delle casseforti** in **Preferenze**, poi elimina la cassaforte. @doc(account.preferences) spiega l’impostazione.
+Finché la lista delle casseforti è disattivata, come succede per un nuovo account, la tua cassaforte predefinita non si può eliminare, perché è dove Monica ti porta quando accedi. **Elimina questa cassaforte** è disattivato e lo dice. Attiva **Mostra la lista delle casseforti** in **Preferenze**, poi elimina la cassaforte. @doc(account.preferences) spiega l’impostazione.
 
 ## Se era la tua unica cassaforte
 
-Puoi eliminare la tua ultima cassaforte. La conferma ti avverte che il tuo account non conterrà più nulla. **Le tue casseforti** dice **Ancora nessuna cassaforte**, e **Crea la prima** avvia una nuova cassaforte, che diventa quella predefinita.
+Una volta attivata la lista delle casseforti, puoi eliminare la tua ultima cassaforte. La conferma ti avverte che il tuo account non conterrà più nulla. **Le tue casseforti** dice **Ancora nessuna cassaforte**, e **Crea la prima** avvia una nuova cassaforte, che diventa quella predefinita.
 
 ## Passi successivi
 

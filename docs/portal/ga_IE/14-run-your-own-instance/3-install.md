@@ -4,7 +4,7 @@ title: Suiteáil Monica
 description: Suiteáil ásc de Monica le Docker Compose ón íomhá foilsithe, nó ó na foinsí ar fhreastalaí a bhainistíonn tú, agus ansin cruthaigh an chéad chuntas.
 slug: suiteail-monica
 section: rith-do-asc-fein
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Suiteáil Monica
@@ -195,6 +195,20 @@ Chun ordú de chuid Monica a rith, mar an ceann a ainmníonn riarthóir, rith sa
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Mura féidir le Monica scríobh ina stóras
+
+Ritheann Monica mar an t-úsáideoir `www-data` laistigh den choimeádán. D’úsáid íomhánna a foilsíodh roimh an 16 Nollaig 2026 úsáideoir eile, agus is leis an úsáideoir sin fós na comhaid san imleabhar `storage`. Tar éis nuashonrú ó íomhá den sórt sin, atosaíonn an coimeádán `app` arís agus arís eile, agus deir a loga nach féidir le Monica scríobh ina stóras.
+
+Tabhair na comhaid don úsáideoir nua, ansin tosaigh Monica arís:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Athraíonn sé seo úinéir na gcomhad, ní a bhfuil iontu. Déan an rud céanna tar éis duit cúltaca den imleabhar a rinneadh le híomhá níos sine a athchóiriú.
 
 ### Coinnigh Monica luchtaithe le FrankenPHP
 

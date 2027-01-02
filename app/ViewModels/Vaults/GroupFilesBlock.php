@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -49,7 +49,7 @@ class GroupFilesBlock
                 'meta' => implode(' · ', [
                     $this->kindOf($attachment),
                     Number::fileSize($attachment->file->size_in_bytes, precision: 1),
-                    __('added :date', ['date' => $period->date($attachment->created_at, DatePrecisionEnum::Day)]),
+                    __('added :date', ['date' => $period->date($attachment->created_at->setTimezone($this->user->timezone), DatePrecisionEnum::Day)]),
                 ]),
                 'icon' => str_starts_with($attachment->file->mime_type, 'image/') ? 'memory' : 'file',
                 'url' => route('files.show', ['vault' => $this->vault, 'file' => $attachment->file]),

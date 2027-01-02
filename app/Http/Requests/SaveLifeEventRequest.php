@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -37,6 +37,7 @@ class SaveLifeEventRequest extends FormRequest
         $rules = [
             'life_event_type_id' => ['required', 'integer'],
             'happened_on' => ['required', 'date'],
+            'ended_on' => ['nullable', 'date'],
             'participants' => ['nullable', 'array'],
             'participants.*' => ['integer', 'distinct'],
             'title' => ['nullable', 'string', 'max:255'],

@@ -3,12 +3,13 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\ViewModels\Vaults;
 
+use App\Enums\DatePrecisionEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\MeetingMode;
 use App\Models\Contact;
@@ -24,6 +25,8 @@ use Illuminate\Database\Eloquent\Collection;
 
 class LifeEventFormBlock
 {
+    public const int SUGGESTED_TYPE_LIMIT = 6;
+
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
@@ -113,7 +116,7 @@ class LifeEventFormBlock
         return $value === null ? null : (string) $value;
     }
 
-    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, fieldCountLabel: string, fieldsUrl: string}>}> */
+    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, inPerson: string, fieldsUrl: string}>}> */
     public function categories(): array
     {
         return once(fn (): array => LifeEventCategory::query()
@@ -121,8 +124,7 @@ class LifeEventFormBlock
             ->where('is_active', true)
             ->with(['lifeEventTypes' => fn ($query) => $query
                 ->where('is_active', true)
-                ->orderBy('position')
-                ->with('structure.publishedVersion.assembly')])
+                ->orderBy('position')])
             ->orderBy('position')
             ->get()
             ->map(fn (LifeEventCategory $category): array => [
@@ -139,6 +141,26 @@ class LifeEventFormBlock
     public function typeCount(): int
     {
         return array_sum(array_column($this->categories(), 'typeCount'));
+    }
+
+    /**
+     * The types offered first: the first ones in the order chosen in the
+     * settings, so reordering the types there changes them. Nothing is
+     * suggested when every type already fits in the suggestion.
+     *
+     * @return list<array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, inPerson: string, fieldsUrl: string}>
+     */
+    public function suggestedTypes(): array
+    {
+        if ($this->typeCount() <= self::SUGGESTED_TYPE_LIMIT) {
+            return [];
+        }
+
+        return collect($this->categories())
+            ->flatMap(fn (array $category): array => $category['types'])
+            ->take(self::SUGGESTED_TYPE_LIMIT)
+            ->values()
+            ->all();
     }
 
     /**
@@ -171,10 +193,6 @@ class LifeEventFormBlock
 
     public function newUrl(): string
     {
-        if ($this->choosesSubject) {
-            return route('vaults.lifeEvents.new', $this->vault);
-        }
-
         return route('contacts.lifeEvents.new', ['vault' => $this->vault, 'contact' => $this->contact]);
     }
 
@@ -368,6 +386,16 @@ class LifeEventFormBlock
             ->all();
     }
 
+    /** The last day the form opens on: what was sent a moment ago when it came back refused, else what is stored. */
+    public function endDate(): string
+    {
+        if (old('life_event_type_id') !== null) {
+            return (string) old('ended_on');
+        }
+
+        return (string) $this->lifeEvent?->ended_on?->toDateString();
+    }
+
     /** @return array<string, mixed> */
     public function projection(): array
     {
@@ -402,6 +430,10 @@ class LifeEventFormBlock
             'duration' => $this->duration(),
             'people' => $this->oldParticipants(),
             'date' => (string) old('happened_on', $defaultDate),
+            'period' => LifeEventPeriod::projection(
+                endDate: $this->endDate(),
+                isOffered: $this->endDate() !== '' || ($this->lifeEvent->date_precision ?? DatePrecisionEnum::Day) === DatePrecisionEnum::Day,
+            ),
             'today' => $this->today(),
             'types' => collect($categories)->flatMap(fn (array $category): array => $category['types'])
                 ->map(fn (array $type): array => [
@@ -441,8 +473,8 @@ class LifeEventFormBlock
     }
 
     /**
-     * How long it lasted, as the reader sees it: in hours when the minutes
-     * make whole hours, in minutes otherwise, and in hours for nothing yet.
+     * How long it lasted, in the largest unit that holds it whole: days, hours
+     * or minutes, and in hours for nothing yet.
      *
      * @return array{unit: string, amount: string}
      */
@@ -454,6 +486,10 @@ class LifeEventFormBlock
             return ['unit' => 'hours', 'amount' => ''];
         }
 
+        if ((int) $minutes % 1440 === 0) {
+            return ['unit' => 'days', 'amount' => (string) intdiv((int) $minutes, 1440)];
+        }
+
         if ((int) $minutes % 60 === 0) {
             return ['unit' => 'hours', 'amount' => (string) intdiv((int) $minutes, 60)];
         }
@@ -461,11 +497,9 @@ class LifeEventFormBlock
         return ['unit' => 'minutes', 'amount' => (string) (int) $minutes];
     }
 
-    /** @return array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, fieldCountLabel: string, fieldsUrl: string} */
+    /** @return array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, inPerson: string, fieldsUrl: string} */
     private function typeRow(LifeEventType $type, LifeEventCategory $category): array
     {
-        $fieldCount = $this->countFieldsOf($type);
-
         return [
             'id' => $type->id,
             'name' => $type->name,
@@ -474,7 +508,6 @@ class LifeEventFormBlock
             'colour' => $type->colour,
             'wasThere' => $type->updates_last_in_touch,
             'inPerson' => MeetingMode::key($type->is_in_person),
-            'fieldCountLabel' => $fieldCount === 0 ? __('No extra fields') : trans_choice(':count field|:count fields', $fieldCount),
             'fieldsUrl' => route('contacts.lifeEventFields.index', [
                 'vault' => $this->vault,
                 'contact' => $this->contact,
@@ -482,11 +515,6 @@ class LifeEventFormBlock
                 'lifeEvent' => $this->lifeEvent?->uuid,
             ]),
         ];
-    }
-
-    private function countFieldsOf(LifeEventType $type): int
-    {
-        return $type->structure?->publishedVersion?->inputFields()->count() ?? 0;
     }
 
     /** @return Collection<int, FieldValue> */

@@ -4,7 +4,7 @@ title: Tarts kapcsolatot azokkal, akik számítanak
 description: Válaszd ki, milyen gyakran szeretnél újra találkozni valakivel, rendezd mindenkit ritmus szerint egy táblán, nézd meg, kivel lehet itt az ideje újra jelentkezni, halaszd el a javaslatot, és kapj róla e-mailt.
 slug: tarts-kapcsolatot-azokkal-akik-szamitanak
 section: kapcsolatok-es-tevekenysegek
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Tarts kapcsolatot azokkal, akik számítanak
@@ -58,6 +58,7 @@ Ebből néhány dolog következik:
 - **A kihagyott időpontok nem halmozódnak.** Ha öt hónapja nem láttad Phoebét, egyszer lesz javasolva, nem ötször.
 - **A ritmus módosítása ugyanattól a naptól számol újra.** Ha Phoebét havonta helyett három havonta állítod, a következő időpont az utolsó találkozás után három hónapra tolódik.
 - **Egy jövőbeli esemény a saját napján számít.** A jövő péntekre tervezett vacsora akkor mozdítja el az Utolsó kapcsolatot, amikor az a péntek eljön, nem előbb.
+- **A több napig tartó esemény az utolsó napjáig számít.** Ha december 19. és 22. között Phoebével töltöd az időt, az Utolsó kapcsolat minden nap előrébb lép, aztán december 22-én marad.
 
 ## Javaslat elhalasztása
 

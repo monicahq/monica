@@ -4,7 +4,7 @@ title: Manter contato com as pessoas importantes
 description: Escolha com que frequência você quer retomar o contato com alguém, organize todos por ritmo em um quadro, veja com quem pode ser hora de retomar o contato, adie uma sugestão e receba um e-mail sobre isso.
 slug: manter-contato
 section: relacoes-e-atividades
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Manter contato com as pessoas importantes
@@ -58,6 +58,7 @@ Algumas coisas decorrem disso:
 - **Os momentos perdidos não se acumulam.** Se você não vê Phoebe há cinco meses, ela é sugerida uma vez, não cinco.
 - **Mudar o ritmo recalcula a partir do mesmo dia.** Mude Phoebe de todo mês para a cada três meses, e o próximo momento passa a ser três meses depois da última vez que você a viu.
 - **Uma atividade futura conta no dia dela.** Um jantar planejado para a próxima sexta-feira move Último contato quando essa sexta-feira chega, não antes.
+- **Um evento de vários dias conta até o último dia dele.** Passe de 19 a 22 de dezembro com Phoebe, e Último contato avança a cada dia e depois fica em 22 de dezembro.
 
 ## Adie uma sugestão
 

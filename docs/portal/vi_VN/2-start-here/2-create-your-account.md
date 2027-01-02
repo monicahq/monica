@@ -4,7 +4,7 @@ title: Tạo tài khoản của bạn
 description: Đăng ký bằng khóa truy cập hoặc mật khẩu, xác nhận địa chỉ thư và mở kho đầu tiên mà Monica chuẩn bị cho bạn.
 slug: tao-tai-khoan-cua-ban
 section: bat-dau-tai-day
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Tạo tài khoản của bạn
@@ -88,11 +88,13 @@ Cho đến khi bạn xác nhận địa chỉ, Monica hiện màn hình xác nh�
 
 Lần đầu bạn vào, Monica hiện một lá thư ngắn từ chúng tôi. Hãy đọc nó, rồi chọn **Cho tôi vào**. Lá thư chỉ hiện một lần.
 
-## Mở kho Cá nhân
+## Khám phá kho Cá nhân của bạn
 
-Bạn đến màn hình **Kho của bạn**. Monica đã tạo sẵn cho bạn một kho tên là **Cá nhân**. Kho là một ngăn dành cho một phần cuộc sống của bạn, và mỗi người bạn ghi lại đều nằm trong một kho. @doc(concepts.model) giải thích kỹ hơn về kho.
+Bạn đến kho đầu tiên của mình, kho mà Monica đã tạo sẵn cho bạn và đặt tên là **Cá nhân**. Kho là một ngăn dành cho một phần cuộc sống của bạn, và mỗi người bạn ghi lại đều nằm trong một kho. @doc(concepts.model) giải thích kỹ hơn về kho.
 
-Mở **Cá nhân**. Bảng điều khiển của nó lúc này còn trống, và điều đó là bình thường: chưa có ai trong đó.
+Bảng điều khiển của nó lúc này còn trống, và điều đó là bình thường: chưa có ai trong đó.
+
+Hướng dẫn **Bắt đầu**, ở góc màn hình, liệt kê tám bước để khám phá Monica. Chọn một bước để đến màn hình nơi bạn thực hiện nó. Bạn có thể thu nhỏ hoặc ẩn hướng dẫn bất cứ lúc nào, và @doc(account.preferences, "hiển thị lại nó trong phần tùy chọn").
 
 :::note
 Ngay sau khi bạn đăng ký, Monica chuẩn bị các mẫu khác, các loại quan hệ và các loại hoạt động của bạn ở chế độ nền. Nếu trong phút đầu tiên, một biểu mẫu báo chưa có gì để chọn, hãy chờ một lát rồi mở lại.

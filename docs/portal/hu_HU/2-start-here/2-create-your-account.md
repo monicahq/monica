@@ -4,7 +4,7 @@ title: Fiók létrehozása
 description: Regisztrálj azonosítókulccsal vagy jelszóval, erősítsd meg az e-mail-címedet, és nyisd meg az első széfet, amelyet a Monica előkészít neked.
 slug: fiok-letrehozasa
 section: kezdd-itt
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Fiók létrehozása
@@ -88,11 +88,13 @@ Amíg nem erősíted meg a címet, a Monica a fiókod helyett a megerősítő k�
 
 Amikor először lépsz be, a Monica megmutat egy rövid levelet tőlünk. Olvasd el, majd válaszd az **Engedj be** gombot. Csak egyszer jelenik meg.
 
-## Nyisd meg a Személyes széfet
+## Fedezd fel a Személyes széfedet
 
-Ide érkezel: **A széfjeid**. A Monica már létrehozott neked egy széfet **Személyes** néven. A széf egy rekesz az életed egy részéhez, és minden rögzített személy valamelyikben él. A @doc(concepts.model) részletesebben elmagyarázza a széfeket.
+Az első széfedbe érkezel, amelyet a Monica már létrehozott neked, és a **Személyes** nevet adta neki. A széf egy rekesz az életed egy részéhez, és minden rögzített személy valamelyikben él. A @doc(concepts.model) részletesebben elmagyarázza a széfeket.
 
-Nyisd meg a **Személyes** széfet. Az irányítópultja egyelőre üres, ami rendben van: még senki sincs benne.
+Az áttekintése egyelőre üres, ami rendben van: még senki sincs benne.
+
+Az **Első lépések** útmutató a képernyő sarkában nyolc lépést sorol fel, amelyekkel megismerheted a Monicát. Válassz egy lépést, hogy arra a képernyőre juss, ahol elvégezheted. Az útmutatót bármikor kicsinyítheted vagy elrejtheted, és @doc(account.preferences, "újra megjelenítheted a beállításaidban").
 
 :::note
 Közvetlenül a regisztráció után a Monica a háttérben előkészíti a többi sablonodat, a kapcsolattípusaidat és a tevékenységtípusaidat. Ha az első percben egy űrlap azt írja, hogy még nincs miből választani, várj egy kicsit, és nyisd meg újra.

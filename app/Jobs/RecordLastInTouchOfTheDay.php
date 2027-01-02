@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -25,8 +25,9 @@ use Illuminate\Support\Facades\Cache;
  * Bring Last in touch and Last seen up to date for the people of a life event recorded ahead of its day,
  * now that the day has come. Nothing else writes when a date passes, so it runs nightly. Last in touch
  * looks at yesterday as well as today so that a missed run only delays a date rather than losing it.
- * Last seen cannot rely on that, because a trip changes it every day and a month, a year or a decade
- * only counts once it is over, so the job remembers the last day it finished and catches up from there.
+ * That is not enough for a trip, which changes both dates every day, nor for Last seen, where a month,
+ * a year or a decade only counts once it is over, so the job remembers the last day it finished and
+ * catches up from there.
  */
 class RecordLastInTouchOfTheDay implements ShouldQueue
 {
@@ -41,7 +42,7 @@ class RecordLastInTouchOfTheDay implements ShouldQueue
         $refreshedOn = Cache::get(self::LAST_SEEN_REFRESHED_ON);
         $since = is_string($refreshedOn) ? CarbonImmutable::parse($refreshedOn)->startOfDay() : null;
 
-        $lastInTouch = $this->lastInTouchContactIds();
+        $lastInTouch = $this->lastInTouchContactIds($today, $since);
 
         $lastInTouch
             ->chunk(200)
@@ -56,15 +57,23 @@ class RecordLastInTouchOfTheDay implements ShouldQueue
     }
 
     /** @return Collection<int, int> */
-    private function lastInTouchContactIds(): Collection
+    private function lastInTouchContactIds(CarbonImmutable $today, ?CarbonImmutable $since): Collection
     {
-        $lifeEvents = LifeEvent::query()
-            ->whereDate('happened_on', '>=', CarbonImmutable::yesterday())
-            ->whereDate('happened_on', '<=', CarbonImmutable::today())
+        $yesterday = $today->subDay();
+        $started = fn (): Builder => LifeEvent::query()
+            ->whereDate('happened_on', '<=', $today)
             ->where('user_was_there', true)
             ->select('id');
 
-        return $this->participantsOf($lifeEvents);
+        $periods = $started()
+            ->where('date_precision', DatePrecisionEnum::Day)
+            ->whereNotNull('ended_on')
+            ->when($since instanceof CarbonImmutable, fn (Builder $query): Builder => $query->whereDate('ended_on', '>=', $yesterday->min($since)));
+
+        return $this->participantsOf($started()->whereDate('happened_on', '>=', $yesterday))
+            ->merge($this->participantsOf($periods))
+            ->unique()
+            ->values();
     }
 
     /**
