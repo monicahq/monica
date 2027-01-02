@@ -422,6 +422,14 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #fdb913 0 33%, #006a44 33% 66%, #c1272d 66%)',
         ],
+        'mr_IN' => [
+            'label' => 'मराठी',
+            'region' => 'भारत',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            'numbers' => 'latn',
+            'flag' => 'radial-gradient(circle at 50% 50%, transparent 0 5%, #000080 5% 7%, transparent 7%), linear-gradient(to bottom, #ff9933 0 33.33%, #fff 33.33% 66.66%, #138808 66.66%)',
+        ],
         'ml_IN' => [
             'label' => 'മലയാളം',
             'region' => 'ഇന്ത്യ',
