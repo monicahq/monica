@@ -4,7 +4,7 @@ title: Εγκατάσταση του Monica
 description: Εγκαταστήστε μια εγκατάσταση του Monica με Docker Compose από τη δημοσιευμένη εικόνα, ή από τον πηγαίο κώδικα σε διακομιστή που διαχειρίζεστε, και δημιουργήστε τον πρώτο λογαριασμό.
 slug: egkatastasi-tou-monica
 section: trexte-ti-diki-sas-egkatastasi
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Εγκατάσταση του Monica
@@ -195,6 +195,20 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Αν το Monica δεν μπορεί να γράψει στον αποθηκευτικό του χώρο
+
+Το Monica τρέχει ως χρήστης `www-data` μέσα στο container. Οι εικόνες που δημοσιεύτηκαν πριν από τις 16 Δεκεμβρίου 2026 χρησιμοποιούσαν άλλον χρήστη, και τα αρχεία στον τόμο `storage` ανήκουν ακόμη σε εκείνον. Μετά από ενημέρωση από μια τέτοια εικόνα, το container `app` επανεκκινείται ξανά και ξανά, και το αρχείο καταγραφής του λέει ότι το Monica δεν μπορεί να γράψει στον αποθηκευτικό του χώρο.
+
+Δώστε τα αρχεία στον νέο χρήστη και μετά ξεκινήστε ξανά το Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Αυτό αλλάζει τον κάτοχο των αρχείων, όχι το περιεχόμενό τους. Κάντε το ίδιο αφού επαναφέρετε ένα αντίγραφο ασφαλείας του τόμου που έγινε με παλαιότερη εικόνα.
 
 ### Κρατήστε το Monica φορτωμένο με το FrankenPHP
 

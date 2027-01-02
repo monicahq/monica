@@ -4,7 +4,7 @@ title: Zainstaluj Monicę
 description: Zainstaluj instancję Monici przez Docker Compose z opublikowanego obrazu albo ze źródeł na serwerze, którym zarządzasz, a potem utwórz pierwsze konto.
 slug: zainstaluj-monice
 section: uruchom-wlasna-instancje
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Zainstaluj Monicę
@@ -195,6 +195,20 @@ Aby uruchomić polecenie Monici, na przykład to, które wyznacza administratora
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Jeśli Monica nie może zapisywać w swoim magazynie
+
+Monica działa w kontenerze jako użytkownik `www-data`. Obrazy opublikowane przed 16 grudnia 2026 używały innego użytkownika, a pliki w wolumenie `storage` nadal należą do niego. Po aktualizacji z takiego obrazu kontener `app` ciągle uruchamia się ponownie, a jego dziennik informuje, że Monica nie może zapisywać w swoim magazynie.
+
+Przekaż pliki nowemu użytkownikowi, a potem uruchom Monicę ponownie:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+To zmienia właściciela plików, a nie ich zawartość. Zrób to samo po przywróceniu kopii zapasowej wolumenu utworzonej ze starszym obrazem.
 
 ### Utrzymaj Monicę załadowaną dzięki FrankenPHP
 
