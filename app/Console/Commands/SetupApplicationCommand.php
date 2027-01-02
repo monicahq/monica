@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -39,6 +39,10 @@ class SetupApplicationCommand extends Command
             return self::FAILURE;
         }
 
+        if (! $this->storageIsWritable()) {
+            return self::FAILURE;
+        }
+
         if (! $this->waitForDatabase()) {
             return self::FAILURE;
         }
@@ -67,6 +71,25 @@ class SetupApplicationCommand extends Command
         }
 
         return $this->option($phase) === true;
+    }
+
+    /**
+     * A Docker volume keeps the owner of its files, so one filled by an image that ran as another user
+     * cannot be written to. This comes before the database, since a SQLite file may live in there too.
+     */
+    private function storageIsWritable(): bool
+    {
+        foreach ([storage_path(), config('view.compiled')] as $directory) {
+            if (is_writable($directory)) {
+                continue;
+            }
+
+            $this->components->error("Monica cannot write to {$directory}. Make the user that runs Monica the owner of the storage folder. The installation guide has the commands.");
+
+            return false;
+        }
+
+        return true;
     }
 
     /**

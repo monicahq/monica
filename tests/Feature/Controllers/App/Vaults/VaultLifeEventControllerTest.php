@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -24,16 +24,25 @@ final class VaultLifeEventControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_opens_the_panel_on_the_dashboard(): void
+    public function it_shows_the_form_writing_down_a_life_event(): void
     {
         [$user, $vault] = $this->michael();
 
         $this->actingAs($user)
             ->get(route('vaults.lifeEvents.new', $vault))
             ->assertOk()
-            ->assertSee('x-data="lifeEventPanel(', escape: false)
-            ->assertSee('aria-controls="life-event-panel"', escape: false)
-            ->assertSee('aria-label="Pick a date"', escape: false);
+            ->assertSee('Add a life event');
+    }
+
+    #[Test]
+    public function it_does_not_find_the_page_in_a_vault_without_the_signed_in_person(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $this->actingAs($user)
+            ->get(route('vaults.lifeEvents.new', $vault))
+            ->assertNotFound();
     }
 
     #[Test]

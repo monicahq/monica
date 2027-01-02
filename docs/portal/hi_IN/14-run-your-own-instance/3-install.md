@@ -4,7 +4,7 @@ title: Monica इंस्टॉल करें
 description: प्रकाशित इमेज से Docker Compose के साथ, या अपने सँभाले सर्वर पर सोर्स से Monica का इंस्टेंस इंस्टॉल करें, फिर पहला खाता बनाएँ।
 slug: monica-install-karen
 section: apna-instance-chalayen
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica इंस्टॉल करें
@@ -195,6 +195,20 @@ Monica का कोई कमांड चलाने के लिए, जै
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### अगर Monica अपने स्टोरेज में लिख न सके
+
+Monica कंटेनर के अंदर `www-data` उपयोगकर्ता के रूप में चलता है। 16 दिसंबर 2026 से पहले प्रकाशित इमेज किसी और उपयोगकर्ता का इस्तेमाल करती थीं, और `storage` वॉल्यूम की फ़ाइलें अब भी उसी की हैं। ऐसी इमेज से अपडेट करने के बाद `app` कंटेनर बार-बार रीस्टार्ट होता है, और उसका लॉग बताता है कि Monica अपने स्टोरेज में लिख नहीं सकता।
+
+फ़ाइलों का स्वामित्व नए उपयोगकर्ता को दें, फिर Monica को दोबारा शुरू करें:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+इससे फ़ाइलों का स्वामी बदलता है, उनकी सामग्री नहीं। पुरानी इमेज के साथ बनाए गए वॉल्यूम के बैकअप को पुनर्स्थापित करने के बाद भी यही करें।
 
 ### FrankenPHP के साथ Monica को लोड रखें
 

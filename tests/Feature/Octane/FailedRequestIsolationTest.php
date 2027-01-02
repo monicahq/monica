@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -43,6 +43,6 @@ final class FailedRequestIsolationTest extends TestCase
 
         $this->assertSame($levelBefore, DB::transactionLevel());
         $this->assertDatabaseMissing('vaults', ['account_id' => $jim->account_id]);
-        $this->onWorker($this->pageRequest(null, route('auth.login.new')))->assertOk()->assertSee('lang="en"', escape: false);
+        $this->onWorker($this->pageRequest(null, route('auth.login.new')))->assertOk()->assertSee('lang="en-US"', escape: false);
     }
 }

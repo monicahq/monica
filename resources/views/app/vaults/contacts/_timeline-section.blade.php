@@ -1,6 +1,6 @@
 {{-- The timeline of somebody, the way to add a life event to it, and the offer to undo a deletion. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\ContactViewModel $viewModel --}}
@@ -49,7 +49,7 @@
   @endif
 
   @if ($viewModel->lifeEventForm()->isRendered() && ! ($viewModel->lifeEventForm()->isEditing() && $viewModel->timeline()->lists((int) $viewModel->lifeEventForm()->editingId())))
-    @include('app.vaults.contacts._life-event-panel', ['form' => $viewModel->lifeEventForm()])
+    @include('app.vaults.contacts._life-event-panel', ['form' => $viewModel->lifeEventForm(), 'exitUrl' => null])
   @endif
 
   @include('app.vaults.contacts._timeline', ['timeline' => $viewModel->timeline(), 'form' => $viewModel->lifeEventForm()])

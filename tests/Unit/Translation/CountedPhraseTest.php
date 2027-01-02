@@ -18,21 +18,30 @@ final class CountedPhraseTest extends TestCase
 {
     /** @var array<string, int> */
     private const array WORDINGS_PER_LOCALE = [
+        'af_ZA' => 2,
         'ar_SA' => 6,
+        'bg_BG' => 2,
+        'fa_IR' => 2,
         'bn_BD' => 2,
         'ca_ES' => 2,
+        'cs_CZ' => 3,
         'da_DK' => 2,
         'de_DE' => 2,
         'el_GR' => 2,
         'en' => 2,
+        'en_US' => 2,
         'es_419' => 2,
         'es_ES' => 2,
+        'et_EE' => 2,
         'fi_FI' => 2,
         'fil_PH' => 2,
         'fr_CA' => 2,
         'fr_FR' => 2,
         'ga_IE' => 3,
+        'gu_IN' => 2,
+        'he_IL' => 2,
         'hi_IN' => 2,
+        'hr_HR' => 3,
         'hu_HU' => 2,
         'id_ID' => 1,
         'is_IS' => 2,
@@ -40,17 +49,29 @@ final class CountedPhraseTest extends TestCase
         'ja_JP' => 1,
         'ko_KR' => 1,
         'lt_LT' => 3,
+        'mr_IN' => 2,
+        'ml_IN' => 2,
+        'ms_MY' => 1,
         'nb_NO' => 2,
         'nl_NL' => 2,
+        'pa_IN' => 2,
         'pl_PL' => 3,
         'pt_BR' => 2,
         'pt_PT' => 2,
+        'ro_RO' => 3,
         'ru_RU' => 3,
         'si_LK' => 1,
+        'sr_Latn' => 3,
+        'sq_AL' => 2,
+        'sl_SI' => 4,
+        'sk_SK' => 3,
         'sv_SE' => 2,
+        'sw_KE' => 2,
         'ta_IN' => 2,
+        'te_IN' => 2,
         'th_TH' => 1,
         'tr_TR' => 1,
+        'uk_UA' => 3,
         'uz_UZ' => 1,
         'vi_VN' => 1,
         'zh_CN' => 1,
@@ -119,6 +140,29 @@ final class CountedPhraseTest extends TestCase
         $this->assertSame('1 persona', trans_choice(':count person|:count people', 1));
         $this->assertSame('2 personas', trans_choice(':count person|:count people', 2));
         $this->assertSame('1000 personas', trans_choice(':count person|:count people', 1000));
+    }
+
+    #[Test]
+    public function it_says_each_of_the_three_serbian_plurals(): void
+    {
+        $this->app->setLocale('sr_Latn');
+
+        $readings = [
+            1 => '1 kontakt',
+            2 => '2 kontakta',
+            4 => '4 kontakta',
+            5 => '5 kontakata',
+            11 => '11 kontakata',
+            12 => '12 kontakata',
+            21 => '21 kontakt',
+            22 => '22 kontakta',
+            25 => '25 kontakata',
+            101 => '101 kontakt',
+        ];
+
+        foreach ($readings as $number => $reading) {
+            $this->assertSame($reading, trans_choice(':count contact|:count contacts', $number), (string) $number);
+        }
     }
 
     #[Test]
