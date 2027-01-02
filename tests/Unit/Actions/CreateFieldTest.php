@@ -32,7 +32,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateFieldTest extends TestCase
+final class CreateFieldTest extends TestCase
 {
     use RefreshDatabase;
 

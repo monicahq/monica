@@ -14,6 +14,7 @@ use App\Http\Controllers\Controller;
 use App\Models\RelationshipType;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class RelationshipTypePositionController extends Controller
 {
@@ -21,6 +22,7 @@ class RelationshipTypePositionController extends Controller
     {
         $request->validate([
             'position' => ['required', 'integer', 'min:1'],
+            'direction' => ['nullable', 'string', Rule::in(['up', 'down'])],
         ]);
 
         new UpdateRelationshipTypePosition(
@@ -31,6 +33,8 @@ class RelationshipTypePositionController extends Controller
 
         return redirect()->route('settings.relationshipTypes.index')
             ->with('status', __('The order is saved.'))
-            ->with('status_description', __('The types are offered in the order you put them in.'));
+            ->with('status_description', __('The types are offered in the order you put them in.'))
+            ->with('moved', $relationshipType->id)
+            ->with('direction', $request->input('direction'));
     }
 }

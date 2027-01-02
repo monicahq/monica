@@ -30,6 +30,8 @@ use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
 use App\Models\User;
+use App\Models\Vault;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -76,6 +78,7 @@ class MergeContacts
         DB::transaction(function () use ($decisions): void {
             // A deadlock reruns this closure, so drop what a rolled back attempt left in memory.
             $this->ledger = [];
+            $this->guardAgainstADeletion();
             $this->kept->refresh();
             $this->absorbed->refresh();
 
@@ -105,12 +108,30 @@ class MergeContacts
 
             $this->absorbed->delete();
 
+            Vault::query()
+                ->whereKey($this->absorbed->vault_id)
+                ->where('contact_count', '>', 0)
+                ->decrement('contact_count');
+
             $this->record();
         }, attempts: 3);
 
         $this->log();
 
         return $this->merge;
+    }
+
+    private function guardAgainstADeletion(): void
+    {
+        $stillThere = Contact::query()
+            ->whereKey([$this->kept->id, $this->absorbed->id])
+            ->orderBy('id')
+            ->lockForUpdate()
+            ->pluck('id');
+
+        if ($stillThere->count() !== 2) {
+            throw new ModelNotFoundException('One of these contacts is already deleted.');
+        }
     }
 
     /** @param  array{fingerprint: string}  $preview */
@@ -401,6 +422,7 @@ class MergeContacts
 
             $twin = Relationship::query()
                 ->where('relationship_type_id', $relationship->relationship_type_id)
+                ->where('status', $relationship->status)
                 ->where(function ($query) use ($relationship, $sideA, $sideB): void {
                     $query->where(fn ($query) => $query->where('contact_a_id', $sideA)->where('contact_b_id', $sideB));
 

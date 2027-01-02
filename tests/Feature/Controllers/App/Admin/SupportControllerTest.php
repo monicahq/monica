@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportControllerTest extends TestCase
+final class SupportControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -172,7 +172,7 @@ class SupportControllerTest extends TestCase
             ->from(route('admin.support.show', ['supportRequest' => $supportRequest->uuid]))
             ->followingRedirects()
             ->post(route('admin.support.notes.create', ['supportRequest' => $supportRequest->uuid]), ['body' => ''])
-            ->assertSee('mode: \'note\'', escape: false);
+            ->assertSee("mode: 'note'", escape: false);
     }
 
     #[Test]

@@ -4,7 +4,7 @@ title: Giữ liên lạc với những người quan trọng
 description: Chọn tần suất bạn muốn liên lạc lại với ai đó, xếp mọi người theo nhịp trên một bảng, xem ai có thể đã đến lúc liên lạc lại, tạm hoãn một gợi ý, và nhận một email về chúng.
 slug: giu-lien-lac-voi-nhung-nguoi-quan-trong
 section: quan-he-va-hoat-dong
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Giữ liên lạc với những người quan trọng
@@ -58,6 +58,7 @@ Từ đó rút ra vài điều:
 - **Các thời điểm bị lỡ không chồng chất.** Nếu bạn không gặp Phoebe năm tháng, cô ấy được gợi ý một lần, không phải năm lần.
 - **Đổi nhịp thì tính lại từ cùng ngày.** Đổi Phoebe từ mỗi tháng sang mỗi ba tháng, và thời điểm tiếp theo dời đến ba tháng sau lần cuối bạn gặp cô ấy.
 - **Một hoạt động trong tương lai được tính vào đúng ngày của nó.** Một bữa tối được lên kế hoạch vào thứ Sáu tuần sau làm dời Liên lạc lần cuối khi thứ Sáu đó đến, không phải trước đó.
+- **Một hoạt động kéo dài nhiều ngày được tính đến ngày cuối của nó.** Dành từ ngày 19 đến ngày 22 tháng 12 với Phoebe, và Liên lạc lần cuối dời đi mỗi ngày, rồi dừng ở ngày 22 tháng 12.
 
 ## Tạm hoãn một gợi ý
 

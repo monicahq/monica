@@ -16,7 +16,7 @@ use App\Models\ContactRhythm;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KeepInTouchLaneEnumTest extends TestCase
+final class KeepInTouchLaneEnumTest extends TestCase
 {
     #[Test]
     public function it_puts_somebody_without_a_rhythm_in_not_decided_yet(): void

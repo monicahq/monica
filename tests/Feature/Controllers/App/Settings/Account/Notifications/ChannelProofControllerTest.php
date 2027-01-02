@@ -17,10 +17,11 @@ use App\Notifications\ChannelProofCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
+use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChannelProofControllerTest extends TestCase
+final class ChannelProofControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -69,6 +70,24 @@ class ChannelProofControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_eleventh_code_within_a_day_even_when_the_number_changes(): void
+    {
+        NotificationFacade::fake();
+        $user = $this->readyTextMessage();
+
+        foreach (range(10, 19) as $lastDigits) {
+            $this->put(route('settings.notifications.update', 'sms'), ['is_enabled' => false, 'destination' => "+157055501{$lastDigits}"]);
+            $this->post(route('settings.notifications.proof.store', 'sms'))->assertRedirect(route('settings.notifications.index'));
+            $this->travel(61)->seconds();
+        }
+
+        $this->put(route('settings.notifications.update', 'sms'), ['is_enabled' => false, 'destination' => '+15705550199']);
+
+        $this->post(route('settings.notifications.proof.store', 'sms'))->assertTooManyRequests();
+        NotificationFacade::assertSentToTimes($user, ChannelProofCode::class, 10);
+    }
+
+    #[Test]
     public function typing_the_code_back_proves_the_number(): void
     {
         $user = $this->readyTextMessage();
@@ -95,6 +114,30 @@ class ChannelProofControllerTest extends TestCase
         $response = $this->put(route('settings.notifications.proof.update', 'sms'), ['code' => '000000']);
 
         $response->assertSessionHasErrors(['code']);
+    }
+
+    #[Test]
+    public function a_refused_code_puts_the_reader_back_in_its_field_with_the_reason(): void
+    {
+        $user = $this->readyTextMessage();
+        $this->channel($user)->update([
+            'proof_code_hash' => Hash::make('123456'),
+            'proof_expires_at' => now()->addMinutes(10),
+        ]);
+
+        $this->get(route('settings.notifications.index'))
+            ->assertDontSee('aria-describedby="sms-code-error"', escape: false)
+            ->assertDontSee('autofocus', escape: false);
+
+        $response = $this->followingRedirects()
+            ->put(route('settings.notifications.proof.update', 'sms'), ['code' => '000000']);
+
+        $response->assertOk();
+        $field = Str::betweenFirst((string) $response->getContent(), 'id="sms-code"', '/>');
+        $this->assertStringContainsString('aria-invalid="true"', $field);
+        $this->assertStringContainsString('aria-describedby="sms-code-error"', $field);
+        $this->assertStringContainsString('autofocus', $field);
+        $response->assertSee('id="sms-code-error"', escape: false);
     }
 
     #[Test]

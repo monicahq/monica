@@ -49,7 +49,7 @@ use PDOException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MoveRecordToStructureVersionTest extends TestCase
+final class MoveRecordToStructureVersionTest extends TestCase
 {
     use RefreshDatabase;
 

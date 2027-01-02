@@ -116,9 +116,7 @@ class GroupMemberController extends Controller
                 leftOn: $leftOn !== null ? CarbonImmutable::parse($leftOn) : null,
                 leftPrecision: $leftPrecision === DatePrecisionEnum::Unknown->value ? DatePrecisionEnum::Day : DatePrecisionEnum::from($leftPrecision),
             )->execute();
-        } catch (ContactIsAlreadyInTheGroup $e) {
-            throw ValidationException::withMessages(['left_on' => $e->getMessage()]);
-        } catch (MembershipEndsBeforeItStarts $e) {
+        } catch (ContactIsAlreadyInTheGroup|MembershipEndsBeforeItStarts $e) {
             throw ValidationException::withMessages(['left_on' => $e->getMessage()]);
         }
 

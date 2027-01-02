@@ -102,7 +102,7 @@ $log = 'The change is written to the account log.';
 
 return [
     'name' => 'Knowledge lists',
-    'description' => 'Tables kept in a folder of a vault\'s Knowledge: the books somebody has read, the paint reference of each room. The owner names the columns, every column holds text, and each item holds one text per column.',
+    'description' => "Tables kept in a folder of a vault's Knowledge: the books somebody has read, the paint reference of each room. The owner names the columns, every column holds text, and each item holds one text per column.",
     'sections' => [
         [
             'id' => 'knowledge-lists-index',
@@ -115,7 +115,7 @@ return [
             'method' => 'GET',
             'path' => '/vaults/{vault}/knowledge/lists',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/lists",
-            'description' => 'List the lists of a vault\'s Knowledge by title, without their columns and items.',
+            'description' => "List the lists of a vault's Knowledge by title, without their columns and items.",
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam],
             'queryParams' => [
@@ -144,7 +144,7 @@ return [
             'method' => 'POST',
             'path' => '/vaults/{vault}/knowledge/lists',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/lists",
-            'description' => 'Start a list in a vault\'s Knowledge, with the columns Name and Note.',
+            'description' => "Start a list in a vault's Knowledge, with the columns Name and Note.",
             'body' => [
                 'Every field is optional. A list without a title is called “Untitled list”. Without a folder it goes to the first folder of the vault, and a vault without any folder gets one called “General” to hold it. Rename, add or remove columns through the columns endpoints.',
                 $log,

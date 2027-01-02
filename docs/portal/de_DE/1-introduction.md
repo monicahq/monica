@@ -4,18 +4,20 @@ title: Willkommen im Monica-Leitfaden
 description: Erfahren Sie, was Monica ist, was es enthält und wo Sie anfangen, egal ob Sie monicahq.com oder eine eigene Instanz nutzen.
 slug: willkommen-im-monica-leitfaden
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Willkommen im Monica-Leitfaden
 
-Monica hilft Ihnen, sich an die Menschen in Ihrem Leben zu erinnern: wer sie sind, wie sie miteinander verbunden sind, was ihnen widerfahren ist und wann Sie sich melden sollten.
+Monica ist eine quelloffene persönliche Datenbank für Ihr Leben. Behalten Sie den Überblick über die Menschen, die Ihnen wichtig sind, die Dinge, die Sie besitzen, die Orte, die Sie kennen, und das, was Sie unterwegs lernen.
 
 ## Was Monica ist
 
-Monica ist ein quelloffener persönlicher Beziehungsmanager. Stellen Sie es sich als privates Notizbuch über die Menschen um Sie herum vor. Es ist kein soziales Netzwerk: Die Menschen, über die Sie schreiben, erfahren nichts davon, und niemand sonst kann Ihr Konto öffnen.
+Stellen Sie sich Monica als privates Notizbuch vor, in dem Sie Einträge miteinander verknüpfen können. Halten Sie ein Abendessen mit Rachel Green einmal fest und finden Sie es sowohl in der Chronik Ihres Tresors als auch auf Rachels Seite. Wenn Sie Rachel als Kontakt hinzufügen, wird sie nicht benachrichtigt.
 
-Angenommen, Sie möchten sich merken, dass Rachel Green am 5. Mai Geburtstag hat und mit Ross Geller befreundet ist. Sie halten beides einmal fest. Monica bewahrt es auf Rachels Seite auf und erinnert Sie jedes Jahr an ihren Geburtstag.
+Ihr Konto ist persönlich. Sie können @doc(sharing.create-link, "einen Kontakt per Link teilen"). Wer Zugriff auf den Link hat, kann lesen, was Sie zeigen möchten, es aber nicht bearbeiten. Monica bietet noch keine Bereiche, in denen mehrere Personen gemeinsam Einträge bearbeiten können.
+
+Sie können Monica für sich allein nutzen. Wenn Sie sich entscheiden, einen KI-Assistenten zu verbinden, können Sie ihm den Zugriff später wieder entziehen.
 
 ## Was Monica enthält
 
@@ -24,8 +26,10 @@ Angenommen, Sie möchten sich merken, dass Rachel Green am 5. Mai Geburtstag hat
 - **Aktivitäten.** Dinge, die jemandem widerfahren sind, etwa ein Umzug, eine neue Stelle oder eine Hochzeit, in der Reihenfolge, in der sie geschehen sind.
 - **Erinnerungen.** Termine, an die Monica Sie einmalig oder jedes Jahr erinnert.
 - **Vorlagen.** Die Gestalt jeder Seite: welche Abschnitte ein Kontakt hat und welche Felder jeder Abschnitt enthält. Sie können sie anpassen, damit sie zu dem passen, was Sie festhalten möchten.
+- **Besitz und Standorte.** Erfassen Sie ein Fahrrad, wo Sie es aufbewahren und wann Sie es zuletzt repariert haben.
+- **Wissen.** Führen Sie Notizen und Listen, etwa Rezepte oder Bücher, die Sie gelesen haben. Siehe @doc(knowledge.introduction).
 
-Alles, was Sie festhalten, liegt in einem Tresor, einem Fach, das Sie für einen Teil Ihres Lebens führen können. @doc(concepts.model) erklärt, wie diese Teile zusammenpassen.
+Ein Tresor hält einen Teil Ihres Lebens von einem anderen getrennt. Ihre Kontakte, Ihr Besitz und Ihre Notizen gehören zu einem Tresor. Dieselben Standorte können Sie in mehreren Tresoren verwenden. @doc(concepts.model) erklärt, wie diese Teile zusammenpassen.
 
 ## Wo Monica läuft
 

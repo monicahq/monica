@@ -24,7 +24,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionFormViewModelTest extends TestCase
+final class PossessionFormViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Date;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarketplaceStatisticsTest extends TestCase
+final class MarketplaceStatisticsTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactMergeControllerTest extends TestCase
+final class ContactMergeControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -43,6 +43,30 @@ class ContactMergeControllerTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee(route('contacts.show', ['vault' => $jim->vault, 'contact' => $jim]));
         $response->assertSee(route('contacts.show', ['vault' => $jim->vault, 'contact' => $james]));
+    }
+
+    #[Test]
+    public function it_names_each_question_after_the_field_it_decides(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->publishedContactVersion($user);
+        $field = $this->fieldCarriedBy($version);
+        [$jim, $james] = $this->twoContactsOf($user, $version);
+        $this->valueFor($jim, $field, 'jim@dundermifflin.com');
+        $this->valueFor($james, $field, 'james@dundermifflin.com');
+
+        $response = $this->actingAs($user)->get(
+            route('contacts.merge.show', ['vault' => $jim->vault, 'contact' => $jim, 'other' => $james])
+        );
+
+        $response->assertStatus(200);
+        $response->assertSeeInOrder([
+            'id="conflict-1-title"',
+            e($field->label),
+            'aria-labelledby="conflict-1-title conflict-1-question"',
+            'id="conflict-1-question"',
+            'These two records disagree here. Which one is right?',
+        ], escape: false);
     }
 
     #[Test]
@@ -136,6 +160,44 @@ class ContactMergeControllerTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('James Halpert');
+    }
+
+    #[Test]
+    public function it_still_shows_the_survivor_once_the_absorbed_contact_is_gone_for_good(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $james->forceDelete();
+
+        $response = $this->actingAs($user)->get(
+            route('contacts.show', ['vault' => $jim->vault, 'contact' => $jim])
+        );
+
+        $response->assertStatus(200);
+        $response->assertDontSee(route('vaults.merges.destroy', ['vault' => $jim->vault, 'contactMerge' => $merge]));
+    }
+
+    #[Test]
+    public function it_offers_no_earlier_merge_once_the_contact_absorbed_last_is_gone_for_good(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jimmy = $this->contactIn($jim->vault, $jim->structureVersion, 'Jimmy', 'Halpert');
+        $earlier = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        new MergeContacts(user: $user, kept: $jim, absorbed: $jimmy)->execute();
+        $jimmy->forceDelete();
+
+        $response = $this->actingAs($user)->get(
+            route('contacts.show', ['vault' => $jim->vault, 'contact' => $jim])
+        );
+
+        $response->assertStatus(200);
+        $response->assertDontSee(route('vaults.merges.destroy', ['vault' => $jim->vault, 'contactMerge' => $earlier]));
     }
 
     /** @return array{0: Contact, 1: Contact} */

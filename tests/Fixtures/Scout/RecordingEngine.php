@@ -75,12 +75,6 @@ class RecordingEngine extends NullEngine
     /** @param  list<Model>  $models */
     private function holds(array $models, Model $model): bool
     {
-        foreach ($models as $candidate) {
-            if ($candidate->is($model)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($models, fn (Model $candidate): bool => $candidate->is($model));
     }
 }

@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Sabre\DAV\Exception\BadRequest;
 use Tests\TestCase;
 
-class VCardReaderTest extends TestCase
+final class VCardReaderTest extends TestCase
 {
     #[Test]
     public function it_reads_every_part_of_a_name(): void
@@ -99,7 +99,7 @@ class VCardReaderTest extends TestCase
         $rows = $reader->nameRepresentations();
 
         $this->assertCount(2, $rows);
-        $this->assertSame('World\'s Best Boss', $rows[0]['formatted_name']);
+        $this->assertSame("World's Best Boss", $rows[0]['formatted_name']);
         $this->assertSame('Scott', $rows[0]['family_name']);
         $this->assertSame('マイケル・スコット', $rows[1]['formatted_name']);
         $this->assertNull($rows[1]['family_name']);

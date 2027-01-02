@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PublishingLeavesRecordsWhereTheyAreTest extends TestCase
+final class PublishingLeavesRecordsWhereTheyAreTest extends TestCase
 {
     use RefreshDatabase;
 

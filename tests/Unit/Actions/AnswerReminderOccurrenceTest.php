@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AnswerReminderOccurrenceTest extends TestCase
+final class AnswerReminderOccurrenceTest extends TestCase
 {
     use RefreshDatabase;
 

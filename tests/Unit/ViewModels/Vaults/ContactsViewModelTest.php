@@ -39,7 +39,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactsViewModelTest extends TestCase
+final class ContactsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -88,7 +88,7 @@ class ContactsViewModelTest extends TestCase
         $this->contact($vault, 'Michael', 'Scott');
         $this->contact($vault, 'Dwight', 'Schrute');
 
-        $this->assertEquals(
+        $this->assertSame(
             2,
             new ContactsViewModel(user: $user, vault: $vault, query: 'schrute')->headcount(),
         );
@@ -227,6 +227,26 @@ class ContactsViewModelTest extends TestCase
         $queriesFor(1);
 
         $this->assertSame($queriesFor(3), $queriesFor(12));
+    }
+
+    #[Test]
+    public function it_counts_the_people_found_only_once(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $this->contact($vault, 'Dwight', 'Schrute');
+        $this->contact($vault, 'Mose', 'Schrute', ['is_favourite' => true]);
+        $this->contact($vault, 'Pam', 'Beesly');
+        $viewModel = new ContactsViewModel(user: $user, vault: $vault, query: 'schrute');
+
+        DB::enableQueryLog();
+        $viewModel->groups();
+        $total = $viewModel->contacts()->total();
+        $counts = array_filter(DB::getQueryLog(), fn (array $query): bool => str_contains($query['query'], 'count(*)'));
+        DB::disableQueryLog();
+
+        $this->assertSame(2, $total);
+        $this->assertCount(1, $counts);
     }
 
     /** @param  array<string, mixed>  $attributes */

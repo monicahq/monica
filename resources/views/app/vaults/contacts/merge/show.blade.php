@@ -47,9 +47,9 @@
     @endif
 
     @foreach ($preview['conflicts'] as $index => $conflict)
-      <x-panel :title="$conflict['label']" icon="file">
-        <fieldset class="grid gap-2">
-          <legend class="mb-1 text-sm text-ink-soft">
+      <x-panel :title="$conflict['label']" title-id="conflict-{{ $index }}-title" icon="file">
+        <fieldset aria-labelledby="conflict-{{ $index }}-title conflict-{{ $index }}-question" class="grid gap-2">
+          <legend id="conflict-{{ $index }}-question" class="mb-1 text-sm text-ink-soft">
             {{ __('These two records disagree here. Which one is right?') }}
           </legend>
 

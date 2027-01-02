@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PurgeAbandonedAccountImportsTest extends TestCase
+final class PurgeAbandonedAccountImportsTest extends TestCase
 {
     use RefreshDatabase;
 

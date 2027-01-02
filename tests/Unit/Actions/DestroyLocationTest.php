@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyLocationTest extends TestCase
+final class DestroyLocationTest extends TestCase
 {
     use RefreshDatabase;
 

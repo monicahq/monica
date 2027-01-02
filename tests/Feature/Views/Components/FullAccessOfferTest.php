@@ -18,7 +18,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FullAccessOfferTest extends TestCase
+final class FullAccessOfferTest extends TestCase
 {
     use RefreshDatabase;
 

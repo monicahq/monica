@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventTypesViewModelTest extends TestCase
+final class LifeEventTypesViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

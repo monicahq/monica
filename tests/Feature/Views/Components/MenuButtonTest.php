@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MenuButtonTest extends TestCase
+final class MenuButtonTest extends TestCase
 {
     #[Test]
     public function it_names_itself_and_the_drawer_it_opens(): void

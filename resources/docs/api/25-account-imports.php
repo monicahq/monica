@@ -254,7 +254,7 @@ return [
             'examplePath' => '/imports/'.$importId.'/report',
             'description' => 'List the records of the file that did not come over, and why.',
             'body' => [
-                'Some are known as soon as the file is read, such as a reminder for a date that has passed. The rest are known once the import has ended.',
+                'Some are known as soon as the file is read, such as a reminder for a date that has passed in an export of Monica itself. The rest are known once the import has ended.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $importIdentifier,

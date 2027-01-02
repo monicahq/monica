@@ -32,6 +32,7 @@ use App\Http\Resources\EntityResource;
 use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\User;
@@ -47,6 +48,8 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 class EntityController extends Controller
 {
+    use RefusesSensitiveFields;
+
     private const array RELATIONS = [
         'vault',
         'entityType',
@@ -75,6 +78,8 @@ class EntityController extends Controller
             ->with(self::RELATIONS)
             ->orderBy('sort_name')
             ->paginate($perPage);
+
+        FieldValue::loadChosenItems($entities->getCollection()->flatMap(fn (Entity $entity): Collection => $entity->fieldValues));
 
         $withSensitive = $this->reachesSensitiveFields($request->user());
 
@@ -112,6 +117,8 @@ class EntityController extends Controller
         }
 
         $fields = ($version ?? $entityType->versionsOnOfferIn($vault)->first())?->inputFields()->filter(fn (Field $field): bool => $field->canBeFilledIn()) ?? collect();
+
+        $this->refuseSensitiveFields($request, $fields);
 
         $validated = $request->validate(
             array_merge([
@@ -165,6 +172,8 @@ class EntityController extends Controller
         $entity = $this->entity($vault, $entity);
 
         $fields = $entity->structureVersion->inputFields()->filter(fn (Field $field): bool => $field->canBeFilledIn());
+
+        $this->refuseSensitiveFields($request, $fields);
 
         $fieldRules = FieldValueRules::for($fields, $vault);
 

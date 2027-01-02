@@ -18,7 +18,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChannelSetupControllerTest extends TestCase
+final class ChannelSetupControllerTest extends TestCase
 {
     use RefreshDatabase;
 

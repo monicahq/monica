@@ -70,8 +70,8 @@ class UpdateVault
         $this->vault->save();
 
         foreach ($before as $field => $value) {
-            if ($value !== $this->vault->$field) {
-                $this->changes[$field] = ['before' => $value, 'after' => $this->vault->$field];
+            if ($value !== $this->vault->{$field}) {
+                $this->changes[$field] = ['before' => $value, 'after' => $this->vault->{$field}];
             }
         }
     }

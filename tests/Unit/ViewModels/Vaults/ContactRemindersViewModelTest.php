@@ -23,7 +23,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactRemindersViewModelTest extends TestCase
+final class ContactRemindersViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -198,7 +198,7 @@ class ContactRemindersViewModelTest extends TestCase
             'scheduled_for' => CarbonImmutable::parse("{$day} 09:00:00", 'UTC'),
             'local_date' => $day,
             'answer' => $answer,
-            'answered_at' => $answer === null ? null : CarbonImmutable::parse($answeredAt ?? "{$day} 10:00:00", 'UTC'),
+            'answered_at' => $answer instanceof ReminderAnswerEnum ? CarbonImmutable::parse($answeredAt ?? "{$day} 10:00:00", 'UTC') : null,
         ]);
     }
 }

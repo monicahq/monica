@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateSectionPositionControllerTest extends TestCase
+final class TemplateSectionPositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -39,6 +39,36 @@ class TemplateSectionPositionControllerTest extends TestCase
 
         $this->assertEquals(1, $second->fresh()->position);
         $this->assertEquals(2, $first->fresh()->position);
+    }
+
+    #[Test]
+    public function it_offers_buttons_to_move_a_section_and_returns_to_the_one_that_was_used(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+        $paper = StructureVersionSection::factory()->create(['structure_version_id' => $version->id, 'title_override' => 'Paper', 'position' => 1]);
+        StructureVersionSection::factory()->create(['structure_version_id' => $version->id, 'title_override' => 'Ink', 'position' => 2]);
+        StructureVersionSection::factory()->create(['structure_version_id' => $version->id, 'title_override' => 'Toner', 'position' => 3]);
+
+        $this->actingAs($user)->get(route('settings.templateBuilder.index', $template))
+            ->assertDontSee('aria-label="Move Paper up"', escape: false)
+            ->assertSee('aria-label="Move Paper down"', escape: false)
+            ->assertSee('aria-label="Move Toner up"', escape: false)
+            ->assertDontSee('aria-label="Move Toner down"', escape: false)
+            ->assertDontSee('x-autofocus', escape: false);
+
+        foreach ([2 => 'Move Paper down', 3 => 'Move Paper up'] as $position => $label) {
+            $response = $this->followingRedirects()
+                ->put(route('settings.templateSectionPosition.update', [$template, $paper]), ['position' => $position, 'direction' => 'down'])
+                ->assertSee("“Paper” is moved to position {$position}.");
+
+            preg_match_all('/<button[^>]*x-autofocus[^>]*>/', (string) $response->getContent(), $focused);
+            $this->assertCount(1, $focused[0]);
+            $this->assertStringContainsString("aria-label=\"{$label}\"", $focused[0][0]);
+        }
     }
 
     #[Test]

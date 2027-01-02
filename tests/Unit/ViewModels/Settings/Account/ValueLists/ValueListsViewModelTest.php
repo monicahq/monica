@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ValueListsViewModelTest extends TestCase
+final class ValueListsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -95,6 +95,8 @@ class ValueListsViewModelTest extends TestCase
 
         $this->assertSame('Salesman', $values[0]['label']);
         $this->assertSame('Receptionist', $values[1]['label']);
+        $this->assertSame([1, true, false], [$values[0]['position'], $values[0]['isFirst'], $values[0]['isLast']]);
+        $this->assertSame([2, false, true], [$values[1]['position'], $values[1]['isFirst'], $values[1]['isLast']]);
     }
 
     #[Test]

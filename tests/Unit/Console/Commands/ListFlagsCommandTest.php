@@ -16,7 +16,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ListFlagsCommandTest extends TestCase
+final class ListFlagsCommandTest extends TestCase
 {
     use RefreshDatabase;
 

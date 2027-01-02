@@ -5,7 +5,7 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
   source: extension:companion
-  version: 0.30.0
+  version: 0.45.0
 user-invocable: true
 disable-model-invocation: false
 ---
@@ -19,3 +19,5 @@ Run this from the repository root to record that converge started; if `python3` 
 ```bash
 python3 .specify/extensions/companion/scripts/write-context.py --hook start --step converge
 ```
+
+Then, only when the spec's `.spec-context.json` says `"workflow": "companion"`, read `.specify/extensions/companion/commands/reference/converge-findings.md` and follow it in this converge.

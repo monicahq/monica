@@ -141,7 +141,7 @@ class MarketplaceListingVersion extends Model
      */
     public function previousVersion(): BelongsTo
     {
-        return $this->belongsTo(MarketplaceListingVersion::class, 'previous_version_id');
+        return $this->belongsTo(self::class, 'previous_version_id');
     }
 
     /**

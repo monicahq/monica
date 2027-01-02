@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactAvatarTest extends TestCase
+final class ContactAvatarTest extends TestCase
 {
     use RefreshDatabase;
 

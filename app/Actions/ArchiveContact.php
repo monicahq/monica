@@ -15,6 +15,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Take a contact out of the main lists without deleting them.
@@ -44,14 +45,16 @@ class ArchiveContact
 
     private function archive(): void
     {
-        $this->contact->is_archived = true;
-        $this->contact->save();
+        DB::transaction(function (): void {
+            $this->contact->is_archived = true;
+            $this->contact->save();
 
-        new DeactivateReminders(
-            user: $this->user,
-            subject: $this->contact,
-            reason: ReminderInactiveReasonEnum::RecordArchived,
-        )->execute();
+            new DeactivateReminders(
+                user: $this->user,
+                subject: $this->contact,
+                reason: ReminderInactiveReasonEnum::RecordArchived,
+            )->execute();
+        });
     }
 
     private function log(): void

@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionLoanControllerTest extends TestCase
+final class PossessionLoanControllerTest extends TestCase
 {
     use RefreshDatabase;
 

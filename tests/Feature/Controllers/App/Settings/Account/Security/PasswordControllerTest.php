@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordControllerTest extends TestCase
+final class PasswordControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -117,6 +117,41 @@ class PasswordControllerTest extends TestCase
         $response->assertSessionHasErrors('new_password');
 
         $this->assertTrue(Hash::check('beets-bears-battlestar', $user->refresh()->password));
+    }
+
+    #[Test]
+    public function it_puts_the_focus_on_the_field_a_refused_change_is_about(): void
+    {
+        $user = User::factory()->create([
+            'password' => Hash::make('beets-bears-battlestar'),
+        ]);
+
+        $this->actingAs($user)->get(route('settings.security.index'))
+            ->assertDontSee('x-autofocus', escape: false);
+
+        $wrongPassword = $this->withConfirmedPassword()
+            ->from(route('settings.security.index'))
+            ->followingRedirects()
+            ->put(route('settings.password.update'), [
+                'current_password' => 'that-is-what-she-said',
+                'new_password' => 'schrute-farms-2005',
+                'new_password_confirmation' => 'schrute-farms-2005',
+            ]);
+
+        $this->assertMatchesRegularExpression('/<input\s[^>]*id="current_password"[^>]*x-autofocus/', $wrongPassword->getContent());
+        $this->assertSame(1, substr_count($wrongPassword->getContent(), 'x-autofocus='));
+
+        $notConfirmed = $this->withConfirmedPassword()
+            ->from(route('settings.security.index'))
+            ->followingRedirects()
+            ->put(route('settings.password.update'), [
+                'current_password' => 'beets-bears-battlestar',
+                'new_password' => 'schrute-farms-2005',
+                'new_password_confirmation' => 'dunder-mifflin-2005',
+            ]);
+
+        $this->assertMatchesRegularExpression('/<input\s[^>]*id="new_password"[^>]*x-autofocus/', $notConfirmed->getContent());
+        $this->assertSame(1, substr_count($notConfirmed->getContent(), 'x-autofocus='));
     }
 
     #[Test]

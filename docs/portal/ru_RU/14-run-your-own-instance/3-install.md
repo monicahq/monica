@@ -4,7 +4,7 @@ title: Установка Monica
 description: Установите экземпляр Monica через Docker Compose из опубликованного образа или из исходников на управляемом вами сервере, затем создайте первый аккаунт.
 slug: ustanovka-monica
 section: zapusk-sobstvennogo-ekzemplyara
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Установка Monica
@@ -195,6 +195,20 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Если Monica не может писать в своё хранилище данных
+
+Внутри контейнера Monica работает от пользователя `www-data`. Образы, опубликованные до 16 декабря 2026 года, использовали другого пользователя, и файлы в томе `storage` всё ещё принадлежат ему. После обновления с такого образа контейнер `app` снова и снова перезапускается, а в его журнале сказано, что Monica не может писать в своё хранилище данных.
+
+Передайте файлы новому пользователю, затем снова запустите Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Это меняет владельца файлов, а не их содержимое. Сделайте то же самое после восстановления резервной копии тома, созданной с более старым образом.
 
 ### Держите Monica загруженной с FrankenPHP
 

@@ -4,7 +4,7 @@ title: Installa Monica
 description: Installa un’istanza di Monica con Docker Compose dall’immagine pubblicata, oppure dai sorgenti su un server che gestisci, poi crea il primo account.
 slug: installa-monica
 section: gestisci-la-tua-istanza
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Installa Monica
@@ -195,6 +195,20 @@ Per eseguire un comando di Monica, come quello che nomina un amministratore, ese
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Se Monica non riesce a scrivere nel suo spazio di archiviazione
+
+Monica viene eseguita come utente `www-data` all’interno del container. Le immagini pubblicate prima del 16 dicembre 2026 usavano un altro utente, e i file nel volume `storage` appartengono ancora a quello. Dopo un aggiornamento da una di queste immagini, il container `app` si riavvia di continuo e il suo log dice che Monica non riesce a scrivere nel suo spazio di archiviazione.
+
+Assegna i file al nuovo utente, poi avvia di nuovo Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Questo cambia il proprietario dei file, non il loro contenuto. Fai lo stesso dopo aver ripristinato un backup del volume creato con un’immagine precedente.
 
 ### Mantenere Monica caricata con FrankenPHP
 

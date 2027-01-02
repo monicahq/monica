@@ -10,7 +10,7 @@ data kept, no transition. The target schema is written directly.
 ## Context
 
 A deadline today can be postponed, dismissed, or notified ahead of time through the rule's moments
-([041](../../spec/models/041-reminder-occurrence-done.md)). None of that says whether the
+(spec/models/041). None of that says whether the
 person actually thought of it. This feature removes those mechanisms and replaces them with one
 question asked per deadline, answered once.
 

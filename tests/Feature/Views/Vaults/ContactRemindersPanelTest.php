@@ -20,7 +20,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactRemindersPanelTest extends TestCase
+final class ContactRemindersPanelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -120,6 +120,13 @@ class ContactRemindersPanelTest extends TestCase
             ->assertSee('name="time"', false)
             ->assertSee('value="09:00"', false)
             ->assertSee('<option value="America/Toronto" selected', false);
+    }
+
+    #[Test]
+    public function the_notification_time_stays_open_while_the_time_is_not_valid(): void
+    {
+        $this->reminderForm()
+            ->assertSee('x-on:click="timeOpen = ! timeOpen || ! $refs.form.time.reportValidity()"', false);
     }
 
     #[Test]

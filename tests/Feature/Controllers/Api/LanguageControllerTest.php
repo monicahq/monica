@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -16,7 +16,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LanguageControllerTest extends TestCase
+final class LanguageControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -46,7 +46,7 @@ class LanguageControllerTest extends TestCase
         $instance = config('app.locale');
         Sanctum::actingAs(User::factory()->create(['locale' => null]));
 
-        $defaults = collect($this->json('GET', '/api/v1/languages')->json('data'))->where('is_default', true);
+        $defaults = collect($this->json('GET', '/api/v1/languages', [], ['Accept-Language' => ''])->json('data'))->where('is_default', true);
 
         $this->assertCount(1, $defaults);
         $this->assertSame($instance, $defaults->first()['code']);

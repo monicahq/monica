@@ -22,5 +22,17 @@ return [
                 ['field' => 'destination', 'change' => 'Changed', 'endpoints' => ['POST /notification-channels/{channel}/proof']],
             ],
         ],
+        [
+            'id' => 'notification-channel-proof-rate-limit',
+            'kind' => 'Changed',
+            'group' => 'Notification channels',
+            'title' => 'Asking for a proof code has its own rate limit',
+            'summary' => 'A user may ask for three codes per minute and ten per day, whatever the destination. A request past either limit answers 429.',
+            'why' => 'Removing or changing the destination started the count of codes again, so there was no limit on how many could be sent.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'rate limit', 'change' => 'Changed', 'endpoints' => ['POST /notification-channels/{channel}/proof']],
+            ],
+        ],
     ],
 ];

@@ -13,7 +13,7 @@ use App\Notifications\Messages\MailMessage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MailMessageTest extends TestCase
+final class MailMessageTest extends TestCase
 {
     #[Test]
     public function it_boxes_the_panel(): void

@@ -31,7 +31,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultReminderDatesTest extends TestCase
+final class VaultReminderDatesTest extends TestCase
 {
     use RefreshDatabase;
 

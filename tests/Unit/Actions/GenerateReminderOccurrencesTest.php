@@ -23,7 +23,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GenerateReminderOccurrencesTest extends TestCase
+final class GenerateReminderOccurrencesTest extends TestCase
 {
     use RefreshDatabase;
 

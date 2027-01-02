@@ -4,7 +4,7 @@ title: Legg til dine egne aktivitetstyper
 description: Legg til aktivitetstypene du trenger, for eksempel en julemiddag, med et ikon, en farge og en kategori.
 slug: aktivitetstyper
 section: maler-og-tilpasning
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Legg til dine egne aktivitetstyper
@@ -54,7 +54,7 @@ Hver kontaktside viser **Siste kontakt**: dagen for den siste aktiviteten du var
 - Nyheter om én person, for eksempel en **Flytting**, en **Ny jobb** eller en **Sykdom**, gjør det ikke. At Jim har flyttet, betyr ikke at du så Jim.
 - En type du legger til, oppdaterer den til du slår det av.
 
-En aktivitet datert i fremtiden teller fra sin dag. Når du endrer **Jeg var der** på en aktivitet du har notert, regner Monica ut datoen på nytt for alle som er med i den. Når du endrer bryteren på en type, regner Monica ut datoen på nytt for alle som deltok i en aktivitet av den typen, noe som tar et øyeblikk.
+En aktivitet datert i fremtiden teller fra sin dag, og en som varer i flere dager, teller til og med siste dag, så langt den er nådd. Når du endrer **Jeg var der** på en aktivitet du har notert, regner Monica ut datoen på nytt for alle som er med i den. Når du endrer bryteren på en type, regner Monica ut datoen på nytt for alle som deltok i en aktivitet av den typen, noe som tar et øyeblikk.
 
 ## Slutt å tilby en type, eller slett den
 

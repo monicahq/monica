@@ -4,7 +4,7 @@ title: Anotar algo que ocurrió
 description: Añada algo que ocurrió en una fecha, como una boda o una mudanza, e indique quién participó para que aparezca en la página de cada uno.
 slug: anotar-algo-que-ocurrio
 section: relaciones-y-actividades
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Anotar algo que ocurrió
@@ -27,7 +27,7 @@ El panel dice **Paso 1 de 2 · Elija lo que ocurrió**. Elija una categoría y d
 :::
 
 :::step title="Introduzca la fecha"
-El panel pasa a los detalles de la boda, bajo su tipo y su categoría. En **Cuándo**, introduzca el 17 de mayo de 2001.
+El panel pasa a los detalles de la boda, bajo su tipo y su categoría. En **Cuándo**, introduzca el 17 de mayo de 2001. Para algo que duró varios días, como un viaje, elija también **Añadir una fecha de fin**.
 :::
 
 :::step title="Indique si estuvo allí"
@@ -45,7 +45,7 @@ Bajo **Quién más estuvo allí**, Chandler ya figura en la lista, porque la act
 :::
 
 :::step title="Añada los detalles que quiera conservar"
-Bajo **Añadir un detalle**, elija lo que quiere conservar: **Resumen**, el título que muestra la cronología, **Descripción**, **Lugar**, **Duración** y los campos del tipo, como **Tipo de ceremonia** en una boda. Cada uno se abre en una línea propia, y la cruz al final de la línea lo quita. **Duración** admite un número de minutos o de horas. Un campo que ofrece unas pocas opciones las muestra una al lado de otra: elija una y vuelva a elegirla para borrarla. Todo esto es opcional.
+Bajo **Añadir un detalle**, elija lo que quiere conservar: **Resumen**, el título que muestra la cronología, **Descripción**, **Lugar**, **Duración** y los campos del tipo, como **Tipo de ceremonia** en una boda. Cada uno se abre en una línea propia, y la cruz al final de la línea lo quita. **Duración** admite un número de minutos, de horas o de días. Un campo que ofrece unas pocas opciones las muestra una al lado de otra: elija una y vuelva a elegirla para borrarla. Todo esto es opcional.
 
 ::screenshot{label="El panel de actividad de la boda de Monica y Chandler, con el tipo Boda, la fecha, los invitados bajo Quién estaba y los detalles Resumen, Descripción y Lugar" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Elija **Añadir a la cronología**.
 ::::
 
 Monica confirma que la boda está en la cronología de todos los que indicó y marca la entrada nueva como **Recién añadida**.
+
+## Anotar algo que duró varios días
+
+Un viaje, un congreso o una estancia con la familia abarca más de un día. Anótelo una sola vez, con su primer y su último día.
+
+Supongamos que Monica y Chandler fueron a Londres del 19 al 22 de diciembre. En **Cuándo**, introduzca el 19 de diciembre. Elija **Añadir una fecha de fin** y después introduzca el 22 de diciembre. Monica cuenta los días a su lado: **4 días naturales**, con el primero y el último incluidos.
+
+- **Todos los de la lista estuvieron allí durante toda la estancia.** Si Joey solo se unió una noche, anote esa noche como una actividad aparte.
+- **La fecha de fin no puede ser anterior a la de inicio.** Un fin el mismo día que el inicio es un solo día, y Monica lo guarda como tal.
+- **Último contacto sigue los días.** Si estuvo allí, avanza cada día del viaje y se detiene en el último. @doc(life-events.keep-in-touch) explica qué cambia con eso.
+
+Para volver a un solo día, elija **Quitar** junto a la fecha de fin y guarde.
+
+La fecha de fin y **Duración** responden a dos preguntas. Las fechas dicen qué días abarca la actividad. La duración dice cuánto tiempo llevó: un congreso puede ir del lunes al viernes y llevar 20 horas. Rellene una, las dos o ninguna.
+
+Puede añadir una fecha de fin desde la página de una persona, desde el panel y desde la página de un grupo.
 
 ## Añadir una actividad desde el panel
 

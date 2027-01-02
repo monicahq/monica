@@ -145,7 +145,7 @@ $entityAttributes = [
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the page of the record shows it. A file field gives the name of the file. Null when hidden.'],
     ['name' => 'fields[].input', 'type' => 'object', 'description' => 'The value as the write endpoints take it back, or null when hidden, when it holds a file or is a repeating field: value, label_id, label_wording, year_is_unknown and month_is_unknown, as Get the pages of a contact describes them. A recurring date adds calendar, calendar_date (its year, month, day and is_leap_month in that calendar, null for a Gregorian date) and next_occurrence_on, the next Gregorian day it comes round on as Y-m-d.', 'opaque' => true],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
-    ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a record\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
+    ['name' => 'fields[].file', 'type' => 'object', 'description' => "For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a record's file answers at with a key. Null for any other field, and when hidden.", 'opaque' => true],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the record was written down, as a count of seconds since 1970.'],
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When it last changed, as a count of seconds, or null.'],
 ];
@@ -541,7 +541,7 @@ return [
                     'name' => 'fields',
                     'type' => 'object',
                     'required' => false,
-                    'description' => 'The values, keyed by the id of the field they fill in, each checked against what its field accepts. A field left out writes nothing. Files are sent as multipart under fields[id].',
+                    'description' => 'The values, keyed by the id of the field they fill in, each checked against what its field accepts. A field left out writes nothing. Files are sent as multipart under fields[id]. A field marked sensitive, or a repeating field holding one, is written only with a key holding the sensitive-fields scope: any other key gets 422 on that field.',
                     'example' => ['381' => 'Goat'],
                 ],
                 [
@@ -610,7 +610,7 @@ return [
                     'name' => 'fields',
                     'type' => 'object',
                     'required' => false,
-                    'description' => 'The values to write, keyed by the id of the field they fill in, as the fields of the record give it. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group.',
+                    'description' => 'The values to write, keyed by the id of the field they fill in, as the fields of the record give it. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group. A field marked sensitive, or a repeating field holding one, is written only with a key holding the sensitive-fields scope: any other key gets 422 on that field, and leaving it out keeps what it holds.',
                     'example' => ['381' => 'Sheep'],
                 ],
                 [
@@ -664,8 +664,8 @@ return [
         [
             'id' => 'entities-files-content-show',
             'flag' => ['file-upload'],
-            'title' => 'Read the content of a record\'s file',
-            'label' => 'Read the content of a record\'s file',
+            'title' => "Read the content of a record's file",
+            'label' => "Read the content of a record's file",
             'method' => 'GET',
             'path' => '/vaults/{vault}/entities/{entity}/files/{file}/content',
             'examplePath' => '/vaults/schrute-farms/entities/9b1e6c42-7a35-4f08-b2d9-5c8e41a7f031/files/e1c5a8f2-7d49-4b03-a6e8-5f2b9c1d7a40/content',

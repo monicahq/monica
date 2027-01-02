@@ -4,7 +4,7 @@ title: Eigene Aktivitätstypen hinzufügen
 description: Fügen Sie die Aktivitätstypen hinzu, die Sie brauchen, etwa ein Weihnachtsessen, mit Symbol, Farbe und Kategorie.
 slug: aktivitaetstypen
 section: vorlagen-und-anpassung
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Eigene Aktivitätstypen hinzufügen
@@ -54,7 +54,7 @@ Jede Kontaktseite zeigt **Letzter Kontakt**: den Tag der letzten Aktivität mit 
 - Neuigkeiten über eine Person, etwa ein **Umzug**, eine **Neue Stelle** oder eine **Krankheit**, tun das nicht. Festzuhalten, dass Jim umgezogen ist, heißt nicht, dass Sie Jim gesehen haben.
 - Ein Typ, den Sie hinzufügen, aktualisiert es, bis Sie es ausschalten.
 
-Eine Aktivität mit einem Datum in der Zukunft zählt ab ihrem Tag. Wenn Sie **Ich war dabei** bei einer Aktivität ändern, die Sie festgehalten haben, berechnet Monica das Datum für alle Beteiligten neu. Wenn Sie den Schalter bei einem Typ ändern, berechnet Monica das Datum für alle neu, die an einer Aktivität dieses Typs teilgenommen haben, was einen Moment dauert.
+Eine Aktivität mit einem Datum in der Zukunft zählt ab ihrem Tag, und eine, die mehrere Tage dauert, zählt bis zu ihrem letzten Tag, soweit er schon erreicht ist. Wenn Sie **Ich war dabei** bei einer Aktivität ändern, die Sie festgehalten haben, berechnet Monica das Datum für alle Beteiligten neu. Wenn Sie den Schalter bei einem Typ ändern, berechnet Monica das Datum für alle neu, die an einer Aktivität dieses Typs teilgenommen haben, was einen Moment dauert.
 
 ## Einen Typ nicht mehr anbieten oder löschen
 

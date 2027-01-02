@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangeAgentFeedbackStatusTest extends TestCase
+final class ChangeAgentFeedbackStatusTest extends TestCase
 {
     use RefreshDatabase;
 

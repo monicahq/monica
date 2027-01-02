@@ -16,7 +16,7 @@ use App\Notifications\SupportRequestOpened;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestOpenedTest extends TestCase
+final class SupportRequestOpenedTest extends TestCase
 {
     #[Test]
     public function it_tells_an_administrator_that_a_new_request_was_opened(): void

@@ -4,7 +4,7 @@ title: Paano gumagana ang timeline
 description: Alamin kung bakit lumalabas ang isang aktibidad sa pahina ng lahat ng kasali, kung paano inaayos ang timeline ng kaban, at sa anong pagkakasunod-sunod ipinapakita ang mga entry.
 slug: paano-gumagana-ang-timeline
 section: mga-relasyon-at-aktibidad
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Paano gumagana ang timeline
@@ -54,6 +54,14 @@ Isang pahina ng mga entry bawat pagkakataon ang ipinapakita ng timeline. Sa ibab
 Ipinapakita ng entry ang uri ng pangyayari o ang buod nito, ang petsa, at ang mga detalyeng pinili mong punan, tulad ng lugar, paglalarawan at mga field ng uri nito. May sariling icon at kulay ang bawat uri sa simula ng linya, kaya magkaiba sa unang tingin ang paglipat at ang kasal.
 
 Dalawang maikling label ang tumutulong humanap ng sarili mong mga pagbabago: ang **Kadaragdag lang** ay nagmamarka ng pangyayaring kakatala mo lang, at ang **Na-edit** ng pangyayaring kakabago mo lang.
+
+## Mga pangyayaring tumatagal nang ilang araw
+
+Isang entry ang pangyayaring may petsa ng pagtatapos, gaano man ito katagal. Ipinapakita nito ang dalawang petsa at ang bilang ng mga araw, tulad ng **19 Disyembre hanggang 22 Disyembre · 4 araw**, at nasa ilalim ito ng araw na nagsimula. Ang biyahe mula 30 Disyembre hanggang 2 Enero ay nakalista sa Disyembre, na nakasulat ang dalawang taon.
+
+Sa dashboard, ang pangyayaring kasalukuyang nagaganap ay mababasa bilang **Nagaganap ngayon**. Nasa **Paparating** ito sa araw na magsimula, saka sa **Nakaraan** mula sa kinabukasan, kahit hindi pa ito tapos. Kapag tapos na, binibilang ang entry mula sa huling araw nito.
+
+Kapag pinunan mo rin ang tagal, ipinapakita ito ng pahina ng isang tao sa sarili nitong linya, tulad ng **Tagal: 3 araw**.
 
 ## Mga aktibidad at relasyon
 

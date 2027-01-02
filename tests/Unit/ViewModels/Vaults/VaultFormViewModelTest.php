@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultFormViewModelTest extends TestCase
+final class VaultFormViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -56,7 +56,7 @@ class VaultFormViewModelTest extends TestCase
 
         $this->assertFalse($viewModel->isFirstVault());
         $this->assertFalse($viewModel->values()['isDefault']);
-        $this->assertEquals('Personal', $viewModel->currentDefaultName());
+        $this->assertSame('Personal', $viewModel->currentDefaultName());
     }
 
     #[Test]

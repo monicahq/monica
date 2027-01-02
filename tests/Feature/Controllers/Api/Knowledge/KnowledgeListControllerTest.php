@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeListControllerTest extends TestCase
+final class KnowledgeListControllerTest extends TestCase
 {
     use RefreshDatabase;
 

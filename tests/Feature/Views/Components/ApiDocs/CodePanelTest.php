@@ -14,7 +14,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CodePanelTest extends TestCase
+final class CodePanelTest extends TestCase
 {
     private function section(): ApiDocsSection
     {

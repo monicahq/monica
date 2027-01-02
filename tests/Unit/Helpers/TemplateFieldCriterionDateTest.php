@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class TemplateFieldCriterionDateTest extends TestCase
+final class TemplateFieldCriterionDateTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

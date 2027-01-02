@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TwoFactorViewModelTest extends TestCase
+final class TwoFactorViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\LifeEvent;
@@ -24,7 +25,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupLifeEventControllerTest extends TestCase
+final class GroupLifeEventControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -104,6 +105,21 @@ class GroupLifeEventControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.participants.0.name', $angela->name);
         $response->assertJsonPath('data.attributes.participants.1.name', $phyllis->name);
         $this->assertDatabaseHas('life_events', ['vault_id' => $vault->id, 'group_id' => $group->id, 'title' => 'Budget review', 'created_from' => 'group', 'participant_count' => 2]);
+    }
+
+    #[Test]
+    public function it_records_a_period_and_refuses_one_that_ends_before_it_starts(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $url = "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events";
+        $retreat = ['life_event_type' => $this->lifeEventTypeAsking($user, 'Retreat')->uuid, 'happened_on' => '2026-10-09', 'participants' => [$angela->uuid]];
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', $url, [...$retreat, 'ended_on' => '2026-10-08'])->assertUnprocessable()->assertJsonValidationErrors('ended_on');
+        $this->json('POST', $url, [...$retreat, 'ended_on' => '2026-10-11'])->assertCreated()->assertJsonPath('data.attributes.ended_on', '2026-10-11');
     }
 
     #[Test]
@@ -233,6 +249,26 @@ class GroupLifeEventControllerTest extends TestCase
 
         $this->json('GET', "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events")
             ->assertNotFound();
+    }
+
+    #[Test]
+    public function it_refuses_to_write_a_sensitive_field_without_the_scope(): void
+    {
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meeting = $this->lifeEventTypeAsking($user, 'Meeting', ['Budget' => FieldTypeEnum::Text]);
+        $budget = $meeting->structure->publishedVersion->inputFields()->sole();
+        Field::query()->whereKey($budget->id)->update(['is_sensitive' => true]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('POST', "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events", [
+                'life_event_type' => $meeting->uuid,
+                'happened_on' => '2026-10-09',
+                'participants' => [$angela->uuid],
+                'fields' => [$budget->id => '200 dollars'],
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$budget->id}");
     }
 
     /** @return array{0: User, 1: Vault, 2: Group} */

@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreviewAdmissionControllerTest extends TestCase
+final class PreviewAdmissionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

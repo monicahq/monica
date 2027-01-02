@@ -43,7 +43,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactTest extends TestCase
+final class ContactTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -262,6 +262,30 @@ class ContactTest extends TestCase
 
         $this->assertCount(1, $contacts);
         $this->assertTrue($schrute->is($contacts->first()));
+    }
+
+    #[Test]
+    public function it_matches_the_words_of_a_search_term_wherever_a_name_has_a_hyphen_or_an_apostrophe(): void
+    {
+        $vault = Vault::factory()->create();
+        $dupont = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Jean-Pierre', 'last_name' => 'Dupont']);
+        $obrien = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Patrick', 'last_name' => "O'Brien"]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Pierre', 'last_name' => 'Martin']);
+
+        $this->assertTrue($dupont->is(Contact::query()->matchingSearch('jean pierre')->sole()));
+        $this->assertTrue($dupont->is(Contact::query()->matchingSearch('dupont jean pierre')->sole()));
+        $this->assertTrue($obrien->is(Contact::query()->matchingSearch('patrick o’brien')->sole()));
+        $this->assertTrue($obrien->is(Contact::query()->matchingSearch('o’brien')->sole()));
+    }
+
+    #[Test]
+    public function it_keeps_a_word_of_a_search_term_whole_when_it_holds_combining_marks(): void
+    {
+        $vault = Vault::factory()->create();
+        $priya = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'प्रिया', 'last_name' => 'शर्मा']);
+        Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'रूपाली', 'last_name' => 'यादव']);
+
+        $this->assertTrue($priya->is(Contact::query()->matchingSearch('प्रिया')->sole()));
     }
 
     #[Test]
@@ -1205,6 +1229,28 @@ class ContactTest extends TestCase
         $this->assertTrue($engine->wasSent($dinner));
         $this->assertTrue($engine->wasSent($dwight));
         $this->assertFalse($engine->wasSent($pam));
+    }
+
+    #[Test]
+    public function it_sends_the_records_naming_it_to_search_again_when_its_nickname_or_maiden_name_changes(): void
+    {
+        $engine = $this->useRecordingSearchEngine();
+        $vault = Vault::factory()->create();
+        $jim = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert']);
+        $pam = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Pam', 'last_name' => 'Halpert']);
+        $dwight = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight']);
+        Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id, 'contact_a_id' => $pam->id, 'contact_b_id' => $jim->id]);
+        $engine->forget();
+
+        $jim->update(['nickname' => 'Big Tuna']);
+
+        $this->assertTrue($engine->wasSent($pam));
+        $this->assertFalse($engine->wasSent($dwight));
+
+        $engine->forget();
+        $pam->update(['maiden_name' => 'Beesly']);
+
+        $this->assertTrue($engine->wasSent($jim));
     }
 
     #[Test]

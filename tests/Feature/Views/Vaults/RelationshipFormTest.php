@@ -20,7 +20,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipFormTest extends TestCase
+final class RelationshipFormTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -43,7 +43,7 @@ class RelationshipFormTest extends TestCase
         $closes = strpos($html, '</form>', (int) $opens);
 
         $this->assertIsInt($opens);
-        $this->assertStringNotContainsString('<form', substr($html, (int) $opens, (int) $closes - (int) $opens));
+        $this->assertStringNotContainsString('<form', substr($html, $opens, (int) $closes - $opens));
     }
 
     #[Test]
@@ -58,6 +58,12 @@ class RelationshipFormTest extends TestCase
     public function it_announces_the_preview_sentence_as_it_changes(): void
     {
         $this->form()->assertSee('aria-live="polite"', escape: false);
+    }
+
+    #[Test]
+    public function it_announces_the_people_found_as_the_search_narrows(): void
+    {
+        $this->form()->assertSee('id="relationship-candidates" x-merge="update" aria-live="polite"', escape: false);
     }
 
     /** @return array<string, mixed> */

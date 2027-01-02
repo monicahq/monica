@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipTest extends TestCase
+final class RelationshipTest extends TestCase
 {
     use RefreshDatabase;
 

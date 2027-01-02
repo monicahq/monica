@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetupApplicationCommandTest extends TestCase
+final class SetupApplicationCommandTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -216,6 +216,18 @@ class SetupApplicationCommandTest extends TestCase
         $this->artisan('monica:setup', ['--force' => true, '--build' => true])
             ->doesntExpectOutputToContain('Generating the keys that sign OAuth tokens')
             ->assertSuccessful();
+    }
+
+    #[Test]
+    public function it_stops_when_it_cannot_write_to_the_storage(): void
+    {
+        config()->set('view.compiled', "{$this->compiledViews}/missing");
+
+        $this->artisan('monica:setup', ['--force' => true])
+            ->expectsOutputToContain("Monica cannot write to {$this->compiledViews}/missing")
+            ->doesntExpectOutputToContain('Clearing the application cache')
+            ->doesntExpectOutputToContain('Bringing the database up to date')
+            ->assertFailed();
     }
 
     #[Test]

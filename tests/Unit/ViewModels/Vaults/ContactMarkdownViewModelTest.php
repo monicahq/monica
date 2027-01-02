@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -34,7 +34,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ContactMarkdownViewModelTest extends TestCase
+final class ContactMarkdownViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -146,6 +146,19 @@ class ContactMarkdownViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_period_and_tells_it_apart_from_the_duration(): void
+    {
+        $this->user->update(['date_format' => 'j F Y']);
+        $jim = $this->contact();
+        $this->lifeEvent($jim, '2026-07-03', 'Conference')->update(['ended_on' => '2026-07-07', 'duration_in_minutes' => 4320]);
+
+        $document = $this->document($jim);
+
+        $this->assertStringContainsString('3 July 2026 to 7 July 2026 · 5 days', $document);
+        $this->assertStringContainsString('Duration: 3 days', $document);
+    }
+
+    #[Test]
     public function it_writes_the_life_events_newest_first_with_who_was_there(): void
     {
         $dwight = $this->contact(['first_name' => 'Dwight', 'last_name' => 'Schrute']);
@@ -179,6 +192,27 @@ class ContactMarkdownViewModelTest extends TestCase
         $this->assertStringContainsString("## Groups\n\n- **Schrute farm**: Owner", $document);
         $this->assertStringContainsString("## Reminders\n\n- **Harvest the beets**: once and no more, Next on ", $document);
         $this->assertStringContainsString("## Loans\n\n- **Stapler**: ", $document);
+    }
+
+    #[Test]
+    public function it_writes_the_next_date_of_a_reminder_whether_or_not_its_deadline_is_generated(): void
+    {
+        $dwight = $this->contact(['first_name' => 'Dwight', 'last_name' => 'Schrute']);
+        $attributes = ['timezone' => 'UTC'];
+        $today = Reminder::factory()->manual($dwight, '2025-11-13')->create([...$attributes, 'name' => 'Feed the horses']);
+        ReminderOccurrence::factory()->for($today)->create(['local_date' => '2026-11-13']);
+        ReminderOccurrence::factory()->for($today)->create(['local_date' => '2027-11-13']);
+        $generated = Reminder::factory()->manual($dwight, '2025-12-01')->create([...$attributes, 'name' => 'Harvest the beets']);
+        ReminderOccurrence::factory()->for($generated)->create(['local_date' => '2026-12-01']);
+        Reminder::factory()->manual($dwight, '2026-05-12')->create([...$attributes, 'name' => 'Plant the beets']);
+        Reminder::factory()->manual($dwight, '2026-02-01')->once()->create([...$attributes, 'name' => 'Repair the barn']);
+
+        $document = $this->document($dwight);
+
+        $this->assertMatchesRegularExpression('/- \*\*Feed the horses\*\*: .+, Next on 13\/11\/2026\n/', $document);
+        $this->assertMatchesRegularExpression('/- \*\*Harvest the beets\*\*: .+, Next on 01\/12\/2026\n/', $document);
+        $this->assertMatchesRegularExpression('/- \*\*Plant the beets\*\*: .+, Next on 12\/05\/2027\n/', $document);
+        $this->assertStringContainsString("- **Repair the barn**: once and no more\n", $document);
     }
 
     #[Test]

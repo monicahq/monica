@@ -38,26 +38,37 @@ _FOUNDATIONAL = re.compile(r"^##\s+Phase\s+\d+\s*:\s*Foundational", re.IGNORECAS
 DOCS = {
     "data-model.md": "the entities this feature introduces or reshapes, with fields, relationships, "
                      "validation rules drawn from the requirements, and any state transitions",
-    "contracts/": "the interface the feature exposes (API / CLI / schema, or a UI contract listing routes "
-                  "and the identifiers a consumer or test codes against), copying every identifier from "
-                  "the spec's Verbatim Constraints exactly. If the feature exposes no interface, write nothing "
+    "contracts/": "what others build against (an API, a CLI, events, a library's exports, a file format, a "
+                  "plugin's hooks, or a UI contract listing routes and the identifiers a consumer or test "
+                  "codes against), copying every identifier exactly from "
+                  "the spec's 'Exact values to keep' section. If the feature exposes no interface, write nothing "
                   "and say so",
 }
 
 
 #: Why a design document is left out when the spec does not call for it.
-SKIP_WHY = {"data-model.md": "the spec names no new entity", "contracts/": "the spec names no new or changed API"}
-_ENTITIES_HEADING = re.compile(r"^#{2,4}\s+Key Entities\s*$", re.IGNORECASE)
+SKIP_WHY = {"data-model.md": "the spec names no new entity", "contracts/": "the spec names no new or changed interface"}
+_ENTITIES_HEADING = re.compile(r"^#{2,4}\s+Key Entities\s*(?:\*\([^)]*\)\*)?\s*$", re.IGNORECASE)
 _EXISTING = re.compile(r"\(existing\)", re.IGNORECASE)
 _API = re.compile(r"\b(?:API|REST|GraphQL|gRPC|RPC|CLI)\b|(?i:\bapis?\b|\bendpoints?\b|\bwebhooks?\b|command[- ]line)"
-                  r"|`--[\w-]+`|\b(?:GET|POST|PUT|PATCH|DELETE)\s+/")
+                  r"|`--[\w-]+`|\b(?:GET|POST|PUT|PATCH|DELETE)\s+/"
+                  # Events, a library's exports, file formats and plugins. A bare "event", "library" or "file" is
+                  # everyday wording, so each needs the word that makes it an interface.
+                  r"|(?i:\bevent (?:names?|payloads?|schemas?|bus|stream)\b"
+                  r"|\b(?:emit|broadcast|dispatch|fire)(?:s|es|ed|ted|ting|ing)?\b[^\n]{0,40}\bevents?\b|`[\w.:/-]+` events?\b"
+                  r"|\b(?:message|event) (?:queue|topic)s?\b"
+                  r"|\b(?:exports?|exported|exposes?|exposed)\b[^\n]{0,40}\b(?:functions?|modules?|hooks?|librar(?:y|ies)|packages?)\b"
+                  r"|\blibrar(?:y|ies)\b[^\n]{0,40}\b(?:exports?|exposes?|callers?|consumers?)\b"
+                  r"|\bpublic (?:function|method|module|interface)s?\b|\bSDK\b"
+                  r"|\bfile formats?\b|\b(?:JSON|YAML|TOML|XML|CSV) (?:files?|schemas?|formats?|exports?)\b"
+                  r"|\bplug-?ins?\b|\bextension points?\b)")
 
 
-_INTERFACE_HEADING = re.compile(r"^#{2,4}\s+(?:Functional Requirements|Verbatim Constraints)\b", re.IGNORECASE)
+_INTERFACE_HEADING = re.compile(r"^#{2,4}\s+(?:Functional Requirements|Exact values to keep|Verbatim Constraints)\b", re.IGNORECASE)
 
 
 def _interface_text(text: str) -> str:
-    """The body of the Functional Requirements and Verbatim Constraints sections."""
+    """The body of the Functional Requirements and Exact values to keep sections (once Verbatim Constraints)."""
     out, inside = [], False
     for line in text.splitlines():
         if line.startswith("#"):
@@ -79,7 +90,7 @@ def _entity_lines(text: str) -> list:
 
 
 def design_docs(feature_dir: Path) -> list:
-    """The Phase 1 documents the spec calls for: a data model for a new entity, contracts for a new or changed API.
+    """The Phase 1 documents the spec calls for: a data model for a new entity, contracts for a new or changed interface.
 
     An entity marked `(existing)` is one the feature does not create or reshape. A spec that cannot be read keeps both.
     """
@@ -113,7 +124,7 @@ def project_root(feature_dir: Path) -> Path:
     here = Path(feature_dir).resolve()
     try:
         top = subprocess.run(["git", "-C", str(here), "rev-parse", "--show-toplevel"],
-                             capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+                             capture_output=True, encoding="utf-8", errors="replace", check=True, timeout=10).stdout.strip()
         if top:
             return Path(top).resolve()
     except Exception:  # noqa: BLE001
@@ -320,6 +331,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     try:
+        from spec_context import utf8_streams
+
+        utf8_streams()
         sys.exit(main())
     except Exception as exc:  # noqa: BLE001 — a dispatch helper must never fail the step
         print(f"[dispatch-briefs] skipped: {exc}", file=sys.stderr)

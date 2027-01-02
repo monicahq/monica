@@ -4,18 +4,20 @@ title: Maligayang pagdating sa gabay ng Monica
 description: Alamin kung ano ang Monica, ano ang laman nito, at saan magsisimula, gumagamit ka man ng monicahq.com o ng sarili mong instance.
 slug: maligayang-pagdating-sa-gabay-ng-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Maligayang pagdating sa gabay ng Monica
 
-Tinutulungan ka ng Monica na alalahanin ang mga tao sa buhay mo: sino sila, paano sila magkakaugnay, ano ang nangyari sa kanila, at kailan makikipag-ugnayan.
+Ang Monica ay open source na personal na database para sa buhay mo. Subaybayan ang mga taong mahalaga sa iyo, ang mga bagay na pag-aari mo, ang mga lugar na alam mo at ang mga natututuhan mo sa daan.
 
 ## Ano ang Monica
 
-Ang Monica ay open source na personal relationship manager. Isipin ito bilang pribadong kuwaderno tungkol sa mga taong nasa paligid mo. Hindi ito social network: hindi kailanman sinasabihan ang mga taong isinusulat mo, at walang ibang makakabukas ng account mo.
+Isipin ang Monica bilang pribadong kuwaderno kung saan mapag-uugnay mo ang mga entry. Itala nang isang beses ang isang hapunan kasama si Rachel Green at makikita mo ito sa timeline ng iyong kaban at sa pahina ni Rachel. Hindi aabisuhan si Rachel kapag idinagdag mo siya bilang contact.
 
-Halimbawa, gusto mong tandaan na ang kaarawan ni Rachel Green ay sa Mayo 5, at kaibigan siya ni Ross Geller. Isang beses mo lang itatala ang dalawa. Itatago sila ng Monica sa pahina ni Rachel at ipapaalala nito ang kaarawan niya taon-taon.
+Sa iyo lang ang account mo. Maaari kang @doc(sharing.create-link, "magbahagi ng contact gamit ang link"). Mababasa ng sinumang may akses sa link ang pinili mong ipakita, pero hindi niya ito mae-edit. Wala pang mga espasyo sa Monica kung saan magkakasamang makakapag-edit ng mga record ang ilang tao.
+
+Magagamit mo ang Monica kahit wala nang iba pa. Kung pipiliin mong magkonekta ng AI assistant, mababawi mo ang akses nito sa ibang pagkakataon.
 
 ## Ano ang laman ng Monica
 
@@ -24,8 +26,10 @@ Halimbawa, gusto mong tandaan na ang kaarawan ni Rachel Green ay sa Mayo 5, at k
 - **Mga aktibidad.** Mga bagay na nangyari sa isang tao, tulad ng paglipat, bagong trabaho o kasal, ayon sa pagkakasunod-sunod ng pangyayari.
 - **Mga paalala.** Mga petsang ipinaaalam sa iyo ng Monica, minsan lang o taon-taon.
 - **Mga template.** Ang hugis ng bawat pahina: aling mga seksyon ang taglay ng contact, at aling mga field ang laman ng bawat seksyon. Puwede mo silang baguhin ayon sa gusto mong itago.
+- **Mga ari-arian at lokasyon.** Itala ang isang bisikleta, kung saan mo ito itinatago at kung kailan mo ito huling kinumpuni.
+- **Kaalaman.** Magtago ng mga tala at listahan, tulad ng mga recipe o mga librong nabasa mo na. Tingnan ang @doc(knowledge.introduction).
 
-Nasa loob ng kaban ang lahat ng itinatala mo, isang kompartimento na maitatabi mo para sa isang bahagi ng buhay mo. Ipinapaliwanag ng @doc(concepts.model) kung paano nagkakabit ang mga bahaging ito.
+Pinananatili ng kaban na hiwalay ang isang bahagi ng buhay mo sa iba. Nabibilang sa isang kaban ang mga contact, ari-arian at tala mo. Magagamit mo ang parehong mga lokasyon sa iba’t ibang kaban. Ipinapaliwanag ng @doc(concepts.model) kung paano nagkakabit ang mga bahaging ito.
 
 ## Kung saan tumatakbo ang Monica
 

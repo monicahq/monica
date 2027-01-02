@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EnableTwoFactorAuthenticationTest extends TestCase
+final class EnableTwoFactorAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 

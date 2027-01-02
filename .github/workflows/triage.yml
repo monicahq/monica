@@ -1,0 +1,132 @@
+name: Triage pull requests
+
+# Gives every open pull request the one label saying what it waits for, so a
+# reviewer only opens the ones labelled ready-for-review.
+#
+# Its token can write, even for a pull request from a fork (pull_request_target),
+# so it must never check out or run the code of a pull request, nor put its title,
+# branch or description in a script.
+
+on:
+  pull_request_target:
+    types: [opened]
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  checks: read
+  contents: read
+  issues: write
+  pull-requests: write
+  statuses: read
+
+concurrency:
+  group: triage-pull-requests
+  # Every run waits its turn. By default a new run cancels the one waiting.
+  queue: max
+
+jobs:
+  triage:
+    name: Label pull requests
+    if: github.repository == 'monicahq/monica'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # Empty on a schedule: every open pull request is labelled.
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+
+    steps:
+      - name: Create the labels
+        run: |
+          gh label create waiting-cla --force --color d8ffaf --description 'The author has not signed the contributor license agreement'
+          gh label create waiting-ci-approval --force --color fbca04 --description 'A maintainer has to allow the workflows to run'
+          gh label create waiting-author --force --color d8ffaf --description 'A check fails, a conflict or a review comment needs the author'
+          gh label create ready-for-review --force --color 0e8a16 --description 'Checks pass and nothing is left for the author to do'
+
+      # They are reported a few seconds after the pull request is opened.
+      - name: Wait for the license check and the workflow approval
+        if: github.event_name == 'pull_request_target'
+        run: sleep 30
+
+      - name: Label the pull requests
+        run: |
+          # The first rule that matches wins. "none" removes the label, "unknown"
+          # keeps it until GitHub has computed whether the branch conflicts.
+          # A review thread waits for the author unless they wrote last in it.
+          # The license check stays pending until the author signs. A pull request
+          # with more reviews, threads or checks than one page is never called ready.
+          gh api graphql --paginate \
+            -F owner='{owner}' -F name='{repo}' \
+            -f query='
+              query($owner: String!, $name: String!, $endCursor: String) {
+                repository(owner: $owner, name: $name) {
+                  pullRequests(states: OPEN, first: 25, after: $endCursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes {
+                      number
+                      isDraft
+                      mergeable
+                      headRefOid
+                      author { login }
+                      labels(first: 50) { nodes { name } }
+                      latestOpinionatedReviews(first: 20) { pageInfo { hasNextPage } nodes { state commit { oid } } }
+                      reviewThreads(first: 100) {
+                        pageInfo { hasNextPage }
+                        nodes { isResolved comments(last: 1) { nodes { author { login } } } }
+                      }
+                      commits(last: 1) {
+                        nodes {
+                          commit {
+                            status { context(name: "license/cla") { state } }
+                            statusCheckRollup { state }
+                            checkSuites(first: 50) { pageInfo { hasNextPage } nodes { conclusion } }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }' \
+            --jq '
+              ["waiting-cla", "waiting-ci-approval", "waiting-author", "ready-for-review"] as $states
+              | .data.repository.pullRequests.nodes[]
+              | select(env.PR_NUMBER == "" or env.PR_NUMBER == (.number | tostring))
+              | . as $pr
+              | .commits.nodes[0].commit as $commit
+              | (
+                  if .isDraft then "none"
+                  elif ($commit.status.context.state // "SUCCESS") != "SUCCESS" then "waiting-cla"
+                  elif any($commit.checkSuites.nodes[]; .conclusion == "ACTION_REQUIRED") then "waiting-ci-approval"
+                  elif .mergeable == "CONFLICTING" then "waiting-author"
+                  elif any("FAILURE", "ERROR"; . == $commit.statusCheckRollup.state) then "waiting-author"
+                  elif any(.latestOpinionatedReviews.nodes[]; .state == "CHANGES_REQUESTED" and .commit.oid == $pr.headRefOid) then "waiting-author"
+                  elif any(.reviewThreads.nodes[]; (.isResolved | not) and .comments.nodes[0].author.login != $pr.author.login) then "waiting-author"
+                  elif $commit.statusCheckRollup.state != "SUCCESS" then "none"
+                  elif any(.latestOpinionatedReviews, .reviewThreads, $commit.checkSuites; .pageInfo.hasNextPage) then "none"
+                  elif .mergeable == "UNKNOWN" then "unknown"
+                  else "ready-for-review"
+                  end
+                ) as $wanted
+              | select($wanted != "unknown")
+              | [.labels.nodes[].name | select(IN($states[]))] as $current
+              | ($current - [$wanted] | map("\($pr.number) DELETE \(.)")[]),
+                (if $wanted != "none" and ($current | index($wanted) | not) then "\($pr.number) POST \($wanted)" else empty end)
+            ' > changes.txt
+
+          failures=0
+
+          while read -r number method label; do
+            echo "Pull request $number: $method $label"
+
+            if [ "$method" = 'POST' ]; then
+              gh api --silent "repos/$GH_REPO/issues/$number/labels" -f "labels[]=$label" || failures=$((failures + 1))
+            else
+              gh api --silent --method DELETE "repos/$GH_REPO/issues/$number/labels/$label" || failures=$((failures + 1))
+            fi
+          done < changes.txt
+
+          echo "$(wc -l < changes.txt) label changes attempted, $failures failed."
+          [ "$failures" -eq 0 ]

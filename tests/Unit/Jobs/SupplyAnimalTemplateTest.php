@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupplyAnimalTemplateTest extends TestCase
+final class SupplyAnimalTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

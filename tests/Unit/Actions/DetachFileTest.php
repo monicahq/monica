@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DetachFileTest extends TestCase
+final class DetachFileTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -58,6 +58,19 @@ class DetachFileTest extends TestCase
         new DetachFile(user: $user, file: $file)->execute();
 
         $this->assertEquals(0, $file->fresh()->reference_count);
+    }
+
+    #[Test]
+    public function it_never_counts_below_nothing_when_another_request_let_go_first(): void
+    {
+        $user = User::factory()->create();
+        $file = File::factory()->used(1)->create(['account_id' => $user->account_id]);
+
+        new DetachFile(user: $user, file: File::query()->findOrFail($file->id))->execute();
+        new DetachFile(user: $user, file: $file)->execute();
+
+        $this->assertEquals(0, $file->fresh()->reference_count);
+        $this->assertNotNull($file->fresh()->orphaned_at);
     }
 
     #[Test]

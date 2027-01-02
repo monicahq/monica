@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateVaultListVisibilityTest extends TestCase
+final class UpdateVaultListVisibilityTest extends TestCase
 {
     use RefreshDatabase;
 

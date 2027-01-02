@@ -1,6 +1,6 @@
 {{-- The box that writes something about the group: an activity with who was there, or a note. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\GroupOverviewViewModel $viewModel --}}
@@ -49,8 +49,10 @@
               @endforeach
             </x-select>
 
-            <x-input type="date" id="group-activity-date" name="happened_on" :label="__('When')" :value="old('happened_on', $viewModel->today())" :error="$errors->get('happened_on')" required />
+            <x-input type="date" id="group-activity-date" name="happened_on" :label="__('When')" :value="old('happened_on', $viewModel->today())" :error="$errors->get('happened_on')" x-model="date" required />
           </div>
+
+          <x-life-event-end-date id="group-activity-end-date" :value="(string) old('ended_on')" :error="$errors->get('ended_on')" />
 
           <x-input id="group-activity-title" name="title" :label="__('Title')" :value="old('title')" :placeholder="__('Thanksgiving dinner')" :error="$errors->get('title')" maxlength="255" optional />
 
@@ -73,6 +75,7 @@
                     name="participants[]"
                     :value="$participant['id']"
                     :checked="$participant['isTicked']"
+                    :autofocus="$loop->first && $errors->has('participants')"
                     :aria-invalid="$errors->has('participants') ? 'true' : null"
                     :aria-describedby="$errors->has('participants') ? 'group-activity-participants-error' : null"
                   >{{ $participant['name'] }}@unless ($participant['isCurrent']) <span class="text-muted">· {{ __('Left') }}</span>@endunless</x-checkbox>

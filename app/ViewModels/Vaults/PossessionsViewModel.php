@@ -132,7 +132,7 @@ class PossessionsViewModel
 
     public function summary(): string
     {
-        $held = $this->possessions()->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld());
+        $held = $this->heldPossessions();
         $count = $held->count();
         $locationCount = $this->locationTree()->ordered()->count();
         $locations = trans_choice(':count location|:count locations', $locationCount);
@@ -151,7 +151,7 @@ class PossessionsViewModel
         return once(fn (): PossessionLocationTreeBlock => new PossessionLocationTreeBlock(
             vault: $this->vault,
             tree: $this->locationTree(),
-            possessions: $this->possessions(),
+            possessions: $this->heldPossessions(),
             current: $this->location,
         ));
     }
@@ -260,6 +260,13 @@ class PossessionsViewModel
             ])
             ->get()
             ->toBase());
+    }
+
+    /** @return Collection<int, Possession> */
+    private function heldPossessions(): Collection
+    {
+        return once(fn (): Collection => $this->possessions()
+            ->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld()));
     }
 
     /** @return Collection<int, Possession> */

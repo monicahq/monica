@@ -13,7 +13,7 @@ use App\Enums\SsoProviderEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SsoProviderEnumTest extends TestCase
+final class SsoProviderEnumTest extends TestCase
 {
     #[Test]
     public function it_names_the_generic_provider_the_way_the_operator_did(): void

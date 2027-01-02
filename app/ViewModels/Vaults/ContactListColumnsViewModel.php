@@ -54,7 +54,7 @@ class ContactListColumnsViewModel
             ? $this->columnsSubmitted($submitted)
             : $this->catalogue()->columnsOf($this->vault);
 
-        return array_map(fn (ContactListColumn $column): array => $this->describe($column), $columns);
+        return array_map($this->describe(...), $columns);
     }
 
     /**

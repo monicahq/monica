@@ -142,11 +142,13 @@ class CreateContact
             return;
         }
 
+        // Without it, contacts added at once share the vault's row, then deadlock when each counts itself on it.
+        Account::query()->whereKey($this->user->account_id)->lockForUpdate()->first();
+
         if ($this->isPartial) {
             return;
         }
 
-        Account::query()->whereKey($this->user->account_id)->lockForUpdate()->first();
         $this->user->authorize('create', Contact::class);
     }
 

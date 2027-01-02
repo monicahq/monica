@@ -25,6 +25,7 @@ class TemplateSectionPositionController extends Controller
 
         $validated = $request->validate([
             'position' => ['required', 'integer', 'min:1'],
+            'direction' => ['nullable', 'in:up,down'],
         ]);
 
         try {
@@ -41,6 +42,8 @@ class TemplateSectionPositionController extends Controller
         return redirect()->route('settings.templateBuilder.index', [
             'template' => $template,
             'page' => $structureVersionSection->structureVersionPage->key,
-        ]);
+        ])
+            ->with('status', __('“:name” is moved to position :position.', ['name' => $structureVersionSection->title_override ?? $structureVersionSection->sectionVersion->section->name, 'position' => $validated['position']]))
+            ->with('moved', ['section', $structureVersionSection->id, $validated['direction'] ?? null]);
     }
 }

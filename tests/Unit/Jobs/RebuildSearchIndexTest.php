@@ -16,7 +16,7 @@ use Laravel\Scout\EngineManager;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RebuildSearchIndexTest extends TestCase
+final class RebuildSearchIndexTest extends TestCase
 {
     use RefreshDatabase;
 

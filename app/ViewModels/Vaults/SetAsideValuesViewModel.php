@@ -82,7 +82,7 @@ class SetAsideValuesViewModel
                 'label' => $value->field->label,
                 'key' => $value->field_key,
                 'value' => $formatter->format($value),
-                'when' => $value->detached_at?->isoFormat('LL') ?? __('at some point'),
+                'when' => $value->detached_at?->setTimezone($this->user->timezone)->isoFormat('LL') ?? __('at some point'),
             ])
             ->all();
     }

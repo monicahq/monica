@@ -37,6 +37,7 @@
             <a
               href="{{ $link['showUrl'] }}"
               data-turbo="true"
+              @if (session('revokedShareLink') === $link['uuid']) x-autofocus @endif
               @class([
                 'text-base font-semibold no-underline transition-colors duration-(--duration-fast) ease-out hover:text-link',
                 'text-ink' => $link['isLive'],

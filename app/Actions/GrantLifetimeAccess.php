@@ -38,7 +38,7 @@ class GrantLifetimeAccess
 
     private function grant(): void
     {
-        $this->account->access_granted_at = $this->account->access_granted_at ?? now();
+        $this->account->access_granted_at ??= now();
         $this->account->save();
     }
 
