@@ -49,6 +49,19 @@ final class AppServiceProviderTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_writes_urdu_weekdays_in_urdu_letters_after_the_locale_has_changed_back_and_forth(): void
+    {
+        app()->setLocale('ur_PK');
+        app()->setLocale('fr_FR');
+        app()->setLocale('ur_PK');
+
+        $friday = CarbonImmutable::create(2027, 1, 1);
+
+        $this->assertSame('جمعہ', $friday->translatedFormat('l'));
+        $this->assertSame('جمعہ', $friday->locale('ur_PK')->isoFormat('dddd'));
+    }
+
+    #[Test]
     public function it_writes_persian_dates_in_western_digits_after_the_locale_has_changed_back_and_forth(): void
     {
         app()->setLocale('fa_IR');

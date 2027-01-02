@@ -22,6 +22,7 @@ of ISO 15924 codes). All optional. A locale without the key files family first a
 | fr_FR | family | de, d', d’ | | AACR2, French: a preposition is skipped, elided or not (Aubigné, Agrippa d'), an article (Le, Du) is not |
 | es_ES | family | de la, de las, de los, del, de | | AACR2, Spanish: an article alone is not skipped |
 | pt_PT, pt_BR | family | da, das, de, do, dos, d', d’ | | AACR2, Portuguese: every prefix is skipped. Its examples are da and dos, none is elided |
+| ur_PK | family | | | CLDR 49: the Urdu `sorting` pattern is `{surname}، {given}`. Pakistani names often have no inherited family name (Wikipedia, "Pakistani name", read on 2027-01-01): a name with no family part files under what was typed |
 | ja_JP | family | | Hira, Kana | Wikipedia, "Gojūon": the prevalent order for collating Japanese. Checked here: the collation orders 山田 before 鈴木, against their readings |
 | mr_IN | family | | | CLDR 49.0.0 `mr`: the sorting pattern opens with the surname (`{surname-core}, {given} {given2} {surname-prefix}`). Read on 2027-01-01 |
 | sw_KE | family | | | CLDR: the `sorting` pattern of `sw` opens with the surname (`cldr-person-names-full`, `sw/personNames.json`, main branch of cldr-json, read on 2027-01-01) |

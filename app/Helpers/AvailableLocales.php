@@ -91,8 +91,8 @@ class AvailableLocales
     }
 
     /**
-     * The direction the language is written in, `rtl` for Arabic and Persian and
-     * `ltr` for every other shipped language, for the `dir` attribute of a page.
+     * The direction the language is written in, `rtl` for Arabic, Persian, Hebrew
+     * and Urdu, and `ltr` for every other shipped language, for the `dir` attribute of a page.
      */
     public static function direction(string $locale): string
     {

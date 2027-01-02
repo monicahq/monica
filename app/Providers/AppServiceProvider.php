@@ -163,6 +163,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureAssets();
         $this->configureHead();
         $this->configurePersianDates();
+        $this->configureUrduDates();
         $this->configureNightwatch();
         $this->configureSignInWithApple();
         $this->configureInstanceAdministrators();
@@ -198,6 +199,33 @@ class AppServiceProvider extends ServiceProvider
         $useWesternDigits();
 
         Event::listen(LocaleUpdated::class, $useWesternDigits);
+    }
+
+    /**
+     * Carbon's `ur_PK` file writes three weekdays with Arabic letters, which Urdu does not use.
+     * Carbon discards a translator when the locale changes, so the names are set again each time.
+     */
+    private function configureUrduDates(): void
+    {
+        $useUrduLetters = function (): void {
+            $weekdays = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+
+            foreach ([CarbonTranslator::get('ur_PK'), CarbonImmutable::getTranslator()] as $translator) {
+                if (! $translator instanceof CarbonTranslator) {
+                    continue;
+                }
+
+                $translator->setMessages('ur_PK', [
+                    'weekdays' => $weekdays,
+                    'weekdays_short' => $weekdays,
+                    'weekdays_min' => $weekdays,
+                ]);
+            }
+        };
+
+        $useUrduLetters();
+
+        Event::listen(LocaleUpdated::class, $useUrduLetters);
     }
 
     /**
