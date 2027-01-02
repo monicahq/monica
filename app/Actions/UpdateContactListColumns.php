@@ -132,10 +132,14 @@ class UpdateContactListColumns
     private function replace(): void
     {
         DB::transaction(function (): void {
+            $ids = $this->vault->contactListColumns()
+                ->get()
+                ->mapWithKeys(fn (ContactListColumn $column): array => ["{$column->source->value}:{$column->section_id}:{$column->field_key}" => $column->id]);
+
             $this->vault->contactListColumns()->delete();
 
             foreach ($this->rows as $index => $row) {
-                ContactListColumn::query()->create([
+                $column = new ContactListColumn([
                     'account_id' => $this->vault->account_id,
                     'vault_id' => $this->vault->id,
                     'source' => $row['source'],
@@ -145,6 +149,15 @@ class UpdateContactListColumns
                     'position' => $index + 1,
                     'is_visible' => $row['isVisible'],
                 ]);
+
+                // The smart lists name the columns they hide by id, so a column that stays keeps its own.
+                $id = $ids->get("{$row['source']->value}:{$row['sectionId']}:{$row['fieldKey']}");
+
+                if ($id !== null) {
+                    $column->id = $id;
+                }
+
+                $column->save();
             }
         });
     }

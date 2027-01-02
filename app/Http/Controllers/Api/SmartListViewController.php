@@ -44,7 +44,7 @@ class SmartListViewController extends Controller
             smartList: $smartList,
             sort: array_key_exists('sort', $validated) ? ContactSortEnum::tryFrom((string) $validated['sort']) : $smartList->sort,
             direction: array_key_exists('direction', $validated) ? SortDirectionEnum::tryFrom((string) $validated['direction']) : $smartList->direction,
-            hiddenColumnIds: array_key_exists('hidden_column_ids', $validated) ? array_values(array_map(intval(...), $validated['hidden_column_ids'])) : ($smartList->hidden_column_ids ?? []),
+            hiddenColumnIds: array_key_exists('hidden_column_ids', $validated) ? array_values(array_map(intval(...), $validated['hidden_column_ids'])) : $vault->contactListColumns()->whereKey($smartList->hidden_column_ids ?? [])->pluck('id')->all(),
         )->execute();
 
         return new SmartListResource($smartList, $definition)->response();
