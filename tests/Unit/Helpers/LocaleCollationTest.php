@@ -50,6 +50,25 @@ final class LocaleCollationTest extends TestCase
     }
 
     #[Test]
+    public function it_sorts_estonian_names_with_z_after_s_and_the_vowels_with_marks_after_w(): void
+    {
+        $names = collect(['Ülane', 'Vaher', 'Zirk', 'Öpik', 'Tamm', 'Žukov', 'Ärm', 'Saar', 'Uus', 'Õun', 'Šmidt']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'et_EE'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Saar', 'Šmidt', 'Zirk', 'Žukov', 'Tamm', 'Uus', 'Vaher', 'Õun', 'Ärm', 'Öpik', 'Ülane'], $sorted);
+    }
+
+    #[Test]
+    public function it_keeps_the_estonian_letters_apart_for_search_and_headings(): void
+    {
+        $this->assertSame('õunapuu', LocaleCollation::foldForSearch('Õunapuu', 'et_EE'));
+        $this->assertSame('šmidt', LocaleCollation::foldForSearch('Šmidt', 'et_EE'));
+        $this->assertSame('Õ', LocaleCollation::headingLetter('õunapuu', 'et_EE'));
+        $this->assertSame('Š', LocaleCollation::headingLetter('šmidt', 'et_EE'));
+    }
+
+    #[Test]
     public function it_sorts_croatian_letters_and_digraphs_after_the_ones_they_are_built_on(): void
     {
         $names = collect(['Žagar', 'Zorić', 'Šimić', 'Sabo', 'Njavro', 'Nuić', 'Ljubić', 'Lukić', 'Đurić', 'Džaja', 'Dubravčić', 'Ćosić', 'Čović', 'Cvitković']);

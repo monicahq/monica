@@ -190,6 +190,21 @@ return [
                 'skipped_particles' => ['de la', 'de las', 'de los', 'del', 'de'],
             ],
         ],
+        'et_EE' => [
+            'label' => 'Eesti',
+            'region' => 'Eesti',
+            'currency' => 'eur',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom, #0072ce 0 33%, #000 33% 66%, #fff 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
+            ],
+        ],
         'fa_IR' => [
             'label' => 'فارسی',
             'region' => 'ایران',

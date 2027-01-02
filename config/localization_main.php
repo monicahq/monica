@@ -31,6 +31,7 @@ return [
         'de' => 'de_DE',
         'el' => 'el_GR',
         'es' => 'es_ES',
+        'et' => 'et_EE',
         'fa' => 'fa_IR',
         'fi' => 'fi_FI',
         'fil' => 'fil_PH',

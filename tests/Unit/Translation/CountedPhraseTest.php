@@ -30,6 +30,7 @@ final class CountedPhraseTest extends TestCase
         'en_US' => 2,
         'es_419' => 2,
         'es_ES' => 2,
+        'et_EE' => 2,
         'fi_FI' => 2,
         'fil_PH' => 2,
         'fr_CA' => 2,
