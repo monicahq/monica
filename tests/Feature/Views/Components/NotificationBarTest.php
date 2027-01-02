@@ -63,7 +63,7 @@ final class NotificationBarTest extends TestCase
         $this->assertTrue($closesOutside?->contains($trigger));
         $this->assertFalse($trigger->hasAttribute('@click.outside'));
         $this->assertSame('confirm', $confirm->getAttribute('x-ref'));
-        $this->assertStringContainsString('$refs.confirm.focus()', $ask->getAttribute('@click'));
+        $this->assertStringContainsString('requestAnimationFrame(() => $refs.confirm.focus())', $ask->getAttribute('@click'));
     }
 
     private function signedIn(): User

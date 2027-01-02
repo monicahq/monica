@@ -109,7 +109,7 @@ final class LifeEventPanelTest extends TestCase
         $this->actingAs($user)
             ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
             ->assertOk()
-            ->assertSee('x-on:keydown.escape.stop="adding = false; $nextTick(() => $refs.addPersonButton.focus())"', escape: false);
+            ->assertSee('x-on:keydown.escape.stop="adding = false; $nextTick(() => requestAnimationFrame(() => $refs.addPersonButton.focus()))"', escape: false);
     }
 
     #[Test]
