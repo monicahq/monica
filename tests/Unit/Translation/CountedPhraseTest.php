@@ -57,6 +57,7 @@ final class CountedPhraseTest extends TestCase
         'ro_RO' => 3,
         'ru_RU' => 3,
         'si_LK' => 1,
+        'sl_SI' => 4,
         'sk_SK' => 3,
         'sv_SE' => 2,
         'ta_IN' => 2,

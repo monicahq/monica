@@ -50,6 +50,24 @@ final class LocaleCollationTest extends TestCase
     }
 
     #[Test]
+    public function it_sorts_slovenian_letters_with_a_caron_after_the_ones_they_are_built_on(): void
+    {
+        $names = collect(['Žagar', 'Šuštar', 'Cvetko', 'Zupan', 'Čeh', 'Sever', 'Horvat', 'Cerar']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'sl_SI'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Cerar', 'Cvetko', 'Čeh', 'Horvat', 'Sever', 'Šuštar', 'Zupan', 'Žagar'], $sorted);
+    }
+
+    #[Test]
+    public function it_gives_a_slovenian_letter_with_a_caron_a_heading_of_its_own(): void
+    {
+        $this->assertSame('Č', LocaleCollation::headingLetter('Čeh', 'sl_SI'));
+        $this->assertSame('Š', LocaleCollation::headingLetter('Šuštar', 'sl_SI'));
+        $this->assertSame('Ž', LocaleCollation::headingLetter('Žagar', 'sl_SI'));
+    }
+
+    #[Test]
     public function it_sorts_estonian_names_with_z_after_s_and_the_vowels_with_marks_after_w(): void
     {
         $names = collect(['Ülane', 'Vaher', 'Zirk', 'Öpik', 'Tamm', 'Žukov', 'Ärm', 'Saar', 'Uus', 'Õun', 'Šmidt']);

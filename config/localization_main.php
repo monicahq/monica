@@ -56,6 +56,7 @@ return [
         'ro' => 'ro_RO',
         'ru' => 'ru_RU',
         'si' => 'si_LK',
+        'sl' => 'sl_SI',
         'sk' => 'sk_SK',
         'sv' => 'sv_SE',
         'ta' => 'ta_IN',

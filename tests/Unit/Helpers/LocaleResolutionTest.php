@@ -170,6 +170,8 @@ final class LocaleResolutionTest extends TestCase
             'romanian, named' => ['ro-RO', 'ro_RO'],
             'romanian with no region' => ['ro', 'ro_RO'],
             'moldova, which reads romanian' => ['ro-MD', 'ro_RO'],
+            'slovenian, named' => ['sl-SI', 'sl_SI'],
+            'slovenian with no region' => ['sl', 'sl_SI'],
             'spanish with no region, which one locale answers for' => ['es', 'es_ES'],
             'the spanish of spain, named' => ['es-ES', 'es_ES'],
             'equatorial guinea, which reads the spanish of spain' => ['es-GQ', 'es_ES'],
