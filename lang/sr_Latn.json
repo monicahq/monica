@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]Potpuni povraćaji koji su ukinuli pristup: :count",
     "[0,*]Select :count people or fewer.": "[0,*]Izaberite najviše osoba: :count.",
     "[0,*]Show :count more": "[0,*]Prikažite još :count",
+    "[0,*]View all :count upcoming": "[0,*]Pogledajte sve predstojeće (:count)",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]Čeka neuspelu uplatu koju Stripe ponovo pokušava: :count",
     "[0,*]Writing :count of :total.": "[0,*]Upisuje se :count od :total.",
     "[0,*]and :count more": "[0,*]i još :count",

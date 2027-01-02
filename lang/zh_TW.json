@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]導致存取權限終止的全額退款：:count",
     "[0,*]Select :count people or fewer.": "[0,*]最多選擇:count人。",
     "[0,*]Show :count more": "再顯示 :count 項",
+    "[0,*]View all :count upcoming": "[0,*]檢視全部 :count 個即將到來的活動",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]因付款失敗而等待 Stripe 重試：:count",
     "[0,*]Writing :count of :total.": "[0,*]正在寫入第 :count 項，共 :total 項。",
     "[0,*]and :count more": "[0,*]另外 :count 人",

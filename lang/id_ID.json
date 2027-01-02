@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]Pengembalian dana penuh yang mengakhiri akses: :count",
     "[0,*]Select :count people or fewer.": "[0,*]Pilih maksimal :count orang.",
     "[0,*]Show :count more": "[0,*]Tampilkan :count lagi",
+    "[0,*]View all :count upcoming": "[0,*]Lihat semua :count yang akan datang",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]Menunggu pembayaran gagal yang dicoba ulang Stripe: :count",
     "[0,*]Writing :count of :total.": "[0,*]Menulis :count dari :total.",
     "[0,*]and :count more": "[0,*]dan :count lainnya",

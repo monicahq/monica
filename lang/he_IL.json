@@ -7710,6 +7710,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]החזרים מלאים שסיימו גישה: :count",
     "[0,*]Select :count people or fewer.": "[0,*]בחרו :count אנשים או פחות.",
     "[0,*]Show :count more": "[0,*]הצגת :count נוספים",
+    "[0,*]View all :count upcoming": "[0,*]הצגת כל האירועים הקרובים (:count)",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]ממתינים לתשלום שנכשל ו־Stripe מנסה שוב: :count",
     "[0,*]Writing :count of :total.": "[0,*]נכתבו :count מתוך :total.",
     "[0,*]and :count more": "[0,*]ועוד :count",
