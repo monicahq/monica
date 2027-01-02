@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -15,6 +15,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Possession;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Feature a possession, placing it last among the featured possessions of its vault, or stop
@@ -51,18 +52,20 @@ class UpdatePossessionFeatured
 
     private function update(): void
     {
-        $this->possession->update([
-            'is_featured' => $this->isFeatured,
-            'position' => null,
-        ]);
+        DB::transaction(function (): void {
+            $this->possession->update([
+                'is_featured' => $this->isFeatured,
+                'position' => null,
+            ]);
 
-        if ($this->isFeatured) {
-            FeaturedPossessionOrder::arrange(vaultId: $this->possession->vault_id, moved: $this->possession);
+            if ($this->isFeatured) {
+                FeaturedPossessionOrder::arrange(vaultId: $this->possession->vault_id, moved: $this->possession);
 
-            return;
-        }
+                return;
+            }
 
-        FeaturedPossessionOrder::arrange(vaultId: $this->possession->vault_id);
+            FeaturedPossessionOrder::arrange(vaultId: $this->possession->vault_id);
+        });
     }
 
     private function log(): void

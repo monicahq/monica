@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 final class UpdatePossessionFeaturedTest extends TestCase
@@ -77,6 +78,32 @@ final class UpdatePossessionFeaturedTest extends TestCase
         new UpdatePossessionFeatured(user: $user, possession: $dundie, isFeatured: true)->execute();
 
         $this->assertSame(1, $dundie->refresh()->position);
+        Queue::assertNothingPushed();
+    }
+
+    #[Test]
+    public function it_leaves_the_possession_as_it_was_when_the_order_cannot_be_written(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Possession::factory()->featured(1)->create(['vault_id' => $vault->id]);
+        $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
+        Possession::updating(function (Possession $possession): void {
+            if ($possession->isDirty('position')) {
+                throw new RuntimeException('The order could not be written.');
+            }
+        });
+
+        try {
+            new UpdatePossessionFeatured(user: $user, possession: $dundie, isFeatured: true)->execute();
+            $this->fail('The order was expected to refuse the change.');
+        } catch (RuntimeException $e) {
+            $this->assertSame('The order could not be written.', $e->getMessage());
+        }
+
+        $this->assertDatabaseHas('possessions', ['id' => $dundie->id, 'is_featured' => false, 'position' => null]);
         Queue::assertNothingPushed();
     }
 
