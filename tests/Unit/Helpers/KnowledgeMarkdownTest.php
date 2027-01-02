@@ -116,9 +116,9 @@ final class KnowledgeMarkdownTest extends TestCase
     #[Test]
     public function inline_text_reads_bold_and_links_and_escapes_html(): void
     {
-        $html = KnowledgeMarkdown::inline('**Cooper\'s** <b>Seafood</b>');
+        $html = KnowledgeMarkdown::inline("**Cooper's** <b>Seafood</b>");
 
-        $this->assertSame('<strong>Cooper\'s</strong> &lt;b&gt;Seafood&lt;/b&gt;', $html);
+        $this->assertSame("<strong>Cooper's</strong> &lt;b&gt;Seafood&lt;/b&gt;", $html);
     }
 
     #[Test]

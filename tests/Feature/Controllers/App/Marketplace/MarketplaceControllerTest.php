@@ -214,4 +214,20 @@ final class MarketplaceControllerTest extends TestCase
         $this->get(route('marketplace.index', ['page' => 2]))
             ->assertStatus(200);
     }
+
+    #[Test]
+    public function it_names_every_filter_so_focus_can_return_to_it_and_reads_out_the_count(): void
+    {
+        MarketplaceCategory::factory()->create(['key' => MarketplaceCategoryEnum::Work->value]);
+
+        $response = $this->get(route('marketplace.index'))
+            ->assertStatus(200)
+            ->assertSee('controlId = document.activeElement.id', false)
+            ->assertSee('control?.focus()', false)
+            ->assertSee('aria-live="polite"', false);
+
+        foreach (['query', 'search', 'type-all', 'type-templates', 'type-sections', 'category-work', 'locale', 'sort', 'apply', 'listings-count'] as $id) {
+            $this->assertSame(1, mb_substr_count($response->getContent(), ' id="'.$id.'"'), $id);
+        }
+    }
 }

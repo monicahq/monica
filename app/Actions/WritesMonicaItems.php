@@ -393,7 +393,7 @@ trait WritesMonicaItems
 
     private function writeTheValuesAndAvatarOf(Contact $contact): void
     {
-        $this->writeTheValues($contact, (array) $this->payload('values', []));
+        $this->updatingTheContactOnce($contact, fn () => $this->writeTheValues($contact, (array) $this->payload('values', [])));
         $this->putTheAvatar($contact, $this->fileOf($this->payload('avatar_file')));
 
         if ($this->valuesNotWritten > 0) {
@@ -578,7 +578,7 @@ trait WritesMonicaItems
             return;
         }
 
-        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(CarbonImmutable::today($timezone ?? $this->user->timezone))) {
+        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->toDateString() < CarbonImmutable::today($timezone ?? $this->user->timezone)->toDateString()) {
             $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
 
             return;

@@ -6,7 +6,7 @@
 
 ## Overview
 
-An activity category is the group an account files its activity natures under: Relationships and family, Work and education, Health and wellbeing, Travel and experiences. It organises the vocabulary in settings and pickers, filters the journal and gives aggregate statistics a level to count at. It never decides which fields an activity carries, who participated, or how it is shared. The rules are [spec/models/028](../../spec/models/028-activity-category-done.md) and [spec.md §9.3](../../spec/spec.md).
+An activity category is the group an account files its activity natures under: Relationships and family, Work and education, Health and wellbeing, Travel and experiences. It organises the vocabulary in settings and pickers, filters the journal and gives aggregate statistics a level to count at. It never decides which fields an activity carries, who participated, or how it is shared. The rules are spec/models/028 and spec/spec.md §9.3.
 
 This is the record, the operations on it and its API, and nothing a person can click. Activity natures do not exist yet, so the groups start empty and everything that counts what a group holds reads zero until they do.
 
@@ -109,7 +109,7 @@ Two decisions about a group are not corrections to its wording: whether it may s
 
 ## Assumptions
 
-- Renaming a supplied group is allowed, which is what [spec.md §9.3](../../spec/spec.md) says in as many words: the user may create, rename, reorder and deactivate categories, and supplied categories cannot be deleted. Being supplied governs deletion and nothing else.
+- Renaming a supplied group is allowed, which is what spec/spec.md §9.3 says in as many words: the user may create, rename, reorder and deactivate categories, and supplied categories cannot be deleted. Being supplied governs deletion and nothing else.
 - The shipped relationship categories refuse a rename when they are supplied, which contradicts the same sentence in §8.2 and is a defect in the code rather than in the specification. It is named here because the two records are siblings and the difference will read as an inconsistency; putting it right is its own change and is not made here.
 - Groups are addressed by uuid, as vaults, contacts, entity types and relationship categories are, and the list is paginated the way every other collection endpoint is.
 - Whether a group may be chosen, and where it sits, are each sent at their own address and never as part of a rename, matching how entity types and relationship categories already route those gestures.

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -100,7 +100,7 @@ $lifeEventAttributes = [
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the contact page shows it. Null when hidden.'],
     ['name' => 'fields[].input', 'type' => 'object', 'description' => 'The value as the write endpoints take it back, or null when hidden, when it holds a file or is a repeating field: value, label_id, label_wording, year_is_unknown and month_is_unknown, as Get the pages of a contact describes them. A recurring date adds calendar, calendar_date (its year, month, day and is_leap_month in that calendar, null for a Gregorian date) and next_occurrence_on, the next Gregorian day it comes round on as Y-m-d.', 'opaque' => true],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
-    ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a life event\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
+    ['name' => 'fields[].file', 'type' => 'object', 'description' => "For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a life event's file answers at with a key. Null for any other field, and when hidden.", 'opaque' => true],
     ['name' => 'created_from', 'type' => 'string', 'description' => 'Where it was written from. A life event recorded here says group.'],
     ['name' => 'deleted_at', 'type' => 'timestamp', 'description' => 'When it was deleted, as a count of seconds since 1970, or null.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When it was written down, as a count of seconds since 1970.'],

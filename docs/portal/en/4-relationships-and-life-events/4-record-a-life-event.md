@@ -4,7 +4,7 @@ title: Record something that happened
 description: Add something that happened on a date, such as a wedding or a move, and list who took part so it shows on each page.
 slug: record-a-life-event
 section: relationships-and-life-events
-last_updated: 2026-12-29
+last_updated: 2027-01-02
 ---
 
 # Record something that happened
@@ -23,7 +23,9 @@ On Chandler’s page, on the **Overview** tab, choose **Add a life event** above
 :::
 
 :::step title="Choose what happened"
-The panel says **Step 1 of 2 · Choose what happened**. Pick a category, then **Marriage**. To find a type faster, type in **Search every type**.
+The panel says **Step 1 of 2 · Choose what happened**. **Suggestions** offers the first six types of your settings, such as **Call**, **Meal** or **Visit**. A marriage is not one of them, so look under **All types**: pick the category **Relationships and family**, then **Marriage**. On a phone, choose **All types** to unfold the list, where the types are grouped by category. To find a type faster, type in **Search every type**.
+
+To change what is suggested, reorder your @doc(customise.life-event-types, "life event types"). With six types or fewer, there are no suggestions: the panel lists them all.
 :::
 
 :::step title="Enter the date"

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -29,11 +29,12 @@ use Override;
 /**
  * What actually reaches somebody, on one channel.
  *
- * It is the fourth of the four things section 10.1 separates, and deliberately
- * not limited to reminders. A marketplace author publishing a new version of an
- * installed structure, and a webhook subscription switched off after repeated
- * failures, are both things the product has to say, and they should arrive where
- * everything else arrives rather than through mechanisms of their own.
+ * It is the last of the four things a reminder is made of (see Reminder), and
+ * deliberately not limited to reminders. A marketplace author publishing a new
+ * version of an installed structure, and a webhook subscription switched off
+ * after repeated failures, are both things the product has to say, and they
+ * should arrive where everything else arrives rather than through mechanisms of
+ * their own.
  *
  * A deadline is told once per channel, and a notification copies its deadline's
  * instant and never shifts it.

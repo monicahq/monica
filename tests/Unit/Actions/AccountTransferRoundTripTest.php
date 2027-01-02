@@ -341,7 +341,7 @@ final class AccountTransferRoundTripTest extends TestCase
     {
         $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
         $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
-        $this->remindOnceInNewYork(group: $committee, startsOn: '2026-12-17');
+        $this->remindOnceInNewYork(record: $committee, startsOn: '2026-12-17');
 
         $import = $this->importedByPam();
 
@@ -351,11 +351,23 @@ final class AccountTransferRoundTripTest extends TestCase
     }
 
     #[Test]
+    public function it_brings_a_contact_reminder_still_due_today_in_its_time_zone(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
+        $kevin = Contact::factory()->create(['vault_id' => $this->dunderMifflin->id]);
+        $this->remindOnceInNewYork(record: $kevin, startsOn: '2026-12-17');
+
+        $import = $this->importedByPam();
+
+        $this->assertSame(1, Reminder::query()->where('vault_id', $import->vault_id)->where('name', 'Order the cake')->count());
+    }
+
+    #[Test]
     public function it_marks_a_group_as_partly_written_when_one_of_its_reminders_has_passed(): void
     {
         $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
         $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
-        $this->remindOnceInNewYork(group: $committee, startsOn: '2026-12-17');
+        $this->remindOnceInNewYork(record: $committee, startsOn: '2026-12-17');
         $this->travelTo(CarbonImmutable::parse('2026-12-20 01:00'));
 
         $import = $this->importedByPam();
@@ -365,11 +377,11 @@ final class AccountTransferRoundTripTest extends TestCase
         $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $import->items()->where('kind', 'group')->sole()->reason);
     }
 
-    private function remindOnceInNewYork(Group $group, string $startsOn): void
+    private function remindOnceInNewYork(Contact|Group $record, string $startsOn): void
     {
         new CreateManualReminder(
             user: $this->michael,
-            record: $group,
+            record: $record,
             name: 'Order the cake',
             startsOn: $startsOn,
             cadence: ReminderCadenceEnum::Once,

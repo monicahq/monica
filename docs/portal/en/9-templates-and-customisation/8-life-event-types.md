@@ -4,7 +4,7 @@ title: Add your own life event types
 description: Add the life event types you need, such as a Thanksgiving dinner, with an icon, a colour and a category.
 slug: life-event-types
 section: templates-and-customisation
-last_updated: 2026-12-29
+last_updated: 2027-01-02
 ---
 
 # Add your own life event types
@@ -68,6 +68,10 @@ The question appears when you were there with somebody else. It starts on what t
 You can change the answer on each life event. **Not specified** is not the same as **No**: it means you did not say. Changing the setting of a type never changes the life events already recorded, and Monica does not guess for the ones you recorded before. Open an old life event and choose **Use the suggestion for this type** to classify it.
 
 Last seen is worded as precisely as you know the date. A meeting you only know as April 2025 reads **April 2025**. When no life event qualifies, the page says **No recorded meeting**, since Monica may not hold the whole history of the relationship. A life event dated in the future counts from its day, and a trip counts up to its last day so far. A type with **“I was there” starts on** switched off still counts when you answer **Yes**.
+
+## Choose which types are suggested
+
+When you record a life event, **Suggestions** shows the first six types offered, in the order of this screen: the types of the first category, then those of the next one. Move a type up in its category, or move its category up, to have it suggested. With six types or fewer, Monica lists them all and suggests none.
 
 ## Stop offering a type, or delete it
 

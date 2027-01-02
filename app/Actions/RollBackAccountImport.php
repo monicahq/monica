@@ -31,13 +31,16 @@ use App\Models\KnowledgeNote;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
+use App\Models\Notification;
 use App\Models\Possession;
 use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\Section;
 use App\Models\SectionVersion;
+use App\Models\ShareLink;
 use App\Models\Structure;
 use App\Models\StructureVersion;
 use App\Models\Template;
@@ -226,14 +229,13 @@ class RollBackAccountImport
 
     private function removeTheRecords(): void
     {
-        Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class))->forceDelete();
+        $this->removeTheReminders(Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class)));
         Relationship::withTrashed()->whereIn('id', $this->recordsOf(Relationship::class))->forceDelete();
 
         foreach ([Group::class, Contact::class, Entity::class] as $class) {
-            Reminder::withTrashed()
+            $this->removeTheReminders(Reminder::withTrashed()
                 ->where('remindable_type', new $class()->getMorphClass())
-                ->whereIn('remindable_id', $this->recordsOf($class))
-                ->forceDelete();
+                ->whereIn('remindable_id', $this->recordsOf($class)));
         }
 
         Group::withTrashed()->whereIn('id', $this->recordsOf(Group::class))->forceDelete();
@@ -273,6 +275,7 @@ class RollBackAccountImport
         $this->releaseTheChoicesOf($pointingAtThem->clone());
         $pointingAtThem->delete();
 
+        ShareLink::query()->where('shareable_type', new Contact()->getMorphClass())->whereIn('shareable_id', $contacts)->delete();
         RecordSnapshot::query()->where('snapshotable_type', new Contact()->getMorphClass())->whereIn('snapshotable_id', $contacts)->delete();
         RecordSnapshot::query()->where('snapshotable_type', new Entity()->getMorphClass())->whereIn('snapshotable_id', $entities)->delete();
         $this->removeTheValuesOf(new LifeEvent()->getMorphClass(), $lifeEvents);
@@ -303,6 +306,17 @@ class RollBackAccountImport
         $this->recountLifeEventsOf($participants);
 
         $this->removeFromStorage($files);
+    }
+
+    /** @param Builder<Reminder> $reminders */
+    private function removeTheReminders(Builder $reminders): void
+    {
+        Notification::query()
+            ->where('notifiable_type', ReminderOccurrence::class)
+            ->whereIn('notifiable_id', ReminderOccurrence::query()->whereIn('reminder_id', $reminders->clone()->select('id'))->select('id'))
+            ->delete();
+
+        $reminders->forceDelete();
     }
 
     /** @param Builder<AccountImportItem> $ids */

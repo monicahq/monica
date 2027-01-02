@@ -46,15 +46,15 @@ final class KnowledgeListItemControllerTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $item = $this->json('POST', "/api/v1/vaults/{$vault->slug}/knowledge/lists/{$list->uuid}/items", ['cells' => [$name->uuid => 'Cooper\'s Seafood']])
+        $item = $this->json('POST', "/api/v1/vaults/{$vault->slug}/knowledge/lists/{$list->uuid}/items", ['cells' => [$name->uuid => "Cooper's Seafood"]])
             ->assertCreated()
             ->assertJsonStructure($this->jsonStructure)
-            ->assertJsonPath("data.attributes.items.0.cells.{$name->uuid}", 'Cooper\'s Seafood')
+            ->assertJsonPath("data.attributes.items.0.cells.{$name->uuid}", "Cooper's Seafood")
             ->json('data.attributes.items.0.id');
 
-        $this->json('PUT', "/api/v1/vaults/{$vault->slug}/knowledge/lists/{$list->uuid}/items/{$item}", ['cells' => [$name->uuid => 'Chili\'s']])
+        $this->json('PUT', "/api/v1/vaults/{$vault->slug}/knowledge/lists/{$list->uuid}/items/{$item}", ['cells' => [$name->uuid => "Chili's"]])
             ->assertOk()
-            ->assertJsonPath("data.attributes.items.0.cells.{$name->uuid}", 'Chili\'s');
+            ->assertJsonPath("data.attributes.items.0.cells.{$name->uuid}", "Chili's");
 
         $this->json('DELETE', "/api/v1/vaults/{$vault->slug}/knowledge/lists/{$list->uuid}/items/{$item}")->assertNoContent();
     }

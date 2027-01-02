@@ -15,6 +15,7 @@ use App\Enums\TimeFormatEnum;
 use App\Models\Notification;
 use App\Models\User;
 use App\Models\Vault;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -23,6 +24,24 @@ use Tests\TestCase;
 final class ShellTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_starts_with_a_link_that_skips_to_the_content(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $html = $this->actingAs($user)->get(route('vaults.show', $vault))->assertOk()->getContent();
+        $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+        $first = $document->body->querySelector('a[href], button, input, select, textarea, [tabindex]');
+        $content = $document->getElementById('main-content');
+
+        $this->assertSame('#main-content', $first->getAttribute('href'));
+        $this->assertSame('Skip to the content', mb_trim($first->textContent));
+        $this->assertSame('-1', $content->getAttribute('tabindex'));
+        $this->assertNull($content->querySelector('[aria-controls="notification-bar-panel"]'));
+        $this->assertNotNull($content->closest('main'));
+    }
 
     #[Test]
     public function it_offers_full_access_to_a_free_account_inside_a_vault(): void

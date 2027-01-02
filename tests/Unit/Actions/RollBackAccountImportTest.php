@@ -66,12 +66,14 @@ use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
 use App\Models\Log;
+use App\Models\Notification as ReminderNotification;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\Section;
 use App\Models\SectionVersion;
+use App\Models\ShareLink;
 use App\Models\Structure;
 use App\Models\StructureVersion;
 use App\Models\Template;
@@ -599,6 +601,46 @@ final class RollBackAccountImportTest extends TestCase
         $this->assertModelMissing($imported);
         $this->assertModelMissing($ofTheContact);
         $this->assertModelMissing($ofThePet);
+        $this->assertModelExists($ofJim);
+    }
+
+    #[Test]
+    public function it_removes_the_sharing_links_of_an_imported_contact(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        [$ofTheImported, $ofJim] = array_map(fn (Contact $contact): ShareLink => ShareLink::factory()->create([
+            'account_id' => $contact->account_id,
+            'vault_id' => $contact->vault_id,
+            'shareable_id' => $contact->id,
+        ]), [$imported, $jim]);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($ofTheImported);
+        $this->assertModelExists($ofJim);
+    }
+
+    #[Test]
+    public function it_removes_the_notifications_of_the_reminders_of_an_imported_contact(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        [$ofTheImported, $ofJim] = array_map(fn (Contact $contact): ReminderNotification => ReminderNotification::factory()->sent()->create([
+            'account_id' => $contact->account_id,
+            'user_id' => $this->michael->id,
+            'notifiable_id' => ReminderOccurrence::factory()->notified()->create([
+                'reminder_id' => Reminder::factory()->manual($contact, '2027-03-15')->create()->id,
+            ])->id,
+        ]), [$imported, $jim]);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($ofTheImported);
         $this->assertModelExists($ofJim);
     }
 

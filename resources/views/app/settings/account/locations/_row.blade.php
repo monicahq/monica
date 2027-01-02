@@ -21,6 +21,9 @@
       <span class="min-w-0 flex-1">
         <span class="block truncate font-semibold text-ink">{{ $row['name'] }}</span>
         <span id="location-{{ $row['uuid'] }}-line" class="mt-px block text-sm text-pretty text-muted">{{ $row['line'] }}</span>
+        @if (! $row['mayBeDeleted'] && $row['children'] === [])
+          <span id="location-{{ $row['uuid'] }}-delete-reason" class="mt-px block text-sm text-pretty text-muted">{{ $row['deleteReason'] }}</span>
+        @endif
       </span>
     </div>
 
@@ -63,7 +66,7 @@
           :label="__('Delete :name', ['name' => $row['name']])"
           align="right"
           aria-disabled="true"
-          :aria-describedby="'location-'.$row['uuid'].'-line'"
+          :aria-describedby="'location-'.$row['uuid'].($row['children'] === [] ? '-delete-reason' : '-line')"
           class="aria-disabled:cursor-default aria-disabled:opacity-50"
         />
       @endif

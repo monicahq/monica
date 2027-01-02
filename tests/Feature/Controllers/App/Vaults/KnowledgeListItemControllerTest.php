@@ -35,11 +35,11 @@ final class KnowledgeListItemControllerTest extends TestCase
         $list = $this->list($vault);
         $name = KnowledgeListColumn::factory()->create(['knowledge_list_id' => $list->id]);
 
-        $this->actingAs($user)->post(route('knowledge.listItems.create', [$vault, $list]), ['cells' => [$name->uuid => 'Cooper\'s Seafood']])
+        $this->actingAs($user)->post(route('knowledge.listItems.create', [$vault, $list]), ['cells' => [$name->uuid => "Cooper's Seafood"]])
             ->assertRedirect(route('knowledge.lists.show', [$vault, $list]))
             ->assertSessionHas('status');
 
-        $this->assertDatabaseHas('knowledge_list_cells', ['knowledge_list_column_id' => $name->id, 'value' => 'Cooper\'s Seafood']);
+        $this->assertDatabaseHas('knowledge_list_cells', ['knowledge_list_column_id' => $name->id, 'value' => "Cooper's Seafood"]);
     }
 
     #[Test]
@@ -64,17 +64,17 @@ final class KnowledgeListItemControllerTest extends TestCase
         $list = $this->list($vault);
         $name = KnowledgeListColumn::factory()->create(['knowledge_list_id' => $list->id]);
         $item = KnowledgeListItem::factory()->create(['knowledge_list_id' => $list->id]);
-        KnowledgeListCell::factory()->create(['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => 'Poor Richard\'s']);
+        KnowledgeListCell::factory()->create(['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => "Poor Richard's"]);
 
         $this->actingAs($user)->get(route('knowledge.listItems.edit', [$vault, $list, $item]))
             ->assertOk()
             ->assertSee('name="cells['.$name->uuid.']"', escape: false)
             ->assertSee(route('knowledge.listItems.update', [$vault, $list, $item]), escape: false);
 
-        $this->actingAs($user)->put(route('knowledge.listItems.update', [$vault, $list, $item]), ['cells' => [$name->uuid => 'Chili\'s']])
+        $this->actingAs($user)->put(route('knowledge.listItems.update', [$vault, $list, $item]), ['cells' => [$name->uuid => "Chili's"]])
             ->assertRedirect(route('knowledge.lists.show', [$vault, $list]));
 
-        $this->assertDatabaseHas('knowledge_list_cells', ['knowledge_list_item_id' => $item->id, 'value' => 'Chili\'s']);
+        $this->assertDatabaseHas('knowledge_list_cells', ['knowledge_list_item_id' => $item->id, 'value' => "Chili's"]);
     }
 
     #[Test]

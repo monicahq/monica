@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -99,7 +99,7 @@ $lifeEventAttributes = [
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the contact page shows it. A file field gives the name of the file. Null when hidden.'],
     ['name' => 'fields[].input', 'type' => 'object', 'description' => 'The value as the write endpoints take it back, or null when hidden, when it holds a file or is a repeating field: value, label_id, label_wording, year_is_unknown and month_is_unknown, as Get the pages of a contact describes them. A recurring date adds calendar, calendar_date (its year, month, day and is_leap_month in that calendar, null for a Gregorian date) and next_occurrence_on, the next Gregorian day it comes round on as Y-m-d.', 'opaque' => true],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
-    ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a life event\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
+    ['name' => 'fields[].file', 'type' => 'object', 'description' => "For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a life event's file answers at with a key. Null for any other field, and when hidden.", 'opaque' => true],
     ['name' => 'created_from', 'type' => 'string', 'description' => 'Where it was written from: contact, dashboard, group, api, mcp, day, import or module.'],
     ['name' => 'deleted_at', 'type' => 'timestamp', 'description' => 'When it was deleted, as a count of seconds since 1970, or null.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When it was written down, as a count of seconds since 1970.'],
@@ -249,7 +249,7 @@ return [
                 'An attribute left out keeps its value. The end date, the title, the narrative, the location and the duration are cleared by null, and the type, the date and the participants cannot be null. Whether you were there keeps its value when left out, and changing it works the Last in touch date out again for every participant. Leave fields out and every custom field value stays as it is. Send fields and it replaces the whole set, so a field missing from it is cleared, apart from a file field, and a repetition sent without its id replaces the one it stood for. A sensitive field the key cannot see keeps its value unless it is sent.',
                 'A file, an image or an avatar field takes a file sent as multipart form data under fields[id], or fields[id][n][values][child id] inside a repeating group. Anything else sent for it answers 422 on that field, and so does a file while file upload is unavailable to your account, a file over the size the instance allows, a kind the field does not accept, or one that does not fit in the storage left. PHP reads an uploaded file on a POST and on nothing else, so send an update carrying a file as a POST with a _method field set to PUT: it answers exactly as the PUT does. A file field left out keeps its file, one sent empty loses it, and a new file replaces the one it held.',
                 'The first participant has to stay the person the life event is recorded for, and anything else answers 422. To record it for somebody else, delete it and record it again.',
-                'A life event keeps the version of its type\'s fields it was written with while its type stays the same. Choosing another type moves it to that type\'s fields and lets the old values go.',
+                "A life event keeps the version of its type's fields it was written with while its type stays the same. Choosing another type moves it to that type's fields and lets the old values go.",
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $lifeEventIdentifier,
@@ -290,8 +290,8 @@ return [
         [
             'id' => 'life-events-files-content-show',
             'flag' => ['file-upload'],
-            'title' => 'Read the content of a life event\'s file',
-            'label' => 'Read the content of a life event\'s file',
+            'title' => "Read the content of a life event's file",
+            'label' => "Read the content of a life event's file",
             'method' => 'GET',
             'path' => '/vaults/{vault}/life-events/{lifeEvent}/files/{file}/content',
             'examplePath' => '/vaults/'.$vaultSlug.'/life-events/'.$lifeEventId.'/files/e1c5a8f2-7d49-4b03-a6e8-5f2b9c1d7a40/content',

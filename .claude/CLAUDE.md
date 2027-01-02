@@ -4,6 +4,10 @@
 - Write plain prose, with no ornamental phrasing and few or no emojis.
 - Add quiet flags to noisy commands.
 
+## Product strategy
+
+Read the [product strategy](../docs/STRATEGY.md) before assessing a feature or writing product copy. Check [who we build for](../docs/STRATEGY.md#who-we-build-for) and [which needs we exclude](../docs/STRATEGY.md#who-we-do-not-primarily-build-for). Use the [repository guide](../AGENTS.md) to find the applicable specification and engineering rules. Flag conflicts before proceeding. Change the strategy only on an explicit request from a maintainer.
+
 ## When to keep going and when to stop
 
 - When a step does not need my input, keep going. Put status notes in the same message as your next action.
@@ -16,6 +20,8 @@
 You never deploy and never reason about a deployment: no question, limit, risk, recommendation or note about the order a migration and the code go live, two releases side by side or maintenance mode, in a spec, a plan, a pull request or a report, and never under **Blocked on me**. The only deployment step a change states is a command a rule names, such as `pennant:purge` in `.claude/rules/flags.md`.
 
 ## Which rules win
+
+For implementation conventions within the [constitution](../.specify/memory/constitution.md), use this order:
 
 1. What I ask you in the conversation.
 2. The existing code, in the files next to the one you are editing.

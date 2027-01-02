@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -77,6 +77,27 @@ final class GroupLifeEventControllerTest extends TestCase
             'happened_on' => '2026-10-31',
             'participants' => [],
         ])->assertSessionHasErrors('participants');
+    }
+
+    #[Test]
+    public function it_moves_the_focus_to_the_first_person_when_nobody_was_ticked(): void
+    {
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $angela = $this->memberNamed($group, 'Angela');
+        $this->memberNamed($group, 'Phyllis');
+        $lifeEventType = $this->lifeEventTypeAsking($user, 'Party');
+        $show = route('groups.show', ['vault' => $vault, 'group' => $group]);
+
+        $this->actingAs($user)->get($show)->assertDontSee('autofocus', escape: false);
+
+        $response = $this->from($show)->followingRedirects()->post(route('groups.lifeEvents.create', ['vault' => $vault, 'group' => $group]), [
+            'life_event_type_id' => $lifeEventType->id,
+            'happened_on' => '2026-10-31',
+        ]);
+
+        $response->assertSee('id="group-activity-participants-error"', escape: false);
+        $this->assertMatchesRegularExpression("/<input[^>]*id=\"group-activity-participant-{$angela->id}\"[^>]*autofocus/", $response->getContent());
+        $this->assertSame(1, substr_count($response->getContent(), 'autofocus='));
     }
 
     #[Test]

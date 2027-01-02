@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -27,7 +27,7 @@ use App\Models\Contact;
 use App\Models\LifeEvent;
 use App\Models\Vault;
 use App\ViewModels\Vaults\LifeEventDetailsViewModel;
-use App\ViewModels\Vaults\VaultDashboardViewModel;
+use App\ViewModels\Vaults\VaultLifeEventFormViewModel;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
@@ -41,12 +41,15 @@ class VaultLifeEventController extends Controller
 {
     public function new(Request $request, Vault $vault): View
     {
-        return view('app.vaults.show', [
-            'viewModel' => new VaultDashboardViewModel(
-                user: $request->user(),
-                vault: $vault,
-                opensLifeEventPanel: true,
-            ),
+        $viewModel = new VaultLifeEventFormViewModel(
+            user: $request->user(),
+            vault: $vault,
+        );
+
+        abort_if($viewModel->lifeEventForm() === null, 404);
+
+        return view('app.vaults.life-events.new', [
+            'viewModel' => $viewModel,
         ]);
     }
 

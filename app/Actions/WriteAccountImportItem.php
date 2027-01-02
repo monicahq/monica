@@ -181,6 +181,13 @@ class WriteAccountImportItem implements SourceFormatVisitor
         )->execute();
     }
 
+    private function updatingTheContactOnce(Contact $contact, Closure $write): void
+    {
+        Model::withoutTouchingOn([Contact::class], $write);
+
+        $contact->touch();
+    }
+
     private function writeIntoMe(Contact $me, Closure $write): void
     {
         $valuesOfMe = fn (): array => FieldValue::query()->where('valuable_type', $me->getMorphClass())->where('valuable_id', $me->id)->pluck('id')->all();

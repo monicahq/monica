@@ -1,6 +1,6 @@
 {{-- The screen where a smart list is written: its details, the templates it reads and its conditions. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\SmartListBuilderViewModel $viewModel --}}
@@ -19,6 +19,7 @@
     'contactChoicesUrl' => route('smartLists.contactChoices.index', $vault),
     'chosenRecordNames' => $viewModel->chosenRecordNames(),
     'hasOldInput' => session()->hasOldInput('definition'),
+    'refused' => $errors->has('definition'),
     'templateIds' => $viewModel->templateIds() ?? [],
     'issues' => $viewModel->issues(),
     'name' => $viewModel->name(),
@@ -579,7 +580,7 @@
                         <p x-show="issueOf(row.path) !== null" :id="issueId(row.path)" :class="issueOf(row.path)?.kind === 'invalid' ? 'text-error' : 'text-muted'" class="text-xs" x-text="issueOf(row.path)?.reason"></p>
 
                         <span class="flex flex-wrap items-center gap-2">
-                          <x-button type="button" variant="secondary" size="small" @click="addCondition(row.path, $el)">
+                          <x-button type="button" variant="secondary" size="small" x-bind:aria-describedby="issueOf(row.path) ? issueId(row.path) : null" @click="addCondition(row.path, $el)">
                             <x-slot:icon><x-icon name="plus" :size="15" /></x-slot:icon>
                             {{ __('Add a condition') }}
                           </x-button>
@@ -605,7 +606,7 @@
                 <p x-show="issueOf([]) !== null" :id="issueId([])" :class="issueOf([])?.kind === 'invalid' ? 'text-error' : 'text-muted'" class="text-xs" x-text="issueOf([])?.reason"></p>
 
                 <span class="flex flex-wrap gap-2">
-                  <x-button type="button" variant="secondary" size="small" @click="addCondition([], $el)">
+                  <x-button type="button" variant="secondary" size="small" x-bind:aria-describedby="refused && tree.conditions.length === 0 ? 'definition-error' : (issueOf([]) ? issueId([]) : null)" @click="addCondition([], $el)">
                     <x-slot:icon><x-icon name="plus" :size="15" /></x-slot:icon>
                     {{ __('Add a condition') }}
                   </x-button>
@@ -617,7 +618,7 @@
               </div>
             </div>
 
-            <x-error :messages="$errors->get('definition')" />
+            <x-error id="definition-error" :messages="$errors->get('definition')" />
           </div>
         </x-panel>
       </x-form>

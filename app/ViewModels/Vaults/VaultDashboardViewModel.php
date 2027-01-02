@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -33,7 +33,6 @@ class VaultDashboardViewModel
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
-        private readonly bool $opensLifeEventPanel = false,
         private readonly ?int $lifeEventJustAddedId = null,
         private readonly ?string $timelineSlice = null,
         private readonly ?string $timelineContact = null,
@@ -144,24 +143,16 @@ class VaultDashboardViewModel
     }
 
     /**
-     * The panel that writes down a life event, for the signed in person unless
+     * Where a life event is written down, for the signed in person unless
      * somebody else is chosen. A vault without its Me contact offers none.
      */
-    public function lifeEventForm(): ?LifeEventFormBlock
+    public function newLifeEventUrl(): ?string
     {
-        $me = $this->meContact();
-
-        if (! $me instanceof Contact) {
+        if (! $this->meContact() instanceof Contact) {
             return null;
         }
 
-        return once(fn (): LifeEventFormBlock => new LifeEventFormBlock(
-            user: $this->user,
-            vault: $this->vault,
-            contact: $me,
-            isAskedFor: $this->opensLifeEventPanel,
-            choosesSubject: true,
-        ));
+        return route('vaults.lifeEvents.new', $this->vault);
     }
 
     public function timeline(): DashboardTimelineBlock

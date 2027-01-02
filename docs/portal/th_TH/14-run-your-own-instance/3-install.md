@@ -4,7 +4,7 @@ title: ติดตั้ง Monica
 description: ติดตั้งอินสแตนซ์ของ Monica ด้วย Docker Compose จากอิมเมจที่เผยแพร่ หรือจากซอร์สบนเซิร์ฟเวอร์ที่คุณดูแล แล้วสร้างบัญชีแรก
 slug: tit-tang-monica
 section: chai-in-sa-taen-khong-tua-eng
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # ติดตั้ง Monica
@@ -195,6 +195,20 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### หาก Monica เขียนลงที่เก็บข้อมูลไม่ได้
+
+Monica ทำงานในนามผู้ใช้ `www-data` ภายในคอนเทนเนอร์ อิมเมจที่เผยแพร่ก่อนวันที่ 16 ธันวาคม 2026 ใช้ผู้ใช้อื่น และไฟล์ในวอลุ่ม `storage` ยังเป็นของผู้ใช้นั้น หลังอัปเดตจากอิมเมจดังกล่าว คอนเทนเนอร์ `app` จะรีสตาร์ตซ้ำแล้วซ้ำเล่า และบันทึกของคอนเทนเนอร์จะแจ้งว่า Monica เขียนลงที่เก็บข้อมูลไม่ได้
+
+โอนไฟล์ให้ผู้ใช้ใหม่ แล้วเริ่ม Monica อีกครั้ง:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+วิธีนี้เปลี่ยนเจ้าของไฟล์ ไม่ใช่เนื้อหาในไฟล์ ให้ทำแบบเดียวกันหลังกู้คืนข้อมูลสำรองของวอลุ่มที่สร้างด้วยอิมเมจรุ่นก่อน
 
 ### ให้ Monica โหลดค้างไว้ด้วย FrankenPHP
 

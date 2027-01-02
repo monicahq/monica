@@ -4,18 +4,20 @@ title: Sveiki atvykę į Monica vadovą
 description: Sužinokite, kas yra Monica, ką ji saugo ir nuo ko pradėti, naudojatės monicahq.com ar savo egzemplioriumi.
 slug: sveiki-atvyke-i-monica-vadova
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Sveiki atvykę į Monica vadovą
 
-Monica padeda prisiminti jūsų gyvenimo žmones: kas jie, kaip susiję, kas jiems nutiko ir kada verta susisiekti.
+Monica yra atvirojo kodo asmeninė jūsų gyvenimo duomenų bazė. Sekite žmones, kurie jums rūpi, daiktus, kuriuos turite, vietas, kurias žinote, ir tai, ką sužinote pakeliui.
 
 ## Kas yra Monica
 
-Monica yra atvirojo kodo asmeninių santykių tvarkyklė. Įsivaizduokite ją kaip privatų užrašų sąsiuvinį apie jus supančius žmones. Tai ne socialinis tinklas: žmonės, apie kuriuos rašote, apie tai niekada nesužino, o jūsų paskyros niekas kitas negali atidaryti.
+Įsivaizduokite Monica kaip privatų užrašų sąsiuvinį, kuriame galite susieti įrašus. Vieną kartą užrašykite vakarienę su Rachel Green ir rasite ją tiek savo seifo laiko juostoje, tiek Rachel puslapyje. Pridėjus Rachel kaip kontaktą, jai apie tai nepranešama.
 
-Tarkime, norite prisiminti, kad Rachel Green gimtadienis yra gegužės 5 d., o ji yra Ross Geller draugė. Abu dalykus užrašote vieną kartą. Monica išsaugo juos Rachel puslapyje ir kiekvienais metais primena apie jos gimtadienį.
+Jūsų paskyra yra asmeninė. Galite @doc(sharing.create-link, "bendrinti kontaktą nuoroda"). Kiekvienas, turintis prieigą prie nuorodos, gali skaityti tai, ką nusprendėte parodyti, bet negali to redaguoti. Monica kol kas nesiūlo erdvių, kuriose keli žmonės galėtų kartu redaguoti įrašus.
+
+Monica galite naudotis ir be kitų priemonių. Jei nuspręsite prijungti DI asistentą, vėliau galėsite atšaukti jo prieigą.
 
 ## Ką saugo Monica
 
@@ -24,8 +26,10 @@ Tarkime, norite prisiminti, kad Rachel Green gimtadienis yra gegužės 5 d., o j
 - **Veiklos.** Tai, kas nutiko žmogui, pavyzdžiui, persikraustymas, naujas darbas ar vestuvės, nutikimo tvarka.
 - **Priminimai.** Datos, apie kurias Monica jums praneša, vieną kartą arba kiekvienais metais.
 - **Šablonai.** Kiekvieno puslapio forma: kokius skyrius turi kontaktas ir kokius laukus saugo kiekvienas skyrius. Juos galite keisti, kad tiktų tam, ką norite išsaugoti.
+- **Turtas ir vietos.** Įrašykite dviratį, kur jį laikote ir kada paskutinį kartą jį taisėte.
+- **Žinios.** Saugokite pastabas ir sąrašus, pavyzdžiui, receptus ar perskaitytas knygas. Žr. @doc(knowledge.introduction).
 
-Viskas, ką įrašote, yra seife, atskiroje dalyje, kurią galite skirti vienai savo gyvenimo sričiai. @doc(concepts.model) paaiškina, kaip šios dalys dera tarpusavyje.
+Seifas atskiria vieną jūsų gyvenimo dalį nuo kitos. Jūsų kontaktai, turtas ir pastabos priklauso seifui. Tas pačias vietas galite naudoti keliuose seifuose. @doc(concepts.model) paaiškina, kaip šios dalys dera tarpusavyje.
 
 ## Kur veikia Monica
 

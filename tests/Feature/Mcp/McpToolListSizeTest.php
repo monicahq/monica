@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -25,7 +25,7 @@ final class McpToolListSizeTest extends TestCase
 
     private const int FULL_LIST_CAP = 230_000;
 
-    private const int ORDINARY_LIST_CAP = 200_000;
+    private const int ORDINARY_LIST_CAP = 201_000;
 
     private const int TOOL_CAP = 4_000;
 

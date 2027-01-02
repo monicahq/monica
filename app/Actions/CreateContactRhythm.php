@@ -51,10 +51,6 @@ class CreateContactRhythm
 
         $this->user->authorize('keepInTouch', $this->contact);
 
-        if ($this->contact->rhythm()->exists()) {
-            throw new RhythmIsNotValid(__('Keep in touch is already on for :name.', ['name' => $this->contact->name]), 'frequency');
-        }
-
         if ($this->frequency === RhythmFrequencyEnum::Days && ($this->days === null || $this->days < 1 || $this->days > RhythmFrequencyEnum::MAXIMUM_DAYS)) {
             throw new RhythmIsNotValid(trans_choice('Choose a number of days between 1 and :count.|Choose a number of days between 1 and :count.', RhythmFrequencyEnum::MAXIMUM_DAYS), 'days');
         }
@@ -64,12 +60,18 @@ class CreateContactRhythm
     {
         [$count, $unit] = $this->frequency->interval($this->days ?? 1);
 
-        $this->rhythm = ContactRhythm::query()->create([
-            'contact_id' => $this->contact->id,
-            'interval_count' => $count,
-            'interval_unit' => $unit,
-            'started_on' => CarbonImmutable::now($this->user->timezone)->toDateString(),
-        ]);
+        $this->rhythm = ContactRhythm::query()->firstOrCreate(
+            ['contact_id' => $this->contact->id],
+            [
+                'interval_count' => $count,
+                'interval_unit' => $unit,
+                'started_on' => CarbonImmutable::now($this->user->timezone)->toDateString(),
+            ],
+        );
+
+        if (! $this->rhythm->wasRecentlyCreated) {
+            throw new RhythmIsNotValid(__('Keep in touch is already on for :name.', ['name' => $this->contact->name]), 'frequency');
+        }
     }
 
     private function log(): void

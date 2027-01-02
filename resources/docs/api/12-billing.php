@@ -90,7 +90,7 @@ $payment = [
 ];
 
 $paymentAttributes = [
-    ['name' => 'provider_id', 'type' => 'string', 'description' => 'The id of the invoice at Stripe, which is also this record\'s id. It is what makes a confirmation Stripe sends twice recognisable as one payment.'],
+    ['name' => 'provider_id', 'type' => 'string', 'description' => "The id of the invoice at Stripe, which is also this record's id. It is what makes a confirmation Stripe sends twice recognisable as one payment."],
     ['name' => 'offer', 'type' => 'string', 'description' => 'Which plan was paid for: monthly, yearly or lifetime. It is kept as it stood on the day, so retagging a price at Stripe never rewrites the history, and it is null when the catalogue no longer knows the price that was charged.'],
     ['name' => 'status', 'type' => 'string', 'description' => 'The state of the invoice, as Stripe names it.'],
     ['name' => 'total', 'type' => 'integer', 'description' => 'What was paid, in the smallest unit of the currency, tax included.'],
@@ -114,7 +114,7 @@ $billingFields = [
     ['name' => 'data.attributes.purchased_at', 'type' => 'timestamp', 'description' => 'When the one time purchase was ordered, as a count of seconds, null when it never was.'],
     ['name' => 'data.attributes.order', 'type' => 'object', 'description' => 'The one time purchase, null when nothing was ever ordered. A checkout nobody paid is not one, and an order that stopped holding stays here so that the end of access can be read.'],
     ['name' => 'data.attributes.order.provider_id', 'type' => 'string', 'description' => 'The checkout session at Stripe the order was placed through.'],
-    ['name' => 'data.attributes.order.status', 'type' => 'string', 'description' => 'The state in Stripe\'s own words: paid while it holds full access, then refunded or disputed once money went back.'],
+    ['name' => 'data.attributes.order.status', 'type' => 'string', 'description' => "The state in Stripe's own words: paid while it holds full access, then refunded or disputed once money went back."],
     ['name' => 'data.attributes.order.offer', 'type' => 'string', 'description' => 'Which plan was bought, read from the price, null once Stripe no longer knows that price. A paid order holds full access whatever the answer.'],
     ['name' => 'data.attributes.order.price_id', 'type' => 'string', 'description' => 'The price at Stripe the order was placed against, kept as it was at the sale.'],
     ['name' => 'data.attributes.order.ordered_at', 'type' => 'timestamp', 'description' => 'When the checkout was opened, as a count of seconds.'],
@@ -245,7 +245,7 @@ return [
                     'example' => 'in_1QdundieAwards',
                 ],
             ],
-            'returns' => 'A payment object. Another account\'s payment answers 404, the same as one that does not exist.',
+            'returns' => "A payment object. Another account's payment answers 404, the same as one that does not exist.",
             'response' => ['data' => $payment],
         ],
         [
@@ -352,7 +352,7 @@ return [
             'label' => 'Open the portal',
             'method' => 'POST',
             'path' => '/billing/portal-sessions',
-            'description' => 'Open Stripe\'s own customer portal and answer the page to send the owner to.',
+            'description' => "Open Stripe's own customer portal and answer the page to send the owner to.",
             'body' => [
                 'The portal is where invoices are read and the card on file is changed. Cancelling, resuming and moving up are turned off there on purpose, so that those decisions are made in one place, through this API or the product.',
             ],
