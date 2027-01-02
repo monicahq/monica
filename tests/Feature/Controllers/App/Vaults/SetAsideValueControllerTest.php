@@ -37,6 +37,19 @@ final class SetAsideValueControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_dates_an_unused_answer_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'Asia/Tokyo']);
+        $contact = $this->contactOf($user);
+        $this->setAside($contact, 'Twisted it skiing')->update(['detached_at' => '2026-12-30 20:00:00']);
+
+        $this->actingAs($user)
+            ->get(route('contacts.setAside.index', ['vault' => $contact->vault, 'contact' => $contact]))
+            ->assertSee('December 31, 2026')
+            ->assertDontSee('December 30, 2026');
+    }
+
+    #[Test]
     public function it_leaves_out_what_is_still_on_the_page(): void
     {
         $user = User::factory()->create();
