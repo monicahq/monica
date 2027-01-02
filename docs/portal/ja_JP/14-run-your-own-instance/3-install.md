@@ -4,7 +4,7 @@ title: Monica をインストールする
 description: 公開されているイメージを使う Docker Compose、または自分で管理するサーバー上のソースから Monica のインスタンスをインストールし、最初のアカウントを作成します。
 slug: monica-wo-insutoru-suru
 section: jibun-no-insutansu-wo-unyo-suru
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica をインストールする
@@ -195,6 +195,20 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Monica がストレージに書き込めない場合
+
+Monica は、コンテナの中で `www-data` ユーザーとして動きます。2026年12月16日より前に公開されたイメージは別のユーザーを使っていたため、`storage` ボリュームのファイルは今もそのユーザーのものです。そのようなイメージから更新すると、`app` コンテナが何度も再起動を繰り返し、Monica がストレージに書き込めないことがログに表示されます。
+
+ファイルの所有者を新しいユーザーに変えてから、Monica をもう一度起動します。
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+変わるのはファイルの所有者だけで、中身は変わりません。以前のイメージで作ったボリュームのバックアップを復元したあとも、同じ操作をしてください。
 
 ### FrankenPHP で Monica を読み込んだままにする
 

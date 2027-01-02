@@ -4,7 +4,7 @@ title: Monica installeren
 description: Installeer een instantie van Monica met Docker Compose vanuit de gepubliceerde image, of vanuit de broncode op een server die je zelf beheert, en maak daarna het eerste account aan.
 slug: monica-installeren
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica installeren
@@ -194,6 +194,20 @@ Om een opdracht van Monica uit te voeren, zoals die waarmee je een beheerder aan
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Als Monica niet naar zijn opslag kan schrijven
+
+Monica draait in de container als de gebruiker `www-data`. Images die vóór 16 december 2026 zijn gepubliceerd, gebruikten een andere gebruiker, en de bestanden in het volume `storage` zijn nog steeds van die gebruiker. Na een update vanaf zo’n image start de container `app` steeds opnieuw, en het logboek meldt dat Monica niet naar zijn opslag kan schrijven.
+
+Geef de bestanden aan de nieuwe gebruiker en start Monica daarna opnieuw:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Dit verandert van wie de bestanden zijn, niet wat erin staat. Doe hetzelfde nadat je een back-up van het volume hebt teruggezet die met een oudere image is gemaakt.
 
 ### Houd Monica geladen met FrankenPHP
 
