@@ -66,6 +66,16 @@ final class LocaleCollationTest extends TestCase
     }
 
     #[Test]
+    public function it_sorts_slovak_accented_letters_after_the_ones_they_are_built_on_and_ch_after_h(): void
+    {
+        $names = collect(['Žiak', 'Šimko', 'Ivanič', 'Chovanec', 'Mäsiar', 'Zeman', 'Kôstka', 'Čech', 'Hruška', 'Mazúr', 'Svoboda', 'Kováč', 'Cibuľa']);
+
+        $sorted = $names->sortBy(fn (string $name): string => LocaleCollation::sortKey($name, 'sk_SK'), SORT_STRING)->values()->all();
+
+        $this->assertSame(['Cibuľa', 'Čech', 'Hruška', 'Chovanec', 'Ivanič', 'Kováč', 'Kôstka', 'Mazúr', 'Mäsiar', 'Svoboda', 'Šimko', 'Zeman', 'Žiak'], $sorted);
+    }
+
+    #[Test]
     public function it_lowers_a_turkish_capital_to_its_own_small_letter(): void
     {
         $this->assertSame('ırmak', LocaleCollation::lower('Irmak', 'tr_TR'));
