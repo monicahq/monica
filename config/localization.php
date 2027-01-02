@@ -408,6 +408,21 @@ return [
                 'phonetic_scripts' => ['Hira', 'Kana'],
             ],
         ],
+        'ka_GE' => [
+            'label' => 'ქართული',
+            'region' => 'საქართველო',
+            'currency' => 'gel',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'space_comma',
+            'flag' => 'radial-gradient(circle at 21% 20%, #f00 0 6%, transparent 7%), radial-gradient(circle at 79% 20%, #f00 0 6%, transparent 7%), radial-gradient(circle at 21% 80%, #f00 0 6%, transparent 7%), radial-gradient(circle at 79% 80%, #f00 0 6%, transparent 7%), linear-gradient(to right, transparent 43%, #f00 43% 57%, transparent 57%), linear-gradient(to bottom, transparent 40%, #f00 40% 60%, transparent 60%), #fff',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '“',
+                ],
+            ],
+        ],
         'ko_KR' => [
             'label' => '한국어',
             'region' => '대한민국',

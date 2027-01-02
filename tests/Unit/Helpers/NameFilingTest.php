@@ -51,6 +51,7 @@ final class NameFilingTest extends TestCase
             'id_ID' => ['id_ID', [['Hidayat', 'Rina', null], ['Nugroho', 'Siti', null], ['Pratama', 'Budi', null], ['Santoso', 'Dewi', null], ['Wibowo', 'Agus', null]], ['Agus', 'Budi', 'Dewi', 'Rina', 'Siti']],
             'it_IT' => ['it_IT', [['Bianchi', 'Sofia', null], ['Colombo', 'Marco', null], ['Esposito', 'Luca', null], ['Rossi', 'Giulia', null], ['Russo', 'Alessandro', null]], ['Sofia', 'Marco', 'Luca', 'Giulia', 'Alessandro']],
             'ja_JP' => ['ja_JP', [['あおき', 'はると', null], ['いとう', 'なおき', null], ['かとう', 'たろう', null], ['さとう', 'けんじ', null], ['たなか', 'あい', null]], ['はると', 'なおき', 'たろう', 'けんじ', 'あい']],
+            'ka_GE' => ['ka_GE', [['კაპანაძე', 'ლევან', null], ['აბაშიძე', 'ნინო', null], ['ქავთარაძე', 'ეკა', null], ['თოდუა', 'თამარ', null], ['ბერიძე', 'გიორგი', null]], ['ნინო', 'გიორგი', 'თამარ', 'ლევან', 'ეკა']],
             'ko_KR' => ['ko_KR', [['강', '하늘', null], ['김', '유진', null], ['박', '서연', null], ['이', '민준', null], ['최', '가은', null]], ['하늘', '유진', '서연', '민준', '가은']],
             'lt_LT' => ['lt_LT', [['Butkus', 'Tomas', null], ['Jankauskas', 'Rūta', null], ['Kazlauskas', 'Marius', null], ['Petrauskas', 'Jonas', null], ['Žukauskas', 'Aistė', null]], ['Tomas', 'Rūta', 'Marius', 'Jonas', 'Aistė']],
             'mr_IN' => ['mr_IN', [['कुलकर्णी', 'स्नेहा', null], ['गायकवाड', 'रोहन', null], ['जोशी', 'मंदार', null], ['देशपांडे', 'प्राची', null], ['पाटील', 'अमोल', null]], ['स्नेहा', 'रोहन', 'मंदार', 'प्राची', 'अमोल']],
