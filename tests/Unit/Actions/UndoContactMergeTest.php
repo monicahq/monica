@@ -377,6 +377,46 @@ final class UndoContactMergeTest extends TestCase
     }
 
     #[Test]
+    public function it_undoes_only_the_latest_merge_into_a_contact(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jimmy = $this->contactIn($jim->vault, $jim->structureVersion, 'Jimmy', 'Halpert');
+        $first = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $latest = new MergeContacts(user: $user, kept: $jim, absorbed: $jimmy)->execute();
+
+        try {
+            new UndoContactMerge(user: $user, merge: $first)->execute();
+            $this->fail('An earlier merge was undone before the latest one.');
+        } catch (ContactMergeCannotBeUndone) {
+            $this->assertSoftDeleted($james);
+        }
+
+        new UndoContactMerge(user: $user, merge: $latest)->execute();
+        new UndoContactMerge(user: $user, merge: $first)->execute();
+
+        $this->assertNotSoftDeleted($jimmy);
+        $this->assertNotSoftDeleted($james);
+    }
+
+    #[Test]
+    public function it_refuses_when_the_surviving_contact_is_deleted(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $jim->delete();
+
+        $this->expectException(ContactMergeCannotBeUndone::class);
+
+        new UndoContactMerge(user: $user, merge: $merge->fresh())->execute();
+    }
+
+    #[Test]
     public function it_applies_nothing_when_it_refuses(): void
     {
         Queue::fake();
