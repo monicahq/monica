@@ -4,7 +4,7 @@ title: Demander de l’aide
 description: Écrivez aux personnes qui gèrent votre Monica depuis l’application, suivez leur réponse, et fermez la demande une fois qu’elle est résolue.
 slug: demander-de-l-aide
 section: votre-compte-et-securite
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Quand quelque chose est cassé, déroutant ou manquant, vous pouvez écrire aux personnes qui gèrent votre Monica sans la quitter. Sur la version hébergée, c’est nous. Sur une instance que quelqu’un gère pour vous, c’est la personne qui l’administre.
 
-Ouvrez le menu sous votre photo et choisissez **Aide et assistance**. Si l’entrée n’y est pas, personne n’administre encore cette instance, il n’y a donc personne à qui écrire.
+Ouvrez le menu sous votre photo et choisissez **Aide et assistance**. Si l’entrée n’y est pas, la personne qui gère cette instance n’a pas activé l’assistance, ou personne ne l’administre encore, il n’y a donc personne à qui écrire.
 
 ## Envoyer une demande
 

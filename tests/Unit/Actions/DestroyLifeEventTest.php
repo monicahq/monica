@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyLifeEventTest extends TestCase
+final class DestroyLifeEventTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -94,6 +94,27 @@ class DestroyLifeEventTest extends TestCase
 
         $this->assertEquals('2026-04-01', $jim->refresh()->last_life_event_at?->toDateString());
         $this->assertEquals('2026-02-14', $jim->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_refuses_a_life_event_another_request_deleted_first(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jimAndPam();
+        $prank = $this->lifeEventTypeAsking($user, 'Prank');
+        $this->record($user, $vault, $jim, $prank, '2026-02-14');
+        $lifeEvent = $this->record($user, $vault, $jim, $prank, '2026-06-01');
+
+        new DestroyLifeEvent(user: $user, vault: $vault, contact: $jim, lifeEvent: LifeEvent::query()->findOrFail($lifeEvent->id))->execute();
+
+        $this->assertThrows(
+            fn () => new DestroyLifeEvent(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent)->execute(),
+            ModelNotFoundException::class,
+        );
+
+        $this->assertEquals(1, $prank->structure->publishedVersion->refresh()->record_count);
+        $this->assertEquals(1, $jim->refresh()->life_event_count);
     }
 
     #[Test]

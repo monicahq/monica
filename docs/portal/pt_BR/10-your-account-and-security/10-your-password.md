@@ -4,7 +4,7 @@ title: Alterar, definir ou remover sua senha
 description: Altere sua senha quando você a conhece, defina uma se a sua conta não tem nenhuma, ou remova-a e conte com outras formas de entrar.
 slug: sua-senha
 section: sua-conta-e-seguranca
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Alterar, definir ou remover sua senha
@@ -23,7 +23,7 @@ Digite-a em **Senha atual**.
 :::
 
 :::step title="Informe a nova"
-Digite-a em **Nova senha** e de novo em **Confirme a nova senha**. Ela precisa ter pelo menos 8 caracteres.
+Digite-a em **Nova senha** e de novo em **Confirme a nova senha**. Ela precisa ter pelo menos 12 caracteres, com letras maiúsculas e minúsculas, um número e um símbolo, e não pode ser uma senha conhecida por um vazamento de dados.
 :::
 
 :::step title="Salve"
@@ -33,13 +33,13 @@ Escolha **Salvar**.
 
 O Monica diz **A sua senha foi alterada.** Você continua conectado, e a nova senha é a que você digita da próxima vez. O Monica envia um e-mail com o assunto **A sua senha do Monica foi alterada**. **Última alteração** abaixo do formulário indica quando você a alterou pela última vez.
 
-Alterar a senha não desconecta você dos seus outros dispositivos.
+Alterar a senha desconecta você de todos os outros navegadores em que você estava conectado. Os apps conectados e as chaves de API continuam funcionando.
 
 Se você esqueceu a senha atual, siga @doc(signin.forgot-password).
 
 ## Defina uma senha
 
-Uma conta criada com um serviço externo ou com uma chave de acesso não tem senha. A linha **Senha** diz então **Não definida** e, uma vez aberta, **Esta conta não tem senha.** Para adicionar uma, digite-a em **Nova senha** e **Confirme a nova senha**, com pelo menos 8 caracteres, e escolha **Definiu uma senha**.
+Uma conta criada com um serviço externo ou com uma chave de acesso não tem senha. A linha **Senha** diz então **Não definida** e, uma vez aberta, **Esta conta não tem senha.** Para adicionar uma, digite-a em **Nova senha** e **Confirme a nova senha**, seguindo as mesmas regras, e escolha **Definiu uma senha**.
 
 O Monica diz **A sua senha foi definida.** e envia um e-mail com o assunto **Uma senha foi definida na sua conta Monica**.
 

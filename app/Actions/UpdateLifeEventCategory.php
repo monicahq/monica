@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,8 +20,8 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
  * Rename a group the account files its life event natures under.
  *
  * A category the product supplied is renamed like any other. Being supplied governs deletion and
- * nothing else, which is what section 9.3 of the product specification says. The supplied wording is
- * dropped the moment somebody writes their own, so their words stand in every language from then on.
+ * nothing else. The supplied wording is dropped the moment somebody writes their own, so their words
+ * stand in every language from then on.
  */
 class UpdateLifeEventCategory
 {

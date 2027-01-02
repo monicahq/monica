@@ -4,7 +4,7 @@ title: Granska möjliga dubbletter
 description: Se vilka kontakter Monica föreslår kan vara samma person, varför de föreslogs och markera de par som inte är det.
 slug: granska-mojliga-dubbletter
 section: halla-ordning-pa-uppgifterna
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Granska möjliga dubbletter
@@ -22,7 +22,7 @@ Varje par anger varför det föreslogs, till exempel **deras namn liknar varandr
 
 Kontakten som står för dig föreslås aldrig.
 
-Monica letar i bakgrunden, vid tre tillfällen: kort efter att du lägger till en kontakt, varje natt i hela valvet och när du ber om det. Nattens sökning är också den som märker att en mall precis har fått ett fält som identifierar någon. Medan en import skriver in i ett valv väntar Monica och söker i valvet en gång när importen är klar.
+Monica letar i bakgrunden, vid tre tillfällen: kort efter att du lägger till en kontakt eller ändrar en kontakts namn, varje natt i hela valvet och när du ber om det. Nattens sökning är också den som märker att en mall precis har fått ett fält som identifierar någon. Medan en import skriver in i ett valv väntar Monica och söker i valvet en gång när importen är klar.
 
 ## Öppna listan
 

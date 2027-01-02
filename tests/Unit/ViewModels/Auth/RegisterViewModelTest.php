@@ -16,7 +16,7 @@ use App\ViewModels\Auth\RegisterViewModel;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RegisterViewModelTest extends TestCase
+final class RegisterViewModelTest extends TestCase
 {
     #[Test]
     public function it_gives_the_languages_the_interface_speaks(): void
@@ -48,7 +48,7 @@ class RegisterViewModelTest extends TestCase
     {
         $this->app['request']->server->set('HTTPS', 'on');
 
-        $this->assertEquals('password', new RegisterViewModel()->registrationMethod());
+        $this->assertSame('password', new RegisterViewModel()->registrationMethod());
     }
 
     #[Test]
@@ -59,7 +59,7 @@ class RegisterViewModelTest extends TestCase
         $session->flashInput(['registration_method' => 'passkey']);
         request()->setLaravelSession($session);
 
-        $this->assertEquals('passkey', new RegisterViewModel()->registrationMethod());
+        $this->assertSame('passkey', new RegisterViewModel()->registrationMethod());
     }
 
     #[Test]
@@ -70,7 +70,7 @@ class RegisterViewModelTest extends TestCase
         $session->flashInput(['registration_method' => 'passkey']);
         request()->setLaravelSession($session);
 
-        $this->assertEquals('password', new RegisterViewModel()->registrationMethod());
+        $this->assertSame('password', new RegisterViewModel()->registrationMethod());
     }
 
     #[Test]
@@ -81,8 +81,8 @@ class RegisterViewModelTest extends TestCase
             admission: 'oscar-martinez-token',
         );
 
-        $this->assertEquals('oscar.martinez@dundermifflin.com', $viewModel->admittedEmail());
-        $this->assertEquals('oscar-martinez-token', $viewModel->admission());
+        $this->assertSame('oscar.martinez@dundermifflin.com', $viewModel->admittedEmail());
+        $this->assertSame('oscar-martinez-token', $viewModel->admission());
     }
 
     #[Test]

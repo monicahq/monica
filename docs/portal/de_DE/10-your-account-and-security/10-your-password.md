@@ -4,7 +4,7 @@ title: Ihr Passwort ändern, festlegen oder entfernen
 description: Ändern Sie Ihr Passwort, wenn Sie es kennen, legen Sie eines fest, wenn Ihr Konto keines hat, oder entfernen Sie es und verlassen Sie sich auf andere Wege der Anmeldung.
 slug: ihr-passwort
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ihr Passwort ändern, festlegen oder entfernen
@@ -23,7 +23,7 @@ Geben Sie es in **Aktuelles Passwort** ein.
 :::
 
 :::step title="Das neue eingeben"
-Geben Sie es in **Neues Passwort** und noch einmal in **Neues Passwort bestätigen** ein. Es braucht mindestens 8 Zeichen.
+Geben Sie es in **Neues Passwort** und noch einmal in **Neues Passwort bestätigen** ein. Es braucht mindestens 12 Zeichen, mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen, und es darf kein Passwort sein, das aus einem Datenleck bekannt ist.
 :::
 
 :::step title="Speichern"
@@ -33,13 +33,13 @@ Wählen Sie **Speichern**.
 
 Monica sagt **Ihr Passwort ist geändert.** Sie bleiben angemeldet, und beim nächsten Mal geben Sie das neue Passwort ein. Monica schickt Ihnen eine E-Mail mit dem Betreff **Ihr Monica-Passwort wurde geändert**. **Zuletzt geändert** unter dem Formular sagt, wann Sie es zuletzt geändert haben.
 
-Das Ändern Ihres Passworts meldet Sie auf Ihren anderen Geräten nicht ab.
+Das Ändern Ihres Passworts meldet Sie in jedem anderen Browser ab, in dem Sie angemeldet waren. Verbundene Apps und API-Schlüssel funktionieren weiter.
 
 Wenn Sie das aktuelle Passwort vergessen haben, folgen Sie stattdessen @doc(signin.forgot-password).
 
 ## Ein Passwort festlegen
 
-Ein Konto, das mit einem externen Dienst oder einem Passkey erstellt wurde, hat kein Passwort. Die Zeile **Passwort** sagt dann **Nicht festgelegt**, und geöffnet **Dieses Konto hat kein Passwort.** Um eines hinzuzufügen, geben Sie es in **Neues Passwort** und **Neues Passwort bestätigen** ein, mindestens 8 Zeichen, und wählen Sie **Hat ein Passwort festgelegt**.
+Ein Konto, das mit einem externen Dienst oder einem Passkey erstellt wurde, hat kein Passwort. Die Zeile **Passwort** sagt dann **Nicht festgelegt**, und geöffnet **Dieses Konto hat kein Passwort.** Um eines hinzuzufügen, geben Sie es in **Neues Passwort** und **Neues Passwort bestätigen** ein, nach denselben Regeln, und wählen Sie **Passwort festlegen**.
 
 Monica sagt **Ihr Passwort ist festgelegt.** und schickt Ihnen eine E-Mail mit dem Betreff **Für Ihr Monica-Konto wurde ein Passwort festgelegt**.
 

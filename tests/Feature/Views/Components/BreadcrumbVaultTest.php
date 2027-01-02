@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BreadcrumbVaultTest extends TestCase
+final class BreadcrumbVaultTest extends TestCase
 {
     use RefreshDatabase;
 

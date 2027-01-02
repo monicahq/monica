@@ -4,7 +4,7 @@ title: Những nơi đồ của bạn được cất
 description: Mô tả những nơi đồ của bạn được cất, từ một ngôi nhà đến chiếc hộp trên một cái kệ.
 slug: vi-tri
 section: mau-va-tuy-chinh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Những nơi đồ của bạn được cất
@@ -49,4 +49,4 @@ Chọn **Xóa** trên một vị trí. Nút này vẫn bị mờ khi vị trí c
 
 ## Điều gì được đặt trong một vị trí
 
-Các vị trí là nơi những thứ bạn sở hữu sẽ được cất, khi bản thân những thứ đó có thể được ghi lại. Cho đến lúc đó, hãy dựng những nơi bạn sẽ cần. Các kiểu đồ, và những chi tiết mỗi kiểu mang, là các [loại tài sản](possession-types).
+Các vị trí là nơi các @doc(customise.possessions, "tài sản") của bạn được cất, như @doc(customise.possession-locations) chỉ cách làm. Các kiểu đồ, và những chi tiết mỗi kiểu mang, là các @doc(customise.possession-types, "loại tài sản").

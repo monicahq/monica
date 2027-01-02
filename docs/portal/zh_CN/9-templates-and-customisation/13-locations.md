@@ -4,7 +4,7 @@ title: 存放物品的位置
 description: 描述存放你的物品的位置，从一栋房子到架子上的一个盒子。
 slug: cunfang-wupin-de-weizhi
 section: moban-yu-gexinghua
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # 存放物品的位置
@@ -49,4 +49,4 @@ last_updated: 2026-11-20
 
 ## 位置里放什么
 
-位置是你所拥有的东西将被存放的地方，前提是东西本身已经可以记录。在此之前，先建好你将需要的位置。东西的种类，以及每一种所带的详情，是 [物品类型](possession-types)。
+位置是你的 @doc(customise.possessions, "物品") 存放的地方，见 @doc(customise.possession-locations)。东西的种类，以及每一种所带的详情，是 @doc(customise.possession-types, "物品类型")。

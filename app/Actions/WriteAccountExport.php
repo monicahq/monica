@@ -10,11 +10,13 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\ReminderSourceEnum;
+use App\Enums\RhythmFrequencyEnum;
 use App\Helpers\DeathDate;
 use App\Helpers\StructureFile;
 use App\Models\AccountExport;
 use App\Models\Contact;
 use App\Models\ContactNameRepresentation;
+use App\Models\ContactRhythm;
 use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -292,7 +294,7 @@ class WriteAccountExport
     {
         $contacts = Contact::query()
             ->where('vault_id', $vault->id)
-            ->with(['nameRepresentations', 'avatar', 'remembranceReminder', 'fieldValues' => fn ($query) => $query->attached()->with(['row', 'file'])])
+            ->with(['nameRepresentations', 'avatar', 'remembranceReminder', 'rhythm', 'fieldValues' => fn ($query) => $query->attached()->with(['row', 'file'])])
             ->lazyById(self::CHUNK);
 
         foreach ($contacts as $contact) {
@@ -306,6 +308,7 @@ class WriteAccountExport
                 'is_deceased' => $contact->is_deceased,
                 'deceased_on' => $contact->is_deceased ? $this->deathOf($contact) : null,
                 'remembrance_reminder' => $contact->ownedRemembranceReminder()?->uuid,
+                'keep_in_touch' => $this->keepInTouchOf($contact->rhythm),
                 'nickname' => $contact->nickname,
                 'maiden_name' => $contact->maiden_name,
                 'name_representations' => $contact->nameRepresentations
@@ -529,6 +532,21 @@ class WriteAccountExport
         $death = DeathDate::of($contact);
 
         return ['day' => $death->day, 'month' => $death->month, 'year' => $death->year];
+    }
+
+    /** @return array{frequency: string, days: ?int, started_on: string, snoozed_until: ?string}|null */
+    private function keepInTouchOf(?ContactRhythm $rhythm): ?array
+    {
+        if ($rhythm === null) {
+            return null;
+        }
+
+        return [
+            'frequency' => $rhythm->frequency->value,
+            'days' => $rhythm->frequency === RhythmFrequencyEnum::Days ? $rhythm->interval_count : null,
+            'started_on' => $rhythm->started_on->format('Y-m-d'),
+            'snoozed_until' => $rhythm->snoozed_until?->format('Y-m-d'),
+        ];
     }
 
     private function putFiles(): void

@@ -4,7 +4,7 @@ title: Waar de beheerruimte voor dient
 description: Begrijp wat een beheerder kan doen in de beheerruimte, wat elk gebied bevat, wat buiten bereik blijft en hoe elke handeling wordt vastgelegd.
 slug: beheerruimte
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Waar de beheerruimte voor dient
@@ -31,6 +31,7 @@ De andere gebieden zijn gegroepeerd naar wat je er doet.
 
 - **Marktplaatsbeoordeling**: de sjablonen die mensen hebben ingediend bij de @doc(marketplace.overview, "marktplaats") en die je goedkeurt of afwijst. Zie @doc(admin.moderation).
 - **Agentrapporten**: problemen die AI-agents tegenkwamen terwijl ze in iemands account werkten, elk met wat er werd gevraagd en de oplossing die de agent voorstelt.
+- **Wachtlijst**: de adressen die bezoekers hebben achtergelaten om op een account te wachten terwijl de registratie gesloten is. Als je er een toelaat, krijgt die persoon een e-mail met een link om het account aan te maken.
 
 **Personen** bevat wie er op de instantie zit:
 

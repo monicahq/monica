@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendEmailVerificationTest extends TestCase
+final class SendEmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
 

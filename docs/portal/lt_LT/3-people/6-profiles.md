@@ -4,7 +4,7 @@ title: Įrašykite augintinį ar bet ką kita
 description: Įrašykite augintinį ar bet ką kita, kas nėra žmogus, kaip profilį ir pamatykite, kuo jis skiriasi nuo kontakto.
 slug: irasykite-augintini
 section: zmones
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Įrašykite augintinį ar bet ką kita
@@ -13,7 +13,7 @@ Ne viskas, ką norite prisiminti, yra žmogus. Ross turėjo beždžionę Marcel,
 
 ## Profiliai ir kontaktai
 
-Profilis yra įrašas apie dalyką, kuris nėra žmogus. Kiekvienas profilis priklauso profilio rūšiai, o Monica paruošia vieną rūšį: **Gyvūnai**. Kitas rūšis galite sukurti paskyros nustatymuose, dalyje **Profilių rūšys**.
+Profilis yra įrašas apie dalyką, kuris nėra žmogus. Kiekvienas profilis priklauso profilio rūšiai, o Monica paruošia vieną rūšį: **Gyvūnai**. Kitas rūšis galite sukurti paskyros nustatymuose, dalyje **Kontaktai ir daugiau**.
 
 Profilis nuo kontakto skiriasi dviem dalykais:
 
@@ -24,7 +24,7 @@ Profilis nuo kontakto skiriasi dviem dalykais:
 
 ## Pridėkite augintinį
 
-Kiekviena profilio rūšis turi savo įrašą seifo šoninėje juostoje, dalyje **Jūsų ryšiai**, po **Žmonės**. Rūšis atsiranda kiekviename seife, kai ji įjungta ir paskelbtas vienas jos šablonas.
+Kiekviena profilio rūšis turi savo įrašą seifo šoninės juostos grupėje **Žmonės**, po **Žmonės**. Rūšis atsiranda kiekviename seife, kai ji įjungta ir paskelbtas vienas jos šablonas.
 
 ::::steps
 :::step title="Atidarykite gyvūnų sąrašą"
@@ -85,18 +85,18 @@ Pasirinkite **Išsaugoti**. Monica parodo **Marcel išsaugotas.** ir vėl rodo j
 
 Profilio taisymas niekada neperkelia jo į naujesnę šablono versiją. Jei šablonas **Paprastas gyvūnas** po to, kai Marcel buvo užrašytas, įgijo naują lauką, jo forma vis tiek klausia to, ko klausia jo paties versija.
 
-Profilio iš žiniatinklio dar negalima ištrinti.
+Norėdami ištrinti profilį, atidarykite jo formą **Redaguoti**, apačioje pasirinkite **Ištrinti Marcel** ir patvirtinkite. Jis patenka į seifo šiukšlinę, iš kurios 30 dienų galite jį atkurti seifo nustatymuose.
 
 ## Kai profilio rūšies nėra šoninėje juostoje
 
-Rūšis išjungta jūsų paskyros nustatymuose arba nė vienas jos šablonas nepaskelbtas. Įjunkite ją dar kartą dalyje **Profilių rūšys** ir patikrinkite, ar jos šablonas, gyvūnams **Paprastas gyvūnas**, paskelbtas ir įjungtas. Jau užrašyti profiliai išsaugomi bet kuriuo atveju, ir paieška juos vis tiek randa.
+Rūšis išjungta jūsų paskyros nustatymuose arba nė vienas jos šablonas nepaskelbtas. Įjunkite ją dar kartą dalyje **Kontaktai ir daugiau** ir patikrinkite, ar jos šablonas, gyvūnams **Paprastas gyvūnas**, paskelbtas ir įjungtas. Jau užrašyti profiliai išsaugomi bet kuriuo atveju, ir paieška juos vis tiek randa.
 
 ## Kai Pridėti neveikia
 
 Profilio rūšies sąraše nurodoma, kodėl negalite į jį pridėti:
 
-- **Šis tipas išjungtas.** Profilio rūšis išjungta jūsų paskyros nustatymuose. Įjunkite ją dar kartą dalyje **Profilių rūšys**.
-- **Nieko negalima pridėti, kol nepaskelbtas šablonas.** Nė vienas šios profilio rūšies šablonas nepaskelbtas ir neįjungtas. Paskyros nustatymuose patikrinkite, ar šablonas, gyvūnams **Paprastas gyvūnas**, paskelbtas ir įjungtas.
+- **Šis tipas išjungtas.** Profilio rūšis išjungta jūsų paskyros nustatymuose. Įjunkite ją dar kartą dalyje **Kontaktai ir daugiau**.
+- **Nieko negalima pridėti, kol nepaskelbtas gyvūnų šablonas.** Nė vienas šios profilio rūšies šablonas nepaskelbtas ir neįjungtas. Paskyros nustatymuose patikrinkite, ar šablonas, gyvūnams **Paprastas gyvūnas**, paskelbtas ir įjungtas.
 
 ## Kiti žingsniai
 

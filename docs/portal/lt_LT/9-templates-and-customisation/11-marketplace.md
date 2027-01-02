@@ -4,7 +4,7 @@ title: Šablonų prekyvietė
 description: Naršykite viešą žmonių sukurtų šablonų ir skyrių katalogą ir sužinokite, ko su juo dar negalima daryti.
 slug: sablonu-prekyviete
 section: sablonai-ir-pritaikymas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Šablonų prekyvietė
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Prekyvietė yra viešas šablonų ir skyrių, kuriuos žmonės sukūrė sau, katalogas: šuns profilis, psichoterapeuto klientų šablonas, grupės kontaktų skyrius. Idėja paprasta: kas nors paprastai jau yra sukūręs tai, ko jums reikia.
 
 ## Ką galima daryti šiandien
+
+:::note
+Prekyvietė dar kuriama, todėl ji įjungiama paskyra po paskyros. Kol ji neįjungta jūsų paskyrai, ekranų viršuje nėra **Prekyvietė**, o lankytojas be paskyros ją mato tik tada, kai ji įjungta kiekvienai paskyrai.
+:::
 
 Katalogą galima naršyti. Bet kurio ekrano viršuje pasirinkite **Prekyvietė** arba atidarykite ją be paskyros. Ieškokite pagal pavadinimą ir siaurinkite sąrašą pagal rūšį (**Šablonai** ar **Skyriai**), kategoriją ir kalbą, rūšiuodami pagal **Neseniai atnaujinta**, **Neseniai paskelbta**, **Daugiausiai įdiegti** ar **Pavadinimas**.
 

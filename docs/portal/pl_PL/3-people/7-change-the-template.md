@@ -4,7 +4,7 @@ title: Zmień szablon kontaktu
 description: Przenieś kogoś na inny szablon, zobacz z góry, co stanie się ze wszystkim, co o nim napisano, i wróć, jeśli zmienisz zdanie.
 slug: zmien-szablon-kontaktu
 section: osoby
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Zmień szablon kontaktu
@@ -122,8 +122,7 @@ Skrypty i asystenci AI mogą zrobić to samo, według tych samych zasad i z tymi
 
 ## Czego jeszcze nie możesz zrobić
 
-- **Zmienić szablonu czegoś, co nie jest osobą**, na przykład zwierzęcia. Na razie szablony mogą zmieniać tylko kontakty.
-- **Zmienić wielu osób naraz.** Na ekranie zmieniasz jedną osobę naraz.
+- **Zmienić szablonu pojedynczego profilu**, na przykład jednego zwierzęcia. Profile zmieniają szablon wszystkie razem, na stronie **Statystyki** ich listy, jak wyjaśnia @doc(templates.change-many).
 - **Wybrać szablonu, który jest wyłączony.** Wyłączony szablon nie jest oferowany. Osoba, która już go używa, zachowuje go, dopóki jej nie przeniesiesz.
 
 ## Dalsze kroki

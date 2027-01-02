@@ -4,7 +4,7 @@ title: Cree su propia plantilla de contacto
 description: Copie Contacto básico, añada una sección Cómo nos conocimos, publique su plantilla y añada a un amigo con ella, paso a paso.
 slug: cree-su-propia-plantilla-de-contacto
 section: plantillas-y-personalizacion
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Cree su propia plantilla de contacto
@@ -91,7 +91,7 @@ En su bóveda **Personal**, elija **Personas** y después **Añadir a alguien**.
 :::
 
 :::step title="Elija la plantilla"
-En **De qué parte este contacto**, elija **Friends** en **Plantilla**. La lista aparece porque su cuenta ya tiene más de una plantilla de contacto.
+En **De qué parte este contacto**, elija **Friends** en **Plantilla**. La lista contiene cada plantilla de contacto publicada que ofrece su cuenta.
 :::
 
 :::step title="Escriba el nombre"
@@ -109,8 +109,8 @@ Ha copiado una plantilla, la ha cambiado como borrador, la ha publicado y ha dad
 
 Si un paso no coincide con lo que ve:
 
-- **No hay lista Plantilla en el formulario de contacto nuevo.** Solo aparece cuando tiene más de una plantilla de contacto publicada. Compruebe que publicó **Friends** en el paso 3.
-- **Añadir un campo se rechaza.** El constructor muestra una versión publicada. Elija **Crear una nueva versión** para empezar antes un borrador.
+- **Friends no está en la lista Plantilla.** La lista solo contiene plantillas publicadas. Compruebe que publicó **Friends** en el paso 3.
+- **No aparece Añadir un campo.** El constructor muestra una versión publicada. Elija **Crear una nueva versión** para empezar antes un borrador.
 
 ## Pasos siguientes
 

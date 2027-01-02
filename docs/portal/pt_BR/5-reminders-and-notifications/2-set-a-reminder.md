@@ -4,7 +4,7 @@ title: Criar um lembrete
 description: Peça ao Monica que avise você sobre uma pessoa em um dia e horário à sua escolha, uma vez ou em um calendário repetido.
 slug: criar-um-lembrete
 section: lembretes-e-notificacoes
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Criar um lembrete
@@ -31,7 +31,7 @@ Para o formulário completo, escolha **Todos os lembretes de Joey** na parte de 
 :::
 
 :::step title="Diga do que se trata"
-Em **O que deve dizer**, digite `Ask Joey how the audition went`. Este é o texto da notificação que você recebe.
+Em **O que deve dizer** (**Do que devemos lembrar você?** no formulário curto), digite `Ask Joey how the audition went`. Este é o texto da notificação que você recebe.
 
 ::screenshot{label="O formulário Adicionar um lembrete, com O que deve dizer, Data, Hora local, Com que frequência e Fuso horário" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Em **Data**, escolha o primeiro dia em que você quer ser avisado. Ele não pode
 :::
 
 :::step title="Escolha a frequência"
-Em **Com que frequência**, escolha **Uma só vez**, **Toda semana**, **Todo mês** ou **Todo ano**. Para um lembrete repetido, **A cada** define o intervalo: **Todo mês** com `3` avisa você a cada três meses.
+Em **Com que frequência** (**Repetir** no formulário curto), escolha **Uma só vez**, **Toda semana**, **Todo mês** ou **Todo ano**. Para um lembrete repetido, **A cada** define o intervalo: **Todo mês** com `3` avisa você a cada três meses.
 :::
 
 :::step title="Escolha o horário"
-Em **Hora local**, escolha a hora em que você quer ser avisado. O padrão é 9h. No formulário curto, escolha **Alterar** ao lado de **Horário do aviso** para ver o horário e o fuso horário.
+Em **Hora local**, escolha a hora em que você quer ser avisado. O padrão é 9h. No formulário curto, escolha **Alterar** ao lado de **Horário do aviso** para ver a **Hora** e o fuso horário.
 :::
 
 :::step title="Adicione"
@@ -68,7 +68,7 @@ Na página de lembretes do contato, abra o menu do lembrete e escolha **Editar**
 Um lembrete criado a partir de um campo de data não tem data própria para editar. Mude a data na seção do contato, ou desmarque **Lembrar-me desta data** para pará-lo.
 
 :::warning
-Excluir um lembrete não pode ser desfeito. Nada mais é enviado, e as datas que ainda aguardam uma resposta são descartadas. As respostas que você já deu são mantidas.
+Excluir um lembrete o interrompe. Nada mais é enviado, e as datas que ainda aguardam uma resposta são descartadas. As respostas que você já deu são mantidas. O lembrete espera 30 dias na lixeira do cofre, de onde pode ser restaurado.
 :::
 
 Para excluí-lo, abra o menu do lembrete e escolha **Excluir** e depois **Eliminar o lembrete**.

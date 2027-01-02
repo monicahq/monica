@@ -4,7 +4,7 @@ title: Bir kasadaki kişileri bulun
 description: Bir kasadaki kişileri ada veya takma ada göre arayın, listeyi filtreleyin, sıralayın, hangi sütunları göstereceğini seçin ve birkaç kişi üzerinde birden işlem yapın.
 slug: bir-kasadaki-kisileri-bulun
 section: kisiler
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Bir kasadaki kişileri bulun
@@ -38,7 +38,7 @@ Kasadaki kişilere dair **İstatistikler**, **Birini ekle** seçeneğinin yanın
 
 ## Listeyi sıralayın
 
-Bir sütun başlığını seçerek ona göre sıralayın: gösteriliyorlarsa **Ad**, **Takma ad**, **Son görüşme** veya **Eklendi**. Sırayı tersine çevirmek için aynı başlığı yeniden seçin. Sıraladığınız başlık bir okla işaretlenir.
+Bir sütun başlığını seçerek ona göre sıralayın: gösteriliyorlarsa **Ad**, **Takma ad**, **Son görüşme** veya **Eklenme tarihi**. Sırayı tersine çevirmek için aynı başlığı yeniden seçin. Sıraladığınız başlık bir okla işaretlenir.
 
 **Ad** ile sıralama, Monica’yı okuduğunuz dili izler. Çoğu dil kişileri soyadına göre listeler. İzlandaca, Sinhala, Tamilce ve Vietnamca verilen ada göre listeler. Felemenkçe, Almanca, Fransızca, İspanyolca ve Portekizce, van Gogh veya de la Cruz gibi bir soyadını, van, de ya da la gibi küçük sözcük olmayan ilk sözcüğünün altında listeler. Japonca, adı hiragana ya da katakana ile yazılmışsa kişiyi adının okunuşuna göre listeler. @doc(account.preferences) dilin nasıl değiştirileceğini açıklar.
 

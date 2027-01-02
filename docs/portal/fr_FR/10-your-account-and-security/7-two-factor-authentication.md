@@ -4,7 +4,7 @@ title: Activer l’authentification à deux facteurs
 description: Ajoutez à votre connexion un code à six chiffres venant d’une application d’authentification, pour qu’un mot de passe volé ne suffise pas à ouvrir votre compte.
 slug: activer-l-authentification-a-deux-facteurs
 section: votre-compte-et-securite
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Activer l’authentification à deux facteurs
@@ -62,7 +62,7 @@ Une clé de sécurité ajoute seulement une étape après votre mot de passe. Un
 Sur **Sécurité et accès**, ouvrez **Authentification à deux facteurs**, choisissez **Désactiver**, puis confirmez.
 
 :::warning
-La désactiver fait oublier l’association avec votre application et vos codes de secours. Votre mot de passe suffit de nouveau pour vous connecter. Pour la réactiver, vous associez de nouveau votre application depuis le début.
+La désactiver fait oublier l’association avec votre application et vos codes de secours. Votre mot de passe suffit de nouveau pour vous connecter, sauf si vous avez ajouté une clé de sécurité : elle continue d’être demandée, et vos codes de secours continuent de fonctionner. Pour la réactiver, vous associez de nouveau votre application depuis le début.
 :::
 
 Monica n’envoie aucun e-mail quand vous activez ou désactivez l’authentification à deux facteurs.

@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CountryControllerTest extends TestCase
+final class CountryControllerTest extends TestCase
 {
     use RefreshDatabase;
 

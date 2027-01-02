@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class SmartListContactControllerTest extends TestCase
+final class SmartListContactControllerTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

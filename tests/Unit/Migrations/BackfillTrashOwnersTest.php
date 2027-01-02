@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillTrashOwnersTest extends TestCase
+final class BackfillTrashOwnersTest extends TestCase
 {
     use RefreshDatabase;
 

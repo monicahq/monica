@@ -19,7 +19,7 @@ use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OAuthSignInTest extends TestCase
+final class OAuthSignInTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -215,7 +215,7 @@ class OAuthSignInTest extends TestCase
 
     private function tokenLifetime(string $accessToken): int
     {
-        $payload = json_decode((string) base64_decode(strtr(explode('.', $accessToken)[1], '-_', '+/')), true);
+        $payload = json_decode(base64_decode(strtr(explode('.', $accessToken)[1], '-_', '+/')), true);
 
         return (int) round($payload['exp'] - $payload['iat']);
     }

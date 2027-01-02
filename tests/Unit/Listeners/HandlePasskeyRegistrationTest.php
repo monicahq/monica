@@ -22,7 +22,7 @@ use Laravel\Passkeys\Events\PasskeyRegistered;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HandlePasskeyRegistrationTest extends TestCase
+final class HandlePasskeyRegistrationTest extends TestCase
 {
     use RefreshDatabase;
 

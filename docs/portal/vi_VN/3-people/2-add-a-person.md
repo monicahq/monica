@@ -4,7 +4,7 @@ title: Thêm một người
 description: Ghi lại một người trong kho, dưới dạng liên hệ đầy đủ hoặc chưa đầy đủ, để có một trang lưu những gì bạn biết về họ.
 slug: them-mot-nguoi
 section: moi-nguoi
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Thêm một người
@@ -25,7 +25,7 @@ Trong thanh bên của kho, chọn **Người**, rồi **Thêm một người**.
 :::
 
 :::step title="Nhập tên"
-Gõ `Mike` vào **Tên** và `Hannigan` vào **Họ**. Chỉ có tên là bắt buộc.
+Gõ `Mike` vào **Tên** và `Hannigan` vào **Họ**. Một phần của tên là đủ, nên bạn có thể để trống một trong hai ô.
 
 ::screenshot{label="Biểu mẫu Liên hệ mới, với mục Tên, các công tắc Ưa thích và Liên hệ chưa đầy đủ, và nút Tạo liên hệ" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica báo **Đã ghi lại Mike Hannigan** và mở trang của anh ấy. Tran
 
 ## Chọn cách đọc tên
 
-**Thứ tự tên** quyết định Monica viết tên riêng hay họ trước, và xếp người đó trong các danh sách của bạn theo cách ấy. Khi để ở **Theo tùy chọn của tôi**, tên riêng đứng trước. Chọn **Họ trước** cho người có tên được viết theo cách đó, chẳng hạn trong tiếng Nhật hoặc tiếng Hungary. Bên dưới ô, **Được viết là** hiện cái tên đúng như Monica sẽ viết.
+**Đọc thành** quyết định Monica viết tên riêng hay họ trước, và xếp người đó trong các danh sách của bạn theo cách ấy. Khi để ở **Theo tùy chọn của tôi**, tên riêng đứng trước. Chọn **Họ trước** cho người có tên được viết theo cách đó, chẳng hạn trong tiếng Nhật hoặc tiếng Hungary.
 
 ## Đánh dấu ưa thích
 
@@ -73,7 +73,7 @@ Một mẫu quyết định trang của liên hệ có những thẻ và mục n
 
 ## Nếu biểu mẫu từ chối
 
-- **Kho chưa có mẫu.** Biểu mẫu báo **Kho này không có mẫu nào để liên hệ mới bắt đầu từ đó**. Ngay sau khi đăng ký, Monica vẫn đang chuẩn bị các mẫu của bạn: hãy chờ một lát rồi mở lại biểu mẫu. Nếu không, hãy chọn một mẫu mặc định cho kho trong phần thiết lập của nó.
+- **Kho chưa có mẫu.** Biểu mẫu báo **Kho này không có mẫu nào để liên hệ mới bắt đầu từ đó**. Hãy chọn một mẫu mặc định cho kho trong phần thiết lập của nó.
 - **Bạn đã chạm giới hạn của gói miễn phí.** Trên monicahq.com, gói miễn phí chứa một số liên hệ nhất định trên tất cả các kho của bạn. Khi bạn chạm giới hạn, biểu mẫu nói vậy và **Tạo liên hệ** không dùng được. Quyền truy cập đầy đủ gỡ giới hạn này. Liên hệ chưa đầy đủ không được tính vào đó.
 
 ## Sau khi lưu

@@ -34,6 +34,7 @@ class LogsViewModel
         return $this->logs ??= $this->user->account->logs()
             ->with(['user', 'integrationCall:id,uuid'])
             ->latest()
+            ->latest('id')
             ->cursorPaginate(self::PER_PAGE);
     }
 

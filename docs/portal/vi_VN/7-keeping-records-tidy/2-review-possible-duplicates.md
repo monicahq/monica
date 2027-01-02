@@ -4,7 +4,7 @@ title: Xem lại các bản trùng có thể có
 description: Xem Monica gợi ý những liên hệ nào có thể là cùng một người, vì sao lại gợi ý, và đánh dấu những cặp không phải.
 slug: xem-lai-cac-ban-trung-co-the-co
 section: giu-ho-so-gon-gang
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Xem lại các bản trùng có thể có
@@ -22,7 +22,7 @@ Mỗi cặp nói rõ vì sao nó được gợi ý, ví dụ **tên của họ g
 
 Liên hệ đại diện cho bạn không bao giờ được gợi ý.
 
-Monica tìm ở chế độ nền, vào ba thời điểm: ngay sau khi bạn thêm một liên hệ, mỗi đêm trên toàn bộ kho, và bất cứ khi nào bạn yêu cầu. Lần tìm ban đêm cũng là lần nhận ra một mẫu vừa có thêm một trường dùng để nhận ra người. Khi một lần nhập đang ghi vào một kho, Monica chờ, rồi tìm trong kho đó một lần khi lần nhập kết thúc.
+Monica tìm ở chế độ nền, vào ba thời điểm: ngay sau khi bạn thêm một liên hệ hoặc đổi tên liên hệ, mỗi đêm trên toàn bộ kho, và bất cứ khi nào bạn yêu cầu. Lần tìm ban đêm cũng là lần nhận ra một mẫu vừa có thêm một trường dùng để nhận ra người. Khi một lần nhập đang ghi vào một kho, Monica chờ, rồi tìm trong kho đó một lần khi lần nhập kết thúc.
 
 ## Mở danh sách
 

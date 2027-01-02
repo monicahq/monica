@@ -4,7 +4,7 @@ title: Skapa en påminnelse
 description: Be Monica berätta om en person en dag och en tid du väljer, en gång eller enligt ett återkommande schema.
 slug: skapa-en-paminnelse
 section: paminnelser-och-notiser
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Skapa en påminnelse
@@ -31,7 +31,7 @@ För det fullständiga formuläret väljer du **Alla påminnelser om Joey** län
 :::
 
 :::step title="Ange vad den handlar om"
-Under **Vad det borde stå** skriver du `Fråga Joey hur provspelningen gick`. Det är texten i aviseringen du får.
+Under **Vad det borde stå** (**Vad ska vi påminna dig om?** i det korta formuläret) skriver du `Fråga Joey hur provspelningen gick`. Det är texten i aviseringen du får.
 
 ::screenshot{label="Formuläret Lägg till en påminnelse, med Vad det borde stå, Datum, Lokal tid, Hur ofta och Tidszon" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Under **Datum** väljer du den första dagen du vill få veta. Den kan inte ligg
 :::
 
 :::step title="Välj hur ofta"
-Under **Hur ofta** väljer du **En gång och inte mer**, **Varje vecka**, **Varje månad** eller **Varje år**. För en återkommande påminnelse anger **Med jämna mellanrum** intervallet: **Varje månad** med `3` ger besked var tredje månad.
+Under **Hur ofta** (**Upprepa** i det korta formuläret) väljer du **En gång och inte mer**, **Varje vecka**, **Varje månad** eller **Varje år**. För en återkommande påminnelse anger **Med jämna mellanrum** intervallet: **Varje månad** med `3` ger besked var tredje månad.
 :::
 
 :::step title="Välj tid"
-Under **Lokal tid** väljer du timmen då du vill få veta. Standardvärdet är 9:00. I det korta formuläret väljer du **Ändra** bredvid **Tid för avisering** för att se tiden och tidszonen.
+Under **Lokal tid** väljer du timmen då du vill få veta. Standardvärdet är 9:00. I det korta formuläret väljer du **Ändra** bredvid **Tid för avisering** för att se **Tid** och tidszonen.
 :::
 
 :::step title="Lägg till den"
@@ -68,7 +68,7 @@ På kontaktens påminnelsesida öppnar du påminnelsens meny och väljer **Redig
 En påminnelse som byggts från ett datumfält har inget eget datum att redigera. Ändra i stället datumet i kontaktens avsnitt, eller kryssa ur **Påminn mig om det här datumet** för att stoppa den.
 
 :::warning
-Att radera en påminnelse kan inte ångras. Inget mer skickas, och datum som fortfarande väntar på svar tas bort. Svaren som du redan gett behålls.
+Att radera en påminnelse stoppar den. Inget mer skickas, och datum som fortfarande väntar på svar tas bort. Svaren som du redan gett behålls. Påminnelsen väntar i 30 dagar i valvets papperskorg, där den kan återställas.
 :::
 
 För att radera den öppnar du påminnelsens meny och väljer **Radera** och sedan **Radera påminnelsen**.

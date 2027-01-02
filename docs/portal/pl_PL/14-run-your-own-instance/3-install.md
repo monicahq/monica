@@ -4,7 +4,7 @@ title: Zainstaluj Monicę
 description: Zainstaluj instancję Monici przez Docker Compose z opublikowanego obrazu albo ze źródeł na serwerze, którym zarządzasz, a potem utwórz pierwsze konto.
 slug: zainstaluj-monice
 section: uruchom-wlasna-instancje
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Zainstaluj Monicę
@@ -196,6 +196,20 @@ Aby uruchomić polecenie Monici, na przykład to, które wyznacza administratora
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Jeśli Monica nie może zapisywać w swoim magazynie
+
+Monica działa w kontenerze jako użytkownik `www-data`. Obrazy opublikowane przed 16 grudnia 2026 używały innego użytkownika, a pliki w wolumenie `storage` nadal należą do niego. Po aktualizacji z takiego obrazu kontener `app` ciągle uruchamia się ponownie, a jego dziennik informuje, że Monica nie może zapisywać w swoim magazynie.
+
+Przekaż pliki nowemu użytkownikowi, a potem uruchom Monicę ponownie:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+To zmienia właściciela plików, a nie ich zawartość. Zrób to samo po przywróceniu kopii zapasowej wolumenu utworzonej ze starszym obrazem.
+
 ### Utrzymaj Monicę załadowaną dzięki FrankenPHP
 
 Obraz `main-apache` uruchamia Monicę od nowa przy każdym żądaniu. Projekt publikuje też `main-octane-frankenphp`, który uruchamia Monicę raz, trzyma ją w pamięci i stamtąd odpowiada na każde żądanie. Wybierz go, jeśli chcesz oszczędzić serwerowi tej powtarzanej pracy. Zostań przy `main-apache`, jeśli nie masz powodu do zmiany: oba uruchamiają tę samą Monicę.
@@ -286,11 +300,11 @@ bun run build
 Uruchom dwie połowy polecenia przygotowania, w tej kolejności.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Pierwsze tworzy tabele. Czeka do minuty na bazę danych, która jeszcze się uruchamia, i tworzy plik SQLite, gdy go nie ma. Drugie łączy folder przechowywania, tworzy klucze podpisujące tokeny asystentów AI i kompiluje konfigurację.
+Pierwsze łączy folder przechowywania, tworzy klucze podpisujące tokeny asystentów AI i kompiluje konfigurację. Drugie tworzy tabele i uzupełnia dane referencyjne, takie jak kategorie rynku. Oba czekają do minuty na bazę danych, która jeszcze się uruchamia, i tworzą plik SQLite, gdy go nie ma.
 :::
 
 :::step title="Przekaż pliki serwerowi WWW"

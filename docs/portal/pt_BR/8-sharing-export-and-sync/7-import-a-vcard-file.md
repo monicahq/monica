@@ -4,7 +4,7 @@ title: Importar um arquivo vCard
 description: Traga os contatos de um arquivo .vcf para um cofre, veja antes o que o arquivo contém e escolha o que acontece com as pessoas que o cofre já tem.
 slug: importar-um-arquivo-vcard
 section: compartilhamento-exportacao-e-sincronizacao
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importar um arquivo vCard
@@ -18,7 +18,7 @@ Você pode iniciar a importação em dois lugares:
 
 ## Antes de começar
 
-- **Uma forma de confirmar que é você.** As telas de importação pedem a sua senha, ou um link enviado ao seu endereço de e-mail, antes de abrir.
+- **Uma forma de confirmar que é você.** Quando você escolhe **Ler este arquivo**, o Monica pede que você confirme que é você, com a sua senha, uma chave de acesso ou um link enviado ao seu endereço de e-mail.
 - **Um cofre para os contatos, ou lugar para um novo.** O plano gratuito limita quantos contatos e cofres uma conta tem, como @doc(reference.limits) lista. Se o arquivo ultrapassar um limite, o Monica se recusa a começar e diz qual.
 
 ## Importe o arquivo em um cofre
@@ -82,7 +82,7 @@ Todo cartão do arquivo é importado ou listado, então nenhum desaparece em sil
 
 ## Desfaça uma importação
 
-Enquanto a importação está gravando, selecione **Parar a importação** para remover tudo o que ela gravou. Sua conta fica como estava antes de ela começar.
+Enquanto a importação está gravando, selecione **Parar a importação** e depois **Parar e desfazer** para remover tudo o que ela gravou. Sua conta fica como estava antes de ela começar.
 
 ## Próximos passos
 

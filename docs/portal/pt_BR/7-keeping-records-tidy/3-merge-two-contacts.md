@@ -4,26 +4,24 @@ title: Mesclar dois contatos
 description: Mescle dois registros de uma mesma pessoa em um só, escolha o que manter onde eles discordam e desfaça a mesclagem se precisar.
 slug: mesclar-dois-contatos
 section: manter-os-registros-em-ordem
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Mesclar dois contatos
 
-Quando uma pessoa tem dois registros, mescle-os. Um registro permanece e o outro é absorvido por ele: as respostas, a foto, os lembretes e os links de compartilhamento dele passam para o outro. Nada é jogado fora, e você pode desfazer a mesclagem.
+Quando uma pessoa tem dois registros, mescle-os. Um registro permanece e o outro é absorvido por ele: as respostas, a foto, os lembretes, os links de compartilhamento, as participações em grupos, as relações e as atividades de que ele participa passam para o outro. Nada é jogado fora, e você pode desfazer a mesclagem.
 
 Digamos que o seu celular sincronizou uma segunda Phoebe Buffay, com o e-mail de trabalho, ao lado da Phoebe que você escreveu à mão. Você mantém o seu registro e traz o outro para dentro dele.
 
 ## Escolha qual registro permanece
 
-O registro de cuja página você parte é o que permanece. O nome, o endereço e o modelo dele são mantidos. Então parta do melhor dos dois, geralmente o que você mesmo preencheu.
+O registro de cuja página você parte é o que permanece. O endereço e o modelo dele são mantidos, e o nome também, a menos que você escolha o do outro onde os dois nomes divergem. Então parta do melhor dos dois, geralmente o que você mesmo preencheu.
 
 O contato que representa você pode permanecer, mas nunca pode ser absorvido por outro contato.
 
-## Mova antes as relações e as atividades
+## Relações e atividades
 
-Uma mesclagem traz o que está escrito no outro registro, mas não as relações dele nem as atividades de que ele participa. Elas ficam com o registro absorvido, fora de vista.
-
-Antes de mesclar, abra a aba **Relações** do registro que vai sair, adicione de novo cada relação dele no registro que permanece e depois remova-as do que vai sair. Para as atividades, abra cada uma a partir do registro que vai sair e adicione a pessoa que permanece em **Quem estava lá**. @doc(relationships.edit) e @doc(life-events.record) mostram como.
+Uma mesclagem também move as relações do outro registro e as atividades de que ele participa para o registro que permanece. Uma relação que o registro que permanece já tem, com a mesma pessoa e do mesmo tipo, é mantida uma só vez. Uma atividade de que os dois registros participaram lista a pessoa uma só vez.
 
 ## Mescle os dois
 

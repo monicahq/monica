@@ -4,7 +4,7 @@ title: Retrouver des personnes dans un coffre
 description: Cherchez les personnes d’un coffre par nom ou surnom, filtrez la liste, triez-la, choisissez ses colonnes et agissez sur plusieurs personnes à la fois.
 slug: retrouver-des-personnes-dans-un-coffre
 section: personnes
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Retrouver des personnes dans un coffre
@@ -38,7 +38,7 @@ Les **Statistiques** sur les personnes du coffre se trouvent dans le menu à cô
 
 ## Trier la liste
 
-Choisissez un en-tête de colonne pour trier selon celle-ci : **Nom**, **Surnom**, **Dernier échange** ou **Ajouté le**, quand ces colonnes sont affichées. Choisissez le même en-tête de nouveau pour inverser l’ordre. L’en-tête selon lequel vous avez trié est marqué d’une flèche.
+Choisissez un en-tête de colonne pour trier selon celle-ci : **Nom**, **Surnom**, **Dernier échange** ou **Date d’ajout**, quand ces colonnes sont affichées. Choisissez le même en-tête de nouveau pour inverser l’ordre. L’en-tête selon lequel vous avez trié est marqué d’une flèche.
 
 Le tri par **Nom** suit la langue dans laquelle vous lisez Monica. La plupart des langues classent les personnes par nom de famille. L’islandais, le cingalais, le tamoul et le vietnamien les classent par prénom. Le néerlandais, l’allemand, le français, l’espagnol et le portugais classent un nom de famille comme van Gogh ou de la Cruz sous son premier mot qui n’est pas une petite particule comme van, de ou la. Le japonais classe quelqu’un selon la prononciation de son nom, quand il est écrit en hiragana ou en katakana. @doc(account.preferences) explique comment changer la langue.
 

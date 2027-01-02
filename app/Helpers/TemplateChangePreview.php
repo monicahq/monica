@@ -55,7 +55,7 @@ class TemplateChangePreview
         $values = FieldValue::query()
             ->where('valuable_type', $this->contact->getMorphClass())
             ->where('valuable_id', $this->contact->id)
-            ->with('field.sectionVersion.section')
+            ->with(['field.sectionVersion.section', 'field.parent'])
             ->get();
 
         $leaving = $values->filter(fn (FieldValue $value): bool => ! $value->is_detached && ! isset($landing[$value->field_id]));
@@ -64,13 +64,13 @@ class TemplateChangePreview
         $stopped = Reminder::query()
             ->whereIn('field_value_id', $leaving->modelKeys())
             ->active()
-            ->with('fieldValue.field')
+            ->with('fieldValue.field.parent')
             ->get();
 
         $restarted = Reminder::query()
             ->whereIn('field_value_id', $returning->modelKeys())
             ->where('inactive_reason', ReminderInactiveReasonEnum::FieldRemoved)
-            ->with('fieldValue.field')
+            ->with('fieldValue.field.parent')
             ->get();
 
         return [
@@ -89,7 +89,7 @@ class TemplateChangePreview
      */
     private function fields(Collection $values): array
     {
-        $named = $values->reject(fn (FieldValue $value): bool => $this->hides($value->field->is_sensitive));
+        $named = $values->reject(fn (FieldValue $value): bool => $this->hides($value->field->holdsSensitiveValues()));
         $this->hiddenCount += $values->count() - $named->count();
 
         return $named
@@ -110,7 +110,7 @@ class TemplateChangePreview
      */
     private function reminders(Collection $reminders): array
     {
-        $named = $reminders->reject(fn (Reminder $reminder): bool => $this->hides((bool) $reminder->fieldValue?->field?->is_sensitive));
+        $named = $reminders->reject(fn (Reminder $reminder): bool => $this->hides((bool) $reminder->fieldValue?->field?->holdsSensitiveValues()));
         $this->hiddenCount += $reminders->count() - $named->count();
 
         return $named

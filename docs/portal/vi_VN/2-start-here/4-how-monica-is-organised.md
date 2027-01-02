@@ -4,7 +4,7 @@ title: Monica được tổ chức như thế nào
 description: Hiểu tài khoản, kho, liên hệ, hồ sơ và mẫu khớp với nhau ra sao, và cái gì thuộc về cái gì trong Monica.
 slug: monica-duoc-to-chuc-nhu-the-nao
 section: bat-dau-tai-day
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Monica được tổ chức như thế nào
@@ -21,9 +21,12 @@ Mọi thứ bạn ghi lại nằm trong một tài khoản, như sau:
   - **Kho**, một hoặc nhiều. Monica khởi đầu cho bạn với **Cá nhân**.
     - **Liên hệ**: những người bạn ghi lại, như Rachel Green và Ross Geller.
     - **Hồ sơ**: bản ghi về những thứ không phải là người, chẳng hạn một con thú cưng.
-- **Mẫu**, cho mỗi liên hệ và mỗi hồ sơ các thẻ, mục và trường của nó.
+    - **Tài sản**: những thứ bạn sở hữu, chẳng hạn một chiếc xe đạp, kèm lịch sử sửa chữa.
+    - **Kiến thức**: các thư mục chứa ghi chú và danh sách. Xem @doc(knowledge.introduction).
+  - **Vị trí**: những nơi bạn có thể dùng ở nhiều kho, chẳng hạn nhà để xe của bạn.
+  - **Mẫu**, cho mỗi liên hệ và mỗi hồ sơ các thẻ, mục và trường của nó.
 
-Các phần dưới đây lần lượt nói về từng thứ này.
+Ví dụ, hai chiếc xe đạp ở hai kho khác nhau có thể dùng chung một nhà để xe. Lịch sử của mỗi chiếc xe vẫn nằm trong kho riêng của nó.
 
 ## Tài khoản của bạn chỉ thuộc về bạn
 
@@ -49,9 +52,9 @@ Một **hồ sơ** là bản ghi về một thứ không phải là người, ch
 
 Sự khác biệt này quan trọng với các quan hệ. Ross có thể là **bạn** của Rachel, vì cả hai đều là người. Quan hệ chỉ liên kết các liên hệ với nhau, nên một hồ sơ không bao giờ xuất hiện ở thẻ **Quan hệ** của một liên hệ.
 
-## Mẫu định hình mọi trang
+## Mẫu định hình trang liên hệ và trang hồ sơ
 
-Một mẫu quyết định một trang chứa gì: nó có những thẻ nào, mỗi thẻ hiện những mục nào, và mỗi mục đưa ra những trường nào. Monica khởi đầu cho bạn với hai mẫu, **Liên hệ cơ bản** cho người và **Động vật cơ bản** cho thú cưng.
+Một mẫu quyết định một trang chứa gì: nó có những thẻ nào, mỗi thẻ hiện những mục nào, và mỗi mục đưa ra những trường nào. Mỗi kho mới dùng **Liên hệ cơ bản** cho người và **Động vật cơ bản** cho thú cưng. Monica cũng có sẵn **Thông tin cốt lõi**, **Bạn bè và gia đình**, **Mạng lưới chuyên môn** và **Chân dung đầy đủ** cho người, và **Động vật** cho thú cưng, để bạn chọn thay.
 
 Khi bạn mở trang của Rachel trong @doc(start.first-contact), các thẻ **Chung** và **Cách liên lạc** của nó đến từ **Liên hệ cơ bản**. Các thẻ **Tổng quan** và **Quan hệ** luôn có, dù mẫu là gì.
 
@@ -61,11 +64,11 @@ Bạn có thể đổi một mẫu, hoặc xây mẫu của riêng mình, để 
 
 Một số khái niệm trong Monica là cố định, vì phần còn lại của sản phẩm dựa vào chúng: tài khoản, kho, liên hệ, quan hệ, hoạt động và lời nhắc. Chẳng hạn, một liên hệ luôn có một cái tên gồm các phần thông thường của nó.
 
-Mọi thứ còn lại do bạn định hình qua các mẫu. Ngày sinh hay giới tính không được gắn sẵn: chúng là những trường bình thường mà **Liên hệ cơ bản** tình cờ cung cấp, và bạn có thể bỏ chúng đi hoặc thêm trường của riêng mình.
+Trên một liên hệ hoặc hồ sơ, bạn chọn các trường thông qua mẫu. Ví dụ, **Liên hệ cơ bản** cung cấp trường ngày sinh và giới tính. Bạn có thể bỏ chúng đi hoặc thêm trường của riêng mình. Với một món tài sản, loại của nó quyết định các trường. Trong một danh sách ở Kiến thức, bạn chọn các cột.
 
 ## Liên hệ đại diện cho bạn
 
-Monica có khái niệm một liên hệ đại diện cho bạn, gọi là liên hệ Tôi. Hiện chưa có màn hình nào tạo ra nó, nên bạn chưa thấy nó trong kho của mình.
+Mỗi kho có một liên hệ đại diện cho bạn, gọi là liên hệ Tôi. Monica tạo nó cùng với kho, dưới tên bạn, và trang của nó được đánh dấu **Bạn**. Nó không được tính vào gói miễn phí trên monicahq.com.
 
 ## Các bước tiếp theo
 

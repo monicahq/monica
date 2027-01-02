@@ -4,7 +4,7 @@ title: Cruthaigh taisceadán
 description: Tosaigh taisceadán nua do chuid eile de do shaol, mar an obair, agus féach cad a cheadaíonn an plean saor in aisce.
 slug: cruthaigh-taisceadan
 section: taisceadain
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Cruthaigh taisceadán
@@ -47,7 +47,7 @@ Deir Monica **Cruthaítear an taisceadán.** agus taispeánann sí é ar **Do th
 
 ## Cad as a dtosaíonn an taisceadán nua
 
-Tosaíonn taisceadán nua folamh. Do theagmhálaithe nua, úsáideann sé **Teagmhálaí bunúsach**, an teimpléad a d’ullmhaigh Monica duit, agus d’ainmhithe, **Ainmhí bunúsach**. Nuair a bhíonn níos mó ná teimpléad teagmhálaí amháin ag do chuntas, taispeánann an fhoirm **Cad as a dtosaíonn teagmhálaí nua** freisin, le liosta **Teimpléad réamhshocraithe**, ionas gur féidir leat ceann eile a roghnú ón tús. Is féidir leat é a athrú ar ball i socruithe an taisceadáin.
+Tosaíonn taisceadán nua le teagmhálaí amháin: an ceann a léiríonn tú, ionas gur féidir leat na daoine a chuireann tú leis a nascadh leat féin. Do theagmhálaithe nua, úsáideann sé **Teagmhálaí bunúsach**, an teimpléad a d’ullmhaigh Monica duit, agus d’ainmhithe, **Ainmhí bunúsach**. Nuair a bhíonn níos mó ná teimpléad teagmhálaí amháin ag do chuntas, taispeánann an fhoirm **Cad as a dtosaíonn teagmhálaí nua** freisin, le liosta **Teimpléad réamhshocraithe**, ionas gur féidir leat ceann eile a roghnú ón tús. Is féidir leat é a athrú ar ball i socruithe an taisceadáin.
 
 ## An taisceadán réamhshocraithe
 

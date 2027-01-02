@@ -4,7 +4,7 @@ title: Shablonlar bozori
 description: Odamlar yaratgan shablonlar va boʻlimlarning ochiq katalogini koʻring va uning bilan hali nima qila olmasligingizni bilib oling.
 slug: bozor
 section: shablonlar-va-moslashtirish
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Shablonlar bozori
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Bozor bu odamlar oʻzlari uchun yaratgan shablonlar va boʻlimlarning ochiq katalogi: itning profili, terapevt mijozlari uchun shablon, guruh kontaktlari uchun boʻlim. Gʻoya oddiy: sizga kerak narsani odatda kimdir allaqachon yaratgan.
 
 ## Bugun nima qila olasiz
+
+:::note
+Bozor hali yaratilmoqda, shuning uchun u hisobma-hisob yoqiladi. U hisobingiz uchun yoqilmaguncha ekranlarning yuqorisida **Bozor** yoʻq, hisobsiz tashrif buyuruvchi esa uni faqat u har bir hisob uchun yoqilgandan keyin koʻradi.
+:::
 
 Katalogni koʻrib chiqishingiz mumkin. Istalgan ekranning yuqorisida **Bozor** ni tanlang yoki uni hisobsiz oching. Nom boʻyicha qidiring va roʻyxatni tur (**Shablonlar** yoki **Boʻlimlar**), turkum va til boʻyicha toraytiring, **Yaqinda yangilangan**, **Yaqinda eʻlon qilingan**, **Eng koʻp oʻrnatilgan** yoki **Nom** boʻyicha tartiblang.
 

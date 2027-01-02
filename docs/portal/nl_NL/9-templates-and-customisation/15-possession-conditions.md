@@ -4,7 +4,7 @@ title: Zeg in welke staat je spullen zijn
 description: Stel de staten in waarin een bezitting kan zijn, van best naar slechtst, elk met zijn kleur.
 slug: bezittingsstaten
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Zeg in welke staat je spullen zijn
@@ -15,7 +15,7 @@ Open je instellingen en kies onder **Bezittingen** de optie **Bezittingsstaten**
 
 Je account begint met zes staten, van best naar slechtst: **Nieuw**, **Zo goed als nieuw**, **Gebruikt**, **Versleten**, **Beschadigd** en **Kapot**. Ze zijn geschreven in de taal die je gebruikte toen je je account aanmaakte, en je kunt elk ervan wijzigen, verplaatsen of verwijderen.
 
-Een bezitting een staat geven komt in een latere versie. Voorlopig bereid je de lijst voor.
+Een bezitting heeft nog geen eigen staat. De lijst wordt aangeboden wanneer je de staat vastlegt vóór en na een @doc(customise.possession-maintenance, "onderhoudsklus"), en de staat waarin een @doc(customise.possession-loans, "uitlening") vertrok en terugkwam.
 
 ## Een staat toevoegen
 

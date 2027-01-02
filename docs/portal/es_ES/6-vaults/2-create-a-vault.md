@@ -4,7 +4,7 @@ title: Crear una bóveda
 description: Empiece una bóveda nueva para otra parte de su vida, como el trabajo, y vea qué permite el plan gratuito.
 slug: crear-una-boveda
 section: bovedas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Crear una bóveda
@@ -47,7 +47,7 @@ Monica dice **La bóveda está creada** y la muestra en **Sus bóvedas**. Ábral
 
 ## Con qué empieza la bóveda nueva
 
-Una bóveda nueva empieza vacía. Para los contactos nuevos usa **Contacto básico**, la plantilla que Monica le preparó, y para los animales, **Animal básico**. Cuando su cuenta tiene más de una plantilla de contacto, el formulario muestra también **De qué parte un contacto nuevo**, con una lista **Plantilla por defecto**, para que pueda elegir otra desde el principio. Puede cambiarla más tarde en los ajustes de la bóveda.
+Una bóveda nueva empieza con un contacto: el que le representa a usted, para que pueda vincular consigo mismo a las personas que añada. Para los contactos nuevos usa **Contacto básico**, la plantilla que Monica le preparó, y para los animales, **Animal básico**. Cuando su cuenta tiene más de una plantilla de contacto, el formulario muestra también **De qué parte un contacto nuevo**, con una lista **Plantilla por defecto**, para que pueda elegir otra desde el principio. Puede cambiarla más tarde en los ajustes de la bóveda.
 
 ## La bóveda por defecto
 

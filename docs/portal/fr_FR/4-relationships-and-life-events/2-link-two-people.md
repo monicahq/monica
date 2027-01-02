@@ -4,7 +4,7 @@ title: Relier deux personnes
 description: Notez comment deux personnes sont liées pour que chaque page montre l’autre, même si vous ne connaissez pas encore le nom de l’autre personne.
 slug: relier-deux-personnes
 section: relations-et-evenements-de-vie
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Relier deux personnes
@@ -58,7 +58,7 @@ Avec les deux dernières options, le formulaire propose aussi **Créer une fiche
 
 ## Relations familiales et arbre généalogique
 
-Les parents, les enfants et les partenaires apparaissent aussi en dehors de l’onglet **Relations**. L’onglet **Vue d’ensemble** montre la **Famille proche**, avec les enfants et le partenaire actuel, et l’onglet **Relations** dessine un **Arbre généalogique** des parents, des partenaires et des enfants. Les amis, les collègues et les autres relations apparaissent seulement dans la liste.
+Les parents, les enfants et les partenaires apparaissent aussi en dehors de l’onglet **Relations**. L’onglet **Vue d’ensemble** montre la **Famille proche**, avec les parents, les enfants et le partenaire actuel, et l’onglet **Relations** dessine un **Arbre généalogique** des parents, des partenaires et des enfants. Les amis, les collègues et les autres relations apparaissent seulement dans la liste.
 
 ## Si le formulaire refuse
 

@@ -4,7 +4,7 @@ title: Create your account
 description: Sign up with a passkey or a password, confirm your email address, and open the first vault Monica prepares for you.
 slug: create-your-account
 section: start-here
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Create your account
@@ -21,10 +21,10 @@ Go to monicahq.com, or to the address of the instance you use if somebody runs M
 
 ## Choose how you will sign in
 
-Monica offers two ways to sign in, and the form starts with the first one.
+Monica offers two ways to sign in, and the form starts with a password.
 
-- **A passkey.** Your device unlocks it with your fingerprint, your face or your device PIN. There is nothing to remember and nothing to type. A passkey needs a secure connection: if the form says **Passkeys need a secure connection**, the address does not start with `https`, and the account is created with a password instead.
-- **A password.** At least 8 characters.
+- **A passkey.** Your device unlocks it with your fingerprint, your face or your device PIN. There is nothing to remember and nothing to type. A passkey needs a secure connection: if the address does not start with `https`, the form offers only a password.
+- **A password.** The form says what it needs under the password fields. On monicahq.com, that is at least 12 characters with upper and lower case letters, a number and a symbol, and Monica refuses a password known from a data breach.
 
 You can add the other way later, from **Settings**, under **Security and access**.
 
@@ -41,8 +41,8 @@ Fill in **First name**, **Last name** and **Email address**. Monica refuses addr
 ::screenshot{label="The Create your account form, ready for a passkey" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Choose a password, if you want one"
-To use a password rather than a passkey, choose **Other options**, then fill in **Password** and **Confirm password**. To go back to a passkey, choose **Use a passkey instead**.
+:::step title="Choose a password or a passkey"
+Fill in **Password** and **Confirm password**. To use a passkey rather than a password, choose **Use a passkey instead**. To go back to a password, choose **Set a password instead**.
 :::
 
 :::step title="Agree to the terms"
@@ -50,7 +50,7 @@ Tick the box that says you agree with the terms of use and the privacy policy. T
 :::
 
 :::step title="Create the account"
-Choose **Create a passkey**, or **Next step: validate your email address** if you chose a password.
+Choose **Next step: validate your email address**, or **Create a passkey** if you chose a passkey.
 :::
 ::::
 
@@ -95,7 +95,7 @@ You arrive on **Your vaults**. Monica has already created one vault for you, nam
 Open **Personal**. Its dashboard is empty for now, which is expected: nobody is in it yet.
 
 :::note
-Right after you sign up, Monica prepares your templates and lists in the background. If, in the first minute, the form for a new person says the vault has no template for new contacts to start from, wait a moment and open it again.
+Right after you sign up, Monica prepares your other templates, your relationship types and your life event types in the background. If, in the first minute, a form says there is nothing to choose from yet, wait a moment and open it again.
 :::
 
 ## Sign up with another service

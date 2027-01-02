@@ -4,7 +4,7 @@ title: Paskyros ištrynimas
 description: Sužinokite, ką visiems laikams pašalina paskyros ištrynimas, ką išsaugoti anksčiau ir kokiais žingsniais ją ištrinti.
 slug: paskyros-istrynimas
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Paskyros ištrynimas
@@ -15,7 +15,7 @@ Ištrynus paskyrą ištrinama viskas, kas joje yra: kiekvienas seifas, kiekviena
 
 ## Prieš ištrindami
 
-- **Išsaugokite tai, ką norite.** Monica dar negali eksportuoti visos paskyros. Galite išsaugoti kontaktus po vieną, kaip parodo @doc(export.vcard), arba pirmiausia sinchronizuoti juos su telefonu per [CardDAV](/docs/carddav).
+- **Išsaugokite tai, ką norite.** Nustatymuose pasirinkite **Eksportuoti**, tada **Paruošti eksportą**, ir atsisiųskite vieną failą, kuriame yra visi jūsų pasirinkti seifai. Taip pat galite išsaugoti kontaktus po vieną, kaip parodo @doc(export.vcard), arba pirmiausia sinchronizuoti juos su telefonu per [CardDAV](/docs/carddav).
 - **Prenumerata nutrūksta.** Naudojant monicahq.com, veikianti prenumerata nutrūksta tą akimirką, kai paskyros nebelieka. Ekrane parašoma, kas nutinka jau apmokėtoms dienoms.
 
 ## Ištrinkite ją

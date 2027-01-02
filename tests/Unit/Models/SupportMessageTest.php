@@ -13,7 +13,7 @@ use App\Models\SupportMessage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportMessageTest extends TestCase
+final class SupportMessageTest extends TestCase
 {
     #[Test]
     public function it_tells_a_message_of_the_user_from_one_of_the_support_team(): void

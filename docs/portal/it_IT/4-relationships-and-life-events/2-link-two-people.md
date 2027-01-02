@@ -4,7 +4,7 @@ title: Collega due persone
 description: Registra come due persone sono collegate, così che ogni pagina mostri l’altra, anche quando non sai ancora come si chiama l’altra persona.
 slug: collega-due-persone
 section: relazioni-e-attivita
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Collega due persone
@@ -58,7 +58,7 @@ Con le ultime due opzioni, il modulo propone anche **Creare una scheda di contat
 
 ## Relazioni di famiglia e albero genealogico
 
-Genitori, figli e partner compaiono anche fuori dalla scheda **Relazioni**. La scheda **Panoramica** mostra la **Famiglia stretta**, con i figli e il partner attuale, e la scheda **Relazioni** disegna un **Albero genealogico** di genitori, partner e figli. Amici, colleghi e altre relazioni compaiono solo nell’elenco.
+Genitori, figli e partner compaiono anche fuori dalla scheda **Relazioni**. La scheda **Panoramica** mostra la **Famiglia stretta**, con i genitori, i figli e il partner attuale, e la scheda **Relazioni** disegna un **Albero genealogico** di genitori, partner e figli. Amici, colleghi e altre relazioni compaiono solo nell’elenco.
 
 ## Se il modulo rifiuta
 

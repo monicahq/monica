@@ -4,7 +4,7 @@ title: Be om hjelp
 description: Skriv til dem som driver din Monica fra innsiden av applikasjonen, følg svaret deres, og lukk henvendelsen når den er løst.
 slug: be-om-hjelp
 section: kontoen-din-og-sikkerhet
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Når noe ikke fungerer, er uklart eller mangler, kan du skrive til dem som driver din Monica uten å forlate den. På den hostede versjonen er det oss. På en instans noen driver for deg, er det den som administrerer den.
 
-Åpne menyen under bildet ditt og velg **Hjelp og support**. Hvis valget ikke er der, er det ingen som administrerer denne instansen ennå, så det er ingen å skrive til.
+Åpne menyen under bildet ditt og velg **Hjelp og support**. Hvis valget ikke er der, har den som driver denne instansen ikke slått på support, eller ingen administrerer den ennå, så det er ingen å skrive til.
 
 ## Send en henvendelse
 

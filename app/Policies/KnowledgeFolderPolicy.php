@@ -15,14 +15,14 @@ use Illuminate\Auth\Access\Response;
 
 class KnowledgeFolderPolicy
 {
-    public function delete(User $user, KnowledgeFolder $folder): Response
+    public function delete(User $user, KnowledgeFolder $folder, ?bool $hasOtherFolders = null): Response
     {
-        $otherFolders = KnowledgeFolder::query()
+        $hasOtherFolders ??= KnowledgeFolder::query()
             ->where('vault_id', $folder->vault_id)
             ->whereKeyNot($folder->id)
             ->exists();
 
-        if (! $otherFolders) {
+        if (! $hasOtherFolders) {
             return Response::deny(__('The last folder cannot be deleted. Knowledge needs at least one.'));
         }
 

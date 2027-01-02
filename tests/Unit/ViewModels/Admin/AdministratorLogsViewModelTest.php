@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AdministratorLogsViewModelTest extends TestCase
+final class AdministratorLogsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

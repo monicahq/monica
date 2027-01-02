@@ -4,26 +4,24 @@ title: Zwei Kontakte zusammenführen
 description: Führen Sie zwei Einträge einer Person zu einem zusammen, wählen Sie, was bei Widersprüchen bleibt, und nehmen Sie die Zusammenführung bei Bedarf zurück.
 slug: zwei-kontakte-zusammenfuehren
 section: aufzeichnungen-in-ordnung-halten
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Zwei Kontakte zusammenführen
 
-Hat eine Person zwei Einträge, führen Sie sie zusammen. Ein Eintrag bleibt bestehen, der andere wird in ihn aufgenommen: Seine Antworten, sein Foto, seine Erinnerungen und seine Freigabelinks gehen über. Nichts wird weggeworfen, und Sie können die Zusammenführung zurücknehmen.
+Hat eine Person zwei Einträge, führen Sie sie zusammen. Ein Eintrag bleibt bestehen, der andere wird in ihn aufgenommen: Seine Antworten, sein Foto, seine Erinnerungen, seine Freigabelinks, seine Gruppenzugehörigkeiten, seine Beziehungen und die Aktivitäten, an denen er teilnimmt, gehen über. Nichts wird weggeworfen, und Sie können die Zusammenführung zurücknehmen.
 
 Angenommen, Ihr Telefon hat eine zweite Phoebe Buffay mit ihrer geschäftlichen E-Mail-Adresse synchronisiert, neben der Phoebe, die Sie von Hand angelegt haben. Sie behalten Ihren eigenen Eintrag und holen den anderen hinein.
 
 ## Wählen, welcher Eintrag bleibt
 
-Der Eintrag, von dessen Seite aus Sie beginnen, bleibt bestehen. Sein Name, seine Adresse und seine Vorlage bleiben erhalten. Beginnen Sie also beim besseren der beiden, meist bei dem, den Sie selbst ausgefüllt haben.
+Der Eintrag, von dessen Seite aus Sie beginnen, bleibt bestehen. Seine Adresse und seine Vorlage bleiben erhalten, ebenso sein Name, es sei denn, Sie wählen dort, wo die beiden Namen voneinander abweichen, den anderen. Beginnen Sie also beim besseren der beiden, meist bei dem, den Sie selbst ausgefüllt haben.
 
 Der Kontakt, der Sie selbst darstellt, darf bleiben, kann aber nie in einen anderen Kontakt aufgenommen werden.
 
-## Zuerst Beziehungen und Aktivitäten verschieben
+## Beziehungen und Aktivitäten
 
-Eine Zusammenführung übernimmt, was auf dem anderen Eintrag geschrieben steht, nicht aber seine Beziehungen und die Aktivitäten, an denen er teilnimmt. Diese bleiben unsichtbar beim aufgenommenen Eintrag.
-
-Öffnen Sie vor dem Zusammenführen den Tab **Beziehungen** des Eintrags, der verschwindet, fügen Sie jede seiner Beziehungen beim bleibenden Eintrag erneut hinzu und entfernen Sie sie dann beim verschwindenden. Öffnen Sie für seine Aktivitäten jede einzelne vom verschwindenden Eintrag aus und fügen Sie unter **Wer war dabei** die Person hinzu, die bleibt. @doc(relationships.edit) und @doc(life-events.record) zeigen, wie.
+Eine Zusammenführung verschiebt auch die Beziehungen des anderen Eintrags und die Aktivitäten, an denen er teilnimmt, zum bleibenden Eintrag. Eine Beziehung, die der bleibende Eintrag bereits hat, mit derselben Person und vom selben Typ, bleibt nur einmal erhalten. Eine Aktivität, an der beide Einträge teilnahmen, führt die Person nur einmal auf.
 
 ## Zusammenführen
 

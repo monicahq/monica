@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventTypeFieldControllerTest extends TestCase
+final class LifeEventTypeFieldControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -193,6 +193,25 @@ class LifeEventTypeFieldControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_relation_that_does_not_say_which_entity_type_it_points_at(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [['label' => 'Pet', 'type' => 'relation', 'settings' => ['relation_target' => 'entity']]],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['fields' => 'Choose what this field points at.']);
+
+        $this->assertDatabaseMissing('fields', ['label' => 'Pet']);
+    }
+
+    #[Test]
     public function it_returns_not_found_when_reading_the_fields_of_a_type_from_another_account(): void
     {
         $user = User::factory()->create();
@@ -267,6 +286,34 @@ class LifeEventTypeFieldControllerTest extends TestCase
         $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", ['groups' => null])->assertOk();
 
         $this->assertSame([['Notes']], $this->labelsBySection($type));
+    }
+
+    #[Test]
+    public function it_lists_the_choices_of_a_select_field_with_their_ids(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [
+                ['label' => 'Channel', 'type' => 'select', 'choices' => ['Phone', 'In person']],
+                ['label' => 'Notes', 'type' => 'textarea'],
+            ],
+        ])->assertOk();
+
+        $fields = collect($this->json('GET', "/api/v1/life-event-types/{$type->uuid}/fields")
+            ->json('data.0.attributes.fields'))
+            ->mapWithKeys(fn (array $field): array => [$field['attributes']['label'] => $field['attributes']]);
+
+        $choices = $fields['Channel']['choices'];
+
+        $this->assertSame(['Phone', 'In person'], array_column($choices, 'label'));
+        $this->assertCount(2, array_filter(array_column($choices, 'id'), fn (mixed $id): bool => is_int($id)));
+        $this->assertSame([], $fields['Notes']['choices']);
     }
 
     private function lifeEventType(User $user): LifeEventType

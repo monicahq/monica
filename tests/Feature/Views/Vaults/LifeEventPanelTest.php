@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventPanelTest extends TestCase
+final class LifeEventPanelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -93,6 +93,19 @@ class LifeEventPanelTest extends TestCase
         $response->assertSee('name="is_in_person"', escape: false);
         $response->assertSee('<output id="meeting-mode-note"', escape: false);
         $response->assertSee('aria-live="polite"', escape: false);
+    }
+
+    #[Test]
+    public function it_closes_the_search_for_people_on_escape_and_keeps_the_life_event(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSee('x-on:keydown.escape.stop="adding = false; $nextTick(() => $refs.addPersonButton.focus())"', escape: false);
     }
 
     #[Test]

@@ -17,7 +17,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ComboBoxTest extends TestCase
+final class ComboBoxTest extends TestCase
 {
     use RefreshDatabase;
 

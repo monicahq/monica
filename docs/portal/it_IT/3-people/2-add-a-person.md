@@ -4,7 +4,7 @@ title: Aggiungi una persona
 description: Annota qualcuno in una cassaforte come contatto completo o parziale, così hai una pagina dove conservare ciò che sai di lui o di lei.
 slug: aggiungi-una-persona
 section: persone
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Aggiungi una persona
@@ -25,7 +25,7 @@ Nella barra laterale della cassaforte, scegli **Persone**, poi **Aggiungi qualcu
 :::
 
 :::step title="Inserisci il nome"
-Digita `Mike` in **Nome** e `Hannigan` in **Cognome**. Solo il nome è obbligatorio.
+Digita `Mike` in **Nome** e `Hannigan` in **Cognome**. Basta una parte del nome, quindi puoi lasciare vuoto l’uno o l’altro campo.
 
 ::screenshot{label="Il modulo Nuovo contatto, con la sezione Nome, gli interruttori Preferito e Contatto parziale, e il pulsante Crea il contatto" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica dice **Mike Hannigan è annotato** e apre la sua pagina. La pagina è vuo
 
 ## Scegli come si legge il nome
 
-**Ordine del nome** decide se Monica scrive prima il nome o il cognome, e ordina così la persona nei tuoi elenchi. Lasciato su **Segui la tua preferenza**, il nome viene prima. Scegli **Prima il cognome** per chi ha un nome scritto in quel modo, per esempio in giapponese o in ungherese. Sotto il campo, **Scritto come** mostra il nome esattamente come lo scriverà Monica.
+**Si legge come** decide se Monica scrive prima il nome o il cognome, e ordina così la persona nei tuoi elenchi. Lasciato su **Segui la mia preferenza**, il nome viene prima. Scegli **Prima il cognome** per chi ha un nome scritto in quel modo, per esempio in giapponese o in ungherese.
 
 ## Segna un preferito
 
@@ -73,7 +73,7 @@ Un modello decide quali schede e sezioni contiene la pagina di un contatto. Ogni
 
 ## Se il modulo rifiuta
 
-- **La cassaforte non ha un modello.** Il modulo dice **Questa cassaforte non ha un modello da cui far partire i nuovi contatti**. Subito dopo la registrazione, Monica sta ancora preparando i tuoi modelli: aspetta un momento e riapri il modulo. Altrimenti, dai alla cassaforte un modello predefinito nelle sue impostazioni.
+- **La cassaforte non ha un modello.** Il modulo dice **Questa cassaforte non ha un modello da cui far partire i nuovi contatti**. Dai alla cassaforte un modello predefinito nelle sue impostazioni.
 - **Hai raggiunto il limite del piano gratuito.** Su monicahq.com, il piano gratuito contiene un numero fisso di contatti in tutte le tue casseforti. Quando lo raggiungi, il modulo lo dice e **Crea il contatto** resta non disponibile. L’accesso completo toglie il limite. I contatti parziali non contano.
 
 ## Dopo il salvataggio

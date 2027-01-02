@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateValueListTest extends TestCase
+final class CreateValueListTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -4,7 +4,7 @@ title: Hisobingizni oʻchirish
 description: Hisobingizni oʻchirish nimani butunlay olib tashlashini, avval nimani saqlab qolishni va uni oʻchirish qadamlarini bilib oling.
 slug: hisobingizni-ochirish
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Hisobingizni oʻchirish
@@ -15,7 +15,7 @@ Hisobingizni oʻchirish undagi hamma narsani oʻchiradi: har bir seyfni, ulardag
 
 ## Oʻchirishdan oldin
 
-- **Xohlaganingizni saqlab qoling.** Monica hali butun hisobni eksport qila olmaydi. Kontaktlarni birma-bir saqlashingiz mumkin, buni @doc(export.vcard) koʻrsatadi, yoki avval ularni [CardDAV](/docs/carddav) bilan telefoningizga moslab saqlang.
+- **Xohlaganingizni saqlab qoling.** Sozlamalarda **Eksport qilish** ni, keyin **Eksportni tayyorlash** ni tanlang va siz tanlagan barcha seyflar bor bitta faylni yuklab oling. Kontaktlarni birma-bir ham saqlashingiz mumkin, buni @doc(export.vcard) koʻrsatadi, yoki avval ularni [CardDAV](/docs/carddav) bilan telefoningizga moslab saqlang.
 - **Obuna toʻxtaydi.** monicahq.com da amaldagi obuna hisob yoʻqolgan zahoti toʻxtaydi. Ekran allaqachon toʻlangan kunlar bilan nima boʻlishini aytadi.
 
 ## Uni oʻchirish

@@ -4,7 +4,7 @@ title: Konto erstellen
 description: Registrieren Sie sich mit einem Passkey oder einem Passwort, bestätigen Sie Ihre E-Mail-Adresse und öffnen Sie den ersten Tresor, den Monica für Sie vorbereitet.
 slug: konto-erstellen
 section: hier-beginnen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Konto erstellen
@@ -21,10 +21,10 @@ Rufen Sie monicahq.com auf, oder die Adresse der Instanz, die Sie nutzen, falls 
 
 ## Wählen Sie, wie Sie sich anmelden
 
-Monica bietet zwei Arten der Anmeldung an, und das Formular beginnt mit der ersten.
+Monica bietet zwei Arten der Anmeldung an, und das Formular beginnt mit einem Passwort.
 
-- **Ein Passkey.** Ihr Gerät entsperrt ihn mit Ihrem Fingerabdruck, Ihrem Gesicht oder Ihrer Geräte-PIN. Sie müssen sich nichts merken und nichts eintippen. Ein Passkey braucht eine sichere Verbindung: Wenn das Formular **Passkeys brauchen eine sichere Verbindung** sagt, beginnt die Adresse nicht mit `https`, und das Konto wird stattdessen mit einem Passwort erstellt.
-- **Ein Passwort.** Mindestens 8 Zeichen.
+- **Ein Passkey.** Ihr Gerät entsperrt ihn mit Ihrem Fingerabdruck, Ihrem Gesicht oder Ihrer Geräte-PIN. Sie müssen sich nichts merken und nichts eintippen. Ein Passkey braucht eine sichere Verbindung: Wenn die Adresse nicht mit `https` beginnt, bietet das Formular nur ein Passwort an.
+- **Ein Passwort.** Das Formular sagt unter den Passwortfeldern, was es braucht. Auf monicahq.com sind das mindestens 12 Zeichen mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen, und Monica lehnt ein Passwort ab, das aus einem Datenleck bekannt ist.
 
 Die jeweils andere Möglichkeit können Sie später hinzufügen, unter **Einstellungen** bei **Sicherheit und Zugriff**.
 
@@ -41,8 +41,8 @@ Füllen Sie **Vorname**, **Nachname** und **E-Mail-Adresse** aus. Monica lehnt A
 ::screenshot{label="Das Formular Konto erstellen, bereit für einen Passkey" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Ein Passwort wählen, wenn Sie eines möchten"
-Wenn Sie ein Passwort statt eines Passkeys verwenden möchten, wählen Sie **Weitere Optionen** und füllen dann **Passwort** und **Passwort bestätigen** aus. Um zum Passkey zurückzukehren, wählen Sie **Stattdessen einen Passkey verwenden**.
+:::step title="Ein Passwort oder einen Passkey wählen"
+Füllen Sie **Passwort** und **Passwort bestätigen** aus. Wenn Sie statt eines Passworts einen Passkey verwenden möchten, wählen Sie **Stattdessen einen Passkey verwenden**. Um zu einem Passwort zurückzukehren, wählen Sie **Passwort festlegen**.
 :::
 
 :::step title="Den Bedingungen zustimmen"
@@ -50,7 +50,7 @@ Setzen Sie das Häkchen, mit dem Sie den Nutzungsbedingungen und der Datenschutz
 :::
 
 :::step title="Das Konto erstellen"
-Wählen Sie **Passkey erstellen** oder **Nächster Schritt: E-Mail-Adresse bestätigen**, wenn Sie sich für ein Passwort entschieden haben.
+Wählen Sie **Nächster Schritt: E-Mail-Adresse bestätigen** oder **Passkey erstellen**, wenn Sie sich für einen Passkey entschieden haben.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Sie landen auf **Ihre Tresore**. Monica hat bereits einen Tresor für Sie angele
 Öffnen Sie **Persönlich**. Seine Übersicht ist vorerst leer, das ist normal: Es ist noch niemand darin.
 
 :::note
-Direkt nach der Registrierung bereitet Monica im Hintergrund Ihre Vorlagen und Listen vor. Wenn das Formular für eine neue Person in der ersten Minute meldet, dass der Tresor keine Vorlage hat, von der neue Kontakte ausgehen können, warten Sie einen Moment und öffnen Sie es erneut.
+Direkt nach der Registrierung bereitet Monica im Hintergrund Ihre weiteren Vorlagen, Ihre Beziehungstypen und Ihre Aktivitätstypen vor. Wenn ein Formular in der ersten Minute meldet, dass es noch nichts zur Auswahl gibt, warten Sie einen Moment und öffnen Sie es erneut.
 :::
 
 ## Mit einem anderen Dienst registrieren

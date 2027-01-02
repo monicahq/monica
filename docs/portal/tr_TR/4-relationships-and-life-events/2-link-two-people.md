@@ -4,7 +4,7 @@ title: İki kişiyi bağlayın
 description: İki kişinin nasıl bağlı olduğunu kaydedin, böylece her sayfa diğerini göstersin. Diğer kişinin adını henüz bilmeseniz bile olur.
 slug: iki-kisiyi-baglayin
 section: iliskiler-ve-etkinlikler
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # İki kişiyi bağlayın
@@ -58,7 +58,7 @@ Son iki seçenekte form ayrıca **Bu kişi için bir kişi kaydı oluştur** se�
 
 ## Aile ilişkileri ve soy ağacı
 
-Ebeveynler, çocuklar ve partnerler **İlişkiler** sekmesinin dışında da görünür. **Genel bakış** sekmesi çocukları ve mevcut partneri içeren **Yakın aile**’yi gösterir, **İlişkiler** sekmesi ise ebeveynlerin, partnerlerin ve çocukların **Soy ağacı**’nı çizer. Arkadaşlar, iş arkadaşları ve diğer ilişkiler yalnızca listede görünür.
+Ebeveynler, çocuklar ve partnerler **İlişkiler** sekmesinin dışında da görünür. **Genel bakış** sekmesi ebeveynleri, çocukları ve mevcut partneri içeren **Yakın aile**’yi gösterir, **İlişkiler** sekmesi ise ebeveynlerin, partnerlerin ve çocukların **Soy ağacı**’nı çizer. Arkadaşlar, iş arkadaşları ve diğer ilişkiler yalnızca listede görünür.
 
 ## Form reddederse
 

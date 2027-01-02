@@ -4,7 +4,7 @@ title: Välj ditt språk, dina format och din tidszon
 description: Ställ in språket, tids- och datumformaten, talavgränsarna, tidszonen och listan över valv som Monica använder för dig på alla enheter.
 slug: installningar
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Välj ditt språk, dina format och din tidszon
@@ -15,7 +15,7 @@ last_updated: 2026-12-17
 
 ## Språk och format
 
-- **Språk** är språket Monica visas på. Monica talar 31 språk. Namnen på dina kontakter sorteras också som det språket sorterar dem.
+- **Språk** är språket Monica visas på. Monica talar 33 språk. Namnen på dina kontakter sorteras också som det språket sorterar dem.
 - **Tidsformat** är **24-timmars**, som i 14:00, eller **12-timmars**, som i 2:00 PM.
 - **Datumformat** avgör ordningen på dag, månad och år. Listan visar varje val som ett exempeldatum, till exempel 21/09/2026. Det första följer ditt språks vanliga ordning.
 - **Talformat** avgör avgränsarna i ett tal. Listan visar varje val som ett exempel, till exempel 1,234.56. Det första följer ditt språk.

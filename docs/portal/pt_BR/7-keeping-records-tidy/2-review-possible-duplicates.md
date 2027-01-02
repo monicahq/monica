@@ -4,7 +4,7 @@ title: Revisar possíveis duplicados
 description: Veja quais contatos o Monica sugere que podem ser a mesma pessoa, por que ele os sugeriu e marque os pares que não são.
 slug: revisar-possiveis-duplicados
 section: manter-os-registros-em-ordem
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Revisar possíveis duplicados
@@ -22,7 +22,7 @@ Cada par diz por que foi sugerido, por exemplo **os nomes deles são parecidos**
 
 O contato que representa você nunca é sugerido.
 
-O Monica procura em segundo plano, em três momentos: pouco depois de você adicionar um contato, toda noite em todo o cofre e sempre que você pedir. A busca noturna é também a que percebe um modelo que acabou de ganhar um campo identificador. Enquanto uma importação grava em um cofre, o Monica espera e procura nesse cofre uma única vez quando a importação termina.
+O Monica procura em segundo plano, em três momentos: pouco depois de você adicionar um contato ou alterar o nome dele, toda noite em todo o cofre e sempre que você pedir. A busca noturna é também a que percebe um modelo que acabou de ganhar um campo identificador. Enquanto uma importação grava em um cofre, o Monica espera e procura nesse cofre uma única vez quando a importação termina.
 
 ## Abra a lista
 

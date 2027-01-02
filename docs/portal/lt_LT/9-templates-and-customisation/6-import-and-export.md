@@ -4,7 +4,7 @@ title: Bendrinkite šabloną kaip failą
 description: Eksportuokite šabloną ar vieną skyrių kaip failą ir importuokite jį į kitą paskyrą ar egzempliorių.
 slug: bendrinkite-sablona-kaip-faila
 section: sablonai-ir-pritaikymas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Bendrinkite šabloną kaip failą
@@ -25,7 +25,7 @@ Eksportuoti galima tik šabloną, turintį paskelbtą versiją.
 
 ::::steps
 :::step title="Atidarykite bendrinimo ekraną"
-Nustatymuose atidarykite šabloną, tada atidarykite **Sukurti naują versiją** meniu ir pasirinkite **Bendrinti prekyvietėje**. Ekranas **Bendrinti Draugai**, su jūsų šablono pavadinimu, siūlo du bendrinimo būdus.
+Nustatymuose atidarykite šabloną, tada atidarykite **Sukurti naują versiją** meniu ir pasirinkite **Bendrinti prekyvietėje**, kuris rodomas kaip **Eksportuoti šabloną**, kai prekyvietė jūsų paskyroje neatidaryta. Ekranas **Bendrinti Draugai**, su jūsų šablono pavadinimu, siūlo du bendrinimo būdus.
 :::
 
 :::step title="Atidarykite failą"

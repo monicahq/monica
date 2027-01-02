@@ -4,7 +4,7 @@ title: Limieten en standaardwaarden
 description: Zoek elk getal op waarmee Monica werkt, zoals wachtwoordlengte, geldigheid van links en opslag, en wie elk getal kan wijzigen.
 slug: limieten-en-standaardwaarden
 section: naslag
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Limieten en standaardwaarden
@@ -15,8 +15,8 @@ Elk getal waarmee Monica werkt. **Wie het kan wijzigen** zegt of het overal hetz
 
 | Wat | Standaardwaarde | Wie het kan wijzigen |
 | --- | --- | --- |
-| Lengte van het wachtwoord | Minstens 8 tekens | Vast |
-| Onthoud mij | 30 dagen | Beheerder |
+| Wachtwoord | Minstens 12 tekens, met hoofdletters en kleine letters, een cijfer en een symbool, en geen wachtwoord dat bekend is uit een datalek. Minstens 8 tekens op een instantie die niet in productie draait | Vast |
+| Onthoud mij | 400 dagen | Beheerder |
 | Aanmeldlink | Werkt één keer, 5 minuten lang | Beheerder, die links ook kan uitschakelen |
 | Link om een nieuw wachtwoord te kiezen | Werkt 60 minuten, één nieuwe link per minuut | Vast |
 | Link om je e-mailadres te bevestigen | Werkt 60 minuten | Vast |
@@ -42,7 +42,7 @@ Een instantie die iemand op een eigen server draait, heeft geen van deze limiete
 | --- | --- | --- |
 | Eén bestand | Tot 10 MB | Beheerder |
 | Een foto van een persoon, of van jezelf | JPEG, PNG of WebP, tot 5 MB | Vast |
-| Een foto die aan een afbeeldingsveld is toegevoegd | Bewaard zoals geüpload. Een beheerder kan het laten verkleinen tot een vast formaat en opslaan als WebP | Beheerder |
+| Een foto die aan een afbeeldingsveld is toegevoegd | Bewaard zoals geüpload. Het kan worden verkleind tot een vast formaat en opgeslagen als WebP | Configuratie van de instantie |
 | Een bestand dat van zijn record is losgekoppeld | 30 dagen bewaard voordat het wordt verwijderd | Beheerder |
 
 ## Herinneringen en meldingen
@@ -62,17 +62,17 @@ Een instantie die iemand op een eigen server draait, heeft geen van deze limiete
 | Wat | Standaardwaarde | Wie het kan wijzigen |
 | --- | --- | --- |
 | Wanneer een deellink stopt te werken | Na 7 dagen, na 30 dagen, na 3 maanden of nooit | Vast |
-| Bezoeken aan een deellink | Voor altijd bewaard | Beheerder |
+| Bezoeken aan een deellink | Voor altijd bewaard | Configuratie van de instantie |
 
 ## Scripts, telefoons en assistenten
 
 | Wat | Standaardwaarde | Wie het kan wijzigen |
 | --- | --- | --- |
 | API-verzoeken en verzoeken voor synchronisatie met telefoons | 60 per minuut per persoon, gedeeld | Vast |
-| Verzoeken van de AI-assistent | 60 per minuut per persoon op monicahq.com, geen limiet op een instantie die iemand anders draait | Vast |
+| Verzoeken van de AI-assistent | 60 per minuut voor elke API-sleutel of verbonden assistent op monicahq.com, geen limiet op een instantie die iemand anders draait | Configuratie van de instantie |
 | Items per pagina in de API | 25, en maximaal 100 | Beheerder |
 | API-sleutels | Verlopen nooit | Vast |
 
 ## Talen
 
-Monica is beschikbaar in 31 talen. Zie @doc(account.preferences).
+Monica is beschikbaar in 33 talen. Zie @doc(account.preferences).

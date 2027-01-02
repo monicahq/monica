@@ -4,7 +4,7 @@ title: Elimina il tuo account
 description: Scopri cosa rimuove per sempre l’eliminazione del tuo account, cosa conservare prima, e i passaggi per eliminarlo.
 slug: elimina-il-tuo-account
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Elimina il tuo account
@@ -15,7 +15,7 @@ Eliminare il tuo account elimina tutto ciò che contiene: ogni cassaforte, ogni 
 
 ## Prima di eliminarlo
 
-- **Conserva ciò che vuoi.** Monica non può ancora esportare un account intero. Puoi salvare i contatti uno alla volta, come mostra @doc(export.vcard), oppure tenerli prima allineati con il telefono, con [CardDAV](/docs/carddav).
+- **Conserva ciò che vuoi.** Nelle tue impostazioni scegli **Esporta**, poi **Prepara l’esportazione**, per scaricare un file con tutte le casseforti che scegli. Puoi anche salvare i contatti uno alla volta, come mostra @doc(export.vcard), oppure tenerli prima allineati con il telefono, con [CardDAV](/docs/carddav).
 - **Un abbonamento si interrompe.** Su monicahq.com, un abbonamento in corso si interrompe nel momento in cui l’account sparisce. La schermata dice cosa succede ai giorni già pagati.
 
 ## Eliminalo

@@ -4,7 +4,7 @@ title: Névjegy sablonjának módosítása
 description: Helyezz valakit másik sablonra, nézd meg előre, mi történik mindennel, amit róla írtál, és térj vissza, ha meggondolod magad.
 slug: nevjegy-sablonjanak-modositasa
 section: emberek
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Névjegy sablonjának módosítása
@@ -122,8 +122,7 @@ A szkriptek és az MI-asszisztensek ugyanezt megtehetik, ugyanazokkal a szabály
 
 ## Amit még nem tehetsz meg
 
-- **Olyasminek a sablonját megváltoztatni, ami nem személy**, például egy állatét. Egyelőre csak a névjegyek válthatnak sablont.
-- **Egyszerre sok embert módosítani.** A képernyőn egyszerre egy személyt módosítasz.
+- **Egyetlen profil sablonját megváltoztatni**, például egyetlen állatét. A profilok együtt váltanak sablont, a listájuk **Statisztika** oldaláról, ahogy a @doc(templates.change-many) elmagyarázza.
 - **Kikapcsolt sablont választani.** A kikapcsolt sablont nem kínáljuk fel. Aki már azon van, megtartja, amíg át nem helyezed.
 
 ## Következő lépések

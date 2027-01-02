@@ -4,7 +4,7 @@ title: Fluttu inn vCard-skrá
 description: Komdu með tengiliði úr .vcf-skrá inn í hvelfingu, sjáðu fyrst hvað skráin geymir og veldu hvað verður um fólk sem hvelfingin á þegar.
 slug: fluttu-inn-vcard-skra
 section: deiling-utflutningur-og-samstilling
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Fluttu inn vCard-skrá
@@ -18,7 +18,7 @@ vCard-skrá, sem endar á `.vcf`, er það sem sími, póstþjónusta eða anna�
 
 ## Áður en þú byrjar
 
-- **Leið til að staðfesta að það sért þú.** Innflutningsskjáirnir biðja um lykilorðið þitt, eða tengil sendan á netfangið þitt, áður en þeir opnast.
+- **Leið til að staðfesta að það sért þú.** Þegar þú velur **Lesa þessa skrá** biður Monica þig um að staðfesta að það sért þú, með lykilorðinu þínu, aðgangslykli eða tengli sem er sendur á netfangið þitt.
 - **Hvelfing fyrir tengiliðina, eða pláss fyrir nýja.** Fría leiðin takmarkar hversu marga tengiliði og hvelfingar aðgangur geymir, eins og @doc(reference.limits) telur upp. Ef skráin færi yfir takmark neitar Monica að byrja og segir hvert þeirra það er.
 
 ## Fluttu skrána inn í hvelfingu
@@ -82,7 +82,7 @@ Hvert spjald skrárinnar er annaðhvort flutt inn eða talið upp, svo ekkert hv
 
 ## Afturkalla innflutning
 
-Á meðan innflutningurinn skrifar skaltu velja **Stöðva innflutninginn** til að fjarlægja allt sem hann skrifaði. Aðgangurinn þinn er skilinn eftir eins og hann var áður en innflutningurinn hófst.
+Á meðan innflutningurinn skrifar skaltu velja **Stöðva innflutninginn** og svo **Stöðva og afturkalla hann** til að fjarlægja allt sem hann skrifaði. Aðgangurinn þinn er skilinn eftir eins og hann var áður en innflutningurinn hófst.
 
 ## Næstu skref
 

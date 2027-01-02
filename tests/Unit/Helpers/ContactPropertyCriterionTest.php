@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class ContactPropertyCriterionTest extends TestCase
+final class ContactPropertyCriterionTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;
@@ -44,6 +44,20 @@ class ContactPropertyCriterionTest extends TestCase
         $this->assertSame(['Michael'], $this->matching('name', 'is', 'MICHAEL'));
         $this->assertSame(['Dwight', 'Michael'], $this->matching('name', 'starts_with', 'sc'));
         $this->assertSame(['Dwight', 'Michael'], $this->matching('name', 'does_not_contain', 'ébert'));
+    }
+
+    #[Test]
+    public function it_reads_a_name_of_several_words_in_the_order_it_is_displayed(): void
+    {
+        $this->build();
+        $this->contactOn($this->vault, $this->version, 'Michael', ['last_name' => 'Scott', 'middle_name' => 'Gary']);
+        $this->contactOn($this->vault, $this->version, 'Dwight', ['last_name' => 'Schrute']);
+
+        $this->assertSame(['Michael'], $this->matching('name', 'is', 'Michael Gary Scott'));
+        $this->assertSame(['Michael'], $this->matching('name', 'contains', 'chael scot'));
+        $this->assertSame(['Michael'], $this->matching('name', 'starts_with', 'Mich Sc'));
+        $this->assertSame(['Michael'], $this->matching('name', 'ends_with', 'el ott'));
+        $this->assertSame(['Dwight'], $this->matching('name', 'is_not', 'Michael Scott'));
     }
 
     #[Test]
@@ -84,6 +98,21 @@ class ContactPropertyCriterionTest extends TestCase
         $this->assertSame(['Holly'], $this->matching('last_in_touch', 'more_than_ago', ['amount' => 90, 'unit' => 'days']));
         $this->assertSame(['Toby'], $this->matching('last_in_touch', 'never'));
         $this->assertSame(['Jan'], $this->matching('last_in_touch', 'within_the_last', ['amount' => 1, 'unit' => 'weeks']));
+    }
+
+    #[Test]
+    public function it_reads_last_in_touch_and_the_last_life_event_as_days_west_of_utc(): void
+    {
+        $this->build('America/New_York');
+        $this->contactOn($this->vault, $this->version, 'Maya', [
+            'last_interaction_at' => CarbonImmutable::parse('2026-12-09', 'UTC'),
+            'last_life_event_at' => CarbonImmutable::parse('2026-12-09', 'UTC'),
+        ]);
+
+        $this->assertSame(['Maya'], $this->matching('last_in_touch', 'is_on', '2026-12-09'));
+        $this->assertSame([], $this->matching('last_in_touch', 'is_on', '2026-12-08'));
+        $this->assertSame(['Maya'], $this->matching('last_life_event', 'is_on', '2026-12-09'));
+        $this->assertSame([], $this->matching('last_life_event', 'is_on', '2026-12-08'));
     }
 
     #[Test]

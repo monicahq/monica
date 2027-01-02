@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ToggleKnowledgeNoteTaskTest extends TestCase
+final class ToggleKnowledgeNoteTaskTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -153,6 +153,26 @@ class ToggleKnowledgeNoteTaskTest extends TestCase
         } catch (ValidationException) {
             $this->assertEquals("-\n  [ ] Call the warehouse", $note->refresh()->body);
             Queue::assertNothingPushed();
+        }
+    }
+
+    #[Test]
+    public function it_refuses_a_note_changed_by_another_request_since_it_was_loaded(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $note = $this->noteFor($user, "- [ ] Flights\n- [ ] Hotel");
+        $loadedBefore = KnowledgeNote::query()->findOrFail($note->id);
+        $hash = ToggleKnowledgeNoteTask::hash($note->body);
+
+        new ToggleKnowledgeNoteTask(user: $user, note: $note, task: 1, bodyHash: $hash)->execute();
+
+        try {
+            new ToggleKnowledgeNoteTask(user: $user, note: $loadedBefore, task: 2, bodyHash: $hash)->execute();
+            $this->fail('A note changed by another request was written over.');
+        } catch (ValidationException) {
+            $this->assertEquals("- [x] Flights\n- [ ] Hotel", $note->refresh()->body);
         }
     }
 

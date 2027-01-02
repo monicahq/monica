@@ -4,7 +4,7 @@ title: Magtala ng alaga o anumang iba pa
 description: Itala ang alaga o anumang bagay na hindi tao bilang profile, at alamin kung paano ito naiiba sa contact.
 slug: magtala-ng-alaga-o-anumang-iba-pa
 section: mga-tao
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Magtala ng alaga o anumang iba pa
@@ -13,7 +13,7 @@ Hindi lahat ng gusto mong tandaan ay tao. Si Ross ay may unggoy na nagngangalang
 
 ## Mga profile at contact
 
-Ang profile ay record ng isang bagay na hindi tao. Kabilang ang bawat profile sa isang uri ng profile, at naghahanda ang Monica ng isang uri para sa iyo: **Mga hayop**. Makakagawa ka ng iba pang uri sa mga setting ng account mo, sa ilalim ng **Mga uri ng profile**.
+Ang profile ay record ng isang bagay na hindi tao. Kabilang ang bawat profile sa isang uri ng profile, at naghahanda ang Monica ng isang uri para sa iyo: **Mga hayop**. Makakagawa ka ng iba pang uri sa mga setting ng account mo, sa ilalim ng **Mga contact at iba pa**.
 
 Naiiba ang profile sa contact sa dalawang paraan:
 
@@ -24,7 +24,7 @@ Ipinapaliwanag ng @doc(concepts.model) kung paano nagkakabit ang mga profile, ka
 
 ## Magdagdag ng alaga
 
-May sariling linya sa sidebar ng kaban ang bawat uri ng profile, sa ilalim ng **Ang mga relasyon mo**, pagkatapos ng **Mga tao**. Lumalabas sa bawat kaban ang isang uri kapag naka-on ito at may nailabas na isa sa mga template nito.
+May sariling linya ang bawat uri ng profile sa grupong **Mga tao** ng sidebar ng kaban, pagkatapos ng **Mga tao**. Lumalabas sa bawat kaban ang isang uri kapag naka-on ito at may nailabas na isa sa mga template nito.
 
 ::::steps
 :::step title="Buksan ang listahan ng mga hayop"
@@ -85,18 +85,18 @@ Piliin ang **I-save**. Sasabihin ng Monica na **Nai-save na si Marcel** at ipapa
 
 Hindi kailanman inililipat ng pagwawasto sa profile ang profile sa mas bagong bersyon ng template nito. Kung nagkaroon ng field ang template na **Payak na hayop** mula nang isulat si Marcel, ang hinihingi pa rin ng form niya ay ang hinihingi ng sarili niyang bersyon.
 
-Hindi mo pa mabubura ang profile mula sa web.
+Para burahin ang profile, buksan ang **I-edit** na form nito at piliin ang **Tanggalin Marcel** sa ibaba, saka kumpirmahin. Mapupunta ito sa basurahan ng kaban, kung saan maibabalik mo ito mula sa mga setting ng kaban sa loob ng 30 araw.
 
 ## Kapag nawawala ang isang uri ng profile sa sidebar
 
-Naka-off ang uri sa mga setting ng account mo, o walang nailabas na template nito. I-on itong muli sa ilalim ng **Mga uri ng profile**, at tiyaking nailabas at naka-on ang template nito, ang **Payak na hayop** para sa mga hayop. Napapanatili ang mga profile na naisulat na sa alinmang kaso, at nahahanap pa rin sila ng paghahanap.
+Naka-off ang uri sa mga setting ng account mo, o walang nailabas na template nito. I-on itong muli sa ilalim ng **Mga contact at iba pa**, at tiyaking nailabas at naka-on ang template nito, ang **Payak na hayop** para sa mga hayop. Napapanatili ang mga profile na naisulat na sa alinmang kaso, at nahahanap pa rin sila ng paghahanap.
 
 ## Kapag hindi magagamit ang pagdaragdag
 
 Sinasabi ng listahan ng isang uri ng profile kung bakit hindi ka makapagdagdag dito:
 
-- **Naka-off ang uring ito.** Naka-off ang uri ng profile sa mga setting ng account mo. I-on itong muli sa ilalim ng **Mga uri ng profile**.
-- **Walang maidadagdag hangga’t walang na-publish na template.** Walang template ng uring ito ng profile na nailabas at naka-on. Sa mga setting ng account mo, tiyaking nailabas at naka-on ang template, ang **Payak na hayop** para sa mga hayop.
+- **Naka-off ang uring ito.** Naka-off ang uri ng profile sa mga setting ng account mo. I-on itong muli sa ilalim ng **Mga contact at iba pa**.
+- **Walang maidadagdag hangga’t walang na-publish na template para sa Mga hayop.** Walang template ng uring ito ng profile na nailabas at naka-on. Sa mga setting ng account mo, tiyaking nailabas at naka-on ang template, ang **Payak na hayop** para sa mga hayop.
 
 ## Mga susunod na hakbang
 

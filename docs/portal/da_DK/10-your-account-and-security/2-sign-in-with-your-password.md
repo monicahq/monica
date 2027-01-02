@@ -4,7 +4,7 @@ title: Log ind med din adgangskode
 description: Log ind med din e-mailadresse og adgangskode, vælg om du vil forblive logget ind, og forstå, hvad Monica siger, når den afviser dig.
 slug: log-ind-med-din-adgangskode
 section: din-konto-og-sikkerhed
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Log ind med din adgangskode
@@ -23,7 +23,7 @@ Skriv din **E-mailadresse** og din **Adgangskode**.
 :::
 
 :::step title="Vælg, om du vil forblive logget ind"
-Sæt flueben ved **Husk mig i 30 dage** på en computer, som kun du bruger. Skærmen viser, hvor mange dage din Monica holder dig logget ind. Lad feltet stå tomt på en delt eller offentlig computer.
+**Husk mig i … dage** er afkrydset fra start. Det viser, hvor mange dage din Monica holder dig logget ind, 400, medmindre den, der driver den, har valgt et andet tal. Lad det stå afkrydset på en computer, som kun du bruger, og fjern fluebenet på en delt eller offentlig computer.
 :::
 
 :::step title="Fortsæt"

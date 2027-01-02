@@ -4,26 +4,24 @@ title: Unisci due contatti
 description: Unisci due schede della stessa persona in una sola, scegli cosa tenere dove non coincidono, e annulla l’unione se serve.
 slug: unisci-due-contatti
 section: tenere-in-ordine-le-schede
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Unisci due contatti
 
-Quando una persona ha due schede, uniscile. Una scheda resta, e l’altra viene assorbita al suo interno: le sue risposte, la sua foto, i suoi promemoria e i suoi link di condivisione passano nella scheda che resta. Niente viene buttato via, e puoi annullare l’unione.
+Quando una persona ha due schede, uniscile. Una scheda resta, e l’altra viene assorbita al suo interno: le sue risposte, la sua foto, i suoi promemoria, i suoi link di condivisione, le sue appartenenze ai gruppi, le sue relazioni e le attività a cui partecipa passano nella scheda che resta. Niente viene buttato via, e puoi annullare l’unione.
 
 Supponi che il tuo telefono abbia sincronizzato una seconda Phoebe Buffay, con la sua email di lavoro, accanto alla Phoebe che avevi scritto a mano. Tieni la tua scheda, e porti dentro l’altra.
 
 ## Scegli quale scheda resta
 
-La scheda dalla cui pagina parti è quella che resta. Il suo nome, il suo indirizzo e il suo modello vengono mantenuti. Parti quindi dalla migliore delle due, di solito quella che hai compilato tu.
+La scheda dalla cui pagina parti è quella che resta. Il suo indirizzo e il suo modello vengono mantenuti, e così il suo nome, a meno che tu non scelga l’altro dove i due nomi non coincidono. Parti quindi dalla migliore delle due, di solito quella che hai compilato tu.
 
 Il contatto che rappresenta te può restare, ma non può mai essere assorbito da un altro contatto.
 
-## Sposta prima relazioni e attività
+## Relazioni e attività
 
-Un’unione porta con sé ciò che è scritto sull’altra scheda, ma non le sue relazioni né le attività a cui partecipa. Queste restano con la scheda assorbita, fuori vista.
-
-Prima di unire, apri la scheda **Relazioni** della scheda che sparisce, e aggiungi di nuovo ognuna delle sue relazioni sulla scheda che resta, poi rimuovile da quella che sparisce. Per le sue attività, aprile una per una dalla scheda che sparisce, e aggiungi la persona che resta sotto **Chi c’era**. @doc(relationships.edit) e @doc(life-events.record) mostrano come fare.
+Un’unione sposta anche le relazioni dell’altra scheda e le attività a cui partecipa sulla scheda che resta. Una relazione che la scheda che resta ha già, con la stessa persona e dello stesso tipo, viene mantenuta una sola volta. Un’attività a cui hanno partecipato entrambe le schede elenca la persona una sola volta.
 
 ## Uniscile
 

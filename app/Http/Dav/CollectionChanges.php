@@ -24,12 +24,14 @@ class CollectionChanges
      * @param  Closure(Contact): array<int, string>  $urisFor
      * @param  (Closure(Group): string)|null  $groupUriFor  null when the collection holds no group card
      * @param  (Closure(Contact): array<int, string>)|null  $possibleUrisFor  every URI a contact could have held, so those it no longer holds are reported gone
+     * @param  array<int, string>  $relations  what the closures read of a contact, loaded once for all of them
      */
     public function __construct(
         private readonly Vault $vault,
         private readonly Closure $urisFor,
         private readonly ?Closure $groupUriFor = null,
         private readonly ?Closure $possibleUrisFor = null,
+        private readonly array $relations = [],
     ) {}
 
     public function token(): string
@@ -68,7 +70,7 @@ class CollectionChanges
     /** @return Collection<int, Contact> */
     public function members(): Collection
     {
-        return $this->visible()->with(['fieldValues.field', 'avatar'])->get();
+        return $this->visible()->with(['fieldValues.field.parent', 'avatar'])->get();
     }
 
     /**
@@ -168,6 +170,7 @@ class CollectionChanges
     private function visible(): Builder
     {
         return Contact::query()
+            ->with($this->relations)
             ->where('vault_id', $this->vault->id)
             ->inGrouping(ContactGroupingEnum::Everyone);
     }
@@ -176,6 +179,7 @@ class CollectionChanges
     private function gone(CarbonImmutable $since): Collection
     {
         return Contact::query()
+            ->with($this->relations)
             ->withTrashed()
             ->where('vault_id', $this->vault->id)
             ->where(fn (Builder $query): Builder => $query

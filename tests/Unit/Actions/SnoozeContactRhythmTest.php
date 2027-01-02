@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SnoozeContactRhythmTest extends TestCase
+final class SnoozeContactRhythmTest extends TestCase
 {
     use RefreshDatabase;
 

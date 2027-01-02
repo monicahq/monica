@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateCopyControllerTest extends TestCase
+final class TemplateCopyControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -4,7 +4,7 @@ title: Parolanızla oturum açın
 description: E-posta adresiniz ve parolanızla oturum açın, oturumun açık kalıp kalmayacağını seçin ve Monica’nın reddettiği durumları anlayın.
 slug: parolanizla-oturum-acin
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Parolanızla oturum açın
@@ -23,7 +23,7 @@ Monica’nıza gidin, örneğin monicahq.com. **Yeniden hoş geldiniz** ekranı 
 :::
 
 :::step title="Oturumun açık kalıp kalmayacağını seçin"
-**30 gün boyunca beni hatırla** kutusunu yalnızca sizin kullandığınız bir bilgisayarda işaretleyin. Ekran, Monica’nızın oturumunuzu kaç gün açık tutacağını gösterir. Ortak ya da herkese açık bir bilgisayarda kutuyu boş bırakın.
+**… gün boyunca beni hatırla** kutusu başlangıçta işaretlidir. Monica’nızın oturumunuzu kaç gün açık tutacağını gösterir: onu yöneten kişi başka bir sayı seçmediyse 400 gün. Yalnızca sizin kullandığınız bir bilgisayarda kutuyu işaretli bırakın, ortak ya da herkese açık bir bilgisayarda işareti kaldırın.
 :::
 
 :::step title="Devam edin"

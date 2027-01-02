@@ -31,6 +31,7 @@ enum AccountImportReasonEnum: string implements Translatable
     case CardWithoutAName = 'card_without_a_name';
     case GroupCardNotImported = 'group_card_not_imported';
     case ContactAlreadyHeld = 'contact_already_held';
+    case KeepInTouchNotPossible = 'keep_in_touch_not_possible';
 
     public function label(): string
     {
@@ -52,6 +53,7 @@ enum AccountImportReasonEnum: string implements Translatable
             self::CardWithoutAName => 'The card holds nothing that could name a contact.',
             self::GroupCardNotImported => 'A group card, which this import does not bring over.',
             self::ContactAlreadyHeld => 'The vault already holds this contact.',
+            self::KeepInTouchNotPossible => 'Keep in touch cannot be turned on for this contact.',
         };
     }
 

@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class InstanceSettingsTest extends TestCase
+final class InstanceSettingsTest extends TestCase
 {
     use RefreshDatabase;
 

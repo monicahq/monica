@@ -4,7 +4,7 @@ title: เข้าสู่ระบบด้วย GitHub, Google, Apple, Micr
 description: ใช้บัญชี GitHub, Google, Apple, Microsoft หรือ Facebook เพื่อเข้าสู่ระบบ และเชื่อมต่อบัญชีเหล่านั้นกับบัญชีที่คุณมีอยู่แล้ว
 slug: khao-su-rabop-duai-phu-hai-borikan
 section: banchi-lae-khwam-plotphai-khong-khun
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # เข้าสู่ระบบด้วย GitHub, Google, Apple, Microsoft หรือ Facebook
@@ -43,7 +43,7 @@ Monica จะส่งอีเมลถึงคุณทุกครั้ง 
 :::
 ::::
 
-บัญชีของคุณเชื่อมต่อกับบริการได้ทีละหนึ่ง หากจะเปลี่ยน ให้ยกเลิกการเชื่อมต่ออันปัจจุบันก่อน
+บัญชีของคุณเชื่อมต่อกับหลายบริการได้ บริการละหนึ่งครั้ง การเชื่อมต่อบริการหนึ่งเพิ่มช่องทางเข้าสู่ระบบ และไม่ลบช่องทางใดออก
 
 ## ยกเลิกการเชื่อมต่อบริการ
 

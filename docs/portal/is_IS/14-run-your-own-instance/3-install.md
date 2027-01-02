@@ -4,7 +4,7 @@ title: Settu Monicu upp
 description: Settu upp Monicu með Docker Compose úr útgefinni mynd, eða úr frumkóða á netþjóni sem þú sérð um, og stofnaðu síðan fyrsta aðganginn.
 slug: settu-monicu-upp
 section: rekstur-eigin-uppsetningar
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Settu Monicu upp
@@ -196,6 +196,20 @@ Til að keyra skipun Monicu, svo sem þá sem útnefnir stjórnanda, keyrðu han
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Ef Monica getur ekki skrifað í geymsluna sína
+
+Monica keyrir sem notandinn `www-data` inni í gámnum. Myndir sem voru gefnar út fyrir 16. desember 2026 notuðu annan notanda og skrárnar í `storage` bindinu tilheyra honum enn. Eftir uppfærslu frá slíkri mynd endurræsist `app` gámurinn aftur og aftur og annáll hans segir að Monica geti ekki skrifað í geymsluna sína.
+
+Færðu skrárnar yfir á nýja notandann og ræstu síðan Monica aftur:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Þetta breytir því hver á skrárnar, ekki innihaldi þeirra. Gerðu það sama eftir að þú endurheimtir öryggisafrit af bindinu sem var gert með eldri mynd.
+
 ### Haltu Monica hlaðinni með FrankenPHP
 
 Myndin `main-apache` ræsir Monica upp á nýtt fyrir hverja beiðni. Verkefnið gefur einnig út `main-octane-frankenphp`, sem ræsir Monica einu sinni, geymir hana í minni og svarar hverri beiðni þaðan. Veldu hana ef þú vilt spara þjóninum þessa endurteknu vinnu. Haltu þig við `main-apache` ef þú hefur enga ástæðu til að breyta: báðar keyra sömu Monica.
@@ -286,11 +300,11 @@ bun run build
 Keyrðu báða helminga uppsetningarskipunarinnar, í þessari röð.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Sú fyrri býr til töflurnar. Hún bíður í allt að eina mínútu eftir gagnagrunni sem er enn að ræsast og býr til SQLite-skrána ef hún er ekki til. Sú seinni tengir geymslumöppuna, býr til lyklana sem undirrita tákn gervigreindaraðstoðarmanna og þýðir stillingarnar saman.
+Sú fyrri tengir geymslumöppuna, býr til lyklana sem undirrita tákn gervigreindaraðstoðarmanna og þýðir stillingarnar saman. Sú seinni býr til töflurnar og fyllir út viðmiðunargögnin, til dæmis flokka markaðstorgsins. Báðar bíða í allt að eina mínútu eftir gagnagrunni sem er enn að ræsast og búa til SQLite-skrána ef hún er ekki til.
 :::
 
 :::step title="Gefðu vefþjóninum skrárnar"

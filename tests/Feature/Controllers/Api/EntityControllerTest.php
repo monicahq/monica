@@ -19,10 +19,12 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\StructureVersion;
 use App\Models\User;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
@@ -30,7 +32,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EntityControllerTest extends TestCase
+final class EntityControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -55,6 +57,46 @@ class EntityControllerTest extends TestCase
             'links' => ['self', 'web'],
         ],
     ];
+
+    #[Test]
+    public function it_does_not_look_up_the_choices_of_each_entity_of_the_list(): void
+    {
+        [$user, $vault, $type, $version] = $this->farm();
+        $items = ValueListItem::factory()->count(2)->create();
+        $field = Field::factory()->create(['account_id' => $user->account_id, 'type' => FieldTypeEnum::Multiselect]);
+        $addEntities = function (int $count) use ($vault, $type, $version, $field, $items): void {
+            foreach (range(1, $count) as $ignored) {
+                $entity = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $type->id, 'structure_version_id' => $version->id]);
+                FieldValue::factory()->create([
+                    'valuable_type' => $entity->getMorphClass(),
+                    'valuable_id' => $entity->id,
+                    'account_id' => $vault->account_id,
+                    'vault_id' => $vault->id,
+                    'field_id' => $field->id,
+                    'value_string' => null,
+                    'value_list_item_ids' => $items->modelKeys(),
+                ]);
+            }
+        };
+        $countQueries = function () use ($vault, $type, $items): int {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->json('GET', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities")
+                ->assertOk()
+                ->assertJsonPath('data.0.attributes.fields.0.value', $items->sortBy('position')->pluck('label')->implode(', '));
+
+            return count(DB::getQueryLog());
+        };
+
+        Sanctum::actingAs($user);
+        $addEntities(1);
+        $countQueries();
+        $withOne = $countQueries();
+        $addEntities(4);
+        $withFive = $countQueries();
+
+        $this->assertSame($withOne, $withFive);
+    }
 
     #[Test]
     public function it_lists_the_entities_of_a_type_in_a_vault(): void
@@ -151,6 +193,31 @@ class EntityControllerTest extends TestCase
         $this->assertSame('2027-03-21', $field['input']['next_occurrence_on']);
         $this->assertSame(['year' => null, 'month' => 1, 'day' => 1, 'is_leap_month' => false], $field['input']['calendar_date']);
         $this->assertNull($field['input']['value']);
+    }
+
+    #[Test]
+    public function it_reads_back_the_number_written_on_an_entity(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Schrute Farms']);
+        $type = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->entityDefaultCarrying($vault, $type, ['Purchase' => ['price' => FieldTypeEnum::Number]]);
+        $price = $version->inputFields()->firstOrFail();
+
+        Sanctum::actingAs($user);
+
+        $created = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities", [
+            'name' => 'Mose’s goat',
+            'fields' => [$price->id => 49.99],
+        ]);
+
+        $created->assertCreated();
+
+        $url = "/api/v1/vaults/{$vault->uuid}/entities/{$created->json('data.id')}";
+
+        $this->json('GET', $url)->assertOk()->assertJsonPath('data.attributes.fields.0.input.value', 49.99);
+        $this->json('PUT', $url, ['fields' => [$price->id => 50]])->assertOk();
+        $this->json('GET', $url)->assertOk()->assertJsonPath('data.attributes.fields.0.input.value', 50);
     }
 
     #[Test]
@@ -258,6 +325,22 @@ class EntityControllerTest extends TestCase
         ])
             ->assertUnprocessable()
             ->assertJsonValidationErrors("fields.{$owner->id}");
+    }
+
+    #[Test]
+    public function it_hides_a_value_held_in_a_sensitive_repeater_from_a_key_without_the_scope(): void
+    {
+        [$user, $vault, , $version, $entity] = $this->goat();
+        $species = $version->inputFields()->firstOrFail();
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->whereKey($species->id)->update(['parent_field_id' => $repeater->id]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('GET', "/api/v1/vaults/{$vault->uuid}/entities/{$entity->uuid}")
+            ->assertOk()
+            ->assertJsonPath('data.attributes.fields.0.value', null)
+            ->assertJsonPath('data.attributes.fields.0.input', null)
+            ->assertJsonPath('data.attributes.fields.0.is_hidden', true);
     }
 
     #[Test]
@@ -425,6 +508,24 @@ class EntityControllerTest extends TestCase
         $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/entities/{$entity->uuid}", ['name' => null])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('name');
+    }
+
+    #[Test]
+    public function it_refuses_to_write_a_sensitive_field_without_the_scope(): void
+    {
+        [$user, $vault, $type, $version, $goat] = $this->goat();
+        $species = $version->inputFields()->firstOrFail();
+        $species->update(['is_sensitive' => true]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken);
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/entities/{$goat->uuid}", ['fields' => [$species->id => null]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$species->id}");
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities", ['name' => 'Another goat', 'fields' => [$species->id => 'Goat']])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$species->id}");
+
+        $this->assertDatabaseHas('field_values', ['valuable_id' => $goat->id, 'field_id' => $species->id, 'value_string' => 'Goat']);
     }
 
     /** @return array{0: User, 1: Vault, 2: EntityType, 3: StructureVersion, 4: Entity} */

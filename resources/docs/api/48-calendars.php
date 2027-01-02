@@ -32,7 +32,7 @@ return [
             'path' => '/calendars',
             'description' => 'List the calendars a recurring date can be written in, Gregorian first.',
             'body' => [
-                'Years are given in the calendar\'s own numbering. A date outside the years a calendar covers is refused rather than guessed.',
+                "Years are given in the calendar's own numbering. A date outside the years a calendar covers is refused rather than guessed.",
             ],
             'rateLimit' => $limit,
             'returns' => 'Every calendar, not paged, the same for every account.',
@@ -68,7 +68,7 @@ return [
             'rateLimit' => $limit,
             'pathParams' => [
                 ['name' => 'calendar', 'type' => 'string', 'required' => true, 'description' => 'The calendar, as List calendars names it. Another value answers 404.'],
-                ['name' => 'year', 'type' => 'integer', 'required' => true, 'description' => 'The year, in the calendar\'s own numbering.'],
+                ['name' => 'year', 'type' => 'integer', 'required' => true, 'description' => "The year, in the calendar's own numbering."],
             ],
             'returns' => 'The months of the year. A year the calendar does not cover answers 422 with This calendar covers :from to :to only.',
             'response' => [
@@ -97,7 +97,7 @@ return [
             'method' => 'GET',
             'path' => '/calendars/{calendar}/occurrences',
             'examplePath' => '/calendars/chinese/occurrences?month=1&day=15&count=3',
-            'description' => 'List the next Gregorian days a date written in a calendar comes round on, following that calendar\'s customs.',
+            'description' => "List the next Gregorian days a date written in a calendar comes round on, following that calendar's customs.",
             'body' => [
                 'A day a year does not have moves as the calendar does: the 30th of a short lunar month falls on the 29th, a leap month falls in its ordinary month in a year without one.',
                 $refusals,
@@ -110,8 +110,8 @@ return [
                 ['name' => 'month', 'type' => 'integer', 'required' => true, 'description' => 'The month, from 1 to 12.'],
                 ['name' => 'day', 'type' => 'integer', 'required' => true, 'description' => 'The day, from 1 to 31.'],
                 ['name' => 'is_leap_month', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the month is the leap month.', 'default' => 'false'],
-                ['name' => 'year', 'type' => 'integer', 'required' => false, 'description' => 'The year, in the calendar\'s own numbering, to get the Gregorian equivalent of the date itself.'],
-                ['name' => 'from', 'type' => 'string', 'required' => false, 'description' => 'The first day to look from, as Y-m-d. Today in the user\'s time zone when left out.'],
+                ['name' => 'year', 'type' => 'integer', 'required' => false, 'description' => "The year, in the calendar's own numbering, from 1 to 9999, to get the Gregorian equivalent of the date itself."],
+                ['name' => 'from', 'type' => 'string', 'required' => false, 'description' => "The first day to look from, as Y-m-d. Today in the user's time zone when left out."],
                 ['name' => 'count', 'type' => 'integer', 'required' => false, 'description' => 'How many days to give, from 1 to 10.', 'default' => '1'],
             ],
             'returns' => 'The Gregorian equivalent and the days the date comes round on.',

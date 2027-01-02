@@ -4,7 +4,7 @@ title: O mercado de modelos
 description: Explore o catálogo público de modelos e secções que as pessoas criaram, e veja o que ainda não pode fazer com ele.
 slug: mercado
 section: modelos-e-personalizacao
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # O mercado de modelos
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 O mercado é um catálogo público de modelos e secções que as pessoas criaram para si: um perfil para um cão, um modelo para os clientes de um terapeuta, uma secção para os contactos de uma banda. A ideia é simples: normalmente, alguém já construiu aquilo de que precisa.
 
 ## O que pode fazer hoje
+
+:::note
+O mercado ainda está a ser construído, por isso é ativado conta a conta. Até estar ativado na sua, **Mercado** não aparece no topo dos ecrãs, e um visitante sem conta só o vê quando está ativado para todas as contas.
+:::
 
 Pode explorar o catálogo. Escolha **Mercado** no topo de qualquer ecrã, ou abra-o sem conta. Pesquise por nome e restrinja a lista por tipo (**Modelos** ou **Secções**), por categoria e por língua, ordenada por **Atualizados recentemente**, **Publicados recentemente**, **Mais instalados** ou **Nome**.
 

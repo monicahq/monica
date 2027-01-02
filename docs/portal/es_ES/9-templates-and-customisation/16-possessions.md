@@ -4,7 +4,7 @@ title: Añada algo que posee
 description: Registre en una bóveda algo que posee, con su tipo, dónde se guarda, cuánto vale y sus palabras clave.
 slug: anada-algo-que-posee
 section: plantillas-y-personalizacion
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Añada algo que posee
@@ -27,7 +27,7 @@ Elija una pertenencia en **Todas las pertenencias** para abrir su página. La pa
 
 **Resumen** muestra su descripción y, en **Detalles**, los campos de su tipo que rellenó, en los grupos que define el tipo. Los campos vacíos no se muestran. Junto a ellos, **Valor estimado actual** da su última @doc(customise.possession-valuations, "valoración"), de dónde viene y cómo cambió respecto a la anterior, o su valor declarado mientras no tenga ninguna valoración. Una lista breve indica su tipo, dónde se guarda, su estado, cómo y cuándo la obtuvo y de quién vino (ambos datos se leen de sus @doc(customise.possession-transactions, "transacciones")), quién la asegura y por cuánto (se lee de su @doc(customise.possession-insurance, "seguro")) y cuántas tiene cuando es más de una.
 
-**Transacciones** registra el dinero y la propiedad que cambian de manos por ella, **Seguro** registra cómo está asegurada, un registro por cada periodo de póliza, **Valoraciones** registra cuánto vale a lo largo de los años, **Procedencia** registra @doc(customise.possession-provenance, "de dónde viene") y quién la ha tenido, **Mantenimiento** registra el @doc(customise.possession-maintenance, "trabajo realizado en ella"), un registro por cada tarea, **Préstamos** registra @doc(customise.possession-loans, "quién la tiene") cuando sale de sus manos sin cambiar de dueño, y **Ubicaciones** registra @doc(customise.possession-locations, "dónde se guarda") ahora y todos los sitios donde ha estado. La última sección de la página, **Documentos**, aparece en la lista pero llegará en una versión posterior.
+**Cronología** reúne en una sola lista todo lo registrado en las demás secciones, como muestra @doc(customise.possession-timeline). **Transacciones** registra el dinero y la propiedad que cambian de manos por ella, **Seguro** registra cómo está asegurada, un registro por cada periodo de póliza, **Valoraciones** registra cuánto vale a lo largo de los años, **Procedencia** registra @doc(customise.possession-provenance, "de dónde viene") y quién la ha tenido, **Mantenimiento** registra el @doc(customise.possession-maintenance, "trabajo realizado en ella"), un registro por cada tarea, **Préstamos** registra @doc(customise.possession-loans, "quién la tiene") cuando sale de sus manos sin cambiar de dueño, y **Ubicaciones** registra @doc(customise.possession-locations, "dónde se guarda") ahora y todos los sitios donde ha estado. La última sección de la página, **Documentos**, aparece en la lista pero llegará en una versión posterior.
 
 **Editar** abre el formulario con el que añadió la pertenencia, rellenado con lo que contiene: su nombre, su descripción, los campos de su tipo, dónde se guarda, su valor declarado, sus palabras clave y si está destacada. Cambie lo que necesite y elija **Guardar los cambios**. Su tipo no se puede cambiar. Vaciar un campo elimina lo que contenía.
 

@@ -4,7 +4,7 @@ title: Logowanie przez GitHub, Google, Apple, Microsoft lub Facebook
 description: Zaloguj się kontem GitHub, Google, Apple, Microsoft lub Facebook i połącz je z kontem, które już masz.
 slug: logowanie-przez-github-google-apple-microsoft-lub-facebook
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Logowanie przez GitHub, Google, Apple, Microsoft lub Facebook
@@ -43,7 +43,7 @@ Zaloguj się w usłudze, jeśli o to poprosi, i zezwól Monice. Wracasz do Monic
 :::
 ::::
 
-Twoje konto może być połączone z jedną usługą naraz. Aby ją zmienić, najpierw odłącz obecną.
+Twoje konto może być połączone z kilkoma usługami, z każdą raz. Połączenie kolejnej dodaje sposób logowania i żadnego nie odbiera.
 
 ## Odłącz usługę
 

@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Resend\Laravel\Events\EmailDelivered;
 use Tests\TestCase;
 
-class RecordEmailDeliveredTest extends TestCase
+final class RecordEmailDeliveredTest extends TestCase
 {
     use RefreshDatabase;
 

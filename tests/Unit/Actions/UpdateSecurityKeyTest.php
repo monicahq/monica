@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateSecurityKeyTest extends TestCase
+final class UpdateSecurityKeyTest extends TestCase
 {
     use RefreshDatabase;
 

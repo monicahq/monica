@@ -335,7 +335,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'notification-channels', [ApiNotificationChannelController::class, 'index'])->name('notificationChannels');
         Route::match(['GET', 'QUERY'], 'notification-channels/{channel}', [ApiNotificationChannelController::class, 'show'])->name('notificationChannels.show');
         Route::put('notification-channels/{channel}', [ApiNotificationChannelController::class, 'update'])->name('notificationChannels.update');
-        Route::post('notification-channels/{channel}/proof', [ApiChannelProofController::class, 'create'])->name('notificationChannels.proof.store');
+        Route::post('notification-channels/{channel}/proof', [ApiChannelProofController::class, 'create'])->middleware('throttle:channel-proof')->name('notificationChannels.proof.store');
         Route::put('notification-channels/{channel}/proof', [ApiChannelProofController::class, 'update'])->name('notificationChannels.proof.update');
         Route::post('notification-channels/{channel}/test', [ApiChannelTestController::class, 'create'])->name('notificationChannels.test.store');
         Route::delete('notification-channels/{channel}/setup', [ApiChannelSetupController::class, 'destroy'])->name('notificationChannels.setup.destroy');

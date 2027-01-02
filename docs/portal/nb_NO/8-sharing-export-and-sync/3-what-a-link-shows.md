@@ -4,7 +4,7 @@ title: Hva en delingslenke viser
 description: Se nøyaktig hva en person med en delingslenke kan lese om en kontakt, og hva de aldri ser.
 slug: hva-en-delingslenke-viser
 section: deling-eksport-og-synkronisering
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hva en delingslenke viser
@@ -20,6 +20,7 @@ Alt en person med en delingslenke kan se, og alt de aldri ser. @doc(sharing.crea
 | En seksjon på siden til kontakten | Med mindre du fjerner krysset. Alle seksjoner er krysset av til å begynne med |
 | En fane der alle seksjonene er skjult | Aldri. Den vises ikke som en tom fane |
 | Felter merket som følsomme | Bare når du slår på **Felter du har merket som følsomme**. Av som standard, også inni en seksjon du delte |
+| Navnene på gruppene de er med i i dag | Bare når du slår på **Gruppene deres**, der skjemaet tilbyr det. Av som standard. De andre personene i gruppene vises aldri |
 | Navnet ditt, som den som delte | Alltid, med ordene **Delt med deg av** |
 | Sluttdatoen til lenken | Alltid, når lenken har en |
 

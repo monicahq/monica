@@ -64,7 +64,7 @@
     x-transition:leave="transition ease-out duration-(--duration-fast)"
     x-transition:leave-end="opacity-0"
     id="{{ $panelId }}"
-    class="z-40 w-74 max-w-[calc(100vw-2rem)] rounded-lg border border-hairline bg-canvas p-1.5 shadow-pop"
+    class="z-40 max-h-[calc(100dvh-4.5rem)] w-74 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg border border-hairline bg-canvas p-1.5 shadow-pop"
   >
     <x-caption tone="muted" class="block px-2.5 pt-1.5 pb-1">{{ __('Your vaults') }}</x-caption>
 

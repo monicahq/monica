@@ -15,7 +15,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TrustedProxiesTest extends TestCase
+final class TrustedProxiesTest extends TestCase
 {
     #[Override]
     protected function setUp(): void

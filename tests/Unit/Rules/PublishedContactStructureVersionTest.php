@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Validator;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PublishedContactStructureVersionTest extends TestCase
+final class PublishedContactStructureVersionTest extends TestCase
 {
     use RefreshDatabase;
 

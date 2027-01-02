@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -39,6 +39,10 @@ class SetupApplicationCommand extends Command
             return self::FAILURE;
         }
 
+        if (! $this->storageIsWritable()) {
+            return self::FAILURE;
+        }
+
         if (! $this->waitForDatabase()) {
             return self::FAILURE;
         }
@@ -53,6 +57,7 @@ class SetupApplicationCommand extends Command
 
         if ($this->runs('deploy')) {
             $this->migrate();
+            $this->seedReferenceData();
             $this->syncSearchIndexSettings();
         }
 
@@ -66,6 +71,25 @@ class SetupApplicationCommand extends Command
         }
 
         return $this->option($phase) === true;
+    }
+
+    /**
+     * A Docker volume keeps the owner of its files, so one filled by an image that ran as another user
+     * cannot be written to. This comes before the database, since a SQLite file may live in there too.
+     */
+    private function storageIsWritable(): bool
+    {
+        foreach ([storage_path(), config('view.compiled')] as $directory) {
+            if (is_writable($directory)) {
+                continue;
+            }
+
+            $this->components->error("Monica cannot write to {$directory}. Make the user that runs Monica the owner of the storage folder. The installation guide has the commands.");
+
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -174,6 +198,32 @@ class SetupApplicationCommand extends Command
     private function migrate(): void
     {
         $this->artisan('Bringing the database up to date', 'migrate', ['--force' => true]);
+    }
+
+    /**
+     * Every seeder skips what is already there, so seeding again is harmless but slow: it runs only
+     * when the code changed since the last seed. An unknown version is never recorded, since it would
+     * match on every later run and no update would ever seed again.
+     */
+    private function seedReferenceData(): void
+    {
+        $version = config('monica.commit') ?: config('monica.version');
+
+        if (in_array($version, ['', '0.0.0'], true)) {
+            $this->artisan('Filling the reference data', 'db:seed', ['--force' => true]);
+
+            return;
+        }
+
+        if (DB::table('seeded_versions')->orderByDesc('id')->value('version') === $version) {
+            $this->components->info('The reference data is already up to date for this version');
+
+            return;
+        }
+
+        $this->artisan('Filling the reference data', 'db:seed', ['--force' => true]);
+
+        DB::table('seeded_versions')->insert(['version' => $version, 'created_at' => now(), 'updated_at' => now()]);
     }
 
     /**

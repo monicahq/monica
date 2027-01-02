@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateDefaultLocationsTest extends TestCase
+final class CreateDefaultLocationsTest extends TestCase
 {
     use RefreshDatabase;
 

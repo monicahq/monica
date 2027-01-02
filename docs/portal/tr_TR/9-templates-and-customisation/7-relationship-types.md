@@ -4,7 +4,7 @@ title: Kendi ilişki türlerinizi ekleyin
 description: Vaftiz ebeveyni gibi kendi ilişki türlerinizi ekleyin ve bir kategori altına yerleştirin.
 slug: iliski-turleri
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Kendi ilişki türlerinizi ekleyin
@@ -52,7 +52,7 @@ Bir türün yönü, ilişkiler onu kullanmaya başladıktan sonra, sağlanan tü
 ## Bir türü sunmayı bırakın ya da silin
 
 - **Sunmayı bırakın.** Türün üzerinde **Bu türü yeni ilişkiler için öner**’i kapatın. İlişki formundan çıkar ve onunla zaten yazılmış her şey olduğu gibi okunmaya devam eder.
-- **Silin.** **Sil**’i, ardından **Türü sil**’i seçin. Bu yalnızca sizin eklediğiniz ve hiçbir ilişkinin kullanmadığı bir tür için çalışır. Monica diğerlerini reddeder: **Tür hesabınızla birlikte geldi ve kalır** ya da **Bu türle yazılmış ilişkiler var, bu yüzden kalır**.
+- **Silin.** **Bu türü sil**’i, ardından **Türü sil**’i seçin. Bu yalnızca sizin eklediğiniz ve hiçbir ilişkinin kullanmadığı bir tür için çalışır. Monica diğerlerini reddeder: **Tür hesabınızla birlikte geldi ve kalır** ya da **Bu türle yazılmış ilişkiler var, bu yüzden kalır**.
 
 ## Kategoriler
 

@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateDuplicateControllerTest extends TestCase
+final class TemplateDuplicateControllerTest extends TestCase
 {
     use RefreshDatabase;
 

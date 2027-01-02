@@ -4,7 +4,7 @@ title: Lisää jotain omistamaasi
 description: Kirjaa holviin jotain omistamaasi tyyppineen, säilytyspaikkoineen, arvoineen ja avainsanoineen.
 slug: lisaa-jotain-omistamaasi
 section: mallit-ja-mukauttaminen
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Lisää jotain omistamaasi
@@ -27,7 +27,7 @@ Valitse omaisuuserä kohdassa **Kaikki omaisuus** avataksesi sen sivun. Sivun yl
 
 **Yleiskatsaus** näyttää sen kuvauksen ja sen jälkeen kohdassa **Tiedot** tyyppinsä kentät, jotka täytit, tyypin määrittelemissä ryhmissä. Tyhjät kentät eivät näy. Niiden vieressä **Nykyinen arvioitu arvo** näyttää sen viimeisimmän @doc(customise.possession-valuations, "arvioinnin"), sen lähteen ja miten se muuttui edellisestä, tai sen ilmoitetun arvon, jos arviointia ei ole. Lyhyt luettelo kertoo sen tyypin, säilytyspaikan, tilan, miten ja milloin sait sen ja keneltä (molemmat luetaan sen @doc(customise.possession-transactions, "transaktioista")), kuka sen vakuuttaa ja kuinka suurella summalla (luetaan sen @doc(customise.possession-insurance, "vakuutuksesta")) sekä kuinka monta sinulla on, kun niitä on useampi kuin yksi.
 
-**Transaktiot** kirjaa sen rahan ja omistuksen siirtymiset, **Vakuutus** kirjaa, miten se on vakuutettu, yksi merkintä vakuutuskautta kohden, **Arvioinnit** kirjaa, minkä arvoinen se on ollut vuosien varrella, **Alkuperä** kirjaa, @doc(customise.possession-provenance, "mistä se on peräisin") ja kuka sitä on pitänyt hallussaan, **Huolto** kirjaa @doc(customise.possession-maintenance, "sille tehdyn työn"), yksi merkintä työtä kohden, **Lainat** kirjaa, @doc(customise.possession-loans, "kenellä se on"), kun se poistuu käsistäsi omistajan vaihtumatta, ja **Sijainnit** kirjaa, @doc(customise.possession-locations, "missä sitä säilytetään") nyt ja kaikkialla, missä se on ollut. Sivun viimeinen osio, **Asiakirjat**, on listattu mutta tulee myöhemmässä julkaisussa.
+**Aikajana** kokoaa kaiken muissa osioissa kirjatun yhteen luetteloon, kuten @doc(customise.possession-timeline) näyttää. **Transaktiot** kirjaa sen rahan ja omistuksen siirtymiset, **Vakuutus** kirjaa, miten se on vakuutettu, yksi merkintä vakuutuskautta kohden, **Arvioinnit** kirjaa, minkä arvoinen se on ollut vuosien varrella, **Alkuperä** kirjaa, @doc(customise.possession-provenance, "mistä se on peräisin") ja kuka sitä on pitänyt hallussaan, **Huolto** kirjaa @doc(customise.possession-maintenance, "sille tehdyn työn"), yksi merkintä työtä kohden, **Lainat** kirjaa, @doc(customise.possession-loans, "kenellä se on"), kun se poistuu käsistäsi omistajan vaihtumatta, ja **Sijainnit** kirjaa, @doc(customise.possession-locations, "missä sitä säilytetään") nyt ja kaikkialla, missä se on ollut. Sivun viimeinen osio, **Asiakirjat**, on listattu mutta tulee myöhemmässä julkaisussa.
 
 **Muokkaa** avaa lomakkeen, jolla lisäsit omaisuuserän, täytettynä sillä, mitä se sisältää: nimi, kuvaus, tyypin kentät, säilytyspaikka, ilmoitettu arvo, avainsanat ja se, onko se korostettu. Muuta tarvittava ja valitse **Tallenna muutokset**. Sen tyyppiä ei voi vaihtaa. Kentän tyhjentäminen poistaa sen sisällön.
 

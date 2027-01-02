@@ -23,7 +23,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CheckSearchEngineTest extends TestCase
+final class CheckSearchEngineTest extends TestCase
 {
     use RefreshDatabase;
 

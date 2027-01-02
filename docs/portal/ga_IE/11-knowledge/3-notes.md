@@ -4,7 +4,7 @@ title: Scríobh nótaí
 description: Scríobh téacs saor i bhfillteán, le ceannteidil, urchair agus tascanna is féidir leat a thicéail agus tú ag léamh.
 slug: nota
 section: eolas
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Scríobh nótaí
@@ -58,6 +58,14 @@ Oibríonn an roghchlár **Markdown** in aice le **Cuir in eagar** le téacs an n
 - Sábhálann **Íoslódáil mar MD** é mar chomhad `.md` a bhfuil ainm an nóta air.
 
 Feictear an roghchlár nuair a bhíonn roinnt téacs sa nóta.
+
+## Easpórtáil nóta mar PDF
+
+Úsáid PDF chun nóta a thabhairt do dhuine nach n-úsáideann Monica, nó chun é a phriontáil. Cliceáil **Easpórtáil mar PDF** in aice leis an roghchlár **Markdown**. Osclaíonn do bhrabhsálaí a fhuinneog priontála: roghnaigh sábháil mar PDF ansin, nó pioc printéir.
+
+Tá an teideal agus an téacs formáidithe sa PDF, gan na fillteáin agus na cnaipí atá timpeall orthu. Socraítear méid an leathanaigh, agus aon dáta nó seoladh a chuireann do bhrabhsálaí ar a imill, san fhuinneog chéanna sin.
+
+Feictear an cnaipe nuair a bhíonn roinnt téacs sa nóta.
 
 ## Cuir nóta in eagar nó scrios é
 

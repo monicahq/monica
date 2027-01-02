@@ -26,7 +26,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetVaultDefaultTemplateTest extends TestCase
+final class SetVaultDefaultTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

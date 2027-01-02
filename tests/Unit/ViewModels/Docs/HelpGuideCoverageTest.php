@@ -11,11 +11,12 @@ namespace Tests\Unit\ViewModels\Docs;
 
 use App\ViewModels\Docs\PortalCatalogue;
 use App\ViewModels\Docs\PortalMarkdown;
+use App\ViewModels\Docs\PortalPage;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Finder\Finder;
 use Tests\TestCase;
 
-class HelpGuideCoverageTest extends TestCase
+final class HelpGuideCoverageTest extends TestCase
 {
     #[Test]
     public function every_help_bubble_points_at_a_guide_that_exists(): void
@@ -37,7 +38,7 @@ class HelpGuideCoverageTest extends TestCase
 
                 $page = $catalogue->page($guide[1]);
 
-                if ($page === null) {
+                if (! $page instanceof PortalPage) {
                     $broken[] = "{$where}: no help centre page {$guide[1]}";
 
                     continue;

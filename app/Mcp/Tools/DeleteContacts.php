@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete up to 500 contacts of a vault, as delete-contact does; those refused or unknown are listed. No tool brings a contact back, so ask first.')]
+#[Description('Delete up to 500 contacts of a vault, as delete-contact does; those refused or unknown are listed. They wait 30 days in the trash; ask first.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

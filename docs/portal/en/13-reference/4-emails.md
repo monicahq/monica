@@ -4,7 +4,7 @@ title: Emails Monica sends
 description: Find every email Monica can send you by its subject, when it is sent, and which page explains what to do about it.
 slug: emails
 section: reference
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # Emails Monica sends
@@ -18,6 +18,7 @@ Each one is listed in **Emails sent** once sent, in your settings under **Logs**
 | Subject | Sent when | Read next |
 | --- | --- | --- |
 | Confirm your email address | You sign up, or change your email address | @doc(start.create-account) |
+| Welcome to Monica! | A few minutes after you create your account | @doc(start.create-account) |
 | Your sign-in link for Monica | You ask for a sign in link | @doc(signin.magic-link) |
 | Choose a new password for Monica | You ask for a link to choose a new password | @doc(signin.forgot-password) |
 | Confirm it is you on Monica | You ask for a link to confirm a change to your security settings | @doc(security.password) |
@@ -28,6 +29,8 @@ Each one is listed in **Emails sent** once sent, in your settings under **Logs**
 | A sign-in from a new place on your Monica account | Somebody signs in from an internet address different from the last one | @doc(security.suspicious-activity) |
 | A passkey was added to your Monica account | A passkey is added | @doc(security.passkeys) |
 | A passkey was removed from your Monica account | A passkey is removed | @doc(security.passkeys) |
+| A security key was added to your Monica account | A security key is added for two factor authentication | @doc(security.two-factor) |
+| A security key was removed from your Monica account | A security key is removed | @doc(security.two-factor) |
 | A password was set on your Monica account | A password is set on an account that had none | @doc(security.password) |
 | Your Monica password was changed | The password is changed, or reset from a link | @doc(security.password) |
 | Your Monica password was removed | The password is removed | @doc(security.password) |
@@ -49,8 +52,31 @@ The test of another channel, and the code that proves a phone number, arrive on 
 
 | Subject | Sent when |
 | --- | --- |
-| Your Monica account now has full access | A subscription starts, a purchase goes through, or full access is granted to you |
+| Thank you for supporting Monica! | A subscription starts, or a purchase goes through |
+| Your Monica account now has full access | Full access comes back after a refund is called off or a dispute is won |
 | Your Monica account is back on the free plan | A subscription ends, a payment fails several times, or a payment is refunded or disputed. Nothing is deleted |
+
+## Exports and imports
+
+| Subject | Sent when | Read next |
+| --- | --- | --- |
+| Your export is ready | The export you asked for under **Export** in your settings can be downloaded | |
+| Your export failed | The export you asked for could not be built | |
+| Your import is finished | An import into your account is done | @doc(import.monica-classic) |
+| Your import was undone | An import stopped before the end, and what it had written was removed | @doc(import.monica-classic) |
+
+## Support, testimonials and What’s new
+
+| Subject | Sent when | Read next |
+| --- | --- | --- |
+| We have your request MON-482913 | You send a support request. The number varies | @doc(account.support) |
+| Reply to your request MON-482913 | Somebody answers your support request. The number varies | @doc(account.support) |
+| Your testimonial was approved | An administrator approves your testimonial | @doc(account.testimonials) |
+| Your testimonial was not approved | An administrator does not approve your testimonial, with the reason | @doc(account.testimonials) |
+| Reply to your comment on What’s new | An administrator answers a private comment you left on What’s new | |
+| You can now create your account on Monica | You left your address on the waiting list, and an administrator admitted you | |
+
+If you administer the instance, Monica also emails you when a support request or a message in one arrives, when a testimonial waits for review, and when a published testimonial must be removed from the website.
 
 ## The marketplace
 

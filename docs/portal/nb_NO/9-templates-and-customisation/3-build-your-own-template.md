@@ -4,7 +4,7 @@ title: Bygg din egen kontaktmal
 description: Kopier Enkel kontakt, legg til en seksjon om hvordan dere møttes, publiser malen og legg til en venn med den, steg for steg.
 slug: bygg-din-egen-kontaktmal
 section: maler-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bygg din egen kontaktmal
@@ -91,7 +91,7 @@ Velg **Personer** i hvelvet ditt **Privat**, og deretter **Legg til noen**.
 :::
 
 :::step title="Velg malen"
-Under **Hva denne kontakten tar utgangspunkt i** velger du **Venner** i **Mal**. Listen vises fordi kontoen din nå har mer enn én kontaktmal.
+Under **Hva denne kontakten tar utgangspunkt i** velger du **Venner** i **Mal**. Listen inneholder hver publiserte kontaktmal kontoen din tilbyr.
 :::
 
 :::step title="Skriv inn navnet"
@@ -109,8 +109,8 @@ Du kopierte en mal, endret den som utkast, publiserte den og ga en ny kontakt fo
 
 Hvis et steg ikke stemte med det du ser:
 
-- **Ingen malliste i skjemaet for ny kontakt.** Den vises bare når du har mer enn én publisert kontaktmal. Sjekk at du publiserte **Venner** i steg 3.
-- **Legg til et felt blir avvist.** Byggeren viser en publisert versjon. Velg **Opprett en ny versjon** for å starte et utkast først.
+- **Venner står ikke i listen Mal.** Listen inneholder bare publiserte maler. Sjekk at du publiserte **Venner** i steg 3.
+- **Det finnes ikke noe Legg til et felt.** Byggeren viser en publisert versjon. Velg **Opprett en ny versjon** for å starte et utkast først.
 
 ## Neste steg
 

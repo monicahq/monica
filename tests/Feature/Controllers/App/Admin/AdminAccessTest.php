@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AdminAccessTest extends TestCase
+final class AdminAccessTest extends TestCase
 {
     use RefreshDatabase;
 

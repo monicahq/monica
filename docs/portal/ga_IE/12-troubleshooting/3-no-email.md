@@ -4,7 +4,7 @@ title: Níl ríomhphoist á bhfáil agam
 description: Seiceáil d’fhillteán dramhphoist, do sheoladh agus an logáil Ríomhphoist seolta chun a fháil amach cén fáth nár tháinig ríomhphost síniú isteach, pasfhocail nó meabhrúcháin.
 slug: ni-fhaighim-riomhphoist
 section: fabhtcheartu
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Níl ríomhphoist á bhfáil agam
@@ -31,7 +31,7 @@ Más féidir leat síniú isteach, oscail do shocruithe, roghnaigh **Logaí**, a
 
 Nuair nach n-imíonn aon ríomhphost amach ar chor ar bith, seiceáil iad seo, in ord:
 
-1. **Tá oibrí scuaine ag rith, agus freastalaíonn sé ar an scuaine `high`.** Fanann gach ríomhphost a sheolann Monica ar an scuaine `high`, ach amháin teachtaireacht thástála cainéil fógra. Gan oibrí ag próiseáil na scuaine sin, ní sheoltar aon rud.
+1. **Tá oibrí scuaine ag rith, agus freastalaíonn sé ar na scuaineanna `high` agus `low`.** Fanann gach ríomhphost a sheolann Monica ar an scuaine `high`, ach amháin teachtaireacht thástála cainéil fógra, a théann amach láithreach, agus an achoimre laethúil agus an ríomhphost Coinnigh i dteagmháil, a théann amach ón scuaine `low`. Gan oibrí ag próiseáil na scuaineanna sin, ní sheoltar aon rud.
 2. **Tá seirbhís phoist cumraithe.** Seiceáil socruithe poist an ásc, sa timpeallacht nó ar scáileán cumraíochta an riarthóra.
 3. **Níl an seoltóir ag scríobh chuig an loga.** Leis an seoltóir `log`, scríobhtar ríomhphoist sa loga feidhmchláir in ionad iad a sheoladh. Úsáideach é sin ar mheaisín forbartha, agus ní hé an rud is mian leat in úsáid riamh.
 

@@ -4,7 +4,7 @@ title: Eine Vorlage als Datei teilen
 description: Exportieren Sie eine Vorlage oder einen einzelnen Abschnitt als Datei und importieren Sie sie in ein anderes Konto oder eine andere Instanz.
 slug: eine-vorlage-als-datei-teilen
 section: vorlagen-und-anpassung
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Eine Vorlage als Datei teilen
@@ -25,7 +25,7 @@ Nur eine Vorlage mit einer veröffentlichten Version lässt sich exportieren.
 
 ::::steps
 :::step title="Den Bildschirm zum Teilen öffnen"
-Öffnen Sie die Vorlage in Ihren Einstellungen, öffnen Sie das Menü von **Eine neue Version erstellen** und wählen Sie **Auf dem Marktplatz teilen**. Der Bildschirm **Friends teilen**, mit dem Namen Ihrer Vorlage, bietet zwei Wege zum Teilen an.
+Öffnen Sie die Vorlage in Ihren Einstellungen, öffnen Sie das Menü von **Eine neue Version erstellen** und wählen Sie **Auf dem Marktplatz teilen**, was **Die Vorlage exportieren** heißt, wenn der Marktplatz auf Ihrem Konto nicht geöffnet ist. Der Bildschirm **Friends teilen**, mit dem Namen Ihrer Vorlage, bietet zwei Wege zum Teilen an.
 :::
 
 :::step title="Die Datei öffnen"

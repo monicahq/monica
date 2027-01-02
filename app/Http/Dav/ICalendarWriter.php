@@ -197,6 +197,6 @@ class ICalendarWriter
     {
         $reminder = $occurrence->reminder;
 
-        return $reminder === null ? null : $reminder->remindable->name;
+        return $reminder?->remindable->name;
     }
 }

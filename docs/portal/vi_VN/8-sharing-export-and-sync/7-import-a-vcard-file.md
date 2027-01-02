@@ -4,7 +4,7 @@ title: Nhập một tệp vCard
 description: Đưa các liên hệ của một tệp .vcf vào một kho, xem trước tệp chứa gì, và chọn điều xảy ra với những người kho đã có.
 slug: nhap-mot-tep-vcard
 section: chia-se-xuat-va-dong-bo
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Nhập một tệp vCard
@@ -18,7 +18,7 @@ Bạn có thể bắt đầu việc nhập ở hai nơi:
 
 ## Trước khi bắt đầu
 
-- **Một cách để xác nhận đó là bạn.** Các màn hình nhập hỏi mật khẩu của bạn, hoặc một liên kết gửi tới địa chỉ email của bạn, trước khi mở ra.
+- **Một cách để xác nhận đó là bạn.** Khi bạn chọn **Đọc tệp này**, Monica yêu cầu bạn xác nhận đó là bạn, bằng mật khẩu, khóa truy cập hoặc một liên kết gửi tới địa chỉ email của bạn.
 - **Một kho cho các liên hệ, hoặc chỗ cho một kho mới.** Gói miễn phí giới hạn số liên hệ và kho mà một tài khoản có, như @doc(reference.limits) liệt kê. Nếu tệp vượt một giới hạn, Monica từ chối bắt đầu và nói rõ giới hạn nào.
 
 ## Nhập tệp vào một kho
@@ -82,7 +82,7 @@ Mọi thẻ của tệp hoặc được nhập hoặc được liệt kê, nên 
 
 ## Hoàn tác một lần nhập
 
-Trong lúc việc nhập đang ghi, bấm **Dừng lần nhập** để xóa mọi thứ nó đã ghi. Tài khoản của bạn được giữ như trước khi nó bắt đầu.
+Trong lúc việc nhập đang ghi, bấm **Dừng lần nhập**, rồi **Dừng và hoàn tác**, để xóa mọi thứ nó đã ghi. Tài khoản của bạn được giữ như trước khi nó bắt đầu.
 
 ## Các bước tiếp theo
 

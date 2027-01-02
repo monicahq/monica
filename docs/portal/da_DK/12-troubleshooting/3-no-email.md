@@ -4,7 +4,7 @@ title: Jeg modtager ikke e-mails
 description: Tjek din spammappe, din adresse og loggen Sendte e-mails for at finde ud af, hvorfor en e-mail om login, adgangskode eller påmindelse ikke kom frem.
 slug: jeg-modtager-ikke-e-mails
 section: fejlfinding
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Jeg modtager ikke e-mails
@@ -31,7 +31,7 @@ Hvis du kan logge ind, så åbn dine indstillinger, vælg **Logge**, og se på *
 
 Når ingen e-mail går ud overhovedet, så tjek disse i rækkefølge:
 
-1. **En køarbejder kører og betjener køen `high`.** Hver e-mail, Monica sender, venter på køen `high`, undtagen testbeskeden fra en notifikationskanal. Uden en arbejder, der behandler den kø, sendes intet.
+1. **En køarbejder kører og betjener køerne `high` og `low`.** Hver e-mail, Monica sender, venter på køen `high`, undtagen testbeskeden fra en notifikationskanal, som sendes med det samme, og det daglige resumé og e-mailen **Hold kontakten**, som sendes fra køen `low`. Uden en arbejder, der behandler de køer, sendes intet.
 2. **En mailtjeneste er sat op.** Tjek instansens mailindstillinger, i miljøet eller på administratorens konfigurationsskærm.
 3. **Maileren skriver ikke til loggen.** Med maileren `log` skrives e-mails til applikationsloggen i stedet for at blive sendt. Det er nyttigt på en udviklingsmaskine og aldrig det, du vil have i drift.
 

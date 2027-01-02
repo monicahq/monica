@@ -4,7 +4,7 @@ title: Bir kişinin şablonunu değiştirin
 description: Birini başka bir şablona taşıyın, onun hakkında yazdığınız her şeye ne olacağını önceden görün ve fikrinizi değiştirirseniz geri dönün.
 slug: bir-kisinin-sablonunu-degistirin
 section: kisiler
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Bir kişinin şablonunu değiştirin
@@ -122,8 +122,7 @@ Betikler ve yapay zekâ asistanları aynı şeyi aynı kurallar ve aynı ret yan
 
 ## Henüz yapamayacaklarınız
 
-- **Bir kişi olmayan bir şeyin şablonunu değiştirmek**, örneğin bir hayvanın. Şimdilik yalnızca kişiler şablon değiştirebilir.
-- **Çok sayıda kişiyi bir seferde değiştirmek.** Ekranda her seferinde bir kişiyi değiştirirsiniz.
+- **Tek bir profilin şablonunu değiştirmek**, örneğin tek bir hayvanın. Profiller şablonu hep birlikte, listelerinin **İstatistikler** sayfasından değiştirir, bunu @doc(templates.change-many) açıklar.
 - **Kapalı bir şablon seçmek.** Kapalı bir şablon sunulmaz. Zaten onu kullanan biri, siz onu taşıyana kadar onu korur.
 
 ## Sonraki adımlar

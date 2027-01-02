@@ -9,7 +9,7 @@ export function add(a: number, b: number) {
     return a + b;
 }
 ```
-pin 2: <one plain line on why this line matters>
+pin 2 `a + b`: <one plain line on why this matters; the word in backticks is copied from the line, and the note points at it>
 
 ```ts src/path.ts:40-42 hl=41
 <lines 40 to 42 of the file, all three>

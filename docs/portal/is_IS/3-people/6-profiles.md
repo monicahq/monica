@@ -4,7 +4,7 @@ title: Haltu skrá yfir gæludýr eða annað
 description: Skráðu gæludýr eða annað sem er ekki manneskja sem prófíl og sjáðu hvernig hann er ólíkur tengilið.
 slug: haltu-skra-yfir-gaeludyr-eda-annad
 section: folk
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Haltu skrá yfir gæludýr eða annað
@@ -13,7 +13,7 @@ Ekki er allt sem þú vilt muna manneskja. Ross átti apa sem hét Marcel og þ�
 
 ## Prófílar og tengiliðir
 
-Prófíll er skrá um eitthvað sem er ekki manneskja. Hver prófíll tilheyrir einni tegund prófíla og Monica útbýr eina tegund fyrir þig: **Dýr**. Þú getur búið til aðrar tegundir í stillingum aðgangsins, undir **Tegundir prófíla**.
+Prófíll er skrá um eitthvað sem er ekki manneskja. Hver prófíll tilheyrir einni tegund prófíla og Monica útbýr eina tegund fyrir þig: **Dýr**. Þú getur búið til aðrar tegundir í stillingum aðgangsins, undir **Tengiliðir og fleira**.
 
 Prófíll er ólíkur tengilið á tvo vegu:
 
@@ -24,7 +24,7 @@ Prófíll er ólíkur tengilið á tvo vegu:
 
 ## Bættu við gæludýri
 
-Hver tegund prófíla hefur sína eigin færslu í hliðarstiku hvelfingarinnar, undir **Tengslin þín**, á eftir **Fólk**. Tegund birtist í hverri hvelfingu þegar kveikt er á henni og eitt af sniðmátum hennar er birt.
+Hver tegund prófíla hefur sína eigin færslu í hliðarstiku hvelfingarinnar, undir fyrirsögninni **Fólk**, á eftir **Fólk**. Tegund birtist í hverri hvelfingu þegar kveikt er á henni og eitt af sniðmátum hennar er birt.
 
 ::::steps
 :::step title="Opnaðu lista dýranna"
@@ -85,18 +85,18 @@ Veldu **Sparaðu**. Monica segir **Marcel er vistað** og sýnir síðu hans aft
 
 Að leiðrétta prófíl færir hann aldrei á nýrri útgáfu sniðmáts hans. Ef sniðmátið **Einfalt dýr** fékk reit eftir að Marcel var skráður spyr eyðublaðið hans enn um það sem hans eigin útgáfa spyr um.
 
-Þú getur ekki enn eytt prófíl af vefnum.
+Til að eyða prófíl skaltu opna eyðublaðið **Breyta** hans og velja **Eyða Marcel** neðst, og staðfesta svo. Hann fer í ruslafötu hvelfingarinnar og þú getur endurheimt hann úr stillingum hvelfingarinnar í 30 daga.
 
 ## Þegar tegund prófíla vantar í hliðarstikuna
 
-Slökkt er á tegundinni í stillingum aðgangsins, eða ekkert sniðmát hennar er birt. Kveiktu á henni aftur undir **Tegundir prófíla** og athugaðu að sniðmát hennar, **Einfalt dýr** fyrir dýr, sé birt og kveikt á því. Prófílar sem þegar eru skráðir haldast hvort sem er og leit finnur þá enn.
+Slökkt er á tegundinni í stillingum aðgangsins, eða ekkert sniðmát hennar er birt. Kveiktu á henni aftur undir **Tengiliðir og fleira** og athugaðu að sniðmát hennar, **Einfalt dýr** fyrir dýr, sé birt og kveikt á því. Prófílar sem þegar eru skráðir haldast hvort sem er og leit finnur þá enn.
 
 ## Þegar Bæta við er óvirkt
 
 Listi tegundar prófíla segir hvers vegna þú getur ekki bætt við hann:
 
-- **Þessi tegund er óvirk.** Slökkt er á tegund prófíla í stillingum aðgangsins. Kveiktu á henni aftur undir **Tegundir prófíla**.
-- **Ekki er hægt að bæta neinu við fyrr en sniðmát hefur verið birt.** Ekkert sniðmát þessarar tegundar prófíla er birt og kveikt á því. Í stillingum aðgangsins skaltu athuga að sniðmátið, **Einfalt dýr** fyrir dýr, sé birt og kveikt á því.
+- **Þessi tegund er óvirk.** Slökkt er á tegund prófíla í stillingum aðgangsins. Kveiktu á henni aftur undir **Tengiliðir og fleira**.
+- **Ekki er hægt að bæta neinu við fyrr en sniðmát fyrir Dýr hefur verið birt.** Ekkert sniðmát þessarar tegundar prófíla er birt og kveikt á því. Í stillingum aðgangsins skaltu athuga að sniðmátið, **Einfalt dýr** fyrir dýr, sé birt og kveikt á því.
 
 ## Næstu skref
 

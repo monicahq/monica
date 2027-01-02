@@ -4,7 +4,7 @@ title: Magdagdag ng tao
 description: Isulat ang isang tao sa kaban bilang kumpletong contact o di-kumpletong contact, para may pahina kang pagtatabihan ng alam mo tungkol sa kanya.
 slug: magdagdag-ng-tao
 section: mga-tao
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Magdagdag ng tao
@@ -25,7 +25,7 @@ Sa sidebar ng kaban, piliin ang **Mga tao**, saka ang **Magdagdag ng tao**. May 
 :::
 
 :::step title="Ilagay ang pangalan"
-I-type ang `Mike` sa **Pangalan** at ang `Hannigan` sa **Apelyido**. Ang pangalan lang ang kinakailangan.
+I-type ang `Mike` sa **Pangalan** at ang `Hannigan` sa **Apelyido**. Sapat na ang isang bahagi ng pangalan, kaya maaari mong iwanang walang laman ang alinman sa dalawa.
 
 ::screenshot{label="Ang form na Bagong contact, na may seksyong Pangalan, ang mga switch na Paborito at Di-kumpletong contact, at ang button na Gawin ang contact" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Sasabihin ng Monica na **Naitala na si Mike Hannigan** at bubuksan ang pahina ni
 
 ## Piliin kung paano mababasa ang pangalan
 
-Tinutukoy ng **Pagkakasunod ng pangalan** kung ang ibinigay na pangalan o ang apelyido ang unang isusulat ng Monica, at doon din nito inaayos ang tao sa mga listahan mo. Kapag iniwan sa **Sundin ang sarili mong kagustuhan**, nauuna ang ibinigay na pangalan. Piliin ang **Apelyido ang una** para sa taong ganoon isinusulat ang pangalan, halimbawa sa Japanese o Hungarian. Sa ibaba ng field, ipinapakita ng **Isinusulat bilang** ang pangalan nang eksakto kung paano ito isusulat ng Monica.
+Tinutukoy ng **Nababasang** kung ang ibinigay na pangalan o ang apelyido ang unang isusulat ng Monica, at doon din nito inaayos ang tao sa mga listahan mo. Kapag iniwan sa **Sundin ang kagustuhan ko**, nauuna ang ibinigay na pangalan. Piliin ang **Apelyido ang una** para sa taong ganoon isinusulat ang pangalan, halimbawa sa Japanese o Hungarian.
 
 ## Magmarka ng paborito
 
@@ -73,7 +73,7 @@ Tinutukoy ng template kung aling mga tab at seksyon ang laman ng pahina ng conta
 
 ## Kung tumatanggi ang form
 
-- **Walang template ang kaban.** Sinasabi ng form na **Walang template ang kabang ito na masisimulan ng mga bagong contact**. Pagkatapos mong mag-sign up, inihahanda pa ng Monica ang mga template mo: maghintay sandali at buksan muli ang form. Kung hindi, bigyan ang kaban ng default na template sa mga setting nito.
+- **Walang template ang kaban.** Sinasabi ng form na **Walang template ang kabang ito na masisimulan ng mga bagong contact**. Bigyan ang kaban ng default na template sa mga setting nito.
 - **Naabot mo na ang libreng plano.** Sa monicahq.com, may takdang bilang ng contact ang libreng plano sa lahat ng kaban mo. Kapag naabot mo ito, sinasabi iyon ng form at hindi magagamit ang **Gawin ang contact**. Inaalis ng buong access ang limitasyon. Hindi binibilang dito ang mga di-kumpletong contact.
 
 ## Pagkatapos mag-save

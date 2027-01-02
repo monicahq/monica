@@ -4,7 +4,7 @@ title: Készítsd el a saját névjegysablonodat
 description: Másold le az Egyszerű névjegyet, adj hozzá egy Hogyan ismerkedtünk meg szakaszt, tedd közzé a sablonodat, és vegyél fel vele egy barátot, lépésről lépésre.
 slug: keszitsd-el-a-sajat-nevjegysablonodat
 section: sablonok-es-testreszabas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Készítsd el a saját névjegysablonodat
@@ -91,7 +91,7 @@ A **Személyes** széfedben válaszd az **Emberek**, majd a **Valaki hozzáadás
 :::
 
 :::step title="Válaszd ki a sablont"
-A **Miből indul ez a névjegy** alatt válaszd a **Barátok** lehetőséget a **Sablon** mezőben. A lista azért jelenik meg, mert a fiókodban már több névjegysablon van.
+A **Miből indul ez a névjegy** alatt válaszd a **Barátok** lehetőséget a **Sablon** mezőben. A lista a fiókod minden közzétett névjegysablonját tartalmazza.
 :::
 
 :::step title="Add meg a nevet"
@@ -109,8 +109,8 @@ Lemásoltál egy sablont, piszkozatként módosítottad, közzétetted, és egy 
 
 Ha egy lépés nem egyezett azzal, amit látsz:
 
-- **Nincs Sablon lista az új névjegy űrlapján.** Csak akkor jelenik meg, ha egynél több közzétett névjegysablonod van. Ellenőrizd, hogy a 3. lépésben közzétetted a **Barátok** sablont.
-- **A Mező hozzáadását elutasítja a rendszer.** A szerkesztő közzétett verziót mutat. Előbb válaszd az **Új verzió létrehozása** gombot, hogy piszkozatot indíts.
+- **A Barátok nincs a Sablon listában.** A lista csak közzétett sablonokat tartalmaz. Ellenőrizd, hogy a 3. lépésben közzétetted a **Barátok** sablont.
+- **Nincs Mező hozzáadása.** A szerkesztő közzétett verziót mutat. Előbb válaszd az **Új verzió létrehozása** gombot, hogy piszkozatot indíts.
 
 ## Következő lépések
 

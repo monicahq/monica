@@ -4,7 +4,7 @@ title: Die Zwei-Faktor-Authentifizierung einschalten
 description: Fügen Sie Ihrer Anmeldung einen sechsstelligen Code aus einer Authentifizierungs-App hinzu, damit ein gestohlenes Passwort allein Ihr Konto nicht öffnen kann.
 slug: zwei-faktor-authentifizierung
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Die Zwei-Faktor-Authentifizierung einschalten
@@ -62,7 +62,7 @@ Ein Sicherheitsschlüssel fügt nur einen Schritt nach Ihrem Passwort hinzu. Ein
 Öffnen Sie auf **Sicherheit und Zugriff** die **Zwei-Faktor-Authentifizierung**, wählen Sie **Ausschalten** und bestätigen Sie dann.
 
 :::warning
-Beim Ausschalten werden die Kopplung mit Ihrer App und Ihre Wiederherstellungscodes verworfen. Ihr Passwort allein meldet Sie dann wieder an. Um sie erneut einzuschalten, koppeln Sie Ihre App von vorn.
+Beim Ausschalten werden die Kopplung mit Ihrer App und Ihre Wiederherstellungscodes verworfen. Ihr Passwort allein meldet Sie dann wieder an, es sei denn, Sie haben einen Sicherheitsschlüssel hinzugefügt: Er wird weiter verlangt, und Ihre Wiederherstellungscodes funktionieren weiter. Um sie erneut einzuschalten, koppeln Sie Ihre App von vorn.
 :::
 
 Monica schickt keine E-Mail, wenn Sie die Zwei-Faktor-Authentifizierung ein- oder ausschalten.

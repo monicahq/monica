@@ -4,7 +4,7 @@ title: Cas ar fhíordheimhniú dhá fhachtóir
 description: Cuir cód sé dhigit ó aip fhíordheimhnithe le do shíniú isteach, ionas nach n-osclóidh pasfhocal goidte amháin do chuntas.
 slug: fiordheimhniu-dha-fhachtoir
 section: do-chuntas-agus-slandail
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Cas ar fhíordheimhniú dhá fhachtóir
@@ -62,7 +62,7 @@ Ní chuireann eochair slándála ach céim leis tar éis do phasfhocail. Cuirean
 Ar **Slándáil agus rochtain**, oscail **Fíordheimhniú dhá fhachtóir**, roghnaigh **Cas as é**, agus ansin deimhnigh.
 
 :::warning
-Má chasann tú as é, déantar dearmad ar an bpéireáil le d’aip agus ar do chóid aisghabhála. Síníonn do phasfhocal amháin isteach tú arís. Chun é a chasadh air arís, péireálann tú d’aip arís ón tús.
+Má chasann tú as é, déantar dearmad ar an bpéireáil le d’aip agus ar do chóid aisghabhála. Síníonn do phasfhocal amháin isteach tú arís, mura bhfuil eochair slándála curtha leis agat: iarrfar an eochair sin i gcónaí, agus leanfaidh do chóid aisghabhála ag obair. Chun é a chasadh air arís, péireálann tú d’aip arís ón tús.
 :::
 
 Ní sheolann Monica aon ríomhphost nuair a chasann tú fíordheimhniú dhá fhachtóir air nó as.

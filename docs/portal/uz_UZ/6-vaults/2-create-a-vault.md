@@ -4,7 +4,7 @@ title: Seyf yaratish
 description: Hayotingizning boshqa qismi, masalan ish uchun yangi seyf boshlang va bepul tarif nimaga ruxsat berishini koʻring.
 slug: seyf-yaratish
 section: seyflar
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Seyf yaratish
@@ -47,7 +47,7 @@ Monica **Seyf yaratildi.** deb xabar beradi va uni **Seyflaringiz** da koʻrsata
 
 ## Yangi seyf nimadan boshlanadi
 
-Yangi seyf boʻsh boshlanadi. Yangi kontaktlar uchun u Monica siz uchun tayyorlagan shablon **Oddiy kontakt** dan, hayvonlar uchun esa **Oddiy hayvon** dan foydalanadi. Hisobingizda bittadan koʻp kontakt shabloni boʻlsa, shakl **Yangi kontakt nimadan boshlanishi** ni ham **Standart shablon** roʻyxati bilan koʻrsatadi, shuning uchun boshidanoq boshqasini tanlashingiz mumkin. Uni keyinroq seyfning sozlamalarida oʻzgartirishingiz mumkin.
+Yangi seyf bitta kontakt bilan boshlanadi: sizni ifodalovchi kontakt bilan, shunda qoʻshadigan odamlaringizni oʻzingiz bilan bogʻlashingiz mumkin. Yangi kontaktlar uchun u Monica siz uchun tayyorlagan shablon **Oddiy kontakt** dan, hayvonlar uchun esa **Oddiy hayvon** dan foydalanadi. Hisobingizda bittadan koʻp kontakt shabloni boʻlsa, shakl **Yangi kontakt nimadan boshlanishi** ni ham **Standart shablon** roʻyxati bilan koʻrsatadi, shuning uchun boshidanoq boshqasini tanlashingiz mumkin. Uni keyinroq seyfning sozlamalarida oʻzgartirishingiz mumkin.
 
 ## Standart seyf
 

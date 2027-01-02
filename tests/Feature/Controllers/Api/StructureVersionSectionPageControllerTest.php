@@ -22,7 +22,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureVersionSectionPageControllerTest extends TestCase
+final class StructureVersionSectionPageControllerTest extends TestCase
 {
     use RefreshDatabase;
 

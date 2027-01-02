@@ -4,7 +4,7 @@ title: Połącz dwie osoby
 description: Zapisz, jak dwie osoby są ze sobą powiązane, aby strona każdej z nich pokazywała drugą, nawet gdy nie znasz jeszcze imienia tej drugiej osoby.
 slug: polacz-dwie-osoby
 section: relacje-i-aktywnosci
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Połącz dwie osoby
@@ -58,7 +58,7 @@ Przy dwóch ostatnich opcjach formularz oferuje też **Utwórz kontakt dla tej o
 
 ## Relacje rodzinne i drzewo genealogiczne
 
-Rodzice, dzieci i partnerzy pojawiają się także poza kartą **Relacje**. Karta **Przegląd** pokazuje **Najbliższa rodzina**, czyli dzieci i obecnego partnera, a karta **Relacje** rysuje **Drzewo genealogiczne** rodziców, partnerów i dzieci. Przyjaciele, współpracownicy i inne relacje pojawiają się tylko na liście.
+Rodzice, dzieci i partnerzy pojawiają się także poza kartą **Relacje**. Karta **Przegląd** pokazuje **Najbliższa rodzina**, czyli rodziców, dzieci i obecnego partnera, a karta **Relacje** rysuje **Drzewo genealogiczne** rodziców, partnerów i dzieci. Przyjaciele, współpracownicy i inne relacje pojawiają się tylko na liście.
 
 ## Gdy formularz nie pozwala dodać relacji
 

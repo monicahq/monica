@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FileVariantControllerTest extends TestCase
+final class FileVariantControllerTest extends TestCase
 {
     use RefreshDatabase;
 

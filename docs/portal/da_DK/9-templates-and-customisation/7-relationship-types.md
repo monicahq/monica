@@ -4,7 +4,7 @@ title: Tilføj dine egne relationstyper
 description: Tilføj relationstyper af din egen, såsom Gudforælder, og læg dem under en kategori.
 slug: tilfoj-dine-egne-relationstyper
 section: skabeloner-og-tilpasning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Tilføj dine egne relationstyper
@@ -52,7 +52,7 @@ En types retning ligger fast, så snart relationer bruger den, og altid for en m
 ## Hold op med at tilbyde en type, eller slet den
 
 - **Hold op med at tilbyde den.** Slå **Tilbyd denne type til nye relationer** fra på typen. Den forlader relationsformularen, og alt, der allerede er skrevet med den, læses stadig på samme måde.
-- **Slet den.** Vælg **Slet** og derefter **Slet typen**. Det virker kun for en type, du har tilføjet, og som ingen relation bruger. Monica afviser de andre: **Typen fulgte med din konto og bliver.** eller **Der er skrevet relationer med denne type, så den bliver.**
+- **Slet den.** Vælg **Slet denne type** og derefter **Slet typen**. Det virker kun for en type, du har tilføjet, og som ingen relation bruger. Monica afviser de andre: **Typen fulgte med din konto og bliver.** eller **Der er skrevet relationer med denne type, så den bliver.**
 
 ## Kategorier
 

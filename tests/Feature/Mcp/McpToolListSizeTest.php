@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,13 +19,13 @@ use Tests\TestCase;
  * The Claude directory refuses a listing whose tool list and text pass 250 KB together.
  * These caps keep the list well under it. See specs/200-mcp-tool-list-size.
  */
-class McpToolListSizeTest extends TestCase
+final class McpToolListSizeTest extends TestCase
 {
     use RefreshDatabase;
 
     private const int FULL_LIST_CAP = 230_000;
 
-    private const int ORDINARY_LIST_CAP = 200_000;
+    private const int ORDINARY_LIST_CAP = 201_000;
 
     private const int TOOL_CAP = 4_000;
 

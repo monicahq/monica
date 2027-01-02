@@ -4,7 +4,7 @@ title: Kirjaudu salasanallasi
 description: Kirjaudu sähköpostiosoitteellasi ja salasanallasi, valitse pysytkö kirjautuneena ja ymmärrä, mitä Monica sanoo kieltäytyessään.
 slug: kirjaudu-salasanallasi
 section: tilisi-ja-turvallisuus
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Kirjaudu salasanallasi
@@ -23,7 +23,7 @@ Kirjoita **Sähköpostiosoite** ja **Salasana**.
 :::
 
 :::step title="Valitse, pysytkö kirjautuneena"
-Rastita **Muista minut 30 päivän ajan** vain tietokoneella, jota käytät yksin. Näkymä kertoo, kuinka monta päivää Monicasi pitää sinut kirjautuneena. Jätä ruutu tyhjäksi jaetulla tai julkisella tietokoneella.
+**Muista minut … päivän ajan** on valmiiksi rastitettu. Se kertoo, kuinka monta päivää Monicasi pitää sinut kirjautuneena: 400, ellei sen ylläpitäjä ole valinnut toista lukua. Pidä se rastitettuna tietokoneella, jota käytät yksin, ja poista rasti jaetulla tai julkisella tietokoneella.
 :::
 
 :::step title="Jatka"

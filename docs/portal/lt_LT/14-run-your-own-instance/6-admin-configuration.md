@@ -4,7 +4,7 @@ title: Keiskite egzemplioriaus nustatymus iš administravimo erdvės
 description: Pakeiskite egzemplioriaus nustatymą administravimo erdvėje, grąžinkite jį į diegimo reikšmę, perskaitykite įspėjimus ir užregistruokite Telegram botą.
 slug: keiskite-egzemplioriaus-nustatymus
 section: paleiskite-savo-egzemplioriu
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Keiskite egzemplioriaus nustatymus iš administravimo erdvės
@@ -78,6 +78,7 @@ Kai kurie pakeitimai ką nors atima. Tokiais atvejais pirmas paspaudimas ties **
 | --- | --- |
 | Prisijungimo nuorodų išjungimas | Jau išsiųstos nuorodos nustoja veikti, o kas jas turi, reikia kito būdo prisijungti. |
 | Registracijos atvėrimas | Kiekvienas, kas pasiekia egzempliorių, gali susikurti paskyrą, kol vėl jos neuždarote. |
+| Atsiliepimų išjungimas | Niekas nebegali dalytis atsiliepimu ar jį redaguoti. |
 | Pranešimų laikymas mažiau mėnesių | Senesni pranešimai per kitą valymą pašalinami visam laikui. |
 | Neprisegtų failų laikymas mažiau dienų | Seniau atsegti failai gali būti pašalinti, o įrašo atkūrimas jų nebegrąžina. |
 | Telegram boto atpažinimo ženklo ar paslapties pakeitimas | Telegram nustoja pasiekti egzempliorių, kol vėl neužregistruojate boto. |

@@ -29,7 +29,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactShareLinkControllerTest extends TestCase
+final class ContactShareLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -104,6 +104,30 @@ class ContactShareLinkControllerTest extends TestCase
 
         $this->assertSame([], $link->included_section_ids);
         $this->assertNull($link->expires_at);
+    }
+
+    #[Test]
+    public function it_holds_back_every_section_when_the_form_sends_an_empty_sections_value(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+
+        $response = $this->actingAs($user)
+            ->post(route('contacts.shareLinks.create', ['vault' => $contact->vault, 'contact' => $contact]), [
+                'label' => 'For nobody in particular',
+                'expiry' => 'never',
+                'sections' => '',
+            ]);
+
+        $link = ShareLink::query()->sole();
+
+        $response->assertRedirect(route('contacts.shareLinks.show', [
+            'vault' => $contact->vault,
+            'contact' => $contact,
+            'shareLink' => $link,
+        ]));
+        $this->assertSame([], $link->included_section_ids);
     }
 
     #[Test]
@@ -279,6 +303,28 @@ class ContactShareLinkControllerTest extends TestCase
         $this->assertNotNull($link->revoked_at);
         $this->assertSame(3, $link->view_count);
         $this->assertDatabaseHas('share_links', ['id' => $link->id]);
+    }
+
+    #[Test]
+    public function it_moves_the_focus_to_the_link_that_was_just_revoked(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        ShareLink::factory()->for($contact, 'shareable')->create(['label' => 'For the family doctor']);
+        $link = ShareLink::factory()->for($contact, 'shareable')->create(['label' => 'For the notaire']);
+        $list = route('contacts.shareLinks.index', ['vault' => $contact->vault, 'contact' => $contact]);
+
+        $this->actingAs($user)->get($list)->assertDontSee('x-autofocus', false);
+
+        $content = $this->actingAs($user)
+            ->followingRedirects()
+            ->delete(route('contacts.shareLinks.destroy', ['vault' => $contact->vault, 'contact' => $contact, 'shareLink' => $link]))
+            ->assertStatus(200)
+            ->getContent();
+
+        $this->assertSame(1, substr_count($content, 'x-autofocus'));
+        $this->assertMatchesRegularExpression('/<a[^>]*x-autofocus[^>]*>For the notaire<\/a>/', $content);
     }
 
     #[Test]

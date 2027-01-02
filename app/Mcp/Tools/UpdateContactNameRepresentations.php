@@ -50,7 +50,7 @@ class UpdateContactNameRepresentations extends Tool
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'name_representations' => $schema->array()->items($schema->object())->description('In order. Each: id (keeps one from list-contact-name-representations), kind (written, transliteration, phonetic), language (BCP 47), script (ISO 15924), phonetic_system (phonetic only, such as ipa), formatted_name, prefix, given_name, additional_name, family_name, suffix, name_order (given_first, family_first). Needs formatted_name or a part; phonetic takes parts only and cannot be displayed.'),
             'display' => $schema->integer()->nullable()->description('Index in name_representations of the one shown, from 0. Required unless empty.'),
-            'nickname' => $schema->string()->nullable()->description('Nickname.'),
+            'nickname' => $schema->string()->nullable(),
             'maiden_name' => $schema->string()->nullable()->description('Name before marriage.'),
         ];
     }

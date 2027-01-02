@@ -4,7 +4,7 @@ title: Tôi không nhận được email
 description: Kiểm tra thư mục spam, địa chỉ của bạn và nhật ký Thư đã gửi để biết vì sao một email đăng nhập, mật khẩu hoặc lời nhắc không đến.
 slug: toi-khong-nhan-duoc-email
 section: khac-phuc-su-co
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Tôi không nhận được email
@@ -31,7 +31,7 @@ Nếu bạn đăng nhập được, mở cài đặt của bạn, chọn **Nhậ
 
 Khi không có email nào gửi đi, hãy kiểm tra những điều này, theo thứ tự:
 
-1. **Một trình xử lý hàng đợi đang chạy, và phục vụ hàng đợi `high`.** Mọi email Monica gửi đều chờ trên hàng đợi `high`, trừ tin nhắn thử của một kênh thông báo. Không có trình xử lý nào chạy hàng đợi đó, sẽ không có gì được gửi.
+1. **Một trình xử lý hàng đợi đang chạy, và phục vụ các hàng đợi `high` và `low`.** Mọi email Monica gửi đều chờ trên hàng đợi `high`, trừ tin nhắn thử của một kênh thông báo, được gửi ngay, và bản tóm tắt hằng ngày cùng email Giữ liên lạc, được gửi từ hàng đợi `low`. Không có trình xử lý nào chạy các hàng đợi đó, sẽ không có gì được gửi.
 2. **Một dịch vụ thư đã được cấu hình.** Kiểm tra các thiết lập thư của phiên bản, trong môi trường hoặc trên màn hình cấu hình của người quản trị.
 3. **Bộ gửi thư không ghi vào nhật ký.** Với bộ gửi thư `log`, email được ghi vào nhật ký ứng dụng thay vì được gửi đi. Điều đó hữu ích trên máy phát triển, và không bao giờ là điều bạn muốn khi đang dùng thật.
 

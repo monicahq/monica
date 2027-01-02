@@ -4,7 +4,7 @@ title: Monica installeren
 description: Installeer een instantie van Monica met Docker Compose vanuit de gepubliceerde image, of vanuit de broncode op een server die je zelf beheert, en maak daarna het eerste account aan.
 slug: monica-installeren
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica installeren
@@ -195,6 +195,20 @@ Om een opdracht van Monica uit te voeren, zoals die waarmee je een beheerder aan
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Als Monica niet naar zijn opslag kan schrijven
+
+Monica draait in de container als de gebruiker `www-data`. Images die vóór 16 december 2026 zijn gepubliceerd, gebruikten een andere gebruiker, en de bestanden in het volume `storage` zijn nog steeds van die gebruiker. Na een update vanaf zo’n image start de container `app` steeds opnieuw, en het logboek meldt dat Monica niet naar zijn opslag kan schrijven.
+
+Geef de bestanden aan de nieuwe gebruiker en start Monica daarna opnieuw:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Dit verandert van wie de bestanden zijn, niet wat erin staat. Doe hetzelfde nadat je een back-up van het volume hebt teruggezet die met een oudere image is gemaakt.
+
 ### Houd Monica geladen met FrankenPHP
 
 De image `main-apache` start Monica voor elk verzoek opnieuw. Het project publiceert ook `main-octane-frankenphp`, dat Monica één keer start, in het geheugen houdt en elk verzoek daaruit beantwoordt. Kies die image als je de server dat herhaalde werk wilt besparen. Blijf bij `main-apache` als je geen reden hebt om te wisselen: beide draaien dezelfde Monica.
@@ -285,11 +299,11 @@ bun run build
 Voer de twee helften van de installatieopdracht uit, in deze volgorde.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-De eerste maakt de tabellen aan. Die wacht tot een minuut op een database die nog opstart en maakt het SQLite-bestand aan als dat er niet is. De tweede koppelt de opslagmap, maakt de sleutels aan die de tokens van AI-assistenten ondertekenen en compileert de configuratie.
+De eerste koppelt de opslagmap, maakt de sleutels aan die de tokens van AI-assistenten ondertekenen en compileert de configuratie. De tweede maakt de tabellen aan en vult de referentiegegevens, zoals de categorieën van de marktplaats. Beide wachten tot een minuut op een database die nog opstart en maken het SQLite-bestand aan als dat er niet is.
 :::
 
 :::step title="Geef de bestanden aan de webserver"

@@ -4,7 +4,7 @@ title: Określ stan swoich rzeczy
 description: Ustaw stany, w jakich może być składnik mienia, od najlepszego do najgorszego, każdy z własnym kolorem.
 slug: okresl-stan-swoich-rzeczy
 section: szablony-i-personalizacja
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Określ stan swoich rzeczy
@@ -15,7 +15,7 @@ Otwórz ustawienia i w sekcji **Mienie** wybierz **Stany mienia**.
 
 Twoje konto zaczyna od sześciu, od najlepszego do najgorszego: **Nowe**, **Jak nowe**, **Używane**, **Zużyte**, **Uszkodzone** i **Zepsute**. Są zapisane w języku, którego użyto przy tworzeniu konta, a każdy z nich można zmienić, przenieść lub usunąć.
 
-Przypisywanie stanu składnikowi mienia pojawi się w jednej z kolejnych wersji. Na razie przygotowujesz listę.
+Składnik mienia nie ma jeszcze własnego stanu. Lista jest oferowana, gdy zapisujesz stan przed i po @doc(customise.possession-maintenance, "czynności konserwacji") oraz stan, w jakim przedmiot wyszedł na @doc(customise.possession-loans, "wypożyczenie") i w jakim wrócił.
 
 ## Dodaj stan
 

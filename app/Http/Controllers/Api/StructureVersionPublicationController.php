@@ -16,6 +16,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\StructureVersionResource;
 use App\Models\StructureVersion;
 use App\Models\Template;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -37,10 +38,11 @@ class StructureVersionPublicationController extends Controller
                 user: $request->user(),
                 structureVersion: $version,
                 changeNote: $validated['change_note'] ?? null,
+                reachesSensitiveFields: $request->user()->reachesSensitiveFields(),
             )->execute();
         } catch (InvalidArgumentException $e) {
             throw ValidationException::withMessages(['change_note' => $e->getMessage()]);
-        } catch (PublishedVersionIsFrozen|CannotPublishAnEmptyPage $e) {
+        } catch (AuthorizationException|PublishedVersionIsFrozen|CannotPublishAnEmptyPage $e) {
             throw ValidationException::withMessages(['version' => $e->getMessage()]);
         }
 

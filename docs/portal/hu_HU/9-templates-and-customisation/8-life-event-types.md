@@ -4,7 +4,7 @@ title: Adj hozzá saját tevékenységtípusokat
 description: Adj hozzá a szükséges tevékenységtípusokat, például egy vasárnapi családi ebédet, ikonnal, színnel és kategóriával.
 slug: adj-hozza-sajat-tevekenysegtipusokat
 section: sablonok-es-testreszabas
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Adj hozzá saját tevékenységtípusokat
@@ -27,7 +27,7 @@ Válassz egy jelet, vagyis az ikont és a színt, amellyel az idővonalon megjel
 :::
 
 :::step title="Add hozzá a mezőit"
-A **Mezők** alatt add hozzá, amit minden alkalommal meg szeretnél kérdezni, például `Ki volt a házigazda`, a **Rövid szöveg** választással itt: **Az elfogadott válasz fajtája**, vagy `Hozott étel`, **Legördülő lista** típussal. Választáshoz add hozzá a megfogalmazásokat a **Felkínált lehetőségek** alatt. Pipáld be a **Kötelező** jelölőnégyzetet, ha egy mezőt mindig ki kell tölteni. Ha sok a mező, csoportosítsd őket a **Csoport hozzáadása** gombbal.
+A **Mezők** alatt add hozzá, amit minden alkalommal meg szeretnél kérdezni, például `Ki volt a házigazda`, a **Rövid szöveg** választással itt: **Az elfogadott válasz fajtája**, vagy `Hozott étel`, **Legördülő lista** típussal. Választáshoz add hozzá a megfogalmazásokat a **Felkínált lehetőségek** alatt. Pipáld be a **Kötelező** jelölőnégyzetet, ha egy mezőt mindig ki kell tölteni. Ha sok a mező, csoportosítsd őket a **Blokk hozzáadása** gombbal.
 :::
 
 :::step title="Add hozzá"

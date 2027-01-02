@@ -4,7 +4,7 @@ title: Opisz rzeczy, które posiadasz
 description: Skonfiguruj rodzaje rzeczy, które posiadasz, i szczegóły, jakie niesie każdy rodzaj, wspólne dla każdego sejfu twojego konta.
 slug: typy-mienia
 section: szablony-i-personalizacja
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Opisz rzeczy, które posiadasz
@@ -19,7 +19,7 @@ Twoje konto ma już 25 gotowych typów, każdy z polami, które do niego pasują
 
 Są napisane w języku, który wybrano przy rejestracji. Są twoje jak każdy typ, który tworzysz: zmieniaj ich nazwy, zmieniaj ich pola albo usuwaj te, których nie potrzebujesz. Usunięty typ nie wraca.
 
-Typ opisuje rodzaj rzeczy. To, gdzie rzeczy są przechowywane, to osobna lista [lokalizacji](locations), a same rzeczy to twoje @doc(customise.possessions, "składniki mienia").
+Typ opisuje rodzaj rzeczy. To, gdzie rzeczy są przechowywane, to osobna lista @doc(customise.locations, "lokalizacji"), a same rzeczy to twoje @doc(customise.possessions, "składniki mienia").
 
 ## Dodaj typ
 
@@ -55,6 +55,7 @@ Usunięcie grupy zachowuje jej pola. Stają się polami samodzielnymi, po tych, 
 | --- | --- |
 | Tekst | Kilka słów, takich jak numer seryjny |
 | Liczba | Ilość, taką jak moc znamionowa |
+| Rok | Rok, taki jak rocznik |
 | Data | Dzień, taki jak koniec gwarancji |
 | Tak lub nie | Jedną z dwóch odpowiedzi |
 | Wybór z listy | Jeden z wpisanych przez ciebie wyborów |

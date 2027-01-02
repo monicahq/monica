@@ -90,7 +90,7 @@ $payment = [
 ];
 
 $paymentAttributes = [
-    ['name' => 'provider_id', 'type' => 'string', 'description' => 'The id of the invoice at Stripe, which is also this record\'s id. It is what makes a confirmation Stripe sends twice recognisable as one payment.'],
+    ['name' => 'provider_id', 'type' => 'string', 'description' => "The id of the invoice at Stripe, which is also this record's id. It is what makes a confirmation Stripe sends twice recognisable as one payment."],
     ['name' => 'offer', 'type' => 'string', 'description' => 'Which plan was paid for: monthly, yearly or lifetime. It is kept as it stood on the day, so retagging a price at Stripe never rewrites the history, and it is null when the catalogue no longer knows the price that was charged.'],
     ['name' => 'status', 'type' => 'string', 'description' => 'The state of the invoice, as Stripe names it.'],
     ['name' => 'total', 'type' => 'integer', 'description' => 'What was paid, in the smallest unit of the currency, tax included.'],
@@ -114,7 +114,7 @@ $billingFields = [
     ['name' => 'data.attributes.purchased_at', 'type' => 'timestamp', 'description' => 'When the one time purchase was ordered, as a count of seconds, null when it never was.'],
     ['name' => 'data.attributes.order', 'type' => 'object', 'description' => 'The one time purchase, null when nothing was ever ordered. A checkout nobody paid is not one, and an order that stopped holding stays here so that the end of access can be read.'],
     ['name' => 'data.attributes.order.provider_id', 'type' => 'string', 'description' => 'The checkout session at Stripe the order was placed through.'],
-    ['name' => 'data.attributes.order.status', 'type' => 'string', 'description' => 'The state in Stripe\'s own words: paid while it holds full access, then refunded or disputed once money went back.'],
+    ['name' => 'data.attributes.order.status', 'type' => 'string', 'description' => "The state in Stripe's own words: paid while it holds full access, then refunded or disputed once money went back."],
     ['name' => 'data.attributes.order.offer', 'type' => 'string', 'description' => 'Which plan was bought, read from the price, null once Stripe no longer knows that price. A paid order holds full access whatever the answer.'],
     ['name' => 'data.attributes.order.price_id', 'type' => 'string', 'description' => 'The price at Stripe the order was placed against, kept as it was at the sale.'],
     ['name' => 'data.attributes.order.ordered_at', 'type' => 'timestamp', 'description' => 'When the checkout was opened, as a count of seconds.'],
@@ -201,10 +201,17 @@ return [
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'queryParams' => [
                 [
+                    'name' => 'page',
+                    'type' => 'integer',
+                    'required' => false,
+                    'description' => 'Which page to answer with.',
+                    'default' => '1',
+                ],
+                [
                     'name' => 'per_page',
                     'type' => 'integer',
                     'required' => false,
-                    'description' => 'How many payments one page holds. Brought into the allowed range rather than refused.',
+                    'description' => 'How many payments one page holds, between 1 and 100. Brought into the allowed range rather than refused.',
                     'default' => '25',
                     'example' => '50',
                 ],
@@ -238,7 +245,7 @@ return [
                     'example' => 'in_1QdundieAwards',
                 ],
             ],
-            'returns' => 'A payment object. Another account\'s payment answers 404, the same as one that does not exist.',
+            'returns' => "A payment object. Another account's payment answers 404, the same as one that does not exist.",
             'response' => ['data' => $payment],
         ],
         [
@@ -270,7 +277,7 @@ return [
                     'example' => 'eur',
                 ],
             ],
-            'returns' => 'A checkout_session object carrying the URL. 422 when the price is not a plan this account may take up, and 503 when Stripe did not answer, in which case nothing was charged and nothing changed.',
+            'returns' => 'A checkout_session object carrying the URL. 422 on price_id when the price is not a plan this account may take up (This account cannot take up that plan.), and 503 when Stripe did not answer, in which case nothing was charged and nothing changed.',
             'responseStatus' => 201,
             'response' => [
                 'data' => [
@@ -304,7 +311,7 @@ return [
                     'example' => 'price_1QdundieYearly',
                 ],
             ],
-            'returns' => 'The billing object as it now stands, with scheduled_offer set. 422 when there is no subscription, when it is already ending, when a move is already waiting, or when the price is not a longer subscription.',
+            'returns' => 'The billing object as it now stands, with scheduled_offer set. 422 on price_id when there is no subscription (There is no subscription on this account.), when it is already ending (The subscription is already ending.), when a move is already waiting (The subscription already moves up at its next renewal.), when the price is not a subscription this account can move to (This plan is not a subscription this account can move to.), when it is not a longer subscription (The subscription can only move up to a longer one.), or when Stripe refused the change (Stripe refused the change, so nothing was changed.).',
             'response' => ['data' => $billing],
         ],
         [
@@ -320,7 +327,7 @@ return [
                 'Until that day the cancellation can be taken back, at no charge, with the endpoint below.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
-            'returns' => 'Nothing. 422 when there is no subscription to cancel, or when it is already ending.',
+            'returns' => 'Nothing. 422 on subscription when there is no subscription to cancel (There is no subscription on this account.), or when it is already ending (The subscription is already ending.).',
             'responseStatus' => 204,
         ],
         [
@@ -335,7 +342,7 @@ return [
                 'The renewal date does not move and nothing is charged for changing your mind. It works only while the paid period is still running, which is exactly while the billing object carries ends_at.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
-            'returns' => 'The billing object, with ends_at back to null. 422 when there is no subscription, or when it is not ending.',
+            'returns' => 'The billing object, with ends_at back to null. 422 on subscription when there is no subscription (There is no subscription on this account.), when it is not ending (The subscription is not ending, so there is nothing to keep.), or when Stripe refused the change (Stripe refused the change, so nothing was changed.).',
             'response' => ['data' => $billing],
         ],
         [
@@ -345,12 +352,12 @@ return [
             'label' => 'Open the portal',
             'method' => 'POST',
             'path' => '/billing/portal-sessions',
-            'description' => 'Open Stripe\'s own customer portal and answer the page to send the owner to.',
+            'description' => "Open Stripe's own customer portal and answer the page to send the owner to.",
             'body' => [
                 'The portal is where invoices are read and the card on file is changed. Cancelling, resuming and moving up are turned off there on purpose, so that those decisions are made in one place, through this API or the product.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
-            'returns' => 'A portal_session object carrying the URL. 422 when Stripe does not know the account yet, which is the case until something has been paid, and 503 when Stripe did not answer.',
+            'returns' => 'A portal_session object carrying the URL. 422 on account when Stripe does not know the account yet, which is the case until something has been paid (Stripe does not know this account yet, because nothing has been paid from it.), and 503 when Stripe did not answer.',
             'responseStatus' => 201,
             'response' => [
                 'data' => [

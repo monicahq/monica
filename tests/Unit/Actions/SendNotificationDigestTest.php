@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Notifications\RefusingChannel;
 use Tests\TestCase;
 
-class SendNotificationDigestTest extends TestCase
+final class SendNotificationDigestTest extends TestCase
 {
     use RefreshDatabase;
 

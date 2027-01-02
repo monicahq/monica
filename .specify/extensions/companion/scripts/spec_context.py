@@ -18,6 +18,25 @@ import sys
 from pathlib import Path
 
 
+def utf8_streams() -> None:
+    """Read and print UTF-8: Windows hands a piped script its code page, which crashes on `→` and garbles accents."""
+    for stream, errors in ((sys.stdin, "strict"), (sys.stdout, "backslashreplace"), (sys.stderr, "backslashreplace")):
+        if stream is not None:
+            stream.reconfigure(encoding="utf-8", errors=errors)
+
+
+def until_closed(act, *args, **kwargs):
+    """Windows refuses to replace or remove a file another process has open: try for about a second before failing."""
+    import time
+
+    for _ in range(100 if os.name == "nt" else 0):
+        try:
+            return act(*args, **kwargs)
+        except PermissionError:
+            time.sleep(0.01)
+    return act(*args, **kwargs)
+
+
 #: Where the pipeline build leaves resolved templates; the shipped doctor reads it too.
 BUILT_TEMPLATES_REL = os.path.join(".specify", "companion", "built")
 STEP_TEMPLATES = {
@@ -37,10 +56,13 @@ def core_template_text(project_root, name: str):
 
 # Canonical vocab (mirrors src/core/types/specContext.ts). Kept here only to
 # reject the legacy terminal step and to avoid regressing an advanced spec.
-CANONICAL_STEPS = {"specify", "clarify", "plan", "tasks", "analyze", "implement", "converge"}
-STEP_ORDER = {"specify": 0, "clarify": 1, "plan": 2, "tasks": 3, "analyze": 4, "implement": 5, "converge": 6}
+CANONICAL_STEPS = {"specify", "clarify", "plan", "tasks", "analyze", "checklist", "implement", "converge"}
+STEP_ORDER = {"specify": 0, "clarify": 1, "plan": 2, "tasks": 3, "analyze": 4, "checklist": 5, "implement": 6, "converge": 7}
+#: Steps a person runs beside the pipeline, any number of times. Each run is in the history and
+#: none moves the spec's status or current step. Mirrors SIDE_STEPS in specContext.ts.
+SIDE_STEPS = ("clarify", "analyze", "checklist")
 # The single home for the step -> canonical completed-status map. `--advance`
-# flips status to this when finishing a step; clarify/analyze are absent (no
+# flips status to this when finishing a step; the side steps are absent (no
 # status advance) so the verb records only the finish for them.
 STEP_COMPLETED_STATUS = {
     "specify": "specified",
@@ -136,7 +158,7 @@ def _repo_root() -> Path:
     try:
         out = subprocess.run(
             ["git", "rev-parse", "--show-toplevel"],
-            capture_output=True, text=True, check=True,
+            capture_output=True, encoding="utf-8", errors="replace", check=True,
         ).stdout.strip()
         if out:
             git_top = Path(out).resolve()
@@ -160,7 +182,7 @@ def _repo_root_for(path: Path) -> Path:
     try:
         out = subprocess.run(
             ["git", "-C", str(path), "rev-parse", "--show-toplevel"],
-            capture_output=True, text=True, check=True,
+            capture_output=True, encoding="utf-8", errors="replace", check=True,
         ).stdout.strip()
         if out:
             return Path(out)
@@ -195,7 +217,7 @@ def _git_branch(root: Path) -> str | None:
     try:
         out = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "--abbrev-ref", "HEAD"],
-            capture_output=True, text=True, check=True,
+            capture_output=True, encoding="utf-8", errors="replace", check=True,
         ).stdout.strip()
         return out or None
     except (subprocess.CalledProcessError, FileNotFoundError):
@@ -539,7 +561,7 @@ def _owner_is_gone(owner: str) -> bool:
     return False
 
 
-def _reclaim_lock(lock: Path, owner: str | None) -> None:
+def _reclaim_lock(lock: Path, owner: str | None, mine: bool = False) -> None:
     """Remove the lock, but only while it still carries the token we saw.
 
     An unreadable owner is not a reason to reclaim. It means the file was
@@ -551,7 +573,11 @@ def _reclaim_lock(lock: Path, owner: str | None) -> None:
     try:
         if _read_lock_owner(lock) != owner:
             return
-        lock.unlink(missing_ok=True)
+        # Only our own lock is tried again: by the next try, another waiter may have taken the one we saw.
+        if mine:
+            until_closed(lock.unlink, missing_ok=True)
+        else:
+            lock.unlink(missing_ok=True)
     except OSError:
         pass
 
@@ -631,7 +657,7 @@ def _acquire_lock(target: Path) -> None:
     give_up_at = time.monotonic() + _LOCK_MAX_WAIT_S
     while True:
         try:
-            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+            fd = until_closed(os.open, lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
         except FileExistsError:
             pass
         except OSError as exc:
@@ -678,7 +704,7 @@ def _release_lock(target: Path) -> None:
         return
     _stop_refresh(target)
     try:
-        _reclaim_lock(_lock_path(target), token)
+        _reclaim_lock(_lock_path(target), token, mine=True)
     except OSError:
         pass
 
@@ -957,6 +983,18 @@ def _has_step_start(log: list, step: str, substep: object = None) -> bool:
         and _entry_kind(e) == "start"
         for e in log
     )
+
+
+def _latest_run_ended(log: list, step: str) -> bool:
+    """Whether the step's last boundary is a finish. A build in parts has several runs, each with its own."""
+    latest = next((e for e in reversed(log) if isinstance(e, dict)
+                   and e.get("step") == step and _is_step_level(e)), None)
+    return latest is not None and _entry_kind(latest) == "complete"
+
+
+def _part_built(ctx: dict, log: list) -> bool:
+    """A build of one part ended and left the rest: implement's run is closed, its status is not."""
+    return ctx.get("status") == "implementing" and _latest_run_ended(log, "implement")
 
 
 def _has_complete(log: list, step: str, task: object = None) -> bool:

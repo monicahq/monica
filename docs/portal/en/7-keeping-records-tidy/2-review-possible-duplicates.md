@@ -4,7 +4,7 @@ title: Review possible duplicates
 description: See which contacts Monica suggests might be the same person, why it suggested them, and mark the pairs that are not.
 slug: review-possible-duplicates
 section: keeping-records-tidy
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Review possible duplicates
@@ -22,7 +22,7 @@ Each pair says why it was suggested, for example **their names are alike** or **
 
 The contact that stands for you is never suggested.
 
-Monica looks in the background, at three moments: shortly after you add a contact, every night across the whole vault, and whenever you ask it to. The nightly search is also the one that notices a template that has just gained an identifying field. While an import is writing into a vault, Monica waits, and searches that vault once when the import ends.
+Monica looks in the background, at three moments: shortly after you add a contact or change their name, every night across the whole vault, and whenever you ask it to. The nightly search is also the one that notices a template that has just gained an identifying field. While an import is writing into a vault, Monica waits, and searches that vault once when the import ends.
 
 ## Open the list
 

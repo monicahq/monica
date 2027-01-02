@@ -40,7 +40,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RouteProtectionTest extends TestCase
+final class RouteProtectionTest extends TestCase
 {
     use RefreshDatabase;
 

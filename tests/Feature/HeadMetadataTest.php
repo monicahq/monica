@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HeadMetadataTest extends TestCase
+final class HeadMetadataTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -122,7 +122,7 @@ class HeadMetadataTest extends TestCase
     {
         $description = 'Learn how Monica works, and connect it to your scripts, your assistant and your devices.';
 
-        $this->get(route('docs.index'))
+        $this->get(route('docs.index'), ['Accept-Language' => 'en'])
             ->assertSee("<meta name=\"description\" content=\"{$description}\">", escape: false)
             ->assertSee('<meta property="og:title" content="Documentation">', escape: false)
             ->assertSee("<meta property=\"og:description\" content=\"{$description}\">", escape: false)

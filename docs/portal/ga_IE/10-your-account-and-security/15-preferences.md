@@ -4,7 +4,7 @@ title: Roghnaigh do theanga, do fhormáidí agus do chrios ama
 description: Socraigh an teanga, na formáidí ama agus dáta, na deighilteoirí uimhreacha, an crios ama agus liosta na dtaisceadán a úsáideann Monica duit ar gach gléas.
 slug: roghanna
 section: do-chuntas-agus-slandail
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Roghnaigh do theanga, do fhormáidí agus do chrios ama
@@ -15,7 +15,7 @@ Oscail do shocruithe agus roghnaigh **Roghanna**. Sábháiltear gach rogha chomh
 
 ## Teanga agus formáidí
 
-- Is í **Teanga** an teanga ina dtaispeántar Monica. Labhraíonn Monica 31 teanga. Sortáiltear ainmneacha do theagmhálaithe freisin mar a shortálann an teanga sin.
+- Is í **Teanga** an teanga ina dtaispeántar Monica. Labhraíonn Monica 33 teanga. Sortáiltear ainmneacha do theagmhálaithe freisin mar a shortálann an teanga sin.
 - Is é **Formáid ama** **24 uair**, mar 14:00, nó **12 uair**, mar 2:00 PM.
 - Socraíonn **Formáid dáta** ord an lae, na míosa agus na bliana. Taispeánann an liosta gach rogha mar dháta samplach, mar 21/09/2026. Leanann an chéad cheann gnáthord do theanga.
 - Socraíonn **Formáid uimhreacha** na deighilteoirí in uimhir. Taispeánann an liosta gach rogha mar shampla, mar 1,234.56. Leanann an chéad cheann do theanga.

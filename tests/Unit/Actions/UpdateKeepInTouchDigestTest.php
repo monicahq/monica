@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateKeepInTouchDigestTest extends TestCase
+final class UpdateKeepInTouchDigestTest extends TestCase
 {
     use RefreshDatabase;
 

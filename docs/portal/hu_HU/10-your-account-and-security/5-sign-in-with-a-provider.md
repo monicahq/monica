@@ -4,7 +4,7 @@ title: Bejelentkezés GitHubbal, Google-lel, Apple-lel, Microsofttal vagy Facebo
 description: Használj GitHub-, Google-, Apple-, Microsoft- vagy Facebook-fiókot a bejelentkezéshez, és csatlakoztass egyet a már meglévő fiókodhoz.
 slug: bejelentkezes-kulso-szolgaltatoval
 section: fiok-es-biztonsag
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bejelentkezés GitHubbal, Google-lel, Apple-lel, Microsofttal vagy Facebookkal
@@ -43,7 +43,7 @@ Ha kéri, jelentkezz be a szolgáltatásnál, és engedélyezd a Monicát. Vissz
 :::
 ::::
 
-A fiókod egyszerre egy szolgáltatáshoz csatlakoztatható. Váltáshoz előbb válaszd le a jelenlegit.
+A fiókod több szolgáltatáshoz is csatlakoztatható, mindegyikhez egyszer. Egy újabb csatlakoztatása új bejelentkezési módot ad hozzá, és egyet sem vesz el.
 
 ## Szolgáltatás leválasztása
 

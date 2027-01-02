@@ -4,7 +4,7 @@ title: Notizen schreiben
 description: Schreiben Sie freien Text in einen Ordner, mit Überschriften, Aufzählungen und Aufgaben, die Sie beim Lesen abhaken können.
 slug: notizen
 section: wissen
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Notizen schreiben
@@ -58,6 +58,14 @@ Das Menü **Markdown** neben **Bearbeiten** arbeitet mit dem Text der Notiz, wie
 - **Als MD herunterladen** speichert ihn als `.md`-Datei, die nach der Notiz benannt ist.
 
 Das Menü erscheint, sobald eine Notiz Text enthält.
+
+## Eine Notiz als PDF exportieren
+
+Nutzen Sie ein PDF, um eine Notiz jemandem zu geben, der Monica nicht nutzt, oder um sie auszudrucken. Klicken Sie neben dem Menü **Markdown** auf **Als PDF exportieren**. Ihr Browser öffnet sein Druckfenster: Wählen Sie dort das Speichern als PDF oder einen Drucker.
+
+Das PDF enthält den Titel und den formatierten Text, ohne die Ordner und Schaltflächen ringsum. Die Seitengröße sowie ein Datum oder eine Adresse, die Ihr Browser an den Rändern hinzufügt, stellen Sie im selben Fenster ein.
+
+Die Schaltfläche erscheint, sobald eine Notiz Text enthält.
 
 ## Eine Notiz bearbeiten oder löschen
 

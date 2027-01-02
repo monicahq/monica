@@ -4,7 +4,7 @@ title: Palitan ang template ng contact
 description: Ilipat ang isang tao sa ibang template, tingnan muna kung ano ang mangyayari sa lahat ng isinulat mo tungkol sa kanya, at bumalik kung magbago ang isip mo.
 slug: palitan-ang-template-ng-contact
 section: mga-tao
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Palitan ang template ng contact
@@ -122,8 +122,7 @@ Magagawa ng mga script at AI assistant ang parehong bagay, sa parehong mga tuntu
 
 ## Ano ang hindi mo pa magagawa
 
-- **Palitan ang template ng bagay na hindi tao**, tulad ng hayop. Mga contact lang ang makakapagpalit ng template sa ngayon.
-- **Magpalit para sa maraming tao nang sabay.** Sa screen, isang tao sa bawat pagkakataon ang pinapalitan mo.
+- **Palitan ang template ng iisang profile**, tulad ng isang hayop. Sabay-sabay na nagpapalit ng template ang mga profile, mula sa pahinang **Estadistika** ng listahan nila, gaya ng ipinaliliwanag ng @doc(templates.change-many).
 - **Pumili ng template na naka-off.** Hindi iniaalok ang template na naka-off. Nananatili rito ang taong nandoon na hanggang ilipat mo sila.
 
 ## Mga susunod na hakbang

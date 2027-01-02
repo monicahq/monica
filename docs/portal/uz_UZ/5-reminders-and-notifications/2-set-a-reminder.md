@@ -4,7 +4,7 @@ title: Eslatma oʻrnatish
 description: Monica’dan odam haqida siz tanlagan kun va vaqtda, bir marta yoki takrorlanadigan jadval boʻyicha xabar berishni soʻrang.
 slug: eslatma-ornatish
 section: eslatmalar-va-bildirishnomalar
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Eslatma oʻrnatish
@@ -31,7 +31,7 @@ Toʻliq shakl uchun panel pastidagi **Joey’ning barcha eslatmalari** ni, soʻn
 :::
 
 :::step title="Nima haqida ekanini ayting"
-**U nima deyishi kerakligi** maydoniga `Joey’dan tinglov qanday oʻtganini soʻrang` deb yozing. Bu siz oladigan bildirishnomaning matni.
+**U nima deyishi kerakligi** maydoniga (qisqa shaklda **Nimani eslatib turaylik?**) `Joey’dan tinglov qanday oʻtganini soʻrang` deb yozing. Bu siz oladigan bildirishnomaning matni.
 
 ::screenshot{label="Eslatma qoʻshish shakli: U nima deyishi kerakligi, Sana, Mahalliy vaqt, Qanchalik tez-tez va Vaqt mintaqasi" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Toʻliq shakl uchun panel pastidagi **Joey’ning barcha eslatmalari** ni, soʻn
 :::
 
 :::step title="Qanchalik tez-tez ekanini tanlang"
-**Qanchalik tez-tez** maydonida **Bir marta va boshqa yoʻq**, **Har hafta**, **Har oy** yoki **Har yili** ni tanlang. Takrorlanadigan eslatma uchun **Har shuncha vaqtda** oraliqni belgilaydi: `3` bilan **Har oy** sizga har uch oyda xabar beradi.
+**Qanchalik tez-tez** maydonida (qisqa shaklda **Takrorlash**) **Bir marta va boshqa yoʻq**, **Har hafta**, **Har oy** yoki **Har yili** ni tanlang. Takrorlanadigan eslatma uchun **Har shuncha vaqtda** oraliqni belgilaydi: `3` bilan **Har oy** sizga har uch oyda xabar beradi.
 :::
 
 :::step title="Vaqtni tanlang"
-**Mahalliy vaqt** maydonida bu haqda eshitmoqchi boʻlgan soatni tanlang. Standart qiymat 9:00. Qisqa shaklda vaqt va vaqt mintaqasini koʻrish uchun **Bildirishnoma vaqti** yonidagi **Oʻzgartirish** ni tanlang.
+**Mahalliy vaqt** maydonida bu haqda eshitmoqchi boʻlgan soatni tanlang. Standart qiymat 9:00. Qisqa shaklda **Vaqt** va vaqt mintaqasini koʻrish uchun **Bildirishnoma vaqti** yonidagi **Oʻzgartirish** ni tanlang.
 :::
 
 :::step title="Qoʻshing"
@@ -68,7 +68,7 @@ Kontaktning eslatmalar sahifasida eslatma menyusini oching va **Tahrirlash** ni 
 Sana maydonidan yaratilgan eslatmaning tahrirlanadigan oʻz sanasi yoʻq. Buning oʻrniga kontakt boʻlimida sanani oʻzgartiring yoki uni toʻxtatish uchun **Menga bu sanani eslatib turing** belgisini olib tashlang.
 
 :::warning
-Eslatmani oʻchirishni ortga qaytarib boʻlmaydi. Boshqa hech narsa yuborilmaydi va javob kutayotgan sanalar tashlab yuboriladi. Allaqachon bergan javoblaringiz saqlanadi.
+Eslatmani oʻchirish uni toʻxtatadi. Boshqa hech narsa yuborilmaydi va javob kutayotgan sanalar tashlab yuboriladi. Allaqachon bergan javoblaringiz saqlanadi. Eslatma seyfning chiqindi qutisida 30 kun turadi va u yerdan qayta tiklanishi mumkin.
 :::
 
 Uni oʻchirish uchun eslatma menyusini oching va **O’chirish** ni, soʻng **Eslatmani oʻchirish** ni tanlang.

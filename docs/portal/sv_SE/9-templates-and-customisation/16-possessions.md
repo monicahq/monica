@@ -4,7 +4,7 @@ title: Lägg till något du äger
 description: Registrera något du äger i ett valv, med dess typ, var den förvaras, vad den är värd och dess taggar.
 slug: lagg-till-nagot-du-ager
 section: mallar-och-anpassning
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Lägg till något du äger
@@ -27,7 +27,7 @@ Välj en ägodel i **Alla ägodelar** för att öppna dess sida. Överst på sid
 
 **Översikt** visar dess beskrivning och sedan, under **Information**, de fält i dess typ som du har fyllt i, i de grupper som typen definierar. Fält som lämnats tomma visas inte. Bredvid dem anger **Nuvarande uppskattat värde** dess senaste @doc(customise.possession-valuations, "värdering"), varifrån den kommer och hur den förändrades jämfört med den förra, eller dess uppgivna värde så länge den saknar värdering. En kort lista anger dess typ, var den förvaras, dess status, hur och när du fick den och av vem (båda läses från dess @doc(customise.possession-transactions, "transaktioner")), vem som försäkrar den och för hur mycket (läses från dess @doc(customise.possession-insurance, "försäkring")), och hur många du har när det är fler än en.
 
-**Transaktioner** registrerar de pengar och det ägande som bytte händer för den, **Försäkring** registrerar hur den är försäkrad, en post per försäkringsperiod, **Värderingar** registrerar vad den är värd över åren, **Proveniens** registrerar @doc(customise.possession-provenance, "var den kommer ifrån") och vem som har haft den, **Underhåll** registrerar @doc(customise.possession-maintenance, "arbetet som gjorts på den"), en post per jobb, **Lån** registrerar @doc(customise.possession-loans, "vem som har den") när den lämnar dina händer utan att byta ägare, och **Platser** registrerar @doc(customise.possession-locations, "var den förvaras") nu och överallt där den har funnits. Sidans sista avsnitt, **Dokument**, finns i listan men kommer i en senare version.
+**Tidslinje** samlar allt som är registrerat i de andra avsnitten i en lista, som @doc(customise.possession-timeline) visar. **Transaktioner** registrerar de pengar och det ägande som bytte händer för den, **Försäkring** registrerar hur den är försäkrad, en post per försäkringsperiod, **Värderingar** registrerar vad den är värd över åren, **Proveniens** registrerar @doc(customise.possession-provenance, "var den kommer ifrån") och vem som har haft den, **Underhåll** registrerar @doc(customise.possession-maintenance, "arbetet som gjorts på den"), en post per jobb, **Lån** registrerar @doc(customise.possession-loans, "vem som har den") när den lämnar dina händer utan att byta ägare, och **Platser** registrerar @doc(customise.possession-locations, "var den förvaras") nu och överallt där den har funnits. Sidans sista avsnitt, **Dokument**, finns i listan men kommer i en senare version.
 
 **Redigera** öppnar formuläret som du lade till ägodelen med, ifyllt med det den innehåller: dess namn, dess beskrivning, fälten i dess typ, var den förvaras, dess uppgivna värde, dess taggar och om den är framhävd. Ändra det du behöver och välj **Spara ändringar**. Dess typ går inte att ändra. Att tömma ett fält tar bort det som fanns i det.
 

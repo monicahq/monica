@@ -4,7 +4,7 @@ title: Chia sẻ mẫu dưới dạng tệp
 description: Xuất một mẫu hoặc một mục thành tệp và nhập nó vào một tài khoản hoặc phiên bản khác.
 slug: nhap-va-xuat
 section: mau-va-tuy-chinh
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Chia sẻ mẫu dưới dạng tệp
@@ -25,7 +25,7 @@ Chỉ một mẫu có bản đã công bố mới xuất được.
 
 ::::steps
 :::step title="Mở màn hình chia sẻ"
-Mở mẫu trong phần thiết lập của bạn, mở menu của **Tạo bản mới**, và chọn **Chia sẻ lên chợ**. Màn hình **Chia sẻ Bạn bè**, với tên mẫu của bạn, đưa ra hai cách chia sẻ.
+Mở mẫu trong phần thiết lập của bạn, mở menu của **Tạo bản mới**, và chọn **Chia sẻ lên chợ**, mục này ghi **Xuất mẫu** khi chợ chưa mở trên tài khoản của bạn. Màn hình **Chia sẻ Bạn bè**, với tên mẫu của bạn, đưa ra hai cách chia sẻ.
 :::
 
 :::step title="Mở tệp"

@@ -21,7 +21,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldReminderTest extends TestCase
+final class FieldReminderTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -71,7 +71,7 @@ class FieldReminderTest extends TestCase
         ]));
 
         $rendered->assertSee('x-bind:disabled="! fitsTheCalendar(\'monthly:4\')"', escape: false);
-        $rendered->assertDontSee('fitsTheCalendar(\'once\')', escape: false);
+        $rendered->assertDontSee("fitsTheCalendar('once')", escape: false);
         $rendered->assertSee('A date in another calendar comes back once a year: choose Only once or a yearly rhythm.', escape: false);
     }
 

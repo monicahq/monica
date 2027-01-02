@@ -4,7 +4,7 @@ title: Vietos, kuriose laikomi jūsų daiktai
 description: Apibūdinkite vietas, kuriose laikomi jūsų daiktai, nuo namo iki dėžės lentynoje.
 slug: vietos-kuriose-laikomi-jusu-daiktai
 section: sablonai-ir-pritaikymas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Vietos, kuriose laikomi jūsų daiktai
@@ -49,4 +49,4 @@ Prie vietos pasirinkite **Ištrinti**. Mygtukas lieka pilkas, kol vietoje yra ki
 
 ## Kas patenka į vietą
 
-Vietos yra tai, kur bus laikomi jūsų turimi daiktai, kai patys daiktai galės būti užrašomi. Iki tol sukurkite vietas, kurių jums reikės. Daiktų rūšys ir kiekvienos rūšies detalės yra [turto tipai](possession-types).
+Vietos yra tai, kur laikomi jūsų @doc(customise.possessions, "turto objektai"), kaip parodo @doc(customise.possession-locations). Daiktų rūšys ir kiekvienos rūšies detalės yra @doc(customise.possession-types, "turto tipai").

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendRecordsToSearchTest extends TestCase
+final class SendRecordsToSearchTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -35,7 +35,9 @@ class SendRecordsToSearchTest extends TestCase
             $this->assertSame(0, DB::table('jobs')->count());
         });
 
-        $payload = json_decode(DB::table('jobs')->sole()->payload, true);
+        $job = DB::table('jobs')->sole();
+        $payload = json_decode($job->payload, true);
+        $this->assertSame('default', $job->queue);
         $this->assertSame(SendRecordsToSearch::class, $payload['displayName']);
     }
 

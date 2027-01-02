@@ -4,7 +4,7 @@ title: Keep a date in another calendar
 description: Record a birthday or an anniversary in the Chinese, Korean, Hebrew, Islamic or Persian calendar, and see when Monica brings it round each year.
 slug: keep-a-date-in-another-calendar
 section: people
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Keep a date in another calendar
@@ -17,7 +17,7 @@ Any date that comes back every year can be kept this way: a birthday, a wedding 
 
 ::::steps
 :::step title="Open the date"
-Open the contact, then edit the section holding the date, such as **Personal information** for **Birthday**.
+Open the contact, then edit the section holding the date, such as **Personal details** for **Birthday**.
 :::
 
 :::step title="Choose the calendar"

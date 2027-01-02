@@ -4,7 +4,7 @@ title: Jeg får ikke e-poster
 description: Sjekk søppelpostmappen, adressen din og loggen Sendte e-poster for å finne ut hvorfor en e-post om innlogging, passord eller påminnelse ikke kom frem.
 slug: jeg-far-ikke-e-poster
 section: feilsoking
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Jeg får ikke e-poster
@@ -31,7 +31,7 @@ Hvis du kan logge inn, åpner du innstillingene dine, velger **Logger** og ser p
 
 Når ingen e-post går ut i det hele tatt, sjekker du disse, i rekkefølge:
 
-1. **En køarbeider kjører, og betjener køen `high`.** Hver e-post Monica sender, venter i køen `high`, bortsett fra testmeldingen til en varslingskanal. Uten en arbeider som behandler den køen, sendes ingenting.
+1. **En køarbeider kjører, og betjener køene `high` og `low`.** Hver e-post Monica sender, venter i køen `high`, bortsett fra testmeldingen til en varslingskanal, som sendes med en gang, og den daglige oppsummeringen og e-posten **Hold kontakten**, som sendes fra køen `low`. Uten en arbeider som behandler disse køene, sendes ingenting.
 2. **En e-posttjeneste er konfigurert.** Sjekk e-postinnstillingene til instansen, i miljøet eller på konfigurasjonsskjermen til administratoren.
 3. **Postleveransen skriver ikke til loggen.** Med `log`-leveransen skrives e-poster til applikasjonsloggen i stedet for å bli sendt. Det er nyttig på en utviklingsmaskin, og aldri det du vil ha i bruk.
 

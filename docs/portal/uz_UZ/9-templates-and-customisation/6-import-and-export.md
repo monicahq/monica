@@ -4,7 +4,7 @@ title: Shablonni fayl sifatida ulashish
 description: Shablonni yoki bitta boʻlimni fayl sifatida eksport qiling va boshqa hisob yoki nusxaga import qiling.
 slug: shablonni-fayl-sifatida-ulashish
 section: shablonlar-va-moslashtirish
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Shablonni fayl sifatida ulashish
@@ -25,7 +25,7 @@ Faqat eʻlon qilingan versiyasi bor shablonni eksport qilish mumkin.
 
 ::::steps
 :::step title="Ulashish ekranini oching"
-Shablonni sozlamalaringizda oching, **Yangi versiya yaratish** menyusini oching va **Bozorda ulashish** ni tanlang. **Doʻstlar ni ulashish** ekrani, shabloningiz nomi bilan, ulashishning ikki yoʻlini taklif qiladi.
+Shablonni sozlamalaringizda oching, **Yangi versiya yaratish** menyusini oching va **Bozorda ulashish** ni tanlang, bozor hisobingizda ochiq boʻlmasa u **Shablonni eksport qilish** deb yoziladi. **Doʻstlar ni ulashish** ekrani, shabloningiz nomi bilan, ulashishning ikki yoʻlini taklif qiladi.
 :::
 
 :::step title="Faylni oching"

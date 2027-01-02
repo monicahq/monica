@@ -360,7 +360,7 @@ return [
             'path' => '/possession-types/{possessionType}/fields/{field}',
             'examplePath' => "/possession-types/{$typeId}/fields/{$conditionId}",
             'description' => 'Rename a field, change its kind and set its choices.',
-            'body' => ['Send only what changes. The name and the kind cannot be null. Options left out keep the choices the field has, and options sent as null or empty clear them. A field that stops being a select field loses its choices. A choice removed from a select field is also removed from every possession that held it, and those possessions then hold no value for the field. The deletion is final.'],
+            'body' => ['Send only what changes. The name and the kind cannot be null. Options left out keep the choices the field has, and options sent as null or empty clear them. A field that stops being a select field loses its choices, and a field that changes kind loses the value every possession held for it. A choice removed from a select field is also removed from every possession that held it, and those possessions then hold no value for the field. The deletion is final.'],
             'rateLimit' => $rateLimit,
             'pathParams' => [$typeParam, $fieldParam],
             'bodyParams' => array_map(fn (array $param): array => [...$param, 'required' => false], $fieldBody),

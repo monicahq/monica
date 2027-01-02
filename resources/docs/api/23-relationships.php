@@ -120,7 +120,7 @@ return [
         [
             'id' => 'relationships-index',
             'returnFields' => ApiDocsFields::page('relationship', 'relationship', 'relationships', $relationshipAttributes),
-            'title' => 'List a contact\'s relationships',
+            'title' => "List a contact's relationships",
             'label' => 'List relationships',
             'method' => 'GET',
             'path' => '/vaults/{vault}/contacts/{contact}/relationships',
@@ -160,7 +160,7 @@ return [
                 ...$namingParams,
                 [...$holdsRoleA, 'required' => false, 'description' => $holdsRoleA['description'].' True when left out.'],
             ],
-            'returns' => 'The relationship object that was added.',
+            'returns' => 'The relationship object that was added. Giving somebody new a record of their own with creates_record answers 422 on first_name when the account on the free plan already holds every contact the plan allows, and when the vault has no template for new contacts (This vault has no template for new contacts to start from. Choose one in the vault settings.).',
             'responseStatus' => 201,
             'response' => ['data' => $relationship],
         ],

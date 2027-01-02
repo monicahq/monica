@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CreateAccountImportTest extends TestCase
+final class CreateAccountImportTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -77,7 +77,7 @@ class CreateAccountImportTest extends TestCase
         $michael = User::factory()->create();
 
         try {
-            DB::transaction(function () use ($michael): void {
+            DB::transaction(function () use ($michael): never {
                 new CreateAccountImport(
                     user: $michael,
                     file: UploadedFile::fake()->createWithContent('monica.json', '{"version": "1.0-preview.1"}'),

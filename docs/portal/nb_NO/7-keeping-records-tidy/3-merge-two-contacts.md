@@ -4,26 +4,24 @@ title: Slå sammen to kontakter
 description: Slå sammen to oppføringer av én person til én, velg hva som beholdes der de er uenige, og angre sammenslåingen om nødvendig.
 slug: sla-sammen-to-kontakter
 section: hold-registeret-ryddig
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Slå sammen to kontakter
 
-Når én person har to oppføringer, slår du dem sammen. Den ene oppføringen blir stående, og den andre tas opp i den: svarene, bildet, påminnelsene og delingslenkene kommer over. Ingenting kastes, og du kan angre sammenslåingen.
+Når én person har to oppføringer, slår du dem sammen. Den ene oppføringen blir stående, og den andre tas opp i den: svarene, bildet, påminnelsene, delingslenkene, gruppemedlemskapene, relasjonene og aktivitetene den deltar i, kommer over. Ingenting kastes, og du kan angre sammenslåingen.
 
 La oss si at telefonen din har synkronisert en ekstra Phoebe Buffay, med jobb-e-posten hennes, ved siden av den Phoebe du skrev inn for hånd. Du beholder din egen oppføring og tar den andre inn i den.
 
 ## Velg hvilken oppføring som blir stående
 
-Oppføringen du starter fra, er den som blir stående. Navnet, adressen og malen dens beholdes. Start derfor fra den beste av de to, vanligvis den du fylte ut selv.
+Oppføringen du starter fra, er den som blir stående. Adressen og malen dens beholdes, og det samme gjelder navnet, med mindre du velger den andres der de to navnene er uenige. Start derfor fra den beste av de to, vanligvis den du fylte ut selv.
 
 Kontakten som står for deg, kan bli stående, men kan aldri tas opp i en annen kontakt.
 
-## Flytt relasjoner og aktiviteter først
+## Relasjoner og aktiviteter
 
-En sammenslåing tar med det som står skrevet på den andre oppføringen, men ikke relasjonene eller aktivitetene den deltar i. De blir værende hos den innlemmede oppføringen, ute av syne.
-
-Før du slår sammen, åpner du fanen **Relasjoner** på oppføringen som forsvinner, og legger til hver av relasjonene på nytt på oppføringen som blir stående, og fjerner dem deretter fra den som forsvinner. For aktivitetene åpner du hver av dem fra oppføringen som forsvinner, og legger til personen som blir stående under **Hvem var der**. @doc(relationships.edit) og @doc(life-events.record) viser hvordan.
+En sammenslåing flytter også relasjonene til den andre oppføringen og aktivitetene den deltar i, over til oppføringen som blir stående. En relasjon oppføringen som blir stående allerede har, med samme person og av samme type, beholdes bare én gang. En aktivitet begge oppføringene deltok i, nevner personen bare én gang.
 
 ## Slå dem sammen
 

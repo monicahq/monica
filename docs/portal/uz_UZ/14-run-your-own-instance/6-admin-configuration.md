@@ -4,7 +4,7 @@ title: Nusxa sozlamalarini administrator maydonidan oʻzgartirish
 description: Nusxangiz sozlamasini administrator maydonidan oʻzgartiring, uni joylashtirish qiymatiga qaytaring, ogohlantirishlarni oʻqing va Telegram botini roʻyxatdan oʻtkazing.
 slug: nusxa-sozlamalarini-administrator-maydonidan-ozgartirish
 section: oz-monica-nusxangizni-ishga-tushiring
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Nusxa sozlamalarini administrator maydonidan oʻzgartirish
@@ -78,6 +78,7 @@ Bir nechta oʻzgarish nimanidir olib qoʻyadi. Ular uchun **Saqlash** ga birinch
 | --- | --- |
 | Kirish havolalarini oʻchirish | Allaqachon yuborilgan havolalar ishlamay qoladi va uni ushlab turgan kishiga kirishning boshqa usuli kerak boʻladi. |
 | Roʻyxatdan oʻtishni ochish | Nusxaga yetib kelgan har kim siz uni yana yopmaguningizcha hisob yarata oladi. |
+| Fikrlarni oʻchirib qoʻyish | Endi hech kim fikr ulasha olmaydi va uni tahrirlay olmaydi. |
 | Bildirishnomalarni kamroq oy saqlash | Eskiroq bildirishnomalar keyingi tozalashda butunlay olib tashlanadi. |
 | Biriktirilmagan fayllarni kamroq kun saqlash | Ancha oldin ajratilgan fayllar olib tashlanishi mumkin va yozuvni tiklash ularni endi qaytarmaydi. |
 | Telegram bot tokeni yoki maxfiy qiymatini almashtirish | Botni qayta roʻyxatdan oʻtkazmaguningizcha Telegram nusxaga yetib bormaydi. |

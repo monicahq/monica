@@ -4,7 +4,7 @@ title: Flytta en kontakt till en ny mallversion
 description: Flytta en kontakt till en nyare mallversion när du vill att dess sida ska visa de nya avsnitten och fälten.
 slug: tillampa-en-ny-version
 section: mallar-och-anpassning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Flytta en kontakt till en ny mallversion
@@ -31,7 +31,7 @@ Monica säger **Rachel Green ligger på version 2 nu.** och att inget nedskrivet
 
 För att låta en kontakt vara kvar på sin version gör du ingenting. Bannern blir kvar tills du tillämpar den nya versionen.
 
-Varje kontakt flyttas för sig. Det går inte att flytta alla kontakter i en mall på en gång från webben.
+Varje kontakt flyttas för sig från sin sida. För att flytta alla kontakter som fortfarande ligger på en äldre version på en gång använder du **Uppdatera till v2…** i listans statistik, som @doc(templates.change-many) förklarar.
 
 ## Vad som händer med det du skrev
 
@@ -55,7 +55,7 @@ Välj **Återgå** för att gå tillbaka, eller **Stanna på version 2** för at
 :::
 ::::
 
-Du kan bara återgå till en publicerad version av samma mall. Flytten registreras i versionshistoriken, som alla andra.
+Du kan bara återgå till en publicerad version, av den här mallen eller av en annan mall som kontakten använde tidigare och som fortfarande är påslagen. Flytten registreras i versionshistoriken, som alla andra.
 
 Under historiken säger en rad hur många värden som skrivits under andra versioner som är dolda, med en länk till **Oanvända svar**.
 

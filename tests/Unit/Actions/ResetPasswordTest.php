@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ResetPasswordTest extends TestCase
+final class ResetPasswordTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -127,5 +127,22 @@ class ResetPasswordTest extends TestCase
             token: str_repeat('a', 64),
             password: 'bearsbeatsbattlestar',
         )->execute();
+    }
+
+    #[Test]
+    public function it_keeps_the_api_keys_of_somebody_who_confirmed_their_address(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $user->createToken('Dundie awards bot', ['*']);
+
+        new ResetPassword(
+            email: $user->email,
+            token: Password::createToken($user),
+            password: 'worlds-best-boss',
+        )->execute();
+
+        $this->assertSame(1, $user->tokens()->count());
     }
 }

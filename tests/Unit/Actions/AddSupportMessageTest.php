@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AddSupportMessageTest extends TestCase
+final class AddSupportMessageTest extends TestCase
 {
     use RefreshDatabase;
 

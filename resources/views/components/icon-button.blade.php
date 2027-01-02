@@ -1,6 +1,6 @@
 {{-- A control that is a glyph and nothing else, with the words it stands for. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -27,6 +27,7 @@
 
   $hover = [
     'x-data' => '{ shown: false }',
+    'x-ref' => 'trigger',
     '@mouseenter' => 'shown = true',
     '@mouseleave' => 'shown = false',
     '@focus' => 'shown = true',
@@ -48,12 +49,9 @@
     x-show="shown"
     x-cloak
     x-transition.opacity
+    x-anchor.fixed.{{ $align === 'right' ? 'top-end' : 'top' }}.offset.6="shown && $refs.trigger"
     aria-hidden="true"
-    @class([
-      'pointer-events-none absolute bottom-full z-20 mb-1.5 w-max max-w-3xs rounded-md bg-primary px-2.5 py-1.5 text-xs text-balance text-on-primary shadow-pop',
-      'left-1/2 -translate-x-1/2' => $align !== 'right',
-      'end-0' => $align === 'right',
-    ])
+    class="pointer-events-none z-70 w-max max-w-3xs rounded-md bg-primary px-2.5 py-1.5 text-xs text-balance text-on-primary shadow-pop"
   >{{ $label }}</span>
 
 @isset($href)

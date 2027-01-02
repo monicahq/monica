@@ -44,6 +44,8 @@ Commands are named in dot form throughout this body, `speckit.companion.plan`, b
      Do not dispatch anything.
    - **`empty: true`** (no recorded state and no spec files) → print
      `Nothing to resume (no spec files or recorded state found).` and stop.
+   - **`nextCommand` is null** (this change was split into slices) → print
+     `nextActionLabel` and stop. Do not dispatch anything.
    - **`nextTask` is set** (inside the implement step) → continue implementation at
      `nextTask`: invoke `speckit.implement`, instructing it to resume at the next
      unchecked task.

@@ -4,7 +4,7 @@ title: Magdagdag ng sarili mong mga uri ng relasyon
 description: Magdagdag ng sarili mong mga uri ng relasyon, gaya ng Ninong o ninang, at ilagay sa isang kategorya.
 slug: magdagdag-ng-sarili-mong-mga-uri-ng-relasyon
 section: mga-template-at-pag-personalize
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Magdagdag ng sarili mong mga uri ng relasyon
@@ -52,7 +52,7 @@ Ang **Magulang / anak** ang gumuguhit ng family tree, at ang **Kapareha**, **Nob
 ## Tumigil sa pag-aalok ng uri, o burahin ito
 
 - **Tumigil sa pag-aalok.** Sa uri, i-off ang **Ialok ang uring ito para sa mga bagong relasyon**. Aalis ito sa form ng relasyon, at ang lahat ng naisulat na gamit ito ay nananatiling nababasa gaya ng dati.
-- **Burahin ito.** Piliin ang **Tanggalin**, pagkatapos **Burahin ang uri**. Gumagana ito sa uring idinagdag mo lang na walang relasyong gumagamit. Tatanggihan ng Monica ang iba: **Kasama ng account mo ang uring ito at nananatili ito.**, o **May mga relasyong naitala sa uring ito, kaya nananatili ito.**
+- **Burahin ito.** Piliin ang **Burahin ang uring ito**, pagkatapos **Burahin ang uri**. Gumagana ito sa uring idinagdag mo lang na walang relasyong gumagamit. Tatanggihan ng Monica ang iba: **Kasama ng account mo ang uring ito at nananatili ito.**, o **May mga relasyong naitala sa uring ito, kaya nananatili ito.**
 
 ## Mga kategorya
 

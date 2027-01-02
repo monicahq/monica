@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 namespace App\ViewModels\Admin;
 
 use App\Enums\OfferKindEnum;
+use App\Helpers\AvailableLocales;
 use App\Helpers\StripeCatalogue;
 use Carbon\CarbonImmutable;
 use Laravel\Cashier\Cashier;
@@ -54,7 +55,7 @@ class BillingStatusViewModel
         return array_map(fn (array $offer): array => [
             'kind' => __($offer['kind']->label()),
             'amounts' => array_values(array_map(
-                fn (string $currency, int $amount): string => Cashier::formatAmount($amount, $currency, app()->getLocale()),
+                fn (string $currency, int $amount): string => Cashier::formatAmount($amount, $currency, AvailableLocales::numberLocale(app()->getLocale())),
                 array_keys($offer['prices']),
                 $offer['prices'],
             )),
@@ -166,6 +167,6 @@ class BillingStatusViewModel
 
     public function amount(int $amount, string $currency): string
     {
-        return Cashier::formatAmount($amount, $currency, app()->getLocale());
+        return Cashier::formatAmount($amount, $currency, AvailableLocales::numberLocale(app()->getLocale()));
     }
 }

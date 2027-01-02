@@ -19,6 +19,7 @@ use App\Models\MagicLink;
 use App\Models\User;
 use App\Notifications\NewLoginDetected;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Str;
 
 /**
  * Spend a magic link and sign its owner in. The email announcing the sign in waits for the two
@@ -39,6 +40,7 @@ class ConsumeMagicLink
     {
         $this->validate();
         $this->burn();
+        $this->revokeUnverifiedCredentials();
         $this->stamp();
         $this->notify();
         $this->log();
@@ -78,6 +80,27 @@ class ConsumeMagicLink
 
             throw new ModelNotFoundException('Magic link not found');
         }
+    }
+
+    private function revokeUnverifiedCredentials(): void
+    {
+        if ($this->user->hasVerifiedEmail()) {
+            return;
+        }
+
+        // The link alone does not sign them in, so it does not revoke anything either.
+        if ($this->user->usesTwoFactorAuthentication()) {
+            return;
+        }
+
+        new RevokeUserCredentials(user: $this->user)->execute();
+
+        if ($this->user->password === null) {
+            return;
+        }
+
+        // A random password rather than none: the framework only signs out open sessions when a password replaces another.
+        new UpdateUserPassword(user: $this->user, password: Str::random(60))->execute();
     }
 
     private function stamp(): void

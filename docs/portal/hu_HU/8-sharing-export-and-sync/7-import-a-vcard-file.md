@@ -4,7 +4,7 @@ title: vCard-fájl importálása
 description: Hozd be egy .vcf fájl névjegyeit egy széfbe, nézd meg előre, mit tartalmaz a fájl, és válaszd ki, mi legyen azokkal az emberekkel, akik már megvannak a széfben.
 slug: vcard-fajl-importalasa
 section: megosztas-exportalas-es-szinkronizalas
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # vCard-fájl importálása
@@ -18,7 +18,7 @@ Az importálást két helyen indíthatod:
 
 ## Mielőtt belekezdesz
 
-- **Mód arra, hogy megerősítsd, te vagy az.** Az importáló képernyők a megnyitásuk előtt a jelszavadat kérik, vagy egy hivatkozást küldenek az e-mail-címedre.
+- **Mód arra, hogy megerősítsd, te vagy az.** Amikor ezt választod: **A fájl beolvasása**, a Monica megkéri, hogy erősítsd meg, te vagy az, a jelszavaddal, egy azonosítókulccsal vagy az e-mail-címedre küldött hivatkozással.
 - **Egy széf a névjegyeknek, vagy hely egy újnak.** Az ingyenes csomag korlátozza, hány névjegyet és széfet tarthat egy fiók, ahogy a @doc(reference.limits) felsorolja. Ha a fájl átlépne egy korlátot, a Monica nem indítja el az importálást, és megmondja, melyiket.
 
 ## A fájl importálása egy széfbe
@@ -82,7 +82,7 @@ A fájl minden kártyáját vagy importálja, vagy felsorolja, így semmi nem t�
 
 ## Importálás visszavonása
 
-Amíg az importálás ír, válaszd ezt: **Az importálás leállítása**, hogy eltávolítsd mindazt, amit írt. A fiókod olyan marad, mint az indulás előtt volt.
+Amíg az importálás ír, válaszd ezt: **Az importálás leállítása**, majd ezt: **Leállítás és visszavonás**, hogy eltávolítsd mindazt, amit írt. A fiókod olyan marad, mint az indulás előtt volt.
 
 ## Következő lépések
 

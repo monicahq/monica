@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ShareTemplateViewModelTest extends TestCase
+final class ShareTemplateViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -32,7 +32,7 @@ class ShareTemplateViewModelTest extends TestCase
         $user = User::factory()->create();
         $viewModel = new ShareTemplateViewModel(user: $user, template: $this->publishedTemplate($user));
 
-        $this->assertEquals('dunder-mifflin-contact-v1.json', $viewModel->fileName());
+        $this->assertSame('dunder-mifflin-contact-v1.json', $viewModel->fileName());
     }
 
     #[Test]
@@ -41,9 +41,9 @@ class ShareTemplateViewModelTest extends TestCase
         $user = User::factory()->create();
         $viewModel = new ShareTemplateViewModel(user: $user, template: $this->publishedTemplate($user));
 
-        $this->assertEquals(1, $viewModel->sectionCount());
-        $this->assertEquals(2, $viewModel->fieldCount());
-        $this->assertEquals(0, $viewModel->valueListCount());
+        $this->assertSame(1, $viewModel->sectionCount());
+        $this->assertSame(2, $viewModel->fieldCount());
+        $this->assertSame(0, $viewModel->valueListCount());
     }
 
     #[Test]
@@ -56,6 +56,18 @@ class ShareTemplateViewModelTest extends TestCase
 
         $this->assertEquals('template', $decoded['monica']['format']);
         $this->assertEquals('Dunder Mifflin contact', $decoded['template']['name']);
+    }
+
+    #[Test]
+    public function it_dates_the_version_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'Asia/Tokyo']);
+        $template = $this->publishedTemplate($user);
+        StructureVersion::query()->whereKey($template->structure->published_version_id)->update(['published_at' => '2026-12-30 20:00:00']);
+
+        $viewModel = new ShareTemplateViewModel(user: $user, template: $template->fresh());
+
+        $this->assertSame('v1, published December 31, 2026', $viewModel->versionLabel());
     }
 
     private function publishedTemplate(User $user): Template

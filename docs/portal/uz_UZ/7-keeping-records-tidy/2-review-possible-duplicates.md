@@ -4,7 +4,7 @@ title: Mumkin boʻlgan takrorlarni koʻrib chiqish
 description: Monica qaysi kontaktlarni bir odam boʻlishi mumkin deb taklif qilishini, nega taklif qilganini koʻring va boʻlmagan juftliklarni belgilang.
 slug: mumkin-bolgan-takrorlarni-korib-chiqish
 section: yozuvlarni-tartibda-saqlash
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mumkin boʻlgan takrorlarni koʻrib chiqish
@@ -22,7 +22,7 @@ Har bir juftlik nega taklif qilinganini aytadi, masalan **ismlari oʻxshash** yo
 
 Siz uchun turgan kontakt hech qachon taklif qilinmaydi.
 
-Monica orqa fonda, uch paytda qidiradi: kontakt qoʻshganingizdan keyin tez orada, har kecha butun seyf boʻylab va siz soʻraganingizda. Kechasi qidirish, shuningdek, yangi aniqlovchi maydon qoʻshgan shablonni ham sezadi. Seyfga import yozilayotganda Monica kutadi va import tugaganda shu seyfni bir marta qidiradi.
+Monica orqa fonda, uch paytda qidiradi: kontakt qoʻshganingizdan yoki uning nomini oʻzgartirganingizdan keyin tez orada, har kecha butun seyf boʻylab va siz soʻraganingizda. Kechasi qidirish, shuningdek, yangi aniqlovchi maydon qoʻshgan shablonni ham sezadi. Seyfga import yozilayotganda Monica kutadi va import tugaganda shu seyfni bir marta qidiradi.
 
 ## Roʻyxatni oching
 

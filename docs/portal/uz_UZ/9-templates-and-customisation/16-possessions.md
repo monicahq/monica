@@ -4,7 +4,7 @@ title: Oʻzingizga tegishli narsani qoʻshish
 description: Oʻzingizga tegishli narsani seyfda turi, saqlanadigan joyi, qiymati va teglari bilan yozib qoʻying.
 slug: ozingizga-tegishli-narsani-qoshish
 section: shablonlar-va-moslashtirish
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Oʻzingizga tegishli narsani qoʻshish
@@ -27,7 +27,7 @@ Sahifasini ochish uchun **Barcha mol-mulk** ichidagi mulkni tanlang. Sahifaning 
 
 **Umumiy koʻrinish** uning tavsifini, soʻng **Batafsil** ostida turi aniqlagan guruhlar boʻyicha turining toʻldirgan maydonlarini koʻrsatadi. Boʻsh qoldirilgan maydonlar koʻrsatilmaydi. Ularning yonida **Hozirgi taxminiy qiymat** uning eng soʻnggi @doc(customise.possession-valuations, "baholashini"), u qayerdan kelgani va oldingisidan qanday oʻzgargani, baholash boʻlmasa esa eʼlon qilingan qiymatini koʻrsatadi. Qisqa roʻyxat uning turini, saqlanadigan joyini, maqomini, uni qanday va qachon olganingizni va kimdan olganingizni (ikkalasi ham @doc(customise.possession-transactions, "tranzaksiyalaridan") oʻqiladi), uni kim va qancha summaga sugʻurtalaganini (@doc(customise.possession-insurance, "sugʻurtasidan") oʻqiladi), hamda bittadan koʻp boʻlsa nechta borligini koʻrsatadi.
 
-**Tranzaksiyalar** unga oid pul va egalikning qoʻlma-qoʻl oʻtishini yozadi, **Sugʻurta** uning qanday sugʻurtalanganini yozadi, polis davri uchun bittadan yozuv, **Baholashlar** uning yillar davomida qancha turishini yozadi, **Kelib chiqishi** @doc(customise.possession-provenance, "u qayerdan kelganini") va uni kim ushlab turganini yozadi, **Parvarish** @doc(customise.possession-maintenance, "unga qilingan ishlarni") yozadi, har bir ish uchun bittadan yozuv, **Qarzga berishlar** egasi oʻzgarmasdan qoʻlingizdan chiqqanda @doc(customise.possession-loans, "u kimda ekanini") yozadi, **Joylar** esa @doc(customise.possession-locations, "u qayerda saqlanayotganini") hozir va u boʻlgan hamma joyda yozadi. Sahifaning oxirgi boʻlimi, **Hujjatlar**, roʻyxatda bor, lekin keyingi versiyada keladi.
+**Xronologiya** boshqa boʻlimlarda yozilgan hamma narsani bitta roʻyxatga yigʻadi, buni @doc(customise.possession-timeline) koʻrsatadi. **Tranzaksiyalar** unga oid pul va egalikning qoʻlma-qoʻl oʻtishini yozadi, **Sugʻurta** uning qanday sugʻurtalanganini yozadi, polis davri uchun bittadan yozuv, **Baholashlar** uning yillar davomida qancha turishini yozadi, **Kelib chiqishi** @doc(customise.possession-provenance, "u qayerdan kelganini") va uni kim ushlab turganini yozadi, **Parvarish** @doc(customise.possession-maintenance, "unga qilingan ishlarni") yozadi, har bir ish uchun bittadan yozuv, **Qarzga berishlar** egasi oʻzgarmasdan qoʻlingizdan chiqqanda @doc(customise.possession-loans, "u kimda ekanini") yozadi, **Joylar** esa @doc(customise.possession-locations, "u qayerda saqlanayotganini") hozir va u boʻlgan hamma joyda yozadi. Sahifaning oxirgi boʻlimi, **Hujjatlar**, roʻyxatda bor, lekin keyingi versiyada keladi.
 
 **Tahrirlash** mulkni qoʻshgan shaklingizni, u saqlagan narsalar bilan toʻldirilgan holda ochadi: uning nomi, tavsifi, turining maydonlari, saqlanadigan joyi, eʼlon qilingan qiymati, teglari va ajratib koʻrsatilgani. Kerakli narsani oʻzgartiring va **Oʻzgarishlarni saqlash** ni tanlang. Uning turini oʻzgartirib boʻlmaydi. Maydonni boʻshatish uning saqlagan narsasini olib tashlaydi.
 

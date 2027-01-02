@@ -4,7 +4,7 @@ title: Tuo vCard-tiedosto
 description: Tuo .vcf-tiedoston yhteystiedot holviin, katso ensin, mitä tiedosto sisältää, ja valitse, mitä tapahtuu ihmisille, jotka holvissa jo on.
 slug: tuo-vcard-tiedosto
 section: jakaminen-vienti-ja-synkronointi
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Tuo vCard-tiedosto
@@ -18,7 +18,7 @@ Tuonnin voi aloittaa kahdessa paikassa:
 
 ## Ennen kuin aloitat
 
-- **Tapa vahvistaa, että se olet sinä.** Tuontinäytöt pyytävät salasanaasi tai sähköpostiosoitteeseesi lähetettyä linkkiä, ennen kuin ne aukeavat.
+- **Tapa vahvistaa, että se olet sinä.** Kun valitset **Lue tämä tiedosto**, Monica pyytää sinua vahvistamaan, että se olet sinä, salasanallasi, avainkoodilla tai sähköpostiosoitteeseesi lähetetyllä linkillä.
 - **Holvi yhteystiedoille tai tilaa uudelle.** Ilmainen paketti rajoittaa, kuinka monta yhteystietoa ja holvia tilillä voi olla, kuten @doc(reference.limits) listaa. Jos tiedosto ylittäisi rajan, Monica kieltäytyy aloittamasta ja kertoo, minkä.
 
 ## Tuo tiedosto holviin
@@ -82,7 +82,7 @@ Jokainen tiedoston kortti joko tuodaan tai listataan, joten mikään ei katoa hu
 
 ## Peru tuonti
 
-Kun tuonti kirjoittaa, paina **Pysäytä tuonti** poistaaksesi kaiken, minkä se kirjoitti. Tilisi jää sellaiseksi kuin se oli ennen sen alkua.
+Kun tuonti kirjoittaa, paina **Pysäytä tuonti** ja sitten **Pysäytä ja kumoa se** poistaaksesi kaiken, minkä se kirjoitti. Tilisi jää sellaiseksi kuin se oli ennen sen alkua.
 
 ## Seuraavat vaiheet
 

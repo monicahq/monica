@@ -26,7 +26,7 @@ use Sabre\DAV\Exception\NotFound;
 use Sabre\DAV\PropPatch;
 use Tests\TestCase;
 
-class AddressBookBackendTest extends TestCase
+final class AddressBookBackendTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -123,7 +123,7 @@ class AddressBookBackendTest extends TestCase
 
         $backend = new AddressBookBackend($user);
 
-        $this->assertEquals('dwight-schrute.vcf', $backend->uriOf($contact));
+        $this->assertSame('dwight-schrute.vcf', $backend->uriOf($contact));
         $this->assertIsArray($backend->getCard($vault->id, 'dwight-schrute.vcf'));
         $this->assertFalse($backend->getCard($vault->id, $contact->uuid.'.vcf'));
     }

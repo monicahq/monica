@@ -4,7 +4,7 @@ title: Eyddu aðganginum þínum
 description: Lærðu hvað eyðing aðgangsins fjarlægir fyrir fullt og allt, hvað á að geyma fyrst og skrefin til að eyða honum.
 slug: eyddu-adganginum-thinum
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Eyddu aðganginum þínum
@@ -15,7 +15,7 @@ Að eyða aðgangnum þínum eyðir öllu í honum: hverri hvelfingu, hverri man
 
 ## Áður en þú eyðir honum
 
-- **Geymdu það sem þú vilt.** Monica getur ekki enn flutt út heilan aðgang. Þú getur vistað tengiliði einn í einu, eins og @doc(export.vcard) sýnir, eða haldið þeim í takt við símann þinn fyrst, með [CardDAV](/docs/carddav).
+- **Geymdu það sem þú vilt.** Veldu **Útflutningur** í stillingunum þínum og svo **Undirbúa útflutninginn** til að sækja eina skrá sem geymir hverja hvelfingu sem þú velur. Þú getur líka vistað tengiliði einn í einu, eins og @doc(export.vcard) sýnir, eða haldið þeim í takt við símann þinn fyrst, með [CardDAV](/docs/carddav).
 - **Áskrift stöðvast.** Á monicahq.com stöðvast áskrift sem er í gangi um leið og aðgangnum er eytt. Skjárinn segir hvað verður um dagana sem þegar eru greiddir.
 
 ## Eyða honum

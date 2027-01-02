@@ -4,7 +4,7 @@ title: Write notes
 description: Write free text in a folder, with headings, bullets and tasks you can tick while reading.
 slug: notes
 section: knowledge
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Write notes
@@ -58,6 +58,14 @@ The **Markdown** menu next to **Edit** works with the note's text as you wrote i
 - **Download as MD** saves it as a `.md` file named after the note.
 
 The menu appears once a note has some text.
+
+## Export a note as PDF
+
+Use a PDF to give a note to somebody who does not use Monica, or to print it. Click **Export as PDF** next to the **Markdown** menu. Your browser opens its print window: choose to save as PDF there, or pick a printer.
+
+The PDF holds the title and the formatted text, without the folders and buttons around them. The size of the page, and any date or address your browser adds at its edges, are set in that same window.
+
+The button appears once a note has some text.
 
 ## Edit or delete a note
 

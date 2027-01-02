@@ -4,7 +4,7 @@ title: Mogelijke duplicaten bekijken
 description: Bekijk welke contacten Monica voorstelt als mogelijk dezelfde persoon, waarom ze zijn voorgesteld, en markeer de paren die dat niet zijn.
 slug: mogelijke-duplicaten-bekijken
 section: gegevens-op-orde-houden
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mogelijke duplicaten bekijken
@@ -22,7 +22,7 @@ Bij elk paar staat waarom het is voorgesteld, bijvoorbeeld **hun namen lijken op
 
 Het contact dat jou voorstelt, wordt nooit voorgesteld.
 
-Monica zoekt op de achtergrond, op drie momenten: kort nadat je een contact toevoegt, elke nacht in de hele kluis, en wanneer jij erom vraagt. De nachtelijke zoekopdracht merkt ook op dat een sjabloon er net een identificerend veld bij heeft gekregen. Zolang een import naar een kluis schrijft, wacht Monica, en doorzoekt ze die kluis één keer wanneer de import klaar is.
+Monica zoekt op de achtergrond, op drie momenten: kort nadat je een contact toevoegt of de naam ervan wijzigt, elke nacht in de hele kluis, en wanneer jij erom vraagt. De nachtelijke zoekopdracht merkt ook op dat een sjabloon er net een identificerend veld bij heeft gekregen. Zolang een import naar een kluis schrijft, wacht Monica, en doorzoekt ze die kluis één keer wanneer de import klaar is.
 
 ## De lijst openen
 

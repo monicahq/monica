@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestViewModelTest extends TestCase
+final class SupportRequestViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -104,7 +104,7 @@ class SupportRequestViewModelTest extends TestCase
     {
         $viewModel = $this->viewModel(SupportRequest::factory()->create(), new SupportQueue(view: 'waiting_on_user', linked: 'yes'));
 
-        $this->assertEquals('Waiting on the user', $viewModel->viewLabel());
+        $this->assertSame('Waiting on the user', $viewModel->viewLabel());
         $this->assertEquals(route('admin.support.index', ['view' => 'waiting_on_user', 'linked' => 'yes']), $viewModel->backUrl());
     }
 

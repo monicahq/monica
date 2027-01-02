@@ -4,7 +4,7 @@ title: Comment Monica est organisée
 description: Comprenez comment les comptes, les coffres, les contacts, les profils et les modèles s’articulent, et ce qui appartient à quoi dans Monica.
 slug: comment-monica-est-organisee
 section: pour-commencer
-last_updated: 2026-09-29
+last_updated: 2027-01-01
 ---
 
 # Comment Monica est organisée
@@ -21,9 +21,12 @@ Tout ce que vous enregistrez se trouve dans un seul compte, de cette façon :
   - **Coffres**, un ou plusieurs. Monica vous en donne un pour commencer, **Personnel**.
     - **Contacts** : les personnes que vous enregistrez, comme Rachel Green et Ross Geller.
     - **Profils** : des fiches pour ce qui n’est pas une personne, comme un animal.
-- **Modèles**, qui donnent à chaque contact et à chaque profil ses onglets, ses sections et ses champs.
+    - **Biens** : les choses que vous possédez, comme un vélo, avec l’historique de leurs réparations.
+    - **Connaissances** : des dossiers de notes et de listes. Consultez @doc(knowledge.introduction).
+  - **Emplacements** : des lieux utilisables dans plusieurs coffres, comme votre garage.
+  - **Modèles**, qui donnent à chaque contact et à chaque profil ses onglets, ses sections et ses champs.
 
-Les sections ci-dessous reprennent chacun de ces éléments à tour de rôle.
+Par exemple, deux vélos appartenant à des coffres différents peuvent partager le même garage. L’historique de chaque vélo reste dans son propre coffre.
 
 ## Votre compte n’appartient qu’à vous
 
@@ -49,9 +52,9 @@ Un **profil** est une fiche pour quelque chose qui n’est pas une personne, com
 
 La différence compte pour les relations. Ross peut être l’**ami** de Rachel, parce que tous deux sont des personnes. Les relations ne relient que des contacts, donc un profil n’apparaît jamais sur l’onglet **Relations** d’un contact.
 
-## Les modèles façonnent chaque page
+## Les modèles façonnent les pages des contacts et des profils
 
-Un modèle décide de ce que contient une page : quels onglets elle a, quelles sections chaque onglet montre, et quels champs chaque section offre. Monica vous en donne deux pour commencer, **Contact de base** pour les personnes et **Animal de base** pour les animaux.
+Un modèle décide de ce que contient une page : quels onglets elle a, quelles sections chaque onglet montre, et quels champs chaque section offre. Chaque nouveau coffre utilise **Contact de base** pour les personnes et **Animal de base** pour les animaux. Monica vous donne aussi **Essentiel**, **Amis et proches**, **Réseau professionnel** et **Portrait complet** pour les personnes, et **Animal** pour les animaux, à choisir à la place.
 
 Quand vous avez ouvert la page de Rachel dans @doc(start.first-contact), ses onglets **Général** et **Façons de se connecter** venaient de **Contact de base**. Les onglets **Vue d’ensemble** et **Relations** sont toujours là, quel que soit le modèle.
 
@@ -61,11 +64,11 @@ Vous pouvez modifier un modèle, ou créer le vôtre, pour qu’il contienne ce 
 
 Certaines notions de Monica sont fixes, parce que le reste du produit s’appuie sur elles : le compte, le coffre, le contact, la relation, l’événement de vie et le rappel. Un contact, par exemple, a toujours un nom composé de ses parties habituelles.
 
-Tout le reste, vous le façonnez par les modèles. Un anniversaire ou un genre n’est pas intégré : ce sont des champs ordinaires que **Contact de base** se trouve fournir, et vous pouvez les retirer ou ajouter des champs de votre cru.
+Sur un contact ou un profil, vous choisissez les champs au moyen des modèles. Par exemple, **Contact de base** fournit les champs d’anniversaire et de genre. Vous pouvez les retirer ou ajouter vos propres champs. Pour un bien, c’est son type qui détermine les champs. Dans une liste des Connaissances, vous choisissez les colonnes.
 
 ## Le contact qui vous représente
 
-Monica prévoit l’idée d’un contact qui vous représente, appelé le contact « Moi ». Aucun écran ne le crée encore, vous ne le verrez donc pas aujourd’hui dans votre coffre.
+Chaque coffre contient un contact qui vous représente, appelé le contact « Moi ». Monica le crée avec le coffre, à votre nom, et sa page porte la mention **Vous**. Il ne compte pas dans la formule gratuite sur monicahq.com.
 
 ## Pour aller plus loin
 

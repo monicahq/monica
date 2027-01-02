@@ -42,7 +42,6 @@ if [[ "$1" == apache* || "$1" == php-fpm || "$*" == *octane:frankenphp* ]]; then
 
     # Run the Monica setup command to initialize the application.
     php artisan monica:setup --force -vvv
-    php artisan db:seed --force -vvv
 fi
 
 exec "$@"

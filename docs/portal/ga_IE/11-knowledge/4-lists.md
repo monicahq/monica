@@ -4,7 +4,7 @@ title: Coinnigh liostaí
 description: Coinnigh tábla a roghnaíonn tú na colúin de, do rudaí a chuireann tú leo agus a chuireann tú i gcomparáid i bhféachaint amháin.
 slug: liostai
 section: eolas
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Coinnigh liostaí
@@ -35,7 +35,7 @@ Cliceáil **Cuir colúin in eagar** chun cruth an liosta a athrú:
 - Roghnaigh **Bain** i roghchlár colúin chun é a bhaint.
 
 :::warning
-Scriosann colún a bhaint an méid atá ag gach mír sa cholún sin, go deo.
+Scriosann colún a bhaint an méid atá ag gach mír sa cholún sin, go deo. Scriostar leis freisin mír nach gcoinníonn aon rud i gcolún ar bith eile.
 :::
 
 Coinníonn liosta colún amháin ar a laghad i gcónaí, mar sin ní féidir an ceann deireanach a bhaint.

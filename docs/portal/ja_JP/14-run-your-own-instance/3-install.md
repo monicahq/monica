@@ -4,7 +4,7 @@ title: Monica をインストールする
 description: 公開されているイメージを使う Docker Compose、または自分で管理するサーバー上のソースから Monica のインスタンスをインストールし、最初のアカウントを作成します。
 slug: monica-wo-insutoru-suru
 section: jibun-no-insutansu-wo-unyo-suru
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica をインストールする
@@ -196,6 +196,20 @@ monica.example.com {
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Monica がストレージに書き込めない場合
+
+Monica は、コンテナの中で `www-data` ユーザーとして動きます。2026年12月16日より前に公開されたイメージは別のユーザーを使っていたため、`storage` ボリュームのファイルは今もそのユーザーのものです。そのようなイメージから更新すると、`app` コンテナが何度も再起動を繰り返し、Monica がストレージに書き込めないことがログに表示されます。
+
+ファイルの所有者を新しいユーザーに変えてから、Monica をもう一度起動します。
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+変わるのはファイルの所有者だけで、中身は変わりません。以前のイメージで作ったボリュームのバックアップを復元したあとも、同じ操作をしてください。
+
 ### FrankenPHP で Monica を読み込んだままにする
 
 `main-apache` イメージは、リクエストのたびに Monica を起動し直します。プロジェクトは `main-octane-frankenphp` も公開しており、こちらは Monica を一度だけ起動してメモリに保持し、すべてのリクエストにそこから応答します。この繰り返しの処理をサーバーに省かせたい場合は、こちらを選んでください。変更する理由がなければ `main-apache` のままにしてください。どちらも同じ Monica を実行します。
@@ -286,11 +300,11 @@ bun run build
 セットアップコマンドの2つの部分を、この順番で実行します。
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-1つ目はテーブルを作成します。データベースがまだ起動中であれば最長1分待ち、SQLite ファイルがなければ作成します。2つ目は、storage フォルダへのリンクを作り、AI アシスタントのトークンに署名するキーを作成し、設定をコンパイルします。
+1つ目は、storage フォルダへのリンクを作り、AI アシスタントのトークンに署名するキーを作成し、設定をコンパイルします。2つ目はテーブルを作成し、マーケットプレイスのカテゴリなどの参照データを入力します。どちらも、データベースがまだ起動中であれば最長1分待ち、SQLite ファイルがなければ作成します。
 :::
 
 :::step title="ファイルをウェブサーバーに渡す"

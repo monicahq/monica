@@ -4,18 +4,20 @@ title: Fáilte go dtí treoir Monica
 description: Foghlaim cad is Monica ann, cad a choinníonn sé, agus cá dtosófá, cibé acu a úsáideann tú monicahq.com nó ásc de do chuid féin.
 slug: failte-go-dti-treoir-monica
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Fáilte go dtí treoir Monica
 
-Cuidíonn Monica leat cuimhneamh ar na daoine i do shaol: cé hiad, conas a bhfuil siad ceangailte, cad a tharla dóibh, agus cathain is cóir dul i dteagmháil.
+Is bunachar sonraí pearsanta foinse oscailte do do shaol é Monica. Coinnigh súil ar na daoine a bhfuil cion agat orthu, ar na rudaí atá agat, ar na háiteanna atá ar eolas agat agus ar a bhfoghlaimíonn tú ar an mbealach.
 
 ## Cad is Monica ann
 
-Is bainisteoir pearsanta caidrimh foinse oscailte é Monica. Smaoinigh air mar leabhar nótaí príobháideach faoi na daoine timpeall ort. Ní líonra sóisialta é: ní insítear do na daoine a scríobhann tú fúthu riamh, agus ní féidir le héinne eile do chuntas a oscailt.
+Smaoinigh ar Monica mar leabhar nótaí príobháideach inar féidir leat iontrálacha a nascadh le chéile. Taifead dinnéar le Rachel Green uair amháin agus gheobhaidh tú é ar amlíne do thaisceadáin agus ar leathanach Rachel araon. Má chuireann tú Rachel leis mar theagmhálaí, ní chuirtear é sin in iúl di.
 
-Abair gur mhaith leat cuimhneamh go bhfuil breithlá Rachel Green ar an 5 Bealtaine, agus gur cara le Ross Geller í. Taifeadann tú an dá rud uair amháin. Coinníonn Monica ar leathanach Rachel iad agus cuireann sé a breithlá i gcuimhne duit gach bliain.
+Is leatsa amháin do chuntas. Is féidir leat @doc(sharing.create-link, "teagmhálaí a chomhroinnt le nasc"). Is féidir le duine ar bith a bhfuil rochtain aige ar an nasc an méid a roghnaíonn tú a thaispeáint a léamh, ach ní féidir leis é a chur in eagar. Níl spásanna ar fáil fós in Monica inar féidir le roinnt daoine taifid a chur in eagar le chéile.
+
+Is féidir leat Monica a úsáid as féin. Má roghnaíonn tú cúntóir AI a nascadh, is féidir leat a rochtain a chúlghairm níos déanaí.
 
 ## Cad a choinníonn Monica
 
@@ -24,8 +26,10 @@ Abair gur mhaith leat cuimhneamh go bhfuil breithlá Rachel Green ar an 5 Bealta
 - **Gníomhaíochtaí.** Rudaí a tharla do dhuine, mar bhogadh, post nua nó bainis, san ord inar tharla siad.
 - **Meabhrúcháin.** Dátaí a insíonn Monica duit fúthu, uair amháin nó gach bliain.
 - **Teimpléid.** Cruth gach leathanaigh: cé na rannáin atá ag teagmhálaí, agus cé na réimsí atá i ngach rannán. Is féidir leat iad a athrú chun an méid ba mhaith leat a choinneáil a oiriúnú.
+- **Sealúchais agus suíomhanna.** Taifead rothar, cá gcoinníonn tú é agus cathain a dheisigh tú go deireanach é.
+- **Eolas.** Coinnigh nótaí agus liostaí, mar oidis nó leabhair a léigh tú. Féach @doc(knowledge.introduction).
 
-Tá gach rud a thaifeadann tú i dtaisceadán, urrann is féidir leat a choinneáil do chuid amháin de do shaol. Míníonn @doc(concepts.model) conas a oireann na píosaí seo le chéile.
+Coinníonn taisceadán cuid amháin de do shaol scartha ó chuid eile. Baineann do theagmhálaithe, do shealúchais agus do nótaí le taisceadán. Is féidir leat na suíomhanna céanna a úsáid i dtaisceadáin éagsúla. Míníonn @doc(concepts.model) conas a oireann na píosaí seo le chéile.
 
 ## Cá n-oibríonn Monica
 

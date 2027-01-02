@@ -4,7 +4,7 @@ title: Ligar duas pessoas
 description: Registe como duas pessoas estão ligadas, para que cada página mostre a outra, mesmo quando ainda não sabe o nome da outra pessoa.
 slug: ligar-duas-pessoas
 section: relacoes-e-atividades
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Ligar duas pessoas
@@ -58,7 +58,7 @@ Com as duas últimas opções, o formulário oferece também **Criar uma ficha d
 
 ## Relações familiares e árvore genealógica
 
-Pais, filhos e companheiros aparecem também fora do separador **Relações**. O separador **Vista geral** mostra a **Família próxima**, com os filhos e o companheiro atual, e o separador **Relações** desenha uma **Árvore genealógica** de pais, companheiros e filhos. Amigos, colegas e outras relações aparecem apenas na lista.
+Pais, filhos e companheiros aparecem também fora do separador **Relações**. O separador **Vista geral** mostra a **Família próxima**, com os pais, os filhos e o companheiro atual, e o separador **Relações** desenha uma **Árvore genealógica** de pais, companheiros e filhos. Amigos, colegas e outras relações aparecem apenas na lista.
 
 ## Se o formulário recusar
 

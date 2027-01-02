@@ -4,7 +4,7 @@ title: Roghnaigh pasfhocal nua nuair a rinne tú dearmad ar an gceann reatha
 description: Iarr nasc ríomhphoist a ligeann duit pasfhocal nua a roghnú, agus foghlaim cé chomh fada a mhaireann an nasc agus cad a dhéanann Monica ansin.
 slug: dearmad-ar-do-phasfhocal
 section: do-chuntas-agus-slandail
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Roghnaigh pasfhocal nua nuair a rinne tú dearmad ar an gceann reatha
@@ -25,7 +25,7 @@ Deir Monica go bhfuil nasc ar an mbealach má tá cuntas ag an seoladh. Oscail a
 :::
 
 :::step title="Roghnaigh an pasfhocal nua"
-Clóscríobh é i **Pasfhocal nua** agus arís i **Deimhnigh an pasfhocal**. Teastaíonn 8 gcarachtar ar a laghad uaidh. Roghnaigh **Athraigh mo phasfhocal**.
+Clóscríobh é i **Pasfhocal nua** agus arís i **Deimhnigh an pasfhocal**. Teastaíonn 12 charachtar ar a laghad uaidh, le litreacha móra agus beaga, uimhir agus siombail, agus ní mór nach mbeadh sé ar cheann a tháinig chun solais i sceitheadh sonraí. Roghnaigh **Athraigh mo phasfhocal**.
 :::
 
 :::step title="Sínigh isteach"
@@ -39,7 +39,7 @@ Ansin seolann Monica ríomhphost chugat leis an ábhar **Athraíodh do phasfhoca
 
 - **Is ionann an teachtaireacht do chách.** Deimhníonn Monica go bhfuil nasc ar an mbealach cibé acu an bhfuil cuntas ag an seoladh nó nach bhfuil, ionas nach féidir le héinne an scáileán seo a úsáid chun a fháil amach cé atá cláraithe.
 - **Nasc amháin sa nóiméad.** Mura seolann tú iarratas arís láithreach, ní sheoltar aon rud nua. Fan nóiméad.
-- **Stopann seanasc ag obair.** Má fheiceann tú **Ní oibríonn an nasc sin a thuilleadh. Iarr ceann eile.**, tá an uair an chloig caite nó d’úsáid tú cheana é.
-- **Fanann tú sínithe isteach in áiteanna eile.** Ní shíníonn athrú do phasfhocail amach thú ar do ghléasanna eile.
+- **Stopann seanasc ag obair.** Nuair a bheidh an uair an chloig caite nó nuair a bheidh an nasc úsáidte agat, diúltaíonn Monica don nasc. Iarr ceann eile.
+- **Tá tú sínithe amach in áiteanna eile.** Síníonn athrú do phasfhocail amach thú i ngach brabhsálaí eile inar shínigh tú isteach. Leanann aipeanna nasctha agus eochracha API ag obair.
 
 Mura dtagann aon ríomhphost, féach i do fhillteán dramhphoist, agus iarr arís ansin.
