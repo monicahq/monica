@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -41,6 +41,9 @@ class MaterializedDatabaseEngine extends DatabaseEngine
 
     /** The words of three letters or more InnoDB leaves out of its full-text index by default, so a full-text search never finds them either. */
     private const array INNODB_STOPWORDS = ['about', 'are', 'com', 'for', 'from', 'how', 'that', 'the', 'this', 'und', 'was', 'what', 'when', 'where', 'who', 'will', 'with', 'www'];
+
+    /** InnoDB cuts a word in two at an invisible joiner, so a full-text search never finds the whole word. */
+    private const string CUT_BY_INNODB = '/['.SearchWords::JOINERS.']/u';
 
     /** What may come before a word in a column: nothing, a space, a new line between two values, a hyphen. */
     private const array WORD_STARTS = ['', '% ', "%\n", '%-'];
@@ -130,7 +133,9 @@ class MaterializedDatabaseEngine extends DatabaseEngine
         } elseif (in_array($connection, ['mysql', 'mariadb'], true)) {
             $indexed = array_values(array_filter(
                 $words,
-                fn (string $word): bool => mb_strlen($word) >= self::SHORTEST_INDEXED_WORD && ! in_array(mb_strtolower($word), self::INNODB_STOPWORDS, true),
+                fn (string $word): bool => mb_strlen($word) >= self::SHORTEST_INDEXED_WORD
+                    && ! in_array(mb_strtolower($word), self::INNODB_STOPWORDS, true)
+                    && preg_match(self::CUT_BY_INNODB, $word) === 0,
             ));
 
             if ($indexed !== []) {

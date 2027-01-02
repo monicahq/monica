@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -199,11 +199,11 @@ class SearchViewModel
     private function marked(string $text, array $words): HtmlString
     {
         $locale = $this->user->account->locale();
-        $pieces = preg_split('/([^\p{L}\p{N}]+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
+        $pieces = preg_split('/('.SearchWords::WORD.')/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
         $html = '';
 
         foreach ($pieces as $piece) {
-            $isWord = preg_match('/^[\p{L}\p{N}]+$/u', $piece) === 1;
+            $isWord = preg_match('/^'.SearchWords::WORD.'$/u', $piece) === 1;
             $matches = $isWord && collect($words)->contains(fn (string $word): bool => SearchWords::matches($piece, $word, $locale));
 
             $html .= $matches ? '<mark>'.e($piece).'</mark>' : e($piece);

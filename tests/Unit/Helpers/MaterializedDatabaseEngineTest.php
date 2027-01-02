@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -103,6 +103,20 @@ final class MaterializedDatabaseEngineTest extends TestCase
         $this->assertSame([$oscar->id], Contact::search('oscar martinez')->get()->modelKeys());
         $this->assertSame([$oscar->id], Contact::search('ÓSCAR')->get()->modelKeys());
         $this->assertSame([$angela->id], Contact::search('ANGÉLA')->get()->modelKeys());
+    }
+
+    #[Test]
+    public function it_finds_a_name_written_with_vowel_signs_by_the_whole_word(): void
+    {
+        $this->searchWithLike();
+        $vault = $this->vault();
+        $kamal = $this->contact($vault, 'කමල්', 'පෙරේරා');
+        $fernando = $this->contact($vault, 'සුනිල්', "ප්\u{200D}රනාන්දු");
+        $this->contact($vault, 'පවන්', 'රත්නායක');
+
+        $this->assertSame([$kamal->id], Contact::search('පෙරේරා')->get()->modelKeys());
+        $this->assertSame([$kamal->id], Contact::search('පෙරේ')->get()->modelKeys());
+        $this->assertSame([$fernando->id], Contact::search("ප්\u{200D}රනාන්දු")->get()->modelKeys());
     }
 
     #[Test]
