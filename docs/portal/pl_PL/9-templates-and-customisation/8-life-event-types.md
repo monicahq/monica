@@ -4,7 +4,7 @@ title: Dodaj własne typy aktywności
 description: Dodaj potrzebne typy aktywności, takie jak Obiad wielkanocny, z ikoną, kolorem i kategorią.
 slug: typy-aktywnosci
 section: szablony-i-personalizacja
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Dodaj własne typy aktywności
@@ -54,7 +54,7 @@ Strona każdego kontaktu pokazuje **Ostatni kontakt**: dzień ostatniej aktywno�
 - Wiadomość o jednej osobie, taka jak **Przeprowadzka**, **Nowa praca** lub **Choroba**, nie aktualizuje. Zapisanie, że Jim się przeprowadził, nie znaczy, że widziano Jima.
 - Dodany przez ciebie typ aktualizuje go, dopóki tego nie wyłączysz.
 
-Aktywność z datą w przyszłości liczy się od swojego dnia. Gdy zmieniasz **Moja obecność** przy zapisanej aktywności, Monica ponownie wylicza datę dla wszystkich jej uczestników. Gdy zmieniasz przełącznik przy typie, Monica ponownie wylicza datę dla wszystkich, którzy brali udział w aktywności tego typu, co zajmuje chwilę.
+Aktywność z datą w przyszłości liczy się od swojego dnia, a ta, która trwa kilka dni, liczy się do swojego ostatniego dnia, który już nadszedł. Gdy zmieniasz **Moja obecność** przy zapisanej aktywności, Monica ponownie wylicza datę dla wszystkich jej uczestników. Gdy zmieniasz przełącznik przy typie, Monica ponownie wylicza datę dla wszystkich, którzy brali udział w aktywności tego typu, co zajmuje chwilę.
 
 ## Przestań oferować typ albo go usuń
 

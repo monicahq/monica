@@ -4,7 +4,7 @@ title: Lisää omia aktiviteettityyppejä
 description: Lisää tarvitsemasi aktiviteettityypit, kuten kiitospäivän illallinen, kuvakkeen, värin ja luokan kera.
 slug: aktiviteettityypit
 section: mallit-ja-mukauttaminen
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Lisää omia aktiviteettityyppejä
@@ -54,7 +54,7 @@ Jokaisen yhteystiedon sivulla näkyy **Viimeksi yhteydessä**: sen viimeisimmän
 - Uutinen yhdestä ihmisestä, kuten **Muutto**, **Uusi työ** tai **Sairaus**, ei päivitä. Sen kirjaaminen, että Jim muutti, ei tarkoita, että näit Jimin.
 - Lisäämäsi tyyppi päivittää sen, kunnes kytket sen pois.
 
-Tulevaisuuteen ajoitettu aktiviteetti lasketaan sen päivästä. Kun muutat kohtaa **Olin paikalla** kirjaamassasi aktiviteetissa, Monica laskee päivän uudelleen kaikille siinä mukana oleville. Kun muutat tyypin kytkintä, Monica laskee päivän uudelleen kaikille, jotka olivat mukana tämän tyypin aktiviteetissa, mikä vie hetken.
+Tulevaisuuteen ajoitettu aktiviteetti lasketaan sen päivästä, ja useita päiviä kestävä lasketaan viimeiseen päiväänsä asti, sikäli kuin se on jo koittanut. Kun muutat kohtaa **Olin paikalla** kirjaamassasi aktiviteetissa, Monica laskee päivän uudelleen kaikille siinä mukana oleville. Kun muutat tyypin kytkintä, Monica laskee päivän uudelleen kaikille, jotka olivat mukana tämän tyypin aktiviteetissa, mikä vie hetken.
 
 ## Lopeta tyypin tarjoaminen tai poista se
 

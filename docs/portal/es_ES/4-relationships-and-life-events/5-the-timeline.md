@@ -4,7 +4,7 @@ title: Cómo funciona la cronología
 description: Descubra por qué una actividad aparece en la página de todos los que participaron, cómo se organiza la cronología de una bóveda y en qué orden se muestran las entradas.
 slug: la-cronologia
 section: relaciones-y-actividades
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Cómo funciona la cronología
@@ -54,6 +54,14 @@ La cronología muestra una página de entradas cada vez. Abajo, elija **Cargar m
 Una entrada muestra el tipo de actividad o su resumen, su fecha y los detalles que eligió rellenar, como el lugar, la descripción y los campos de su tipo. Cada tipo tiene su propio icono y color al principio de la línea, así que una mudanza y una boda se distinguen de un vistazo.
 
 Dos etiquetas cortas le ayudan a encontrar sus propios cambios: **Recién añadida** marca una actividad que acaba de anotar, y **Editada** una que acaba de cambiar.
+
+## Actividades que duran varios días
+
+Una actividad con fecha de fin es una sola entrada, sea cual sea su duración. Muestra las dos fechas y el número de días, como **Del 19 de diciembre al 22 de diciembre · 4 días**, y queda bajo el día en que empezó. Un viaje del 30 de diciembre al 2 de enero se lista en diciembre, con los dos años escritos.
+
+En el panel, una actividad que está sucediendo ahora dice **En curso**. Está en **Próximos** el día en que empieza y en **Pasados** a partir del día siguiente, incluso antes de que termine. Cuando ya ha terminado, la entrada cuenta desde su último día.
+
+Si también rellenó una duración, la página de una persona la muestra en una línea propia, como **Duración: 3 días**.
 
 ## Actividades y relaciones
 

@@ -16,6 +16,16 @@ description: Use when changing the database schema, which always means writing a
 - A backfill uses `DB::table()`, never a model (models change, the migration must not), unless re-saving the model is the point (`backfill_contact_match_keys`).
 - A job queued from a migration is delayed and safe to run twice: `SupplyAnimalTemplate::dispatch(user: $user)->onQueue('low')->delay(now()->addMinutes(5))`. Without the delay, workers still on the previous code fail on the new job class for good (`backfill_supplied_animal_template`, 2026-11-20). The queue refuses delays over fifteen minutes.
 
+## Indexes
+
+A foreign key is not an index: MySQL adds one with `constrained()`, SQLite and PostgreSQL do not. Nothing is indexed unless the migration says so.
+
+- A column a query filters, joins or deletes on gets `->index()`, with or without a foreign key: `contact_a_id`, a `related_*_id`, a morph pair. A cascading delete reads every column pointing at the deleted row, so deleting a contact was slow until each of them had one (`add_indexes_read_when_a_contact_is_deleted`).
+- A composite index serves a column only when that column comes first in it. `['vault_id', 'contact_a_id', ...]` does nothing for a query on `contact_a_id` alone.
+- A query filtering on one column and ordering or ranging on another gets one composite index, the equality column first: `$table->index(['notifications_created_at', 'scheduled_for'], 'reminder_occurrences_delivery_index')`.
+- An index added to an existing table is its own migration, `add_<what>_index_to_<table>_table`, with `Schema::table()`.
+- When writing a new query on a large table (`field_values`, `contacts`, `reminder_occurrences`, `relationships`), check the `where` columns against the table's indexes before finishing.
+
 ## Foreign keys
 
 - `$table->foreignIdFor(Model::class)` then `->constrained()`, on one line. Never `foreign()`, `foreignId()`, `foreignUuid()`, or a separately constrained `unsignedBigInteger()`.

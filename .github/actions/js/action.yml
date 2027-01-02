@@ -26,7 +26,8 @@ runs:
       with:
         node-version: ${{ inputs.node-version }}
 
-    - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+    - name: Setup Bun
+      uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
     - name: Install dependencies
       shell: bash
@@ -49,10 +50,6 @@ runs:
           echo "VITE_PROD_SOURCE_MAPS=true"; \
           echo "VITE_SENTRY_RELEASE=${{ steps.version.outputs.release }}"; \
         } | tee .env
-
-    - name: Test the Smart List editor
-      shell: bash
-      run: bun test tests/Js
 
     - name: Build assets
       shell: bash

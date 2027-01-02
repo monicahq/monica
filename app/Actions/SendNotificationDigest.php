@@ -40,7 +40,7 @@ class SendNotificationDigest
         $folded = 0;
 
         foreach ($this->channels() as $channel) {
-            if ($this->alreadySent($channel)) {
+            if ($this->alreadySent($user, $channel)) {
                 continue;
             }
 
@@ -50,10 +50,10 @@ class SendNotificationDigest
         return $folded;
     }
 
-    private function alreadySent(NotificationChannel $channel): bool
+    private function alreadySent(User $user, NotificationChannel $channel): bool
     {
         return Notification::query()
-            ->where('account_id', $this->account->id)
+            ->where('user_id', $user->id)
             ->where('type', NotificationTypeEnum::Digest->value)
             ->where('channel', $channel->channel->value)
             ->where('created_at', '>=', $this->since)

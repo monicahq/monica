@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -15,6 +15,7 @@ use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -26,7 +27,7 @@ use App\Models\Contact;
 use App\Models\LifeEvent;
 use App\Models\Vault;
 use App\ViewModels\Vaults\LifeEventDetailsViewModel;
-use App\ViewModels\Vaults\VaultDashboardViewModel;
+use App\ViewModels\Vaults\VaultLifeEventFormViewModel;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
@@ -40,12 +41,15 @@ class VaultLifeEventController extends Controller
 {
     public function new(Request $request, Vault $vault): View
     {
-        return view('app.vaults.show', [
-            'viewModel' => new VaultDashboardViewModel(
-                user: $request->user(),
-                vault: $vault,
-                opensLifeEventPanel: true,
-            ),
+        $viewModel = new VaultLifeEventFormViewModel(
+            user: $request->user(),
+            vault: $vault,
+        );
+
+        abort_if($viewModel->lifeEventForm() === null, 404);
+
+        return view('app.vaults.life-events.new', [
+            'viewModel' => $viewModel,
         ]);
     }
 
@@ -91,6 +95,7 @@ class VaultLifeEventController extends Controller
                 contact: $contact,
                 lifeEventType: $lifeEventType,
                 happenedOn: CarbonImmutable::parse($validated['happened_on']),
+                endedOn: isset($validated['ended_on']) ? CarbonImmutable::parse($validated['ended_on']) : null,
                 title: $validated['title'] ?? null,
                 narrative: $validated['narrative'] ?? null,
                 location: $validated['location'] ?? null,
@@ -107,6 +112,8 @@ class VaultLifeEventController extends Controller
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
+        } catch (LifeEventPeriodIsInvalid $e) {
+            return back()->withInput()->withErrors(['ended_on' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         } catch (AuthorizationException $e) {

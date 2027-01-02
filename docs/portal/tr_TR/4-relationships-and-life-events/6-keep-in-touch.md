@@ -4,7 +4,7 @@ title: Önemli insanlarla iletişimde kalın
 description: Biriyle ne sıklıkla yeniden görüşmek istediğinizi seçin, herkesi ritme göre bir panoda sıralayın, kiminle yeniden iletişime geçme zamanı gelmiş olabileceğini görün, bir öneriyi erteleyin ve bununla ilgili bir e-posta alın.
 slug: onemli-insanlarla-iletisimde-kalin
 section: iliskiler-ve-etkinlikler
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Önemli insanlarla iletişimde kalın
@@ -58,6 +58,7 @@ Bundan birkaç sonuç çıkar:
 - **Kaçırılan zamanlar birikmez.** Phoebe’yi beş aydır görmediyseniz bir kez önerilir, beş kez değil.
 - **Ritmi değiştirmek aynı günden yeniden sayar.** Phoebe’yi ayda birden üç ayda bire geçirirseniz sonraki zaman, onu en son gördüğünüzden üç ay sonrasına kayar.
 - **Gelecekteki bir etkinlik kendi gününde sayılır.** Gelecek cuma için planlanmış bir akşam yemeği, Son görüşme tarihini o cuma geldiğinde ilerletir, öncesinde değil.
+- **Birkaç gün süren bir etkinlik son gününe kadar sayılır.** 19 Aralık’tan 22 Aralık’a kadar Phoebe ile vakit geçirirseniz Son görüşme her gün ilerler, sonra 22 Aralık’ta kalır.
 
 ## Bir öneriyi erteleyin
 

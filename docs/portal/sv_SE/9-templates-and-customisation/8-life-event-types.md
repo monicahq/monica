@@ -4,7 +4,7 @@ title: Lägg till egna aktivitetstyper
 description: Lägg till de aktivitetstyper du behöver, till exempel en julmiddag, med en ikon, en färg och en kategori.
 slug: aktivitetstyper
 section: mallar-och-anpassning
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Lägg till egna aktivitetstyper
@@ -54,7 +54,7 @@ Varje kontaktsida visar **Senaste kontakt**: dagen för den senaste aktivitet du
 - Nyheter om en person, till exempel en **Flytt**, ett **Nytt jobb** eller en **Sjukdom**, gör det inte. Att anteckna att Jim har flyttat betyder inte att du har träffat Jim.
 - En typ du lägger till uppdaterar den tills du stänger av det.
 
-En aktivitet med datum i framtiden räknas från sin dag. När du ändrar **Jag var där** på en aktivitet du antecknat räknar Monica ut datumet på nytt för alla som ingår i den. När du ändrar reglaget på en typ räknar Monica ut datumet på nytt för alla som deltog i en aktivitet av den typen, vilket tar en stund.
+En aktivitet med datum i framtiden räknas från sin dag, och en som varar flera dagar räknas till och med sin sista dag, så långt den har kommit. När du ändrar **Jag var där** på en aktivitet du antecknat räknar Monica ut datumet på nytt för alla som ingår i den. När du ändrar reglaget på en typ räknar Monica ut datumet på nytt för alla som deltog i en aktivitet av den typen, vilket tar en stund.
 
 ## Sluta erbjuda en typ, eller radera den
 

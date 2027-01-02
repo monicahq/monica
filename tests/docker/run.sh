@@ -24,21 +24,25 @@ _test() {
 apache+=(
     apache
     mariadb
+    storage
     scheduler
 )
 fpm+=(
     fpm
     mariadb
+    storage
     scheduler
 )
 alpine+=(
     fpm
     mariadb
+    storage
     scheduler
 )
 octane+=(
     octane-frankenphp
     mariadb
+    storage
 )
 
 failed=0

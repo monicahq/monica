@@ -4,7 +4,7 @@ title: Com funciona la cronologia
 description: Descobreix per què una activitat apareix a la pàgina de tothom qui hi va participar, com s’organitza la cronologia d’una caixa forta i en quin ordre es mostren les entrades.
 slug: la-cronologia
 section: relacions-i-activitats
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Com funciona la cronologia
@@ -54,6 +54,14 @@ La cronologia mostra una pàgina d’entrades cada vegada. A baix, tria **Carreg
 Una entrada mostra el tipus d’activitat o el seu resum, la data i els detalls que has triat omplir, com ara el lloc, la descripció i els camps del seu tipus. Cada tipus té la seva icona i el seu color a l’inici de la línia, de manera que una mudança i un casament es distingeixen d’un cop d’ull.
 
 Dues etiquetes curtes t’ajuden a trobar els teus canvis: **Acabada d’afegir** marca una activitat que acabes de registrar, i **Editada** una que acabes de canviar.
+
+## Activitats que duren diversos dies
+
+Una activitat amb data de finalització és una sola entrada, sigui quina sigui la seva durada. Mostra les dues dates i el nombre de dies, com ara **Del 19 de desembre al 22 de desembre · 4 dies**, i queda sota el dia en què va començar. Un viatge del 30 de desembre al 2 de gener es llista al desembre, amb els dos anys escrits.
+
+Al tauler, una activitat que passa en aquest moment diu **En curs**. És a **Propers** el dia que comença i a **Passats** a partir del dia següent, fins i tot abans que acabi. Quan ja ha acabat, l’entrada compta des de l’últim dia.
+
+Quan també has omplert una durada, la pàgina d’una persona la mostra en una línia pròpia, com ara **Durada: 3 dies**.
 
 ## Activitats i relacions
 

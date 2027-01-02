@@ -4,7 +4,7 @@ title: Registra alguna cosa que ha passat
 description: Afegeix alguna cosa que ha passat en una data, com ara un casament o una mudança, i llista qui hi va participar perquè surti a cada pàgina.
 slug: registra-alguna-cosa-que-ha-passat
 section: relacions-i-activitats
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Registra alguna cosa que ha passat
@@ -27,7 +27,7 @@ El plafó diu **Pas 1 de 2 · Tria què ha passat**. Tria una categoria i despr�
 :::
 
 :::step title="Introdueix la data"
-El plafó passa als detalls del casament, sota el seu tipus i la seva categoria. A **Quan**, introdueix el 17 de maig del 2001.
+El plafó passa als detalls del casament, sota el seu tipus i la seva categoria. A **Quan**, introdueix el 17 de maig del 2001. Per a alguna cosa que va durar diversos dies, com un viatge, tria també **Afegeix una data de finalització**.
 :::
 
 :::step title="Indica si hi eres"
@@ -45,7 +45,7 @@ A **Qui més hi era**, Chandler ja hi surt, perquè l’activitat és a la seva 
 :::
 
 :::step title="Afegeix els detalls que vulguis conservar"
-A **Afegeix un detall**, tria què vols conservar: **Resum**, el títol que mostra la cronologia, **Descripció**, **Lloc**, **Durada** i els camps del tipus, com ara **Tipus de cerimònia** per a un casament. Cadascun s’obre en una línia pròpia, i la creu al final de la línia el treu. **Durada** admet un nombre en minuts o en hores. Un camp que ofereix unes quantes opcions les mostra una al costat de l’altra: tria’n una i torna-la a triar per esborrar-la. Tot això és opcional.
+A **Afegeix un detall**, tria què vols conservar: **Resum**, el títol que mostra la cronologia, **Descripció**, **Lloc**, **Durada** i els camps del tipus, com ara **Tipus de cerimònia** per a un casament. Cadascun s’obre en una línia pròpia, i la creu al final de la línia el treu. **Durada** admet un nombre en minuts, en hores o en dies. Un camp que ofereix unes quantes opcions les mostra una al costat de l’altra: tria’n una i torna-la a triar per esborrar-la. Tot això és opcional.
 
 ::screenshot{label="El plafó d’activitat del casament de Monica i Chandler, amb el tipus Casament, la data, els convidats sota Qui hi era i els detalls Resum, Descripció i Lloc" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Tria **Afegeix a la cronologia**.
 ::::
 
 Monica confirma que el casament és a la cronologia de tothom qui has llistat, i marca l’entrada nova amb **Acabada d’afegir**.
+
+## Registra alguna cosa que ha durat diversos dies
+
+Un viatge, una conferència o una estada amb la família abasta més d’un dia. Registra-ho una sola vegada, amb el primer i l’últim dia.
+
+Imagina que Monica i Chandler van anar a Londres del 19 al 22 de desembre. A **Quan**, introdueix el 19 de desembre. Tria **Afegeix una data de finalització** i introdueix després el 22 de desembre. Monica compta els dies al costat: **4 dies naturals**, amb el primer i l’últim inclosos.
+
+- **Tothom qui llistes hi era durant tota l’estada.** Si Joey només es va afegir una nit, registra aquella nit com una activitat a part.
+- **La data de finalització no pot ser anterior a la data d’inici.** Una finalització el mateix dia de l’inici és un sol dia, i Monica el desa com a tal.
+- **Darrer contacte segueix els dies.** Si hi eres, avança cada dia del viatge i s’atura a l’últim. @doc(life-events.keep-in-touch) explica què canvia.
+
+Per tornar a un sol dia, tria **Treu** al costat de la data de finalització i desa.
+
+La data de finalització i **Durada** responen dues preguntes. Les dates diuen quins dies abasta l’activitat. La durada diu quant de temps va portar: una conferència pot anar de dilluns a divendres i durar 20 hores. Omple’n una, les dues o cap.
+
+Pots afegir una data de finalització des de la pàgina d’una persona, des del tauler i des de la pàgina d’un grup.
 
 ## Afegeix una activitat des del tauler
 

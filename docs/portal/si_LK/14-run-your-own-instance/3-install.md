@@ -4,7 +4,7 @@ title: Monica ස්ථාපනය කරන්න
 description: ප්‍රකාශිත රූපයෙන් Docker Compose සමඟ, නැතහොත් ඔබ කළමනාකරණය කරන සේවාදායකයක මූලාශ්‍රවලින් Monica නිදසුනක් ස්ථාපනය කර, පළමු ගිණුම සාදන්න.
 slug: monica-sthapanaya-karanna
 section: obema-awasthawak-dhawanaya-karanna
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica ස්ථාපනය කරන්න
@@ -195,6 +195,20 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Monica හට එහි ගබඩාවට ලිවිය නොහැකි නම්
+
+Monica බහාලුම තුළ `www-data` පරිශීලකයා ලෙස ධාවනය වේ. 2026 දෙසැම්බර් 16 ට පෙර ප්‍රකාශිත රූප වෙනත් පරිශීලකයෙකු භාවිත කළ අතර, `storage` පරිමාවේ ගොනු තවමත් අයිති එම පරිශීලකයාටය. එවැනි රූපයකින් යාවත්කාලීන කළ පසු, `app` බහාලුම නැවත නැවතත් ආරම්භ වන අතර, Monica හට එහි ගබඩාවට ලිවිය නොහැකි බව එහි ලොගය පවසයි.
+
+ගොනු නව පරිශීලකයාට පවරා, ඉන්පසු Monica නැවත ආරම්භ කරන්න:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+මෙය වෙනස් කරන්නේ ගොනුවල හිමිකරු මිස ඒවායේ අන්තර්ගතය නොවේ. පැරණි රූපයක් සමඟ සෑදූ පරිමාවේ උපස්ථයක් ප්‍රතිසාධනය කළ පසුත් එයම කරන්න.
 
 ### FrankenPHP සමඟ Monica පූරණය කර තබා ගන්න
 

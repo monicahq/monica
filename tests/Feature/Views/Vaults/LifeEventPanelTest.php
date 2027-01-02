@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -13,9 +13,13 @@ use App\Actions\CreateLifeEvent;
 use App\Actions\ReplaceLifeEventTypeFields;
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\LifeEventCategory;
+use App\Models\LifeEventType;
 use App\Models\User;
 use App\Models\Vault;
+use App\ViewModels\Vaults\LifeEventFormBlock;
 use Carbon\CarbonImmutable;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -106,6 +110,69 @@ final class LifeEventPanelTest extends TestCase
             ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
             ->assertOk()
             ->assertSee('x-on:keydown.escape.stop="adding = false; $nextTick(() => $refs.addPersonButton.focus())"', escape: false);
+    }
+
+    #[Test]
+    public function it_leaves_the_page_through_links_rather_than_closing_inline_when_it_stands_alone(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSee('x-target="contact-timeline"', escape: false)
+            ->assertSee('x-on:keydown.escape="cancel($el)"', escape: false)
+            ->assertSee('x-on:click="cancel($el)"', escape: false);
+
+        $this->actingAs($user)
+            ->get(route('vaults.lifeEvents.new', $vault))
+            ->assertOk()
+            ->assertSee('x-data="lifeEventPanel(', escape: false)
+            ->assertSee('action="'.route('vaults.lifeEvents.create', $vault).'"', escape: false)
+            ->assertDontSee('x-target="contact-timeline"', escape: false)
+            ->assertDontSee('cancel($el)', escape: false);
+    }
+
+    #[Test]
+    public function it_folds_every_type_behind_a_named_disclosure_only_when_some_are_suggested(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+        $url = route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]);
+
+        $this->actingAs($user)
+            ->get($url)
+            ->assertOk()
+            ->assertDontSee('aria-controls="life-event-catalogue"', escape: false)
+            ->assertDontSee('x-show="catalogueOpen"', escape: false);
+
+        LifeEventType::factory()->count(LifeEventFormBlock::SUGGESTED_TYPE_LIMIT)->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+
+        $this->actingAs($user)
+            ->get($url)
+            ->assertOk()
+            ->assertSee('aria-labelledby="life-event-suggested-types"', escape: false)
+            ->assertSee('x-bind:aria-expanded="catalogueOpen ? \'true\' : \'false\'"', escape: false)
+            ->assertSee('aria-controls="life-event-catalogue"', escape: false)
+            ->assertSee('x-show="catalogueOpen"', escape: false)
+            ->assertSeeInOrder([__('Suggestions'), __('All types')]);
+    }
+
+    #[Test]
+    public function it_keeps_the_details_step_inside_the_form_when_types_are_suggested(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        LifeEventType::factory()->count(LifeEventFormBlock::SUGGESTED_TYPE_LIMIT + 1)->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+
+        $html = (string) $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->getContent();
+
+        $this->assertNotNull(HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelector('#life-event-panel form #life-event-date'));
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact} */

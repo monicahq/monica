@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -153,6 +153,34 @@ final class ContactLifeEventControllerTest extends TestCase
             ->assertSessionHasErrors(['happened_on', 'duration_in_minutes']);
 
         $this->assertSame(0, LifeEvent::query()->count());
+    }
+
+    #[Test]
+    public function it_records_corrects_and_removes_a_period(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $payload = ['life_event_type_id' => $this->lifeEventTypeAsking($user, 'Trip')->id, 'happened_on' => '2026-07-03'];
+
+        $this->actingAs($user)->post($this->url($vault, $jim), [...$payload, 'ended_on' => '2026-07-02'])->assertSessionHasErrors('ended_on');
+        $this->actingAs($user)->post($this->url($vault, $jim), [...$payload, 'ended_on' => '2026-07-06'])->assertSessionHasNoErrors();
+
+        $lifeEvent = LifeEvent::query()->sole();
+        $address = ['vault' => $vault, 'contact' => $jim, 'lifeEvent' => $lifeEvent];
+        $this->assertEquals('2026-07-06', $lifeEvent->ended_on?->toDateString());
+
+        $this->actingAs($user)
+            ->put(route('contacts.lifeEvents.update', $address), [...$payload, 'ended_on' => '2026-07-01'])
+            ->assertRedirect(route('contacts.lifeEvents.edit', $address))
+            ->assertSessionHasErrors('ended_on')
+            ->assertSessionHasInput('ended_on', '2026-07-01');
+
+        $this->actingAs($user)->put(route('contacts.lifeEvents.update', $address), [...$payload, 'ended_on' => '2026-07-05'])->assertSessionHasNoErrors();
+        $this->assertEquals('2026-07-05', $lifeEvent->refresh()->ended_on?->toDateString());
+
+        $this->actingAs($user)->put(route('contacts.lifeEvents.update', $address), [...$payload, 'ended_on' => ''])->assertSessionHasNoErrors();
+        $this->assertNull($lifeEvent->refresh()->ended_on);
     }
 
     #[Test]

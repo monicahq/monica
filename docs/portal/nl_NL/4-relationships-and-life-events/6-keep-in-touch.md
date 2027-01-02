@@ -4,7 +4,7 @@ title: Contact houden met de mensen die ertoe doen
 description: Kies hoe vaak je weer contact wilt opnemen met iemand, sorteer iedereen per ritme op een bord, zie met wie het tijd kan zijn, stel een suggestie uit en ontvang er een e-mail over.
 slug: contact-houden
 section: relaties-en-activiteiten
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Contact houden met de mensen die ertoe doen
@@ -58,6 +58,7 @@ Een paar dingen volgen hieruit:
 - **Gemiste momenten stapelen zich niet op.** Als je Phoebe vijf maanden niet hebt gezien, wordt ze één keer voorgesteld, niet vijf keer.
 - **Het ritme wijzigen telt opnieuw vanaf dezelfde dag.** Wijzig Phoebe van elke maand naar elke drie maanden, en het volgende moment schuift naar drie maanden nadat je haar het laatst zag.
 - **Een toekomstige gebeurtenis telt op haar dag.** Een diner dat gepland is voor volgende vrijdag verplaatst Laatste contact wanneer die vrijdag komt, niet eerder.
+- **Een gebeurtenis van meerdere dagen telt tot haar laatste dag.** Breng 19 tot 22 december door met Phoebe, en Laatste contact schuift elke dag op en blijft dan op 22 december staan.
 
 ## Een suggestie uitstellen
 

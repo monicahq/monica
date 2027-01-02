@@ -4,7 +4,7 @@ title: Como funciona a cronologia
 description: Perceba porque é que uma atividade aparece na página de todos os que participaram, como está organizada a cronologia de um cofre e em que ordem as entradas são mostradas.
 slug: como-funciona-a-cronologia
 section: relacoes-e-atividades
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Como funciona a cronologia
@@ -54,6 +54,14 @@ A cronologia mostra uma página de entradas de cada vez. No fim, escolha **Carre
 Uma entrada mostra o tipo de atividade ou o seu resumo, a sua data e os detalhes que escolheu preencher, como o local, a descrição e os campos do seu tipo. Cada tipo tem o seu próprio ícone e a sua própria cor no início da linha, por isso uma mudança e um casamento distinguem-se à primeira vista.
 
 Duas etiquetas curtas ajudam a encontrar as suas próprias alterações: **Acabada de adicionar** marca uma atividade que acabou de registar e **Editada** uma que acabou de alterar.
+
+## Atividades que duram vários dias
+
+Uma atividade com data de fim é uma só entrada, seja qual for a sua duração. Mostra as duas datas e o número de dias, como **De 19 de dezembro a 22 de dezembro · 4 dias**, e fica sob o dia em que começou. Uma viagem de 30 de dezembro a 2 de janeiro é listada em dezembro, com os dois anos escritos.
+
+No painel, uma atividade a acontecer neste momento diz **A decorrer**. Está em **A caminho** no dia em que começa e em **Passados** a partir do dia seguinte, mesmo antes de terminar. Depois de terminar, a entrada conta a partir do seu último dia.
+
+Se também preencheu uma duração, a página de uma pessoa mostra-a numa linha própria, como **Duração: 3 dias**.
 
 ## Atividades e relações
 

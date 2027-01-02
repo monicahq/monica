@@ -4,7 +4,7 @@ title: Record something that happened
 description: Add something that happened on a date, such as a wedding or a move, and list who took part so it shows on each page.
 slug: record-a-life-event
 section: relationships-and-life-events
-last_updated: 2026-12-07
+last_updated: 2027-01-02
 ---
 
 # Record something that happened
@@ -23,11 +23,13 @@ On Chandler’s page, on the **Overview** tab, choose **Add a life event** above
 :::
 
 :::step title="Choose what happened"
-The panel says **Step 1 of 2 · Choose what happened**. Pick a category, then **Marriage**. To find a type faster, type in **Search every type**.
+The panel says **Step 1 of 2 · Choose what happened**. **Suggestions** offers the first six types of your settings, such as **Call**, **Meal** or **Visit**. A marriage is not one of them, so look under **All types**: pick the category **Relationships and family**, then **Marriage**. On a phone, choose **All types** to unfold the list, where the types are grouped by category. To find a type faster, type in **Search every type**.
+
+To change what is suggested, reorder your @doc(customise.life-event-types, "life event types"). With six types or fewer, there are no suggestions: the panel lists them all.
 :::
 
 :::step title="Enter the date"
-The panel moves to the details of the marriage, under its type and its category. In **When**, enter 17 May 2001.
+The panel moves to the details of the marriage, under its type and its category. In **When**, enter 17 May 2001. For something that lasted several days, such as a trip, choose **Add an end date** too.
 :::
 
 :::step title="Say whether you were there"
@@ -47,7 +49,7 @@ Under **Who else was there**, Chandler is already listed, because the event is o
 :::
 
 :::step title="Add the details you want to keep"
-Under **Add a detail**, choose what you want to keep: **Summary**, the title the timeline shows, **Description**, **Place**, **Duration**, and the fields of the type, such as **Kind of ceremony** for a marriage. Each one opens on a line of its own, and the cross at the end of the line takes it away. **Duration** takes a number in minutes or in hours. A field that offers a few choices shows them side by side: pick one, and pick it again to clear it. Everything here is optional.
+Under **Add a detail**, choose what you want to keep: **Summary**, the title the timeline shows, **Description**, **Place**, **Duration**, and the fields of the type, such as **Kind of ceremony** for a marriage. Each one opens on a line of its own, and the cross at the end of the line takes it away. **Duration** takes a number in minutes, in hours or in days. A field that offers a few choices shows them side by side: pick one, and pick it again to clear it. Everything here is optional.
 
 ::screenshot{label="The life event panel for Monica and Chandler’s wedding, with the Marriage type, the date, the guests under Who was there, and the Summary, Description and Place details" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -58,6 +60,22 @@ Choose **Add to the timeline**.
 ::::
 
 Monica confirms that the marriage is on the timeline of everybody you listed, and marks the new entry **Just added**.
+
+## Record something that lasted several days
+
+A trip, a conference or a stay with family covers more than one day. Record it once, with its first and its last day.
+
+Say Monica and Chandler went to London from 19 to 22 December. In **When**, enter 19 December. Choose **Add an end date**, then enter 22 December. Monica counts the days beside it: **4 calendar days**, the first and the last included.
+
+- **Everybody you list was there for the whole stay.** If Joey only joined for one evening, record that evening as a life event of its own.
+- **The end date cannot be before the start date.** An end on the same day as the start is a single day, and Monica saves it as one.
+- **Last in touch follows the days.** If you were there, it moves forward each day of the trip and stops on the last one. @doc(life-events.keep-in-touch) explains what that changes.
+
+To make it a single day again, choose **Remove** beside the end date, then save.
+
+The end date and **Duration** answer two questions. The dates say which days the event covers. The duration says how long it took: a conference can run from Monday to Friday and take 20 hours. Fill in one, both or neither.
+
+You can add an end date from a person’s page, from the dashboard and from the page of a group.
 
 ## Add a life event from the dashboard
 

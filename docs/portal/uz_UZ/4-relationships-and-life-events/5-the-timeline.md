@@ -4,7 +4,7 @@ title: Xronologiya qanday ishlaydi
 description: Nega bitta faoliyat unda ishtirok etgan har bir kishining sahifasida koʻrinishini, seyf xronologiyasi qanday tashkil etilganini va yozuvlar qaysi tartibda koʻrsatilishini bilib oling.
 slug: xronologiya
 section: munosabatlar-va-faoliyatlar
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Xronologiya qanday ishlaydi
@@ -54,6 +54,14 @@ Xronologiya yozuvlarni sahifa-sahifa koʻrsatadi. Pastda orqaga koʻproq borish 
 Yozuv voqea turini yoki uning xulosasini, sanasini va toʻldirishni tanlagan tafsilotlaringizni, masalan joy, tavsif va turning maydonlarini koʻrsatadi. Har bir turning qator boshida oʻz belgisi va rangi bor, shuning uchun koʻchish va toʻy bir qarashda farq qiladi.
 
 Ikki qisqa yorliq oʻz oʻzgarishlaringizni topishga yordam beradi: **Hozirgina qoʻshildi** hozirgina yozgan voqeani, **Tahrirlangan** esa hozirgina oʻzgartirganingizni belgilaydi.
+
+## Bir necha kun davom etadigan voqealar
+
+Tugash sanasi bor voqea, qanchalik uzoq boʻlmasin, bitta yozuv. U ikkala sanani va kunlar sonini koʻrsatadi, masalan **19-dekabrdan 22-dekabrgacha · 4 kun**, va boshlangan kuni ostida turadi. 30-dekabrdan 2-yanvargacha boʻlgan sayohat dekabrda roʻyxatga olinadi, ikkala yil ham toʻliq yozilgan holda.
+
+Boshqaruv panelida hozir davom etayotgan voqea **Hozir davom etmoqda** deb oʻqiladi. U boshlangan kuni **Yaqinlashayotgan** boʻlimida, keyingi kundan esa **Oʻtgan** boʻlimida turadi, hatto tugamasdan oldin ham. Tugagach, yozuv uning oxirgi kunidan hisoblanadi.
+
+Davomiylikni ham toʻldirgan boʻlsangiz, kishining sahifasi uni alohida qatorda koʻrsatadi, masalan **Davomiylik: 3 kun**.
 
 ## Faoliyatlar va munosabatlar
 

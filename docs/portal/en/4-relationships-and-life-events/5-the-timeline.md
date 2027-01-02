@@ -4,7 +4,7 @@ title: How the timeline works
 description: Learn why one life event appears on the page of everybody who took part, how the timeline of a vault is organised, and in what order entries are shown.
 slug: the-timeline
 section: relationships-and-life-events
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # How the timeline works
@@ -54,6 +54,14 @@ The timeline shows a page of entries at a time. At the bottom, choose **Load mor
 An entry shows the type of event or its summary, its date, and the details you chose to fill in, such as the place, the description and the fields of its type. Each type has its own icon and colour at the start of the line, so a move and a wedding look different at a glance.
 
 Two short labels help you find your own changes: **Just added** marks an event you have just recorded, and **Edited** one you have just changed.
+
+## Events that last several days
+
+An event with an end date is one entry, whatever its length. It shows both dates and the number of days, such as **19 December to 22 December · 4 days**, and sits under the day it started. A trip from 30 December to 2 January is listed in December, with both years written out.
+
+On the dashboard, an event under way reads **Happening now**. It is in **Upcoming** on the day it starts, then in **Past** from the next day, even before it ends. Once it is over, the entry counts from its last day.
+
+When you also filled in a duration, a person’s page shows it on its own line, such as **Duration: 3 days**.
 
 ## Life events and relationships
 

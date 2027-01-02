@@ -4,7 +4,7 @@ title: Så fungerar tidslinjen
 description: Lär dig varför en aktivitet syns på sidan för alla som deltog, hur ett valvs tidslinje är organiserad och i vilken ordning posterna visas.
 slug: sa-fungerar-tidslinjen
 section: relationer-och-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Så fungerar tidslinjen
@@ -54,6 +54,14 @@ Tidslinjen visar en sida med poster åt gången. Längst ned väljer du **Visa f
 En post visar aktivitetens typ eller dess sammanfattning, dess datum och de detaljer du valde att fylla i, till exempel platsen, beskrivningen och fälten av dess typ. Varje typ har sin egen ikon och färg i början av raden, så att en flytt och ett bröllop ser olika ut med en blick.
 
 Två korta etiketter hjälper dig att hitta dina egna ändringar: **Nyss tillagd** markerar en aktivitet som du just har registrerat, och **Redigerad** en som du just har ändrat.
+
+## Aktiviteter som varar flera dagar
+
+En aktivitet med slutdatum är en enda post, oavsett hur lång den är. Den visar båda datumen och antalet dagar, till exempel **19 december till 22 december · 4 dagar**, och ligger under den dag den började. En resa från 30 december till 2 januari listas i december, med båda åren utskrivna.
+
+På översikten står det **Pågår nu** vid en aktivitet som pågår. Den ligger under **Kommande** den dag den börjar och sedan under **Tidigare** från nästa dag, även innan den slutar. När den är över räknas posten från sin sista dag.
+
+Om du också har fyllt i en längd visar en persons sida den på en egen rad, till exempel **Längd: 3 dagar**.
 
 ## Aktiviteter och relationer
 

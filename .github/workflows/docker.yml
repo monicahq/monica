@@ -138,6 +138,12 @@ jobs:
           set -eo pipefail
           tests/docker/tests/mariadb.sh "${{ steps.docker_build.outputs.imageid }}"
 
+      - name: Check for storage
+        if: github.event_name == 'pull_request'
+        run: |
+          set -eo pipefail
+          tests/docker/tests/storage.sh "${{ steps.docker_build.outputs.imageid }}"
+
       - name: Check scheduler command
         if: github.event_name == 'pull_request' && matrix.flavor != 'octane-frankenphp'
         run: |

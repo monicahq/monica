@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -44,6 +44,27 @@ final class GroupLifeEventControllerTest extends TestCase
         $response->assertRedirect(route('groups.show', ['vault' => $vault, 'group' => $group]));
         $response->assertSessionHas('lifeEventJustAdded', $lifeEvent->id);
         $this->assertEquals(2, $lifeEvent->participant_count);
+    }
+
+    #[Test]
+    public function it_records_a_period_and_refuses_one_that_ends_before_it_starts(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $url = route('groups.lifeEvents.create', ['vault' => $vault, 'group' => $group]);
+        $payload = [
+            'life_event_type_id' => $this->lifeEventTypeAsking($user, 'Retreat')->id,
+            'happened_on' => '2026-10-29',
+            'participants' => [$this->memberNamed($group, 'Angela')->id],
+        ];
+
+        $this->actingAs($user)->post($url, [...$payload, 'ended_on' => '2026-10-28'])
+            ->assertSessionHasErrors('ended_on')
+            ->assertSessionHasInput('ended_on', '2026-10-28');
+
+        $this->actingAs($user)->post($url, [...$payload, 'ended_on' => '2026-10-31'])->assertSessionHasNoErrors();
+
+        $this->assertEquals('2026-10-31', LifeEvent::query()->sole()->ended_on?->toDateString());
     }
 
     #[Test]

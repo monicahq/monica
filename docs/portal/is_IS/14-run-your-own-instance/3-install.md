@@ -4,7 +4,7 @@ title: Settu Monicu upp
 description: Settu upp Monicu með Docker Compose úr útgefinni mynd, eða úr frumkóða á netþjóni sem þú sérð um, og stofnaðu síðan fyrsta aðganginn.
 slug: settu-monicu-upp
 section: rekstur-eigin-uppsetningar
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Settu Monicu upp
@@ -195,6 +195,20 @@ Til að keyra skipun Monicu, svo sem þá sem útnefnir stjórnanda, keyrðu han
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Ef Monica getur ekki skrifað í geymsluna sína
+
+Monica keyrir sem notandinn `www-data` inni í gámnum. Myndir sem voru gefnar út fyrir 16. desember 2026 notuðu annan notanda og skrárnar í `storage` bindinu tilheyra honum enn. Eftir uppfærslu frá slíkri mynd endurræsist `app` gámurinn aftur og aftur og annáll hans segir að Monica geti ekki skrifað í geymsluna sína.
+
+Færðu skrárnar yfir á nýja notandann og ræstu síðan Monica aftur:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Þetta breytir því hver á skrárnar, ekki innihaldi þeirra. Gerðu það sama eftir að þú endurheimtir öryggisafrit af bindinu sem var gert með eldri mynd.
 
 ### Haltu Monica hlaðinni með FrankenPHP
 

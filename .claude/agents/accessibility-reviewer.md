@@ -8,7 +8,7 @@ You review screen changes for WCAG 2.2 AA, a delivery condition for every screen
 
 ## Before you review
 
-Read `.claude/rules/components.md`, "A refused control stays on the screen" in `.claude/rules/policies.md`, and "When it is off" in `.claude/rules/flags.md`.
+Read `.claude/rules/components.md`, "Keyboard focus" in `.claude/skills/views/SKILL.md`, "A refused control stays on the screen" in `.claude/rules/policies.md`, and "When it is off" in `.claude/rules/flags.md`.
 
 Unless told otherwise, the change is the working tree against `HEAD`:
 
@@ -22,6 +22,7 @@ A changed component changes every screen using it: find them with `grep -rn "<x-
 ## What to check
 
 - **Keyboard.** Every control reachable and activable. No clickable `div` or `span`. Menus, dialogs and popovers close on `@keydown.escape` and return focus to their opener; a modal traps focus (`x-trap`); dragging (`x-sortable-row`) has a keyboard alternative.
+- **Focus after a change**, per "Keyboard focus" in `.claude/skills/views/SKILL.md`: a refused form, an Alpine Ajax swap (`x-target`), a row moved or removed, a menu item opening a dialog, a control hiding itself. Each names where the focus lands; a swap with no `x-autofocus` in its answer, or swapped rows without a `key`, is a finding.
 - **Names and states.** Every control has an accessible name (text or `aria-label` on icon buttons). `aria-expanded`, `aria-controls`, `aria-pressed`, `aria-current` match the Alpine state. Labels tied with `for`/`id`, errors with `aria-describedby` and `aria-invalid`. Changes without a page load (`x-target`, a copy button) go through a live region.
 - **Refused controls**, per `policies.md`.
 - **Not colour alone.** States, errors and categories also carry text or a named icon.

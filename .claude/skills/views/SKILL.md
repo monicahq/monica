@@ -26,6 +26,20 @@ WCAG 2.2 AA on every screen touched (principle IX).
 - `aria-label` on icon-only buttons and links. Decorative icons and images `aria-hidden="true"` or `alt=""`; meaningful images get short alt text.
 - No ARIA where native HTML already says it. Every referenced id (`aria-labelledby`, `aria-describedby`, `aria-controls`) exists and is unique.
 
+## Keyboard focus
+
+Whenever the page changes under somebody, decide where the focus lands. Left alone it falls back to `<body>`, and a keyboard or screen reader user starts again from the top of the page.
+
+- **A form that comes back refused** focuses the first field to correct, in the order of the form: `:autofocus="$firstRefused === 'email'"` on a full page, `:x-autofocus="$errors->has('email')"` inside an Alpine Ajax target. A refusal belonging to no field focuses its notice (`tabindex="-1"`, `x-autofocus`, `focus-ring`).
+- **An Alpine Ajax swap replaces the control that asked for it.** Mark where the focus goes in the answer with `x-autofocus`: the copy of the same control, the result (`x-list-panel` focuses "Load more", then "End of list"), or the heading of what opened. A control that must be found again after the swap has a stable `id`.
+- **Rows swapped by Alpine Ajax carry a stable `key`** (`key="possession-tag-{{ $tag['id'] }}"`). The merge strategy is `morph`: without a key, a removed row hands its state and its focus to the next one, and a second Enter acts on the wrong row.
+- **After a move up or down**, the focus stays on the button of the same direction on the moved row, or on the other one when the row reached an end and that button is gone. The controller flashes `moved` and `direction` for the view to read.
+- **A menu item that opens a dialog** closes the menu and returns the focus to the menu's trigger before opening: `@click="menuOpen = false; $refs.menuTrigger.focus(); open = true"`. The dialog then gives the focus back to an element still on the screen.
+- **A control that hides itself** (`x-show` swapping "Remove" for "Keep it") moves the focus to what replaced it: `$nextTick(() => $refs.keep.focus())`.
+- **Never call `reportValidity()` or `focus()` on every `blur`**: it traps the keyboard in the field. Never set state on `@focus` that tabbing through should not set; use `@click` and `@input`.
+- **Escape closes one layer only.** An inner popover stops the event (`@keydown.escape.stop`), so its panel or dialog stays open.
+- **A result that appears without a page load and does not take the focus is announced**: `aria-live="polite"` on a region that stays in the page and whose content is updated (`x-merge="update"`), never on a region that is itself replaced.
+
 ## Right to left
 
 Arabic mirrors the page (`dir` on `<html>` from `AvailableLocales::direction()`). A physical class stays on its side and nothing fails, so every class, in Blade, `@php`, `resources/js` and `app.css`, works in both directions.

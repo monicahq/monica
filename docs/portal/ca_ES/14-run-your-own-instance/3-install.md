@@ -4,7 +4,7 @@ title: Instal·la Monica
 description: Instal·la una instància de Monica amb Docker Compose a partir de la imatge publicada, o des de les fonts en un servidor que gestiones, i després crea el primer compte.
 slug: installa-monica
 section: executa-la-teva-propia-instancia
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Instal·la Monica
@@ -195,6 +195,20 @@ Per executar una ordre de Monica, com la que anomena un administrador, executa-l
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Si Monica no pot escriure al seu emmagatzematge
+
+Monica s’executa com a usuari `www-data` dins del contenidor. Les imatges publicades abans del 16 de desembre de 2026 feien servir un altre usuari, i els fitxers del volum `storage` encara pertanyen a aquell. Després d’actualitzar des d’una d’aquestes imatges, el contenidor `app` es reinicia una vegada i una altra, i el seu registre diu que Monica no pot escriure al seu emmagatzematge.
+
+Assigna els fitxers a l’usuari nou i torna a iniciar Monica:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Això canvia el propietari dels fitxers, no el contingut. Fes el mateix després de restaurar una còpia de seguretat del volum feta amb una imatge anterior.
 
 ### Mantén Monica en memòria amb FrankenPHP
 

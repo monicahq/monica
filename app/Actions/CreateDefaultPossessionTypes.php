@@ -99,7 +99,7 @@ class CreateDefaultPossessionTypes
                 'name' => __($field['name'], [], $this->locale),
                 'kind' => $field['kind'],
                 'options' => $field['kind'] === PossessionFieldKindEnum::Select
-                    ? array_map(fn (string $option): string => $this->option($option), $field['options'])
+                    ? array_map($this->option(...), $field['options'])
                     : null,
                 'position' => $position,
             ]);
