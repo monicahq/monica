@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -100,6 +100,56 @@ final class ContactEntityControllerTest extends TestCase
             ->assertJsonStructure($this->jsonStructure)
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.attributes.name', 'Mose’s goat');
+    }
+
+    #[Test]
+    public function it_narrows_the_records_to_the_given_types(): void
+    {
+        [$user, $vault, $type, $owner] = $this->farmWithAnOwner();
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $this->goat($user, $vault, $type, $owner, 'Mose’s goat', $dwight);
+        $giftIdeas = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $bobblehead = Entity::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'entity_type_id' => $giftIdeas->id,
+            'name' => 'Bobblehead',
+        ]);
+        FieldValue::factory()->create([
+            'valuable_type' => $bobblehead->getMorphClass(),
+            'valuable_id' => $bobblehead->id,
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'field_id' => $owner->id,
+            'value_string' => null,
+            'related_contact_id' => $dwight->id,
+        ]);
+        $url = "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/entities";
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', $url, ['entity_types' => [$giftIdeas->uuid]])
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.attributes.name', 'Bobblehead');
+
+        $this->json('GET', $url, ['entity_types' => [$giftIdeas->uuid, $type->uuid]])
+            ->assertOk()
+            ->assertJsonCount(2, 'data');
+    }
+
+    #[Test]
+    public function it_refuses_a_type_of_another_account(): void
+    {
+        [$user, $vault] = $this->farmWithAnOwner();
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/entities", ['entity_types' => [EntityType::factory()->create()->uuid]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('entity_types.0');
     }
 
     #[Test]

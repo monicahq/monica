@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -29,7 +29,27 @@ class ContactProfilesBlock
         return $this->profiles() === [];
     }
 
-    /** @return list<array{name: string, type: string, icon: string, url: string, detail: string}> */
+    /**
+     * The types to filter the profiles by, or none when they are all of the same type.
+     *
+     * @return list<array{id: string, name: string, count: int}>
+     */
+    public function types(): array
+    {
+        $types = collect($this->profiles())
+            ->groupBy('typeId')
+            ->map(fn (Collection $profiles, string $typeId): array => [
+                'id' => $typeId,
+                'name' => $profiles->first()['typePlural'],
+                'count' => $profiles->count(),
+            ])
+            ->values()
+            ->all();
+
+        return count($types) > 1 ? $types : [];
+    }
+
+    /** @return list<array{name: string, typeId: string, type: string, typePlural: string, icon: string, url: string, detail: string}> */
     public function profiles(): array
     {
         return once(fn (): array => Entity::query()
@@ -41,9 +61,12 @@ class ContactProfilesBlock
             ])
             ->orderBy('sort_name')
             ->get()
+            ->sortBy(['entityType.position', 'entity_type_id'])
             ->map(fn (Entity $entity): array => [
                 'name' => $entity->name,
+                'typeId' => $entity->entityType->uuid,
                 'type' => $entity->entityType->name_singular,
+                'typePlural' => $entity->entityType->name_plural,
                 'icon' => $entity->entityType->icon,
                 'url' => route('entities.show', ['vault' => $entity->vault, 'entityType' => $entity->entityType, 'entity' => $entity]),
                 'detail' => $this->detailOf($entity->fieldValues),

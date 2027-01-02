@@ -4,7 +4,7 @@ title: Keep a record of a pet or anything else
 description: Record a pet or anything else that is not a person as a profile, and see how it differs from a contact.
 slug: keep-a-record-of-a-pet
 section: people
-last_updated: 2026-12-20
+last_updated: 2027-01-02
 ---
 
 # Keep a record of a pet or anything else
@@ -66,6 +66,8 @@ In the list of **Animals**, choose **Marcel**. His page shows everything written
 - On the right, each section is a box of labelled lines, such as **Species** and **Birthday** in **Animal details**. A field nobody filled in stays on its line and reads **Not recorded**, so you can see what is still missing.
 
 A caregiver you named is a link to their contact page, and Marcel appears under **Profiles** on that page, so you can go from one to the other.
+
+When profiles of several kinds name the same contact, buttons above that list show one kind at a time, or several together. Choose **All** to see everything again. Monica does not remember the choice: the next time you open the contact, every profile is listed.
 
 ## Correct a profile
 
